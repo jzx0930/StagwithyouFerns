@@ -616,3 +616,6 @@ body {
 @media (max-width:640px){ .auc{padding:14px} .auc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} .pc-auc{left:5px;bottom:5px;font-size:8px;padding:1px 5px} .auc-bid .t{display:none} .auc-row input{width:110px} }
 @media (prefers-reduced-motion: reduce){ .auc-card{transition:none} .auc-card:hover{transform:none} }
 @media (max-width:640px){ .nav-links{flex-wrap:wrap} }
+/* 照片說明(管理者的編輯鈕) */
+.tl-note.ed-empty{padding:12px 20px}
+.ed-bar.ed-notebar{margin:10px 0 0}

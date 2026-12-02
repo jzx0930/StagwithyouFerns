@@ -145,11 +145,11 @@ def stale_keys(existing, rows, pk):
 
 # 可以在網頁上編輯的表(主鍵):web_edited = true 的列由網頁為準,匯入時跳過、對齊時不刪
 FLAGGED = {'plants': ('key',), 'individuals': ('id',), 'plant_notes': ('plant_key',),
-           'sources': ('plant_key', 'label'), 'articles': ('id',), 'about': ('id',)}
+           'sources': ('plant_key', 'label'), 'articles': ('id',), 'about': ('id',), 'photos': ('drive_id',)}
 # 私人內容(admin_only = true):只存在資料庫、不在公開檔案裡 → 匯入不覆蓋、對齊時不刪
 PRIVATE = {'articles': ('id',), 'article_cats': ('name',)}
-# 這兩張表只有封面欄位歸網頁管;其他欄位(名稱、學名、分類…)仍然跟著檔案走
-WEB_FIELDS = {'plants': ('cover', 'cover_locked'), 'individuals': ('cover',)}
+# 這幾張表只有部分欄位歸網頁管(封面、照片說明);其他欄位(名稱、學名、分類、日期…)仍然跟著檔案走
+WEB_FIELDS = {'plants': ('cover', 'cover_locked'), 'individuals': ('cover',), 'photos': ('note',)}
 
 
 def split_web_edited(rows, pk, edited):
