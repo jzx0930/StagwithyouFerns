@@ -823,7 +823,10 @@
             (sel.cover === e.photo ? '<span class="ed-on">★ 植物封面</span>' : edBtn('ed-cover', '設為植物封面', ' data-photo="' + esc(e.photo) + '" data-scope="plant"')) +
             (cur.id ? (cur.cover === e.photo ? '<span class="ed-on">★ 個體封面</span>' : edBtn('ed-cover', '設為此個體封面', ' data-photo="' + esc(e.photo) + '" data-scope="indiv"')) : '') +
           '</div>' : '') + photo +
-          (e.note && !diaryMode ? '<div class="tl-note">' + fmtNote(e.note) + '</div>' : '') +
+          (!diaryMode && e.photo && state.admin
+            ? (e.note ? '<div class="tl-note">' + fmtNote(e.note) + '<div class="ed-bar ed-notebar">' + edBtn('ed-pnote', '✎ 編輯說明', ' data-photo="' + esc(e.photo) + '"') + '</div></div>'
+                      : '<div class="tl-note ed-empty">' + edBtn('ed-pnote', '＋ 寫照片說明', ' data-photo="' + esc(e.photo) + '"') + '</div>')
+            : (e.note && !diaryMode ? '<div class="tl-note">' + fmtNote(e.note) + '</div>' : '')) +
         '</div></div>' +
       '</div>';
     }).join('');
@@ -973,6 +976,11 @@
     else if (act === 'kb-group') { state.kbGroup = t.getAttribute('data-id'); render(); }
     else if (act === 'ed-note') { window.SWFEdit.note(curPlant(), render); }
     else if (act === 'ed-about') { window.SWFEdit.about(render); }
+    else if (act === 'ed-pnote') {
+      var pv = curIndiv(), ph0 = t.getAttribute('data-photo'), ent = null;
+      (pv && pv.timeline || []).forEach(function (x) { if (x.photo === ph0) ent = x; });
+      window.SWFEdit.photoNote(ent, render);
+    }
     else if (act === 'ed-src') { window.SWFEdit.sources(curPlant(), curIndiv(), render); }
     else if (act === 'ed-cover') {
       t.textContent = '儲存中…';

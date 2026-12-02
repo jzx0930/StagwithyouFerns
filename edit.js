@@ -5,6 +5,7 @@
      .sources(plant, indiv|null, done)     編輯來源 · 母株文字(indiv 為 null 時在視窗裡選個體)
      .setCover(plant, indiv, photo, scope, done)   scope = 'plant'(並鎖定)或 'indiv'
      .coverPicker(plant, done)             從這株所有照片裡挑封面
+     .photoNote(entry, done)               寫 / 改某張照片下方的說明(entry = timeline 裡那一筆,會直接更新它的 note)
      .article(article|null, done)          編輯 / 新增知識庫文章
      .removeArticle(article, done)         刪除文章(先隱藏,隔天寫回檔案時真正移除)
      .moveArticle(article, dir, done)      同分類內上移(-1)/ 下移(+1):和相鄰那篇交換排序
@@ -141,6 +142,25 @@
           var S = window.PLANT_SOURCES = window.PLANT_SOURCES || {};
           (S[plant.name] = S[plant.name] || {})[row.label] = { source: row.source, mother: row.mother };
           if (done) done();
+        });
+      }
+    });
+  }
+
+  function photoNote(entry, done) {
+    if (!entry || !entry.photo) throw new Error('找不到這張照片。');
+    modal({
+      title: '照片說明', hint: '會顯示在這張照片下方。語法:**粗體**;直接按 Enter 換行。留空 = 不顯示。',
+      fields: [{ key: 'note', label: '說明(拍攝當下的狀況、尺寸、換盆、開花、用了什麼介質…)', type: 'area', rows: 6, value: entry.note || '' }],
+      onSave: function (v) {
+        var note = v.note.replace(/\r/g, '').replace(/\s+$/, '').replace(/^\s*\n/, '');
+        if (note.length > 2000) throw new Error('說明太長了(最多 2000 字)。');
+        return A.api('PATCH', 'photos?drive_id=eq.' + enc(entry.photo), { note: note, web_edited: true }, 'return=representation').then(mustHit).then(function () {
+          entry.note = note;
+          if (done) done();
+        }, function (e) {
+          if (/web_edited/.test((e && e.message) || '')) throw new Error('資料庫還沒升級,請先在 Supabase 執行 swf_006_photo_notes.sql。');
+          throw e;
         });
       }
     });
@@ -449,7 +469,7 @@
   function safe(fn) { return function () { try { return fn.apply(null, arguments); } catch (e) { modal({ title: '無法編輯', hint: e.message }); } }; }
 
   window.SWFEdit = { ready: ready, modal: modal, login: login, account: account, note: safe(note), sources: safe(sources), setCover: setCover,
-    coverPicker: safe(coverPicker), article: safe(article), removeArticle: safe(removeArticle),
+    coverPicker: safe(coverPicker), photoNote: safe(photoNote), article: safe(article), removeArticle: safe(removeArticle),
     loadPrivate: loadPrivate, mergePrivate: mergePrivate, clearPrivate: clearPrivate,
     about: safe(about), moveArticle: moveArticle,
     auction: safe(auction), cancelAuction: safe(cancelAuction), auctionBidders: auctionBidders };

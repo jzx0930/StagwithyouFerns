@@ -10,6 +10,7 @@ StagwithyouFerns:把「網頁上改過的內容」寫回 repo 的檔案(資料�
   封面          swf.plants / swf.individuals 的 cover -> data.json(植物封面同時設 coverLocked)
   知識庫文章    swf.articles     -> knowledge.js(整檔由資料庫重新產生;隱藏的文章會從檔案移除並刪除)
                                     私人文章 / 私人分類(admin_only = true)永遠不寫進檔案
+  照片說明      swf.photos.note  -> data.json 該張照片的 timeline note
   關於頁        swf.about        -> about.js(保留檔頭註解,重寫字型網址與內文陣列)
 
 由 .github/workflows/sync.yml 每天在 Drive 同步之前執行;也可以手動跑。
@@ -120,6 +121,22 @@ def build_about(src, lines, font):
     return out.replace('\n', nl)
 
 
+def apply_photo_notes(data, rows):
+    """data.json:每張照片下方的說明(timeline 的 note)。回傳套用的筆數;找不到的照片(已從 Drive 移除)略過"""
+    by_photo = {}
+    for p in data['plants']:
+        if p.get('category') == '日記': continue      # 日記的 note 是當天的文字,不歸這裡管
+        for iv in p.get('individuals', []):
+            for t in iv.get('timeline', []):
+                if t.get('photo'): by_photo[t['photo']] = t
+    n = 0
+    for r in rows:
+        t = by_photo.get(r['drive_id'])
+        if t is None: continue
+        t['note'] = r.get('note') or ''; n += 1
+    return n
+
+
 def apply_covers(data, plant_rows, indiv_rows):
     """data.json:植物封面(並鎖定)、個體封面。回傳套用的筆數"""
     n = 0
@@ -169,7 +186,7 @@ def main():
             off += 1000
 
     import urllib.parse
-    PK = {'plant_notes': ('plant_key',), 'sources': ('plant_key', 'label'), 'plants': ('key',),
+    PK = {'photos': ('drive_id',), 'plant_notes': ('plant_key',), 'sources': ('plant_key', 'label'), 'plants': ('key',),
           'individuals': ('id',), 'articles': ('id',), 'about': ('id',)}
     manifest = {}
 
@@ -212,14 +229,20 @@ def main():
 
     pl = get('plants?select=key,cover,cover_locked&web_edited=eq.true')
     iv = get('individuals?select=id,cover&web_edited=eq.true')
-    if pl or iv:
+    # 照片說明:photos 的 web_edited 欄位是 swf_006 才加的,還沒執行時當作沒有
+    r = requests.get(base + 'photos?select=drive_id,note&web_edited=eq.true&limit=10000', headers=H, timeout=60)
+    ph = r.json() if r.status_code == 200 else []
+    if pl or iv or ph:
         raw = read('data.json'); data = json.loads(raw)
-        n = apply_covers(data, pl, iv)
+        if pl or iv:
+            n = apply_covers(data, pl, iv); done.append('封面 %d 筆' % n)
+        if ph:
+            n = apply_photo_notes(data, ph); done.append('照片說明 %d 筆' % n)
         nl = '\r\n' if '\r\n' in raw else '\n'
         write('data.json', json.dumps(data, ensure_ascii=False, indent=2).replace('\n', nl))
         if pl: clear('plants', pl)
         if iv: clear('individuals', iv)
-        done.append('封面 %d 筆' % n)
+        if ph: clear('photos', ph)
 
     ae = get('articles?select=id,is_public&web_edited=eq.true')
     if ae:
