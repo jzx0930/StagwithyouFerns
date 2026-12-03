@@ -14290,6 +14290,43 @@
       "individuals": [],
       "pid": "CA-057",
       "fid": "1Dzjy2sv3fnN-9sq2vh1o3_7K82QOi9KA"
+    },
+    {
+      "name": "天平丸",
+      "latin": "Gymnocalycium spegazzinii",
+      "category": "仙人掌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-058-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-058-002"
+        }
+      ],
+      "pid": "CA-058",
+      "fid": "15SJ8Hke6gmg7gvHuye5OGJ-hVh81UUr0"
+    },
+    {
+      "name": "鉛皮",
+      "latin": "Gymnocalycium prochazkianum",
+      "category": "仙人掌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "CA-059",
+      "fid": "1k9lhFDhUyJ_xU2NrFHiUETIeC7JbspM8"
     }
   ],
   "_ids": {
@@ -14306,7 +14343,7 @@
     },
     "counters": {
       "PL": 63,
-      "CA": 57,
+      "CA": 59,
       "EU": 32,
       "CX": 25,
       "SU": 9,
