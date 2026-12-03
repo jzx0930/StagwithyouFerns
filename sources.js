@@ -6,18 +6,24 @@
    改完把 index.html 的 sources.js?v= 數字 +1。
 */
 window.PLANT_SOURCES = {
+  "天紫玉": {
+    "": { source: "Frank Fu(墨栽)2026/03/15", mother: "" }
+  },
   "烏羽玉": {
     "": { source: "大漠園藝", mother: "" }
+  },
+  "疣仙人": {
+    "": { source: "Frank Fu(墨栽)2026/03/15", mother: "" }
   },
   "翠冠玉": {
     "#01": { source: "與Scotty Liu 購買", mother: "" },
     "#02": { source: "大漠園藝", mother: "" }
   },
   "銀冠玉": {
-    "#01": { source: "與Ma Ya Han購入", mother: "" },
-    "#02": { source: "與 Lai Jonathan購買", mother: "" },
-    "#03": { source: "Hui Chuan Shin", mother: "" },
-    "#04": { source: "Cactaceae Hsu", mother: "" },
-    "#06": { source: "與葉小葵購買", mother: "" }
+    "#01": { source: "Ma Ya Han 2026/05/25", mother: "" },
+    "#02": { source: "Lai Jonathan 2026/05/26", mother: "" },
+    "#03": { source: "Hui Chuan Shin 2026/03/18", mother: "" },
+    "#04": { source: "Cactaceae Hsu 2026/10/12", mother: "" },
+    "#06": { source: "葉小葵 2026/08/31", mother: "" }
   },
 };
