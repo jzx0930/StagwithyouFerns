@@ -72,7 +72,7 @@
     var notes = {}; (t.plant_notes || []).forEach(function (n) { if (nameOf[n.plant_key]) notes[nameOf[n.plant_key]] = n.body; });
     var sources = {}; (t.sources || []).forEach(function (s) {
       var nm = nameOf[s.plant_key]; if (!nm) return;
-      (sources[nm] = sources[nm] || {})[s.label || ''] = { source: s.source || '', mother: s.mother || '' };
+      (sources[nm] = sources[nm] || {})[s.label || ''] = { source: s.source || '', mother: s.mother || '', driveSource: s.drive_source || '', driveMother: s.drive_mother || '' };
     });
     var articles = (t.articles || []).slice().sort(bySort).map(function (a) {
       var o = { id: a.id, cat: a.cat, group: a.grp || '', title: a.title, lead: a.lead || '', body: a.body || [] };
@@ -97,7 +97,7 @@
       ['photos', 'select=drive_id,individual_id,kind,date,tag,note,sort&order=individual_id.asc,sort.asc,drive_id.asc'],
       ['categories', 'select=name,cover,model,fx,sort'],
       ['plant_notes', 'select=plant_key,body'],
-      ['sources', 'select=plant_key,label,source,mother'],
+      ['sources', 'select=*&order=plant_key.asc,label.asc'],     // 只有管理者讀得到(swf_008 之後訪客拿到 0 筆)
       ['articles', 'select=id,cat,grp,title,lead,body,img,img_credit,short,sort'],
       ['article_cats', 'select=name,sort'],
       ['about', 'select=lines,font']
@@ -113,7 +113,7 @@
       var d = assemble(t);
       // 內容覆寫(資料庫有才蓋過靜態檔)
       if (Object.keys(d.notes).length) window.PLANT_NOTES = d.notes;
-      if (Object.keys(d.sources).length) window.PLANT_SOURCES = d.sources;
+      window.PLANT_SOURCES = d.sources;
       if (d.articles.length) window.SF_KNOWLEDGE = d.articles;
       if (d.articleCats.length) window.SF_KNOWLEDGE_CATS = d.articleCats;
       if (d.about && d.about.lines && d.about.lines.length) {

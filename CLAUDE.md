@@ -6,11 +6,11 @@
 
 ## 檔案一覽
 
-- `index.html` 骨架;各 css/js 用 `?v=N` 快取破壞(**改哪支就把它的 N +1**,目前 `styles.css?v=93`、`app.js?v=98`,其餘見 SKILL §10)。
+- `index.html` 骨架;各 css/js 用 `?v=N` 快取破壞(**改哪支就把它的 N +1**,目前 `styles.css?v=94`、`app.js?v=99`,其餘見 SKILL §10)。
 - `app.js` 主程式(IIFE、免框架):大廳 / 分類牆(鹿角蕨 18 原種圖鑑、日記一日一卡)/ 詳情(個體下拉 + 來源·母株 + 時間軸)/ 關於 / 知識庫 / 搜尋(含 ID)/ `?id=` 深連結。
 - `styles.css` 全部樣式。
 - `data.json` 內容主檔(由 Drive「開始更新」產生)。
-- 手寫內容檔(Drive 同步不覆蓋):`plant-notes.js`(每株介紹)、`about.js`(關於頁)、`knowledge.js`(知識庫)、`sources.js`(來源·母株文字備援)。
+- 手寫內容檔(Drive 同步不覆蓋):`plant-notes.js`(每株介紹)、`about.js`(關於頁)、`knowledge.js`(知識庫)。**來源 · 母株的文字只有管理者看得到**:只存在資料庫 `swf.sources`(網站填的 `source/mother` + Drive 母株夾 .txt 由同步寫入的 `drive_source/drive_mother`),`sources.js` 已清空、data.json 不再有 `motherInfo`;**絕不再把來源文字寫進任何會推上庫的檔案**。
 - 知識庫內文插圖:body 寫 `'!img kb-img/檔名.jpg?v=N|圖說'`,圖檔放 `kb-img/`(要推上庫)。第三方內容改寫不照抄、使用者不要文字出處。Mingo Plants(`@mingo_plants`)是使用者自己的帳號,其影片截圖可去浮水印。
 - 動態化(進行中):`config/supabase.js`(`SWF_BACKEND.enabled` 開關)+ `backend.js` 從 Supabase `swf` schema 讀資料,失敗退回 data.json;push 後 Action 自動跑 `tools/import_to_supabase.py` 對齊資料庫;`tools/sync_swf.py` + `.github/workflows/sync.yml` 自動讀 Drive 更新 data.json(bot 會 commit,改檔前先 pull);計畫與步驟在 `Docs/`(不推上庫)。**service_role 金鑰絕不進 repo。** 過渡期 data.json 與 JS 內容檔仍要照常維護。 管理後台:`admin.html`(登入後編輯介紹/來源·母株/封面/知識庫(含排序)/關於頁、詢問單、收件匣)與網站內的編輯按鈕(`auth.js`、`edit.js`);網頁改過的列 `web_edited=true`,匯入不覆蓋,每日 `tools/export_from_supabase.py` 寫回檔案(knowledge.js、sources.js、about.js 會整檔重產;照片說明寫回 data.json 各張照片的 timeline `note`)。**改檔前先 pull;使用者可能在網頁改過的內容以網頁為準。** **私人知識庫**:文章/分類 `admin_only=true`,只存在資料庫、只有登入的管理者讀得到;**私人內容絕不寫進 knowledge.js 或任何會推上庫的檔案**(來源檔放 `Docs/private/`),匯入不覆蓋、匯出會排除。
 - 互動(第 3 階段):`social.js`(瀏覽數 `swf.add_view()`、收藏 `swf.favorites`、留言 `swf.comments` / 讀 `swf.comments_public`,**沒登入也能以「訪客」留言**;詳情頁的收藏鈕與留言區自己管 DOM,app.js 只呼叫 `barHTML/commentsHTML/mount`);`shop/shop.js` 送單時同時寫 `swf.inquiries`(寄信仍走 Web3Forms);後台有「留言」「詢問單」分頁。權限全靠資料庫 RLS,前端不做信任判斷。
@@ -40,7 +40,7 @@
 
 `植物照片/分類(中文-屬或科)/[屬名夾]/植物(中文-屬縮寫 種小名 ‘品種’ (標記))/#NN-暱稱/母株/`(空的 `#NN` 夾也會建立個體並發號,網站先顯示,照片之後再補;Drive 刪掉的照片同步後網站也移除)
 - 混屬分類(仙人掌/大戟/塊根/多肉/觀葉)多一層**屬名夾**(純拉丁);鹿角蕨/棒槌/龍舌蘭無屬名夾。
-- `母株/` 夾:照片 → `mother`,`.txt` → `motherInfo`(每株 / 每個個體的母株夾可用 `tools/make_mother_folders.bat` 一次建好);**母株照片預設不公開**,個體的 `motherPublic`(資料庫 `individuals.mother_public`)為 true 才給訪客看,在後台「母株照片」分頁切換;`日記-diary/YYYY.MM.DD/`:照片 + `.txt`(當日文字)。
+- `母株/` 夾:照片 → `mother`,`.txt` → 資料庫 `swf.sources.drive_*`(私人,不進 data.json)(每株 / 每個個體的母株夾可用 `tools/make_mother_folders.bat` 一次建好);**母株照片預設不公開**,個體的 `motherPublic`(資料庫 `individuals.mother_public`)為 true 才給訪客看,在後台「母株照片」分頁切換;`日記-diary/YYYY.MM.DD/`:照片 + `.txt`(當日文字)。
 - Drive 連接器 `update_file` 可直接改名/搬移;**對應植物一律用資料夾 ID(data.json `fid`)**,勿只靠名稱解析(會重複建株)。
 - `植物照片/` 根目錄:`知識庫素材/` = 知識庫素材(同步時比對 knowledge.js 並回報);`介質/` = 知識庫「介質介紹」的照片(每種介質一個子夾,夾名=該篇 `short`;取子夾最新一張圖 ID 填進對應 `media-*` 的 `img`,子夾 ID 見 SKILL);`素材/`、`文案/`、`StagwithyourFerns_Seasonal_TimeSet/` 一律忽略。
 

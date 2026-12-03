@@ -83,7 +83,7 @@ def build():
                 warn.append('個體沒有 id,略過:%s %s' % (p['name'], iv.get('label'))); continue
             T['individuals'].append({'id': iid, 'plant_key': key, 'label': iv.get('label') or '',
                                      'name': iv.get('name') or '', 'cover': iv.get('cover') or '',
-                                     'mother_info': iv.get('motherInfo'), 'mother_public': bool(iv.get('motherPublic')),
+                                     'mother_info': None, 'mother_public': bool(iv.get('motherPublic')),   # mother_info 已搬到 swf.sources(私人)
                                      'is_public': True, 'sort': ii})
             for kind, items in (('timeline', iv.get('timeline') or []),
                                 ('mother', [{'photo': m} for m in (iv.get('mother') or [])])):
@@ -104,13 +104,7 @@ def build():
         if name in name2pid: T['plant_notes'].append({'plant_key': name2pid[name], 'body': body})
         else: warn.append('介紹找不到對應植物,略過:' + name)
 
-    for name, labels in (c.get('sources') or {}).items():
-        if name not in name2pid:
-            warn.append('來源·母株找不到對應植物,略過:' + name); continue
-        for label, v in (labels or {}).items():
-            if (v.get('source') or '') or (v.get('mother') or ''):
-                T['sources'].append({'plant_key': name2pid[name], 'label': label or '',
-                                     'source': v.get('source') or '', 'mother': v.get('mother') or ''})
+    # 來源 · 母株文字:2026-12-03 起只存在資料庫(只有管理者讀得到),不從公開檔案匯入、也不對齊刪除
 
     for i, n in enumerate(c.get('cats') or []):
         T['article_cats'].append({'name': n, 'sort': i})
@@ -133,7 +127,7 @@ def build():
 
 
 # 對齊時要檢查的表與主鍵(由子到父刪,避免外鍵擋住);複合主鍵用 tuple
-MIRROR_PK = [('photos', ('drive_id',)), ('sources', ('plant_key', 'label')), ('plant_notes', ('plant_key',)),
+MIRROR_PK = [('photos', ('drive_id',)), ('plant_notes', ('plant_key',)),
              ('plant_folders', ('plant_key',)), ('individuals', ('id',)), ('plants', ('key',)),
              ('articles', ('id',)), ('article_cats', ('name',)), ('categories', ('name',)), ('id_state', ('key',))]
 
@@ -146,7 +140,7 @@ def stale_keys(existing, rows, pk):
 
 # 可以在網頁上編輯的表(主鍵):web_edited = true 的列由網頁為準,匯入時跳過、對齊時不刪
 FLAGGED = {'plants': ('key',), 'individuals': ('id',), 'plant_notes': ('plant_key',),
-           'sources': ('plant_key', 'label'), 'articles': ('id',), 'about': ('id',), 'photos': ('drive_id',)}
+           'articles': ('id',), 'about': ('id',), 'photos': ('drive_id',)}
 # 私人內容(admin_only = true):只存在資料庫、不在公開檔案裡 → 匯入不覆蓋、對齊時不刪
 PRIVATE = {'articles': ('id',), 'article_cats': ('name',)}
 # 這幾張表只有部分欄位歸網頁管(封面、照片說明);其他欄位(名稱、學名、分類、日期…)仍然跟著檔案走
@@ -160,7 +154,7 @@ def split_web_edited(rows, pk, edited):
 
 
 ORDER = ['categories', 'plants', 'plant_folders', 'individuals', 'photos', 'id_state',
-         'plant_notes', 'sources', 'article_cats', 'articles', 'about']
+         'plant_notes', 'article_cats', 'articles', 'about']      # sources 不在這裡:只存在資料庫
 
 
 def get_key():

@@ -5,6 +5,7 @@
      .sources(plant, indiv|null, done)     編輯來源 · 母株文字(indiv 為 null 時在視窗裡選個體)
      .setCover(plant, indiv, photo, scope, done)   scope = 'plant'(並鎖定)或 'indiv'
      .coverPicker(plant, done)             從這株所有照片裡挑封面
+     .loadSources(plants)                  Promise<boolean> 管理者:讀來源 · 母株文字(只有管理者讀得到),填進 window.PLANT_SOURCES
      .loadMothers(plants)                  Promise<boolean> 管理者:補讀不公開的母株照片(訪客的資料裡沒有),填回各個體的 mother
      .setMotherPublic(indivs, on)          Promise 母株照片公開 / 不公開(indivs = 個體物件陣列,會直接更新它們的 motherPublic)
      .photoNote(entry, done)               寫 / 改某張照片下方的說明(entry = timeline 裡那一筆,會直接更新它的 note)
@@ -127,7 +128,8 @@
     var ivs = plant.individuals || [];
     if (!ivs.length) throw new Error('這株還沒有個體,無法填來源 · 母株。');
     var cur = indiv || ivs[0];
-    function val(iv) { var s = (window.PLANT_SOURCES && window.PLANT_SOURCES[plant.name] && window.PLANT_SOURCES[plant.name][iv.label || '']) || {}; return { source: s.source || '', mother: s.mother || '' }; }
+    function cell(iv) { return (window.PLANT_SOURCES && window.PLANT_SOURCES[plant.name] && window.PLANT_SOURCES[plant.name][iv.label || '']) || {}; }
+    function val(iv) { var s = cell(iv); return { source: s.source || '', mother: s.mother || '' }; }
     var v0 = val(cur), fields = [];
     if (!indiv && ivs.length > 1) fields.push({ key: 'iv', label: '個體', type: 'select', value: String(ivs.indexOf(cur)),
       options: ivs.map(function (iv, i) { return { value: String(i), text: labelOf(iv) }; }),
@@ -136,17 +138,36 @@
     fields.push({ key: 'mother', label: '母株(母本資訊)', type: 'area', rows: 4, value: v0.mother });
     modal({
       title: '來源 · 母株:' + plant.name + (indiv ? ' ' + (indiv.label || '') : ''),
-      hint: '如果這個個體在 Drive 的「母株」資料夾放了 .txt,網站會優先顯示那份文字。',
+      hint: '🔒 這些文字只有你登入後看得到,訪客看不到。\n如果這個個體在 Drive 的「母株」資料夾放了 .txt,會優先顯示那份文字' +
+        ((cell(cur).driveSource || cell(cur).driveMother) ? '(這個個體目前就有:' + [cell(cur).driveSource, cell(cur).driveMother].filter(Boolean).join(' / ').slice(0, 60) + ')。' : '。'),
       fields: fields,
       onSave: function (v) {
-        var row = { plant_key: plant.key, label: cur.label || '', source: v.source.trim(), mother: v.mother.trim(), web_edited: true };
+        // 只存在資料庫(只有管理者讀得到),不寫回任何公開檔案
+        var row = { plant_key: plant.key, label: cur.label || '', source: v.source.trim(), mother: v.mother.trim() };
         return A.api('POST', 'sources?on_conflict=plant_key,label', [row], UPSERT).then(mustHit).then(function () {
           var S = window.PLANT_SOURCES = window.PLANT_SOURCES || {};
-          (S[plant.name] = S[plant.name] || {})[row.label] = { source: row.source, mother: row.mother };
+          var o = (S[plant.name] = S[plant.name] || {})[row.label] = Object.assign({}, cell(cur));
+          o.source = row.source; o.mother = row.mother;
           if (done) done();
         });
       }
     });
+  }
+
+  // ---------- 來源 · 母株文字(只有管理者讀得到)----------
+  function loadSources(plants) {
+    if (!A || !A.session()) return Promise.resolve(false);
+    return A.api('GET', 'sources?select=*&order=plant_key.asc,label.asc&limit=5000').then(function (rows) {
+      var name = {}; (plants || []).forEach(function (p) { if (p.key) name[p.key] = p.name; });
+      var S = {};
+      (rows || []).forEach(function (r) {
+        var nm = name[r.plant_key]; if (!nm) return;
+        (S[nm] = S[nm] || {})[r.label || ''] = { source: r.source || '', mother: r.mother || '', driveSource: r.drive_source || '', driveMother: r.drive_mother || '' };
+      });
+      var changed = JSON.stringify(S) !== JSON.stringify(window.PLANT_SOURCES || {});
+      window.PLANT_SOURCES = S;
+      return changed;
+    }, function () { return false; });
   }
 
   // ---------- 母株照片公開開關 ----------
@@ -506,7 +527,7 @@
   function safe(fn) { return function () { try { return fn.apply(null, arguments); } catch (e) { modal({ title: '無法編輯', hint: e.message }); } }; }
 
   window.SWFEdit = { ready: ready, modal: modal, login: login, account: account, note: safe(note), sources: safe(sources), setCover: setCover,
-    coverPicker: safe(coverPicker), photoNote: safe(photoNote), loadMothers: loadMothers, setMotherPublic: setMotherPublic, article: safe(article), removeArticle: safe(removeArticle),
+    coverPicker: safe(coverPicker), photoNote: safe(photoNote), loadMothers: loadMothers, loadSources: loadSources, setMotherPublic: setMotherPublic, article: safe(article), removeArticle: safe(removeArticle),
     loadPrivate: loadPrivate, mergePrivate: mergePrivate, clearPrivate: clearPrivate,
     about: safe(about), moveArticle: moveArticle,
     auction: safe(auction), cancelAuction: safe(cancelAuction), auctionBidders: auctionBidders };
