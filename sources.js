@@ -27,7 +27,9 @@ window.PLANT_SOURCES = {
     "#02": { source: "Lai Jonathan 2026/05/26", mother: "" },
     "#03": { source: "Hui Chuan Shin 2026/03/18", mother: "" },
     "#04": { source: "Cactaceae Hsu 2026/10/12", mother: "" },
-    "#06": { source: "葉小葵 2026/08/31", mother: "" }
+    "#05": { source: "楊宗錡 2026/11/16", mother: "" },
+    "#06": { source: "葉小葵 2026/08/31", mother: "" },
+    "#07": { source: "Cactaceae Hsu 2026/9/7", mother: "" }
   },
   "黑刺鳳頭": {
     "": { source: "高宸仔 2026/08/01", mother: "" }
