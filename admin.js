@@ -235,7 +235,7 @@
   }
 
   var KIND = { new_plant: '新植物', rename: '改名', missing: '照片不見', duplicate: '重複上傳', loose: '散落照片', diary_loose: '日記散照',
-               naming: '命名不合規', folder: '不認得的資料夾', media: '介質', denied: '讀不到' };
+               naming: '命名不合規', folder: '不認得的資料夾', media: '介質', denied: '讀不到', mother_place: '母株位置' };
   function syncTab() {
     var repo = CFG.repo || '';
     var pend = (st.pending || []).filter(function (x) { return x[1]; });
