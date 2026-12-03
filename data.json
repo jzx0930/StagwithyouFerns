@@ -13488,7 +13488,22 @@
       "date": "",
       "note": "",
       "cover": "",
-      "individuals": [],
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-056-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-056-002"
+        }
+      ],
       "pid": "CA-056",
       "fid": "11NBPGv8odjpS4VZzml9dhUrgFY8JKIo9"
     },
