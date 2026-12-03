@@ -5794,19 +5794,19 @@
       "individuals": [
         {
           "label": "#02",
-          "cover": "1xDju9z6JOWV3-KyiyutXY41qCmRGq1hT",
+          "cover": "1DXxEIbNEzpIpGvJJaUnf1iy60256ePUu",
           "timeline": [
             {
-              "date": "2026.10.14",
+              "date": "2026.08.02",
               "tag": "#02",
               "note": "",
-              "photo": "1xDju9z6JOWV3-KyiyutXY41qCmRGq1hT"
+              "photo": "1DXxEIbNEzpIpGvJJaUnf1iy60256ePUu"
             },
             {
               "date": "2026.10.14",
               "tag": "#02",
               "note": "",
-              "photo": "1_FL8Ph9hyNAIA1UEHxvJuGPXN7QOo_eZ"
+              "photo": "1CkdNMTzlgJwhBc0Y8sDygaGI_32ouzDF"
             }
           ],
           "id": "PL-018-005"
@@ -5814,22 +5814,29 @@
         {
           "label": "#01",
           "name": "",
-          "cover": "1CkdNMTzlgJwhBc0Y8sDygaGI_32ouzDF",
+          "cover": "",
+          "timeline": [],
+          "id": "PL-018-006"
+        },
+        {
+          "label": "#03",
+          "name": "",
+          "cover": "1xDju9z6JOWV3-KyiyutXY41qCmRGq1hT",
           "timeline": [
             {
-              "date": "2026.08.02",
-              "tag": "#01",
+              "date": "2026.10.14",
+              "tag": "#03",
               "note": "",
-              "photo": "1DXxEIbNEzpIpGvJJaUnf1iy60256ePUu"
+              "photo": "1xDju9z6JOWV3-KyiyutXY41qCmRGq1hT"
             },
             {
               "date": "2026.10.14",
-              "tag": "#01",
+              "tag": "#03",
               "note": "",
-              "photo": "1CkdNMTzlgJwhBc0Y8sDygaGI_32ouzDF"
+              "photo": "1_FL8Ph9hyNAIA1UEHxvJuGPXN7QOo_eZ"
             }
           ],
-          "id": "PL-018-006"
+          "id": "PL-018-037"
         }
       ],
       "pid": "PL-018",
@@ -13488,7 +13495,22 @@
       "date": "",
       "note": "",
       "cover": "",
-      "individuals": [],
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-056-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-056-002"
+        }
+      ],
       "pid": "CA-056",
       "fid": "11NBPGv8odjpS4VZzml9dhUrgFY8JKIo9"
     },
@@ -13502,6 +13524,69 @@
       "individuals": [],
       "pid": "CA-057",
       "fid": "1Dzjy2sv3fnN-9sq2vh1o3_7K82QOi9KA"
+    },
+    {
+      "name": "天平丸",
+      "latin": "Gymnocalycium spegazzinii",
+      "category": "仙人掌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-058-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-058-002"
+        }
+      ],
+      "pid": "CA-058",
+      "fid": "15SJ8Hke6gmg7gvHuye5OGJ-hVh81UUr0"
+    },
+    {
+      "name": "鉛皮",
+      "latin": "Gymnocalycium prochazkianum",
+      "category": "仙人掌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "CA-059",
+      "fid": "1k9lhFDhUyJ_xU2NrFHiUETIeC7JbspM8"
+    },
+    {
+      "name": "侏儒黃月",
+      "latin": "Platycerium willinckii ‘Yellow Moon’ (Dwarf)",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PL-018-038"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PL-018-039"
+        }
+      ],
+      "pid": "PL-018",
+      "fid": "1jU5BCf5sBu_syuR6NIpXUbsQs8vFLt0c"
     }
   ],
   "_ids": {
@@ -13518,7 +13603,7 @@
     },
     "counters": {
       "PL": 63,
-      "CA": 57,
+      "CA": 59,
       "EU": 32,
       "CX": 25,
       "SU": 9,
@@ -13564,7 +13649,7 @@
       "PL-015": 36,
       "PL-016": 1,
       "PL-017": 5,
-      "PL-018": 36
+      "PL-018": 39
     },
     "retired": {
       "CA-031": "兜:2026-11-06 併入 紫兜 CA-004-001(同一株重複建檔),此號不再使用",
