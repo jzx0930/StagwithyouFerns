@@ -218,10 +218,12 @@ body {
 /* ---- 燈箱 ---- */
 .lightbox[hidden] { display: none !important; }
 .lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(4,7,8,0.97); backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: zoom-out; }
-.lightbox.zoomed { align-items: flex-start; overflow: auto; }
-.lightbox img { display: block; margin: auto; }
-.lightbox:not(.zoomed) img { max-width: 100%; max-height: 100vh; object-fit: contain; cursor: zoom-in; }
-.lightbox.zoomed img { height: auto; margin: 0 auto; cursor: zoom-out; }
+/* 燈箱裡的圖:縮放 / 拖曳用 transform(app.js),整頁不會跟著縮放 */
+.lightbox { touch-action: none; overscroll-behavior: contain; -webkit-user-select: none; user-select: none; }
+.lb-img { display: block; max-width: 100vw; max-height: 100vh; max-height: 100dvh; object-fit: contain; transform-origin: center center; will-change: transform; cursor: zoom-in; -webkit-user-drag: none; -webkit-touch-callout: none; }
+.lightbox.zoomed .lb-img { cursor: grab; }
+.lightbox.zoomed .lb-img:active { cursor: grabbing; }
+html.lb-open, html.lb-open body { overflow: hidden; }
 .lb-close { position: fixed; top: 20px; right: 24px; z-index: 210; font-family: var(--mono); font-size: 13px; color: #eef4ef; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
 .lb-label { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 210; font-family: var(--mono); font-size: 12px; color: var(--green-mint); background: rgba(0,0,0,0.5); border: 1px solid rgba(154,216,171,0.25); border-radius: 999px; padding: 7px 16px; pointer-events: none; backdrop-filter: blur(8px); }
 
@@ -619,3 +621,16 @@ body {
 /* 照片說明(管理者的編輯鈕) */
 .tl-note.ed-empty{padding:12px 20px}
 .ed-bar.ed-notebar{margin:10px 0 0}
+/* 手機:時間軸照片放大到整欄寬、左側日期欄縮窄;管理者的按鈕縮小、不換行 */
+@media (max-width:640px){
+  .tl-row{gap:10px}
+  .tl-when{width:46px}
+  .tl-when .y{font-size:11px}
+  .tl-when .md{font-size:10px}
+  .tl-axis{width:14px}
+  .tl-card{max-width:100%}
+  .tl-note{padding:14px 14px 12px}
+  .ed-bar.ed-cardbar{gap:6px;padding:8px 10px}
+  .ed-cardbar .ed-btn,.ed-cardbar .ed-on,.tl-note .ed-btn{font-size:11.5px;padding:5px 9px;white-space:nowrap}
+  .tl-note.ed-empty{padding:10px 12px}
+}
