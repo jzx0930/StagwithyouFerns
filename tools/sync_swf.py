@@ -165,14 +165,20 @@ def parse_mother_txt(text):
 
 
 def parse_plant_title(title, cat, genus):
-    """新植物夾名 -> (中文名, 全屬名學名);不合規回 (None, 原因)"""
-    t = title.strip()
+    """新植物夾名 -> (顯示名稱, 全屬名學名);不合規回 (None, 原因)
+    * 「中文名-學名」:例 奧銀-P. veitchii ‘Auburn River’
+    * 只有中文:例 黃花古城
+    * 只有學名、而且有品種名(引號):例 P. ‘WTO’ → 名稱用品種名 WTO(和 Namo、OMG 這類英文名的株一樣)"""
+    t = re.sub(r'\s+', ' ', title.strip())
     if '-' in t and CJK.search(t.split('-', 1)[0]):
         name, sci = [x.strip() for x in t.split('-', 1)]
     elif CJK.search(t) and not re.search(r'[A-Za-z]{3,}', t):
         name, sci = t, ''
     else:
-        return None, '夾名不是「中文-學名」格式'
+        q = re.search(r"[‘'’]([^‘’']+)[’']", t)
+        if CJK.search(t) or not q or not re.match(r'^[A-Z]', t):
+            return None, '夾名不是「中文-學名」格式(只有英文時要有品種名引號,例:P. ‘WTO’)'
+        name, sci = q.group(1).strip(), t
     full = genus or CAT_GENUS.get(cat) or ''
     m = re.match(r'^([A-Z])\.\s*(.*)$', sci)
     if m:
