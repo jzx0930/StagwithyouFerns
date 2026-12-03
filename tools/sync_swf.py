@@ -327,6 +327,10 @@ class Sync:
                 has = any(is_img(x) or is_txt(x) for x in self.kids(sub['id']))
                 iv = self.default_indiv(p, has)
                 if iv is not None and has: self.add_mother(p, iv, sub['id'])
+                elif has:                                # 有 #NN 個體夾時,植物夾這一層的母株夾不知道屬於哪個個體
+                    for f in self.kids(sub['id']):
+                        if is_img(f): self.seen[f['id']] = (p, None, 'mother', f)
+                    self.flag('mother_place', sub['id'], '%s:植物資料夾裡的「母株」有照片或文字,但這株有 #編號個體夾,不知道屬於哪一個;請搬到各個體夾裡的「母株」' % p['name'], plant=p['name'])
                 continue
             m = re.match(r'^#\s*(\d+)[-\s]*(.*)$', sub['name'].strip())
             if not m:
