@@ -96,12 +96,13 @@
   }
 
   // ---------- 留言 ----------
-  function loadComments(key, force) {
+  function loadComments(key, force, retry) {
     if (!force && cmCache.key === key && cmCache.rows && Date.now() - cmCache.t < 30000) { paintComments(key); return Promise.resolve(); }
     return pub('GET', 'comments_public?select=id,body,created_at,user_id,display_name&plant_key=eq.' + enc(key) + '&order=created_at.asc&limit=300').then(function (rows) {
       cmCache = { key: key, rows: rows || [], t: Date.now() }; paintComments(key);
     }, function () {
-      var l = $('soc-cm-list'); if (l && cur && cur.key === key) l.innerHTML = '<p class="soc-mute">留言暫時讀不到,請稍後再試。</p>';
+      if (!retry) return new Promise(function (r) { setTimeout(r, 2500); }).then(function () { return loadComments(key, true, true); });   // 偶發失敗:等一下自動再試一次
+      var l = $('soc-cm-list'); if (l && cur && cur.key === key) l.innerHTML = '<p class="soc-mute">留言暫時讀不到,請稍後重新整理。</p>';
     });
   }
   function paintComments(key) {
