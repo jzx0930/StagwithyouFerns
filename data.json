@@ -14368,7 +14368,22 @@
       "date": "",
       "note": "",
       "cover": "",
-      "individuals": [],
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PL-064-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PL-064-002"
+        }
+      ],
       "pid": "PL-064",
       "fid": "1DULTjH8pp6pWFdeJkfkWhbMIgA0FzYXg"
     }
