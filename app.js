@@ -133,6 +133,22 @@
     if (/[\/.]/.test(v)) return v;   // 站內相對路徑(例 kb-img/xxx.jpg)
     return 'https://lh3.googleusercontent.com/d/' + v + '=w' + (w || 1000);
   }
+  // 封面不能是「不公開」的母株照片:訪客看到的封面若是母株照,改用這株最新的時間軸照片
+  // (swf_007 之後訪客的資料裡根本沒有不公開的母株照,所以「不在任何時間軸、也不是公開母株照」就視為不能用)
+  function visCover(p, iv) {
+    var c = (iv && iv.cover) || (p && p.cover) || '';
+    if (!c || state.admin || !p) return c;
+    var ok = false, latest = null;
+    (p.individuals || []).forEach(function (x) {
+      (x.timeline || []).forEach(function (t) {
+        if (t.photo === c) ok = true;
+        if (t.photo && (!iv || x === iv) && (!latest || String(t.date) > String(latest.date))) latest = t;
+      });
+      if (x.motherPublic && (x.mother || []).indexOf(c) >= 0) ok = true;
+    });
+    if (ok) return c;
+    return latest ? latest.photo : '';
+  }
   function coverImg(v, w, alt) {
     var url = driveImg(v, w);
     if (!url) return '';
@@ -206,6 +222,9 @@
           state.cats = Array.isArray(d.categories) ? d.categories : null;
         } else { state.data = []; }
         if (window.SWFEdit && window.SWFEdit.mergePrivate) window.SWFEdit.mergePrivate();   // 資料重讀後把私人知識庫併回來(管理者才有)
+        if (state.admin && window.SWFEdit && window.SWFEdit.loadMothers) {                   // 資料重讀後補回不公開的母株照片(管理者才有)
+          window.SWFEdit.loadMothers(state.data).then(function (ch) { if (ch) render(); });
+        }
         if (openFromUrlId()) {   // ?id=… 深連結:跳過開場、直接開該株/個體
           var sk = document.getElementById('sf-skip'); if (sk) sk.click();
           return;
@@ -532,7 +551,7 @@
         visual = '<staghorn-fern accent="#9ccb6f" frond-color="#7c9a56" basal-color="#45502a" fronds="9"></staghorn-fern>';
       } else {
         var cover = c.cover;
-        if (!cover) { var fp = data.find(function (p) { return catOf(p, cats) === c.zh && p.cover; }); if (fp) cover = fp.cover; }
+        if (!cover) { var fp = data.find(function (p) { return catOf(p, cats) === c.zh && visCover(p); }); if (fp) cover = visCover(fp); }
         visual = '<div class="placeholder"><span>＋ 分類封面</span></div>' + coverImg(cover, 1000, c.name);
       }
       return '<div class="cat-card' + ((useModel || useFern) ? ' fern-card' : '') + '" data-act="enter" data-i="' + i + '">' +
@@ -585,7 +604,7 @@
 
   // 一張植物卡(分類牆與「我的收藏」共用);i = 這株在 state.data 的位置
   function plantCardHTML(p, i) {
-    var cover = coverImg(p.cover, 900, p.name);
+    var cover = coverImg(visCover(p), 900, p.name);
     var ph = cover ? '' : '<div class="placeholder"><span>＋ 封面照片</span></div>';
     return '<div class="plant-card" data-act="open" data-i="' + i + '">' +
       '<div class="pc-cover">' + ph + cover +
@@ -629,7 +648,7 @@
     app.innerHTML = '<div class="wrap">' +
       '<div class="back-row"><span class="pill-btn" data-act="lobby">← 回到分類大廳</span></div>' +
       headerHTML('Auctions · 競標', '競標', '用 Google 登入就能出價。結標後由站主聯絡得標者,網站不收款。', false) +
-      (AUC ? AUC.pageHTML({ find: findIndiv, img: driveImg }) : '') +
+      (AUC ? AUC.pageHTML({ find: findIndiv, img: driveImg, cover: function (f) { return visCover(f.p, f.iv); } }) : '') +
       '</div>';
     animCards('#app .auc-card', 20);
   }
@@ -681,7 +700,7 @@
         // 代表株:優先純原生種(無品種引號),其次依原順序
         var pure = function (l) { l = String(l || ''); return /^(Platycerium|P\.)\s+[a-z]+(\s*\([A-Za-z ]+\))*$/.test(l) ? 0 : 1; };
         var rep = arr.slice().sort(function (a, b) { return pure(a.p.latin) - pure(b.p.latin); })[0];
-        var cover = coverImg(rep.p.cover, 400, rep.p.name);
+        var cover = coverImg(visCover(rep.p), 400, rep.p.name);
         var active = state.species === s.epi;
         return '<div class="pk-cell' + (active ? ' active' : '') + '" data-act="fern-sp" data-sp="' + s.epi + '">' +
           '<div class="pk-thumb">' + (cover || '<span class="pk-miss">—</span>') + '</div>' +
@@ -763,7 +782,9 @@
     var fromJs = (window.PLANT_SOURCES && PLANT_SOURCES[sel.name] && PLANT_SOURCES[sel.name][(cur && cur.label) || '']) || {};
     var fromDrive = (cur && cur.motherInfo) || {};
     var src = { source: fromDrive.source || fromJs.source || '', mother: fromDrive.mother || fromJs.mother || '' };
-    var photos = (cur && cur.mother) || [];
+    var allPhotos = (cur && cur.mother) || [];
+    var pub = !!(cur && cur.motherPublic);
+    var photos = (state.admin || pub) ? allPhotos : [];          // 母株照片預設不公開,後台「母株照片」分頁可以打開
     var hasText = src.source || src.mother;
     if (!hasText && !photos.length && !(state.admin && cur && cur.id)) return '';
     var rows = '';
@@ -776,7 +797,10 @@
     }).join('') + '</div>' : '';
     return '<div class="mother-sec" data-lay="detail.mother">' +
       '<div class="tl-head"><h2>來源 · 母株</h2>' + (state.admin && cur && cur.id ? edBtn('ed-src', '✎ 編輯') : '') + '</div>' +
-      '<div class="mother-body">' + rows + pics + (!hasText && !photos.length ? '<div class="ed-empty">尚未填寫來源 · 母株</div>' : '') + '</div></div>';
+      '<div class="mother-body">' + rows +
+        (state.admin && photos.length ? '<div class="ed-bar"><span class="ed-on">' + (pub ? '👁 母株照片:公開中' : '🔒 母株照片:不公開(訪客看不到)') + '</span>' +
+          edBtn('ed-mpub', pub ? '改成不公開' : '改成公開', ' data-on="' + (pub ? '0' : '1') + '"') + '</div>' : '') +
+        pics + (!hasText && !photos.length ? '<div class="ed-empty">尚未填寫來源 · 母株</div>' : '') + '</div></div>';
   }
 
   function renderDetail() {
@@ -976,6 +1000,10 @@
     else if (act === 'kb-group') { state.kbGroup = t.getAttribute('data-id'); render(); }
     else if (act === 'ed-note') { window.SWFEdit.note(curPlant(), render); }
     else if (act === 'ed-about') { window.SWFEdit.about(render); }
+    else if (act === 'ed-mpub') {
+      t.textContent = '儲存中…';
+      window.SWFEdit.setMotherPublic([curIndiv()], t.getAttribute('data-on') === '1').then(render, function (e) { t.textContent = (e && e.message) || '失敗'; });
+    }
     else if (act === 'ed-pnote') {
       var pv = curIndiv(), ph0 = t.getAttribute('data-photo'), ent = null;
       (pv && pv.timeline || []).forEach(function (x) { if (x.photo === ph0) ent = x; });
@@ -1203,7 +1231,8 @@
       // 私人知識庫:管理者才去讀;登出或不是管理者就移除
       var E = window.SWFEdit;
       var priv = ok ? E.loadPrivate() : Promise.resolve(E.clearPrivate());
-      return priv.then(function (privChanged) {
+      var moms = (ok && state.data) ? E.loadMothers(state.data) : Promise.resolve(false);    // 管理者補讀不公開的母株照片
+      return Promise.all([priv, moms]).then(function (r) { return r[0] || r[1]; }).then(function (privChanged) {
         return (SOC ? SOC.sync() : Promise.resolve(false)).then(function (favChanged) {      // 登入者自己的收藏
           return (AUC ? AUC.load() : Promise.resolve(false)).then(function (aucChanged) {     // 競標(沒有任何競標時不會多畫一次)
             if (state.view === 'favs' && !logged) state.view = 'lobby';

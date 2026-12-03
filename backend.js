@@ -52,6 +52,7 @@
         var mother = ph.filter(function (x) { return x.kind === 'mother'; }).map(function (x) { return x.drive_id; });
         if (mother.length) v.mother = mother;
         if (iv.mother_info) v.motherInfo = iv.mother_info;
+        if (iv.mother_public) v.motherPublic = true;
         v.timeline = ph.filter(function (x) { return x.kind !== 'mother'; }).map(function (x) {
           return { date: x.date || '', tag: x.tag || '', note: x.note || '', photo: x.drive_id };
         });
@@ -92,7 +93,7 @@
     var sig = ctl ? ctl.signal : undefined;
     var jobs = [
       ['plants', 'select=key,pid,name,latin,category,date,note,cover,cover_locked,sort'],
-      ['individuals', 'select=id,plant_key,label,name,cover,mother_info,sort'],
+      ['individuals', 'select=*&order=id.asc'],      // *:含 mother_public(swf_007 之前沒有也不會出錯)
       ['photos', 'select=drive_id,individual_id,kind,date,tag,note,sort&order=individual_id.asc,sort.asc,drive_id.asc'],
       ['categories', 'select=name,cover,model,fx,sort'],
       ['plant_notes', 'select=plant_key,body'],

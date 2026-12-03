@@ -234,7 +234,7 @@
   // ---------- 競標列表頁 ----------
   function card(a, ctx) {
     var f = a.individual_id ? ctx.find(a.individual_id) : null, p = phase(a), m = myState(a);
-    var cover = f ? ctx.img((f.iv && f.iv.cover) || f.p.cover, 700) : null;
+    var cover = f ? ctx.img(ctx.cover ? ctx.cover(f) : ((f.iv && f.iv.cover) || f.p.cover), 700) : null;
     var title = f ? f.p.name : a.plant_name, label = f && f.iv ? (f.iv.label || '') + (f.iv.name ? ' ' + f.iv.name : '') : a.indiv_label;
     var chip = m === 'lead' ? '<span class="auc-chip ok">你目前最高</span>' : m === 'outbid' ? '<span class="auc-chip warn">已被超過</span>'
              : m === 'won' ? '<span class="auc-chip ok">你得標了</span>' : m === 'lost' ? '<span class="auc-chip">未得標</span>' : '';
