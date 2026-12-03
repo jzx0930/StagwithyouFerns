@@ -1872,7 +1872,7 @@
       "category": "鹿角蕨",
       "date": "2026.08.27",
       "note": "",
-      "cover": "1SOpwI-UBcdsBNZdvHY-LYGdTnKMTnFAa",
+      "cover": "19_N473XnwhRrExU95xaNTV2XQ6KDANIC",
       "individuals": [
         {
           "label": "#08",
@@ -2883,7 +2883,7 @@
         },
         {
           "label": "#31",
-          "cover": "1eHm3-CiPU5ss2R5LuVJPrApdeoVRQ0eb",
+          "cover": "19_N473XnwhRrExU95xaNTV2XQ6KDANIC",
           "timeline": [
             {
               "date": "2026.10.05",
@@ -7750,21 +7750,12 @@
         {
           "label": "#02",
           "cover": "1u1Z4qJa_QjE68FJAoFo3J2T0fmzTVXEm",
-          "timeline": [
-            {
-              "date": "2026.12.02",
-              "tag": "#02",
-              "note": "",
-              "photo": "1u1Z4qJa_QjE68FJAoFo3J2T0fmzTVXEm"
-            },
-            {
-              "date": "2026.12.02",
-              "tag": "#02",
-              "note": "",
-              "photo": "1Sg2Cb5bfKqIZtAU0c-IB3rt-qsCrhvUI"
-            }
-          ],
-          "id": "CA-009-002"
+          "timeline": [],
+          "id": "CA-009-002",
+          "mother": [
+            "1u1Z4qJa_QjE68FJAoFo3J2T0fmzTVXEm",
+            "1Sg2Cb5bfKqIZtAU0c-IB3rt-qsCrhvUI"
+          ]
         },
         {
           "label": "#01",
@@ -7857,7 +7848,7 @@
             {
               "date": "2026.11.19",
               "tag": "#01",
-              "note": "",
+              "note": "直徑89.6mm",
               "photo": "18xMNEveUUp0W9tfGvUfRy8LNRxpPzXUf"
             }
           ],
@@ -7902,21 +7893,13 @@
               "tag": "#03",
               "note": "",
               "photo": "18Veeg7U_kRRkDlGJx9oJIzIeABVGRzPJ"
-            },
-            {
-              "date": "2026.12.02",
-              "tag": "#03",
-              "note": "",
-              "photo": "1FFTdcAf0jYKIL4sqliRtnhRQMnujMNGY"
-            },
-            {
-              "date": "2026.12.02",
-              "tag": "#03",
-              "note": "",
-              "photo": "1Yl_4oel0X75UyHJYnl49qG2fcX24_WyW"
             }
           ],
-          "id": "CA-009-003"
+          "id": "CA-009-003",
+          "mother": [
+            "1FFTdcAf0jYKIL4sqliRtnhRQMnujMNGY",
+            "1Yl_4oel0X75UyHJYnl49qG2fcX24_WyW"
+          ]
         },
         {
           "label": "#04",
@@ -7960,15 +7943,11 @@
           "label": "#06",
           "name": "",
           "cover": "1Q2F2hhA8sggBMJGqoERrRji6vZ7q586v",
-          "timeline": [
-            {
-              "date": "2026.12.02",
-              "tag": "#06",
-              "note": "",
-              "photo": "1Q2F2hhA8sggBMJGqoERrRji6vZ7q586v"
-            }
-          ],
-          "id": "CA-009-005"
+          "timeline": [],
+          "id": "CA-009-005",
+          "mother": [
+            "1Q2F2hhA8sggBMJGqoERrRji6vZ7q586v"
+          ]
         }
       ],
       "pid": "CA-009",
