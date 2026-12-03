@@ -14334,6 +14334,32 @@
       "individuals": [],
       "pid": "CA-059",
       "fid": "1k9lhFDhUyJ_xU2NrFHiUETIeC7JbspM8"
+    },
+    {
+      "name": "侏儒黃月",
+      "latin": "Platycerium willinckii ‘Yellow Moon’ (Dwarf)",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PL-018-038"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PL-018-039"
+        }
+      ],
+      "pid": "PL-018",
+      "fid": "1jU5BCf5sBu_syuR6NIpXUbsQs8vFLt0c"
     }
   ],
   "_ids": {
@@ -14396,7 +14422,7 @@
       "PL-015": 36,
       "PL-016": 1,
       "PL-017": 5,
-      "PL-018": 37
+      "PL-018": 39
     },
     "retired": {
       "CA-031": "兜:2026-11-06 併入 紫兜 CA-004-001(同一株重複建檔),此號不再使用",
