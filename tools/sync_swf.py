@@ -5,7 +5,7 @@ StagwithyouFerns 每日自動同步:Google Drive(公開資料夾)-> data.json
 把原本要請 Claude「開始更新」的流程寫成程式(規則同 SKILL 附錄 A):
   * 以 data.json 的 fid(Drive 資料夾 ID)對應植物,不靠名稱
   * 以「照片 ID 集合」比對找新照片(不看日期)
-  * #NN[-暱稱] 夾 = 個體(空夾也會建立個體並發號,照片之後再補);「母株」夾 = 母株照 + .txt(來源/母株文字)
+  * #NN[-暱稱] 夾 = 個體(空夾也會建立個體並發號,照片之後再補);「母株」夾 = 母株照 + .txt(來源/母株文字,只寫進資料庫、只有管理者看得到)
   * 日記-diary/YYYY.MM.DD/ = 日記(.txt = 當日文字)
   * 介質/<名稱>/ = 知識庫「介質介紹」的照片
   * 新個體、新植物依規則自動發 ID(發出後不改、不重用)
@@ -19,7 +19,7 @@ StagwithyouFerns 每日自動同步:Google Drive(公開資料夾)-> data.json
   python tools/sync_swf.py --force    略過「一次變動過多」的安全中止
 環境變數:GOOGLE_API_KEY(必要)、SUPABASE_URL / SUPABASE_SERVICE_KEY(選用,寫收件匣與紀錄)
 """
-import json, os, re, sys, time
+import hashlib, json, os, re, sys, time
 from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -113,6 +113,12 @@ def walk(drive, root):
 
 
 # ---------------------------------------------------------------- 小工具
+def plant_key(p):
+    """和 import_to_supabase.py 相同:植物在資料庫的主鍵 = fid 的 sha1 前 10 碼;日記 = 'diary'"""
+    if p.get('category') == '日記': return 'diary'
+    return hashlib.sha1((p.get('fid') or p['name']).encode('utf-8')).hexdigest()[:10]
+
+
 def is_img(f): return (f.get('mimeType') or '').startswith('image/')
 def is_txt(f): return f.get('mimeType') == 'text/plain' or f['name'].lower().endswith('.txt')
 def labnum(l):
@@ -193,6 +199,7 @@ class Sync:
         self.seen = {}        # photo id -> (plant, individual or None, kind, file) 這次在 Drive 看到的位置
         self.folders = set()  # (plant fid, 個體編號):Drive 上存在的 #NN 夾
         self.touched = set()  # 有照片被搬動的個體 id()
+        self.mother_texts = {}  # (plant key, 個體 label) -> {'source','mother'}:Drive 母株夾 .txt 的文字(只寫進資料庫,不進公開的 data.json)
 
     def kids(self, fid): return self.tree.get(fid, [])
     def flag(self, kind, key, title, **payload):
@@ -263,11 +270,8 @@ class Sync:
             self.known[f['id']] = (p, iv, 'mother'); self.n['mother'] += 1
             self.log.append('+ 母株照 %s %s' % (p['name'], iv.get('label') or ''))
         txts = [x for x in items if is_txt(x)]
-        if txts:
-            info = parse_mother_txt(self.read_text(txts[0]['id']))
-            if info != iv.get('motherInfo'):
-                iv['motherInfo'] = info; self.n['notes'] += 1
-                self.log.append('~ 來源·母株文字 %s %s' % (p['name'], iv.get('label') or ''))
+        if txts:                                   # 來源 · 母株文字只有管理者看得到 → 收集起來寫進資料庫,不放進公開的 data.json
+            self.mother_texts[(plant_key(p), iv.get('label') or '')] = parse_mother_txt(self.read_text(txts[0]['id']))
 
     def default_indiv(self, p, create):
         ivs = p['individuals']
@@ -565,6 +569,12 @@ class Sync:
         self.apply_moves()
         self.remove_deleted()
         self.remove_empty_ghosts()
+        # 2026-12-03 前存在 data.json 的來源 · 母株文字(公開)→ 拿掉;文字改由 push_mother_texts 寫進資料庫
+        for p in self.d['plants']:
+            for iv in p.get('individuals', []):
+                if 'motherInfo' in iv:
+                    del iv['motherInfo']; self.n['notes'] += 1
+                    self.log.append('~ 來源·母株文字移出公開檔案 %s %s' % (p['name'], iv.get('label') or ''))
         # 排序 / 封面 / 入手日
         for p in self.d['plants']:
             for iv in p.get('individuals', []):
@@ -599,6 +609,44 @@ class Sync:
 
 
 # ---------------------------------------------------------------- Supabase 紀錄(選用)
+def push_mother_texts(sync):
+    """Drive 母株夾 .txt 的文字 → swf.sources 的 drive_source / drive_mother(只有管理者讀得到)。
+    有變才寫;.txt 被刪掉(而且這株資料夾完整讀到)→ 清空。資料庫還沒執行 swf_008 就略過。"""
+    url, key = os.environ.get('SUPABASE_URL'), os.environ.get('SUPABASE_SERVICE_KEY')
+    if not url or not key or DRY: return
+    import requests
+    H = {'apikey': key, 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json',
+         'Content-Profile': 'swf', 'Accept-Profile': 'swf'}
+    base = url.rstrip('/') + '/rest/v1/'
+    try:
+        r = requests.get(base + 'sources?select=plant_key,label,drive_source,drive_mother&limit=10000', headers=H, timeout=60)
+        if r.status_code != 200:
+            print('(資料庫還沒有 drive_source 欄位,來源·母株文字這次沒有寫入;請執行 swf_008_private_sources.sql)'); return
+        have = {(x['plant_key'], x['label']): x for x in r.json()}
+        readable = {plant_key(p) for p in sync.d['plants'] if sync.readable(p)}
+        n_set = n_clear = n_fail = 0
+        for (pk, lab), info in sync.mother_texts.items():
+            old = have.get((pk, lab)) or {}
+            if (old.get('drive_source') or '') == info['source'] and (old.get('drive_mother') or '') == info['mother']: continue
+            w = requests.post(base + 'sources?on_conflict=plant_key,label', timeout=60,
+                              headers=dict(H, Prefer='resolution=merge-duplicates,return=minimal'),
+                              data=json.dumps([{'plant_key': pk, 'label': lab, 'drive_source': info['source'], 'drive_mother': info['mother']}],
+                                              ensure_ascii=False).encode('utf-8'))
+            if w.status_code < 300: n_set += 1
+            else: n_fail += 1                      # 例:新植物還沒匯入資料庫(下次同步會補上)
+        for (pk, lab), old in have.items():
+            if (pk, lab) in sync.mother_texts or pk not in readable: continue
+            if not ((old.get('drive_source') or '') or (old.get('drive_mother') or '')): continue
+            q = 'plant_key=eq.%s&label=eq.%s' % (requests.utils.quote(pk, safe=''), requests.utils.quote(lab, safe=''))
+            w = requests.patch(base + 'sources?' + q, headers=dict(H, Prefer='return=minimal'), timeout=60,
+                               data=json.dumps({'drive_source': '', 'drive_mother': ''}).encode('utf-8'))
+            if w.status_code < 300: n_clear += 1
+        if n_set or n_clear or n_fail:
+            print('來源·母株文字(只有管理者看得到):更新 %d 筆、清除 %d 筆%s' % (n_set, n_clear, (',%d 筆稍後再試' % n_fail) if n_fail else ''))
+    except Exception as e:
+        print('(寫入來源·母株文字失敗,不影響同步:%s)' % e)
+
+
 def push_supabase(sync, status, err=''):
     url, key = os.environ.get('SUPABASE_URL'), os.environ.get('SUPABASE_SERVICE_KEY')
     if not url or not key or DRY: return
@@ -663,6 +711,7 @@ def main():
             open(dj, 'w', encoding='utf-8').write(new)
         if s.kb != kb: open(kj, 'w', encoding='utf-8').write(s.kb)
     push_supabase(s, 'ok')
+    push_mother_texts(s)
 
 
 if __name__ == '__main__':

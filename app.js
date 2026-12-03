@@ -222,7 +222,7 @@
         } else { state.data = []; }
         if (window.SWFEdit && window.SWFEdit.mergePrivate) window.SWFEdit.mergePrivate();   // 資料重讀後把私人知識庫併回來(管理者才有)
         if (state.admin && window.SWFEdit && window.SWFEdit.loadMothers) {                   // 資料重讀後補回不公開的母株照片(管理者才有)
-          window.SWFEdit.loadMothers(state.data).then(function (ch) { if (ch) render(); });
+          Promise.all([window.SWFEdit.loadMothers(state.data), window.SWFEdit.loadSources(state.data)]).then(function (r) { if (r[0] || r[1]) render(); });
         }
         if (openFromUrlId()) {   // ?id=… 深連結:跳過開場、直接開該株/個體
           var sk = document.getElementById('sf-skip'); if (sk) sk.click();
@@ -821,12 +821,15 @@
     wireSearch();
   }
 
-  // 來源 · 母株:文字取自 sources.js(不被 Drive 重建覆蓋),照片取自個體的 mother(由 Drive「母株」夾同步)
+  // 來源 · 母株:文字只有管理者看得到(資料庫 swf.sources,管理者登入後由 SWFEdit.loadSources 讀進 PLANT_SOURCES);
+  // 照片取自個體的 mother(由 Drive「母株」夾同步),公開與否看 motherPublic
   function motherSection(sel, cur) {
-    // 文字來源優先序:Drive「母株」夾的 .txt(同步進 individual.motherInfo)> sources.js
-    var fromJs = (window.PLANT_SOURCES && PLANT_SOURCES[sel.name] && PLANT_SOURCES[sel.name][(cur && cur.label) || '']) || {};
-    var fromDrive = (cur && cur.motherInfo) || {};
-    var src = { source: fromDrive.source || fromJs.source || '', mother: fromDrive.mother || fromJs.mother || '' };
+    // 文字優先序:Drive「母株」夾的 .txt(driveSource / driveMother)> 網站上填的(source / mother)
+    var S = (window.PLANT_SOURCES && PLANT_SOURCES[sel.name] && PLANT_SOURCES[sel.name][(cur && cur.label) || '']) || {};
+    var md = (cur && cur.motherInfo) || {};                     // 舊資料(2026-12-03 前)
+    var src = state.admin
+      ? { source: S.driveSource || md.source || S.source || '', mother: S.driveMother || md.mother || S.mother || '' }
+      : { source: '', mother: '' };                              // 訪客一律看不到來源 · 母株文字
     var allPhotos = (cur && cur.mother) || [];
     var pub = !!(cur && cur.motherPublic);
     var photos = (state.admin || pub) ? allPhotos : [];          // 母株照片預設不公開,後台「母株照片」分頁可以打開
@@ -843,6 +846,7 @@
     return '<div class="mother-sec" data-lay="detail.mother">' +
       '<div class="tl-head"><h2>來源 · 母株</h2>' + (state.admin && cur && cur.id ? edBtn('ed-src', '✎ 編輯') : '') + '</div>' +
       '<div class="mother-body">' + rows +
+        (state.admin && hasText ? '<div class="m-private">🔒 來源 · 母株文字只有你登入後看得到</div>' : '') +
         (state.admin && photos.length ? '<div class="ed-bar"><span class="ed-on">' + (pub ? '👁 母株照片:公開中' : '🔒 母株照片:不公開(訪客看不到)') + '</span>' +
           edBtn('ed-mpub', pub ? '改成不公開' : '改成公開', ' data-on="' + (pub ? '0' : '1') + '"') + '</div>' : '') +
         pics + (!hasText && !photos.length ? '<div class="ed-empty">尚未填寫來源 · 母株</div>' : '') + '</div></div>';
@@ -1380,7 +1384,8 @@
       // 私人知識庫:管理者才去讀;登出或不是管理者就移除
       var E = window.SWFEdit;
       var priv = ok ? E.loadPrivate() : Promise.resolve(E.clearPrivate());
-      var moms = (ok && state.data) ? E.loadMothers(state.data) : Promise.resolve(false);    // 管理者補讀不公開的母株照片
+      var moms = (ok && state.data) ? Promise.all([E.loadMothers(state.data), E.loadSources(state.data)]).then(function (r) { return r[0] || r[1]; })
+                                    : Promise.resolve(!ok && Object.keys(window.PLANT_SOURCES || {}).length ? (window.PLANT_SOURCES = {}, true) : false);   // 管理者補讀不公開的母株照片與來源文字;登出就清掉
       return Promise.all([priv, moms]).then(function (r) { return r[0] || r[1]; }).then(function (privChanged) {
         return (SOC ? SOC.sync() : Promise.resolve(false)).then(function (favChanged) {      // 登入者自己的收藏
           return (AUC ? AUC.load() : Promise.resolve(false)).then(function (aucChanged) {     // 競標(沒有任何競標時不會多畫一次)

@@ -6,7 +6,7 @@ StagwithyouFerns:把「網頁上改過的內容」寫回 repo 的檔案(資料�
 這支腳本把這些列寫回檔案,讓 GitHub 上的檔案保持是完整備份,然後把 web_edited 設回 false:
 
   植物介紹      swf.plant_notes  -> plant-notes.js(該株那一行)
-  來源·母株文字  swf.sources      -> sources.js(整檔由資料庫重新產生)
+  (來源·母株文字 2026-12-03 起只存在資料庫,不寫回任何公開檔案)
   封面          swf.plants / swf.individuals 的 cover -> data.json(植物封面同時設 coverLocked)
   知識庫文章    swf.articles     -> knowledge.js(整檔由資料庫重新產生;隱藏的文章會從檔案移除並刪除)
                                     私人文章 / 私人分類(admin_only = true)永遠不寫進檔案
@@ -223,12 +223,6 @@ def main():
         m = {name_of[n['plant_key']]: n['body'] for n in notes if n['plant_key'] in name_of}
         write('plant-notes.js', apply_notes(read('plant-notes.js'), m))
         clear('plant_notes', notes); done.append('植物介紹 %d 則' % len(m))
-
-    se = get('sources?select=plant_key,label&web_edited=eq.true')
-    if se:
-        rows = get('sources?select=plant_key,label,source,mother')
-        write('sources.js', build_sources(read('sources.js'), rows, name_of))
-        clear('sources', se); done.append('來源·母株文字(整檔重產,%d 筆)' % len(rows))
 
     pl = get('plants?select=key,cover,cover_locked&web_edited=eq.true')
     iv = get('individuals?select=*&web_edited=eq.true')      # * :含 mother_public(swf_007 之前沒有這個欄位也讀得到)

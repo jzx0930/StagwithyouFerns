@@ -27,7 +27,7 @@
   function loadAll() {
     return window.SWF.loadAll().then(function (d) {
       st.plants = d.plants.filter(function (p) { return p.category !== '日記'; });
-      return Promise.all([E.loadPrivate(), E.loadMothers(st.plants)]);      // 私人知識庫、不公開的母株照片(只有管理者讀得到)
+      return Promise.all([E.loadPrivate(), E.loadMothers(st.plants), E.loadSources(st.plants)]);      // 私人知識庫、不公開的母株照片(只有管理者讀得到)
     }).then(function () {
       return Promise.all([
         A.api('GET', 'sync_inbox?select=id,created_at,kind,title,status&status=eq.open&order=created_at.desc&limit=200'),
@@ -127,7 +127,7 @@
     return '<div class="tools"><input type="text" id="q" placeholder="搜尋名稱 / 學名 / ID" value="' + esc(st.q) + '">' +
         [['all', '全部 ' + all.length], ['pub', '公開 ' + pubN], ['hid', '不公開 ' + (all.length - pubN)]].map(function (k) {
           return '<span class="chip' + (st.mOnly === k[0] ? ' on' : '') + '" data-m="' + k[0] + '">' + k[1] + '</span>'; }).join('') + '</div>' +
-      '<div class="tools"><span class="mute">母株照片預設不給訪客看;「來源 · 母株」的文字不受影響。照片放進 Drive 各個體的「母株」資料夾,隔天同步後會出現在這裡。</span></div>' +
+      '<div class="tools"><span class="mute">母株照片預設不給訪客看,可以在這裡逐一公開;「來源 · 母株」的文字一律只有你登入後看得到。照片放進 Drive 各個體的「母株」資料夾,隔天同步後會出現在這裡。</span></div>' +
       (list.length ? '<div class="tools"><button class="btn sm" data-a="m-bulk" data-on="1"' + dis + '>下面這 ' + list.length + ' 個全部公開</button>' +
         '<button class="btn sm" data-a="m-bulk" data-on="0"' + dis + '>全部不公開</button></div>' : '') +
       '<div class="card">' + (list.length ? list.map(function (x) {
