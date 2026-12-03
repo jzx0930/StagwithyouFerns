@@ -5,7 +5,7 @@ StagwithyouFerns 每日自動同步:Google Drive(公開資料夾)-> data.json
 把原本要請 Claude「開始更新」的流程寫成程式(規則同 SKILL 附錄 A):
   * 以 data.json 的 fid(Drive 資料夾 ID)對應植物,不靠名稱
   * 以「照片 ID 集合」比對找新照片(不看日期)
-  * #NN[-暱稱] 夾 = 個體;「母株」夾 = 母株照 + .txt(來源/母株文字)
+  * #NN[-暱稱] 夾 = 個體(空夾也會建立個體並發號,照片之後再補);「母株」夾 = 母株照 + .txt(來源/母株文字)
   * 日記-diary/YYYY.MM.DD/ = 日記(.txt = 當日文字)
   * 介質/<名稱>/ = 知識庫「介質介紹」的照片
   * 新個體、新植物依規則自動發 ID(發出後不改、不重用)
@@ -333,10 +333,7 @@ class Sync:
             self.folders.add((p['fid'], num))
             iv = next((x for x in p['individuals'] if labnum(x.get('label')) == num), None)
             sub_items = self.kids(sub['id'])
-            if iv is None:
-                if not any(is_img(f) for f in sub_items) and not any(
-                        is_img(f) for s in sub_items if s['mimeType'] == FOLDER for f in self.kids(s['id'])):
-                    continue                               # 空夾:等有照片再發號
+            if iv is None:                                 # 空的 #NN 夾也建立個體並發號(網站先顯示,照片之後再補)
                 iv = self.relabel_into(p, num, nick, sub_items, nums, loose_ids)
             if iv is None:
                 iv = {'label': '#%02d' % num, 'name': nick, 'cover': '', 'timeline': [], 'id': self.new_individual_id(p['pid'])}
@@ -543,6 +540,19 @@ class Sync:
                     self.ids.setdefault('retired', {})[iv['id']] = '%s %s:照片在 Drive 已全部刪除,此號不再使用' % (p['name'], iv.get('label') or '')
                 self.log.append('- 個體 %s %s %s 照片已全部刪除、也沒有資料夾,移除並退役' % (p['name'], iv.get('label') or '', iv.get('id', '')))
 
+    def remove_empty_ghosts(self):
+        """沒有任何照片、Drive 上也已經沒有自己 #NN 夾的編號個體(例:空夾被改名或刪掉)→ 移除並退役。
+        只看資料夾完整讀到的植物;有照片的個體不在這裡處理。"""
+        for p in self.d['plants']:
+            if p['category'] == '日記' or not self.readable(p): continue
+            for iv in list(p.get('individuals', [])):
+                if not iv.get('label') or iv['timeline'] or iv.get('mother'): continue
+                if (p.get('fid'), labnum(iv.get('label'))) in self.folders: continue
+                p['individuals'].remove(iv); self.n['removed'] += 1
+                if iv.get('id'):
+                    self.ids.setdefault('retired', {})[iv['id']] = '%s %s:空的個體資料夾已不在 Drive 上,此號不再使用' % (p['name'], iv['label'])
+                self.log.append('- 個體 %s %s %s 沒有照片、資料夾也不在了,移除並退役' % (p['name'], iv['label'], iv.get('id', '')))
+
     def run(self):
         cats = {re.sub(r'[A-Za-z]+$', '', c['name']) for c in self.d.get('categories', [])}
         for f in [x for x in self.kids(DRIVE_ROOT) if x['mimeType'] == FOLDER]:
@@ -554,6 +564,7 @@ class Sync:
             else: self.flag('folder', f['id'], '植物照片 根目錄有不認得的資料夾「%s」' % title)
         self.apply_moves()
         self.remove_deleted()
+        self.remove_empty_ghosts()
         # 排序 / 封面 / 入手日
         for p in self.d['plants']:
             for iv in p.get('individuals', []):
