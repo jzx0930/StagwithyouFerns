@@ -13587,6 +13587,17 @@
       ],
       "pid": "PL-018",
       "fid": "1jU5BCf5sBu_syuR6NIpXUbsQs8vFLt0c"
+    },
+    {
+      "name": "Wto",
+      "latin": "Platycerium ‘Wto’",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PL-064",
+      "fid": "1DULTjH8pp6pWFdeJkfkWhbMIgA0FzYXg"
     }
   ],
   "_ids": {
@@ -13602,7 +13613,7 @@
       "龍舌蘭": "AG"
     },
     "counters": {
-      "PL": 63,
+      "PL": 64,
       "CA": 59,
       "EU": 32,
       "CX": 25,
