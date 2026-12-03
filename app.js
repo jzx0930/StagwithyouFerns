@@ -605,7 +605,7 @@
   // 一張植物卡(分類牆與「我的收藏」共用);i = 這株在 state.data 的位置
   function plantCardHTML(p, i) {
     var cover = coverImg(visCover(p), 900, p.name);
-    var ph = cover ? '' : '<div class="placeholder"><span>＋ 封面照片</span></div>';
+    var ph = cover ? '' : '<div class="placeholder"><span>' + (state.admin ? '＋ 封面照片' : '照片準備中') + '</span></div>';
     return '<div class="plant-card" data-act="open" data-i="' + i + '">' +
       '<div class="pc-cover">' + ph + cover +
         (p.pid ? '<span class="pc-pid">' + esc(p.pid) + '</span>' : '') +
@@ -724,7 +724,7 @@
 
     var cards = isDiary ? diary.map(function (e) {
       var cover = coverImg(e.photos[0], 900, e.date);
-      var ph = cover ? '' : '<div class="placeholder"><span>＋ 封面照片</span></div>';
+      var ph = cover ? '' : '<div class="placeholder"><span>' + (state.admin ? '＋ 封面照片' : '照片準備中') + '</span></div>';
       var note = String(e.note || '').replace(/\*/g, '').replace(/\s+/g, ' ').trim();
       return '<div class="plant-card diary-card" data-act="open-diary" data-i="' + e.i + '" data-date="' + esc(e.date) + '">' +
         '<div class="pc-cover">' + ph + cover +
@@ -854,7 +854,7 @@
         '</div></div>' +
       '</div>';
     }).join('');
-    if (!total) rows = '<p class="subtitle" style="margin-left:108px;">這個個體還沒有照片。</p>';
+    if (!total) rows = '<p class="subtitle" style="margin-left:108px;">這個個體的照片還在準備中,之後會補上。</p>';
 
     var showIndiv = !diaryMode && (indivs.length > 1 || (indivs.length === 1 && (!!cur.label || !!cur.name)));
     var picker = '';
