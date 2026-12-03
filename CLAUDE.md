@@ -6,7 +6,7 @@
 
 ## 檔案一覽
 
-- `index.html` 骨架;各 css/js 用 `?v=N` 快取破壞(**改哪支就把它的 N +1**,目前 `styles.css?v=92`、`app.js?v=97`,其餘見 SKILL §10)。
+- `index.html` 骨架;各 css/js 用 `?v=N` 快取破壞(**改哪支就把它的 N +1**,目前 `styles.css?v=93`、`app.js?v=98`,其餘見 SKILL §10)。
 - `app.js` 主程式(IIFE、免框架):大廳 / 分類牆(鹿角蕨 18 原種圖鑑、日記一日一卡)/ 詳情(個體下拉 + 來源·母株 + 時間軸)/ 關於 / 知識庫 / 搜尋(含 ID)/ `?id=` 深連結。
 - `styles.css` 全部樣式。
 - `data.json` 內容主檔(由 Drive「開始更新」產生)。
@@ -52,5 +52,5 @@
 
 1. `data.json`:`json.load` 驗證;`json.dump(indent=2, ensure_ascii=False)`。
 2. JS:`node --check app.js`(及改過的內容檔);掛載點偶爾截斷大檔寫入,改完必檢查。
-3. 燈箱:務必保留 `.lightbox[hidden]{display:none}`。使用者回報白畫面先請 Ctrl+Shift+R。
+3. 燈箱:務必保留 `.lightbox[hidden]{display:none}`;縮放/拖曳是燈箱自己用 transform 做(`.lightbox{touch-action:none}` 擋掉整頁縮放),不要改回整頁縮放。換頁一律走 `go()`(會寫瀏覽紀錄,手機返回鍵回上一頁)。使用者回報白畫面先請 Ctrl+Shift+R。
 4. **改完由 Claude 直接 commit**(使用者只按 Push):只 `git add` 這次自己改到的檔案(不要 `add -A`——`note.txt`、`名稱.txt`、`tools/` 舊腳本、`data.json` 在沙箱裡會因換行符號顯示成已修改,不是真的變更),用 `git -c core.autocrlf=true -c user.name=… -c user.email=…`(沿用使用者上一筆 commit 的作者)commit;不要 push、不要動 `models/`(LFS)。commit 失敗時才改給兩個可複製的程式碼區塊(Summary / Description)。

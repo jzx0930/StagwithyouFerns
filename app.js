@@ -45,7 +45,6 @@
     data: null,
     cats: null,
     lbUrl: null,
-    lbScale: 1,
     species: null,
     pokedexOpen: false,
     diaryDate: null
@@ -234,7 +233,53 @@
       .catch(function () { state.data = []; render(); });
   }
 
-  function go(view) { state.view = view; window.scrollTo(0, 0); render(); }
+  // ---- 頁面切換 + 瀏覽紀錄:手機 / 瀏覽器的「返回」回到上一頁 ----
+  // 每次換頁(go)新增一筆瀏覽紀錄;同一頁裡的變化(換個體、換分頁)只更新目前這一筆。
+  var navRestoring = false;
+  function navSnap() {
+    var p = (state.data || [])[state.selected];
+    return { view: state.view, tab: state.tab, selected: state.selected, pid: (p && (p.pid || p.name)) || '', indiv: state.indiv,
+             diaryDate: state.diaryDate || null, species: state.species || null, article: state.article || null, kbGroup: state.kbGroup || null,
+             y: window.scrollY || 0 };
+  }
+  function navUrl() {
+    var base = location.pathname, p = (state.data || [])[state.selected];
+    if (state.view === 'detail' && p && !state.diaryDate) {
+      var iv = normIndiv(p)[state.indiv || 0];
+      var id = (iv && iv.id) || p.pid;
+      if (id) return base + '?id=' + encodeURIComponent(id);
+    }
+    return base;
+  }
+  function navSave() {                                    // 更新目前這一筆紀錄(不新增)
+    if (!window.history || !history.replaceState) return;
+    try { history.replaceState({ sf: navSnap(), lb: !!state.lbUrl }, '', navUrl()); } catch (e) {}
+  }
+  function go(view) {
+    if (!navRestoring && window.history && history.pushState && state.data) {
+      navSave();                                          // 先記下離開前的捲動位置
+      state.view = view;
+      try { history.pushState({ sf: navSnap() }, '', navUrl()); } catch (e) {}
+    } else state.view = view;
+    window.scrollTo(0, 0); render();
+  }
+  window.addEventListener('popstate', function (ev) {
+    if (state.lbUrl) { closeLightbox(true); }             // 燈箱開著:返回 = 關掉燈箱
+    var sn = ev.state && ev.state.sf;
+    if (!sn || !state.data) return;
+    if (sn.view === state.view && sn.selected === state.selected && sn.indiv === state.indiv && sn.article === state.article &&
+        sn.tab === state.tab && sn.diaryDate === (state.diaryDate || null)) return;        // 只是關燈箱,頁面不用重畫
+    var data = state.data, i = sn.selected;
+    if (sn.pid && !(data[i] && (data[i].pid || data[i].name) === sn.pid)) {             // 資料順序變了 → 用植物 ID 找回來
+      i = data.map(function (p) { return p.pid || p.name; }).indexOf(sn.pid);
+      if (i < 0) { i = 0; if (sn.view === 'detail') sn.view = 'lobby'; }
+    }
+    state.view = sn.view; state.tab = sn.tab || 0; state.selected = i || 0; state.indiv = sn.indiv || 0;
+    state.diaryDate = sn.diaryDate; state.species = sn.species; state.article = sn.article; state.kbGroup = sn.kbGroup;
+    state.indivOpen = false;
+    navRestoring = true; render(); navRestoring = false;
+    var y = sn.y || 0; setTimeout(function () { window.scrollTo(0, y); }, 60);
+  });
 
   // ---- 畫面 ----
   function headerHTML(eyebrow, title, subtitle, withStats, totalPlants, totalPhotos, mid) {
@@ -834,7 +879,6 @@
         photo = '<div class="tl-photo" data-lay="detail.photo" data-act="zoom" data-url="' + esc(big) + '">' +
           '<img src="' + esc(url) + '" alt="' + esc(e.tag || '') + '" onerror="this.style.display=\'none\'">' +
           '<span class="tag">' + esc(e.tag || '') + '</span>' +
-          '<span class="fs-btn" data-act="zoom" data-url="' + esc(big) + '">⤢ 全螢幕</span>' +
         '</div>';
       } else {
         photo = '<div class="tl-empty" data-lay="detail.photo"><span>尚未加入照片</span><span class="tag">' + esc(e.tag || '') + '</span></div>';
@@ -957,6 +1001,7 @@
     wireInteractions();   // 掛上滑鼠傾斜 / 磁吸(每次重繪後重掛)
     mountModelOrbs();     // 3D 模型 poster 放點陣光球,載入後停掉
     if (state.view === 'detail') runDetailIntro();
+    if (state.data && !navRestoring) navSave();          // 目前頁面的狀態(換個體等)寫進這一筆瀏覽紀錄
   }
 
   // 在每個 <model-viewer> 的 poster 插槽放一顆點陣光球,模型載好(load 事件)或逾時就停掉
@@ -1060,29 +1105,133 @@
     }
   });
 
-  // ---- 燈箱 ----
+  // ---- 燈箱(全螢幕看照片)----
+  // 手機:兩指縮放、單指拖曳、點兩下放大 / 還原、點黑色背景關閉;電腦:點圖放大 / 還原、滾輪縮放、拖曳移動。
+  // 縮放只作用在這張圖(transform),整個網頁不會被放大,所以版面不會亂掉。開啟時會新增一筆瀏覽紀錄,手機按返回就是關閉。
+  var LB = { s: 1, x: 0, y: 0, img: null };
+  var lbTouch = (function () { try { return window.matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } })();
   function openLightbox(url) {
     if (!url) return;
-    state.lbUrl = url; state.lbScale = 1;
-    renderLightbox();
-  }
-  function closeLightbox() { state.lbUrl = null; state.lbScale = 1; lightbox.hidden = true; lightbox.innerHTML = ''; }
-  function cycleZoom() { var s = state.lbScale; state.lbScale = s >= 3.4 ? 1 : (s >= 1.9 ? 3.5 : 2); renderLightbox(); }
-  function renderLightbox() {
-    var sc = state.lbScale;
+    state.lbUrl = url; LB.s = 1; LB.x = 0; LB.y = 0;
     lightbox.hidden = false;
-    lightbox.classList.toggle('zoomed', sc !== 1);
-    var imgStyle = sc === 1 ? '' : 'width:' + (sc * 100) + 'vw;';
-    var label = sc === 1 ? '點圖片放大看細節' : (Math.round(sc * 100) + '% · 點圖片切換');
+    lightbox.classList.remove('zoomed');
     lightbox.innerHTML =
-      '<img src="' + esc(state.lbUrl) + '" alt="" style="' + imgStyle + '">' +
+      '<img class="lb-img" src="' + esc(url) + '" alt="" draggable="false">' +
       '<div class="lb-close" data-lb="close">✕ 關閉</div>' +
-      '<div class="lb-label">' + label + '</div>';
+      '<div class="lb-label">' + (lbTouch ? '兩指縮放 · 點兩下放大' : '點圖片放大 · 滾輪縮放 · 拖曳移動') + '</div>';
+    LB.img = lightbox.querySelector('.lb-img');
+    document.documentElement.classList.add('lb-open');
+    if (window.history && history.pushState) { try { history.pushState({ sf: navSnap(), lb: true }, '', location.href); } catch (e) {} }
   }
+  // fromPop = 由「返回」觸發(紀錄已經退回去了);其他方式關閉時順便退掉燈箱那一筆紀錄
+  function closeLightbox(fromPop) {
+    if (!state.lbUrl) return;
+    state.lbUrl = null; LB.img = null;
+    lightbox.hidden = true; lightbox.innerHTML = '';
+    document.documentElement.classList.remove('lb-open');
+    if (!fromPop && history.state && history.state.lb) { try { history.back(); } catch (e) {} }
+  }
+  function lbClamp() {
+    var img = LB.img; if (!img) return;
+    LB.s = Math.max(1, Math.min(6, LB.s));
+    if (LB.s <= 1.001) { LB.s = 1; LB.x = 0; LB.y = 0; }
+    else {                                                // 不讓圖片被拖出畫面
+      var w = img.offsetWidth * LB.s, h = img.offsetHeight * LB.s, vw = window.innerWidth, vh = window.innerHeight;
+      var mx = Math.max(0, (w - vw) / 2), my = Math.max(0, (h - vh) / 2);
+      LB.x = Math.max(-mx, Math.min(mx, LB.x)); LB.y = Math.max(-my, Math.min(my, LB.y));
+    }
+  }
+  function lbApply(anim) {
+    var img = LB.img; if (!img) return;
+    lbClamp();
+    img.style.transition = anim ? 'transform .25s ease' : 'none';
+    img.style.transform = 'translate(' + LB.x + 'px,' + LB.y + 'px) scale(' + LB.s + ')';
+    lightbox.classList.toggle('zoomed', LB.s > 1);
+  }
+  // 以畫面上的某一點(cx, cy)為中心縮放到 ns
+  function lbZoomAt(ns, cx, cy, anim) {
+    var ox = cx - window.innerWidth / 2, oy = cy - window.innerHeight / 2;
+    var k = ns / LB.s;
+    LB.x = ox - (ox - LB.x) * k; LB.y = oy - (oy - LB.y) * k; LB.s = ns;
+    lbApply(anim);
+  }
+  // 觸控
+  var tg = null, lastTap = 0;
+  function tdist(t) { var dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY; return Math.sqrt(dx * dx + dy * dy) || 1; }
+  function tmid(t) { return { x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 }; }
+  lightbox.addEventListener('touchstart', function (ev) {
+    if (!LB.img) return;
+    if (ev.target.closest && ev.target.closest('[data-lb]')) return;       // 關閉鈕照常點
+    var t = ev.touches;
+    if (t.length === 2) { var m = tmid(t); tg = { mode: 'pinch', d: tdist(t), s: LB.s, x: LB.x, y: LB.y, mx: m.x, my: m.y }; }
+    else if (t.length === 1) tg = { mode: 'pan', sx: t[0].clientX, sy: t[0].clientY, x: LB.x, y: LB.y, moved: false, onImg: ev.target === LB.img };
+    ev.preventDefault();
+  }, { passive: false });
+  lightbox.addEventListener('touchmove', function (ev) {
+    if (!LB.img || !tg) return;
+    var t = ev.touches;
+    if (t.length === 2) {
+      if (tg.mode !== 'pinch') { var m0 = tmid(t); tg = { mode: 'pinch', d: tdist(t), s: LB.s, x: LB.x, y: LB.y, mx: m0.x, my: m0.y }; }
+      var m = tmid(t), ns = Math.max(1, Math.min(6, tg.s * tdist(t) / tg.d));
+      var ox = tg.mx - window.innerWidth / 2, oy = tg.my - window.innerHeight / 2, k = ns / tg.s;
+      LB.s = ns; LB.x = ox - (ox - tg.x) * k + (m.x - tg.mx); LB.y = oy - (oy - tg.y) * k + (m.y - tg.my);
+      lbApply(false);
+    } else if (t.length === 1 && tg.mode === 'pan') {
+      var dx = t[0].clientX - tg.sx, dy = t[0].clientY - tg.sy;
+      if (Math.abs(dx) + Math.abs(dy) > 8) tg.moved = true;
+      if (LB.s > 1) { LB.x = tg.x + dx; LB.y = tg.y + dy; lbApply(false); }
+    }
+    ev.preventDefault();
+  }, { passive: false });
+  lightbox.addEventListener('touchend', function (ev) {
+    if (!LB.img || !tg) return;
+    if (ev.touches.length) { if (ev.touches.length === 1) tg = { mode: 'pan', sx: ev.touches[0].clientX, sy: ev.touches[0].clientY, x: LB.x, y: LB.y, moved: true }; return; }
+    var g = tg; tg = null;
+    if (g.mode !== 'pan' || g.moved) return;
+    var now = Date.now(), cx = g.sx, cy = g.sy;
+    if (now - lastTap < 300) {                            // 點兩下:放大 / 還原
+      lastTap = 0;
+      if (LB.s > 1) { LB.s = 1; LB.x = 0; LB.y = 0; lbApply(true); } else lbZoomAt(2.5, cx, cy, true);
+      return;
+    }
+    lastTap = now;
+    if (!g.onImg && LB.s === 1) setTimeout(function () { if (lastTap === now) closeLightbox(); }, 300);   // 點黑色背景(且不是點兩下)= 關閉
+    ev.preventDefault();
+  }, { passive: false });
+  // iOS Safari 的整頁縮放手勢:燈箱開著時擋掉
+  ['gesturestart', 'gesturechange'].forEach(function (n) {
+    document.addEventListener(n, function (ev) { if (state.lbUrl) ev.preventDefault(); }, { passive: false });
+  });
+  // 滑鼠
+  var md = null;
+  lightbox.addEventListener('mousedown', function (ev) {
+    if (!LB.img || ev.button !== 0) return;
+    md = { sx: ev.clientX, sy: ev.clientY, x: LB.x, y: LB.y, moved: false };
+    if (ev.target === LB.img) ev.preventDefault();
+  });
+  window.addEventListener('mousemove', function (ev) {
+    if (!md || !LB.img) return;
+    var dx = ev.clientX - md.sx, dy = ev.clientY - md.sy;
+    if (Math.abs(dx) + Math.abs(dy) > 4) md.moved = true;
+    if (md.moved && LB.s > 1) { LB.x = md.x + dx; LB.y = md.y + dy; lbApply(false); }
+  });
+  window.addEventListener('mouseup', function () { setTimeout(function () { md = null; }, 0); });
+  lightbox.addEventListener('wheel', function (ev) {
+    if (!LB.img) return;
+    ev.preventDefault();
+    lbZoomAt(LB.s * (ev.deltaY < 0 ? 1.2 : 1 / 1.2), ev.clientX, ev.clientY, false);
+  }, { passive: false });
   lightbox.addEventListener('click', function (ev) {
-    if (ev.target.tagName === 'IMG') { ev.stopPropagation(); cycleZoom(); return; }
+    if (lbTouch && !(ev.target.closest && ev.target.closest('[data-lb]'))) return;   // 觸控由上面的 touch 事件處理
+    if (md && md.moved) return;                            // 剛剛是拖曳,不算點擊
+    if (ev.target === LB.img) {
+      ev.stopPropagation();
+      if (LB.s > 1) { LB.s = 1; LB.x = 0; LB.y = 0; lbApply(true); } else lbZoomAt(2.5, ev.clientX, ev.clientY, true);
+      return;
+    }
     closeLightbox();
   });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && state.lbUrl) closeLightbox(); });
 
   // ---- 3D 互動粒子背景(純 Canvas,滑鼠視差) ----
   function init3D() {
