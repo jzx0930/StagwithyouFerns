@@ -5794,19 +5794,19 @@
       "individuals": [
         {
           "label": "#02",
-          "cover": "1xDju9z6JOWV3-KyiyutXY41qCmRGq1hT",
+          "cover": "1DXxEIbNEzpIpGvJJaUnf1iy60256ePUu",
           "timeline": [
             {
-              "date": "2026.10.14",
+              "date": "2026.08.02",
               "tag": "#02",
               "note": "",
-              "photo": "1xDju9z6JOWV3-KyiyutXY41qCmRGq1hT"
+              "photo": "1DXxEIbNEzpIpGvJJaUnf1iy60256ePUu"
             },
             {
               "date": "2026.10.14",
               "tag": "#02",
               "note": "",
-              "photo": "1_FL8Ph9hyNAIA1UEHxvJuGPXN7QOo_eZ"
+              "photo": "1CkdNMTzlgJwhBc0Y8sDygaGI_32ouzDF"
             }
           ],
           "id": "PL-018-005"
@@ -5814,22 +5814,29 @@
         {
           "label": "#01",
           "name": "",
-          "cover": "1CkdNMTzlgJwhBc0Y8sDygaGI_32ouzDF",
+          "cover": "",
+          "timeline": [],
+          "id": "PL-018-006"
+        },
+        {
+          "label": "#03",
+          "name": "",
+          "cover": "1xDju9z6JOWV3-KyiyutXY41qCmRGq1hT",
           "timeline": [
             {
-              "date": "2026.08.02",
-              "tag": "#01",
+              "date": "2026.10.14",
+              "tag": "#03",
               "note": "",
-              "photo": "1DXxEIbNEzpIpGvJJaUnf1iy60256ePUu"
+              "photo": "1xDju9z6JOWV3-KyiyutXY41qCmRGq1hT"
             },
             {
               "date": "2026.10.14",
-              "tag": "#01",
+              "tag": "#03",
               "note": "",
-              "photo": "1CkdNMTzlgJwhBc0Y8sDygaGI_32ouzDF"
+              "photo": "1_FL8Ph9hyNAIA1UEHxvJuGPXN7QOo_eZ"
             }
           ],
-          "id": "PL-018-006"
+          "id": "PL-018-037"
         }
       ],
       "pid": "PL-018",
@@ -14389,7 +14396,7 @@
       "PL-015": 36,
       "PL-016": 1,
       "PL-017": 5,
-      "PL-018": 36
+      "PL-018": 37
     },
     "retired": {
       "CA-031": "兜:2026-11-06 併入 紫兜 CA-004-001(同一株重複建檔),此號不再使用",
