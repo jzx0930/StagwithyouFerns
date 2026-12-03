@@ -153,6 +153,9 @@ def apply_covers(data, plant_rows, indiv_rows):
         iv = by_id.get(r['id'])
         if iv is None: continue
         iv['cover'] = r.get('cover') or ''; n += 1
+        if 'mother_public' in r:                    # 母株照片公開開關(swf_007)
+            if r['mother_public']: iv['motherPublic'] = True
+            else: iv.pop('motherPublic', None)
     return n
 
 
@@ -228,14 +231,14 @@ def main():
         clear('sources', se); done.append('來源·母株文字(整檔重產,%d 筆)' % len(rows))
 
     pl = get('plants?select=key,cover,cover_locked&web_edited=eq.true')
-    iv = get('individuals?select=id,cover&web_edited=eq.true')
+    iv = get('individuals?select=*&web_edited=eq.true')      # * :含 mother_public(swf_007 之前沒有這個欄位也讀得到)
     # 照片說明:photos 的 web_edited 欄位是 swf_006 才加的,還沒執行時當作沒有
     r = requests.get(base + 'photos?select=drive_id,note&web_edited=eq.true&limit=10000', headers=H, timeout=60)
     ph = r.json() if r.status_code == 200 else []
     if pl or iv or ph:
         raw = read('data.json'); data = json.loads(raw)
         if pl or iv:
-            n = apply_covers(data, pl, iv); done.append('封面 %d 筆' % n)
+            n = apply_covers(data, pl, iv); done.append('封面 / 母株公開設定 %d 筆' % n)
         if ph:
             n = apply_photo_notes(data, ph); done.append('照片說明 %d 筆' % n)
         nl = '\r\n' if '\r\n' in raw else '\n'

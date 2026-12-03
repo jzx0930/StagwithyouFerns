@@ -1,12 +1,12 @@
 /* ===== admin.js — 後台頁面(admin.html)=====
-   分頁:植物(介紹 / 來源·母株 / 封面)、知識庫(新增 / 編輯 / 刪除 / 排序)、關於頁、競標(開標 / 修改 / 取消 / 出價名單)、留言(隱藏 / 顯示 / 刪除)、詢問單、同步(收件匣、紀錄、立即同步、待寫回的修改)
+   分頁:植物(介紹 / 來源·母株 / 封面)、知識庫(新增 / 編輯 / 刪除 / 排序)、關於頁、競標(開標 / 修改 / 取消 / 出價名單)、母株照片(公開 / 不公開)、留言(隱藏 / 顯示 / 刪除)、詢問單、同步(收件匣、紀錄、立即同步、待寫回的修改)
    編輯視窗與寫入邏輯都在 edit.js(和網站內編輯共用);這裡只負責清單與版面。
 */
 (function () {
   'use strict';
   var A = window.SWFAuth, E = window.SWFEdit, CFG = window.SWF_BACKEND || {};
   var root = document.getElementById('root');
-  var st = { tab: 'plants', q: '', only: 'all', plants: [], inbox: [], runs: [], pending: null, err: '', inq: [], inqOnly: 'new', busy: false, cm: [], cmOnly: 'all', views: {}, auc: [], aucOk: true };
+  var st = { tab: 'plants', q: '', only: 'all', plants: [], inbox: [], runs: [], pending: null, err: '', inq: [], inqOnly: 'new', busy: false, cm: [], cmOnly: 'all', views: {}, auc: [], aucOk: true, mOnly: 'all', mOk: true };
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
   function when(iso) { if (!iso) return ''; var d = new Date(iso); return d.getFullYear() + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + ('0' + d.getDate()).slice(-2) + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
@@ -27,7 +27,7 @@
   function loadAll() {
     return window.SWF.loadAll().then(function (d) {
       st.plants = d.plants.filter(function (p) { return p.category !== '日記'; });
-      return E.loadPrivate();      // 私人知識庫(只有管理者讀得到)
+      return Promise.all([E.loadPrivate(), E.loadMothers(st.plants)]);      // 私人知識庫、不公開的母株照片(只有管理者讀得到)
     }).then(function () {
       return Promise.all([
         A.api('GET', 'sync_inbox?select=id,created_at,kind,title,status&status=eq.open&order=created_at.desc&limit=200'),
@@ -39,13 +39,15 @@
         A.api('GET', 'comments?select=id,plant_key,body,created_at,user_id,is_hidden&order=created_at.desc&limit=300').then(null, function () { return []; }),
         A.api('GET', 'comments_public?select=id,display_name&order=created_at.desc&limit=300').then(null, function () { return []; }),
         A.api('GET', 'views?select=plant_key,count&limit=5000').then(null, function () { return []; }),
-        loadAuctions()
+        loadAuctions(),
+        A.api('GET', 'individuals?select=mother_public&limit=1').then(function () { return true; }, function () { return false; })
       ]);
     }).then(function (r) {
       st.inbox = r[0] || []; st.runs = r[1] || []; st.pending = r[2]; st.inq = r[3] || [];
       var names = {}; (r[5] || []).forEach(function (x) { names[x.id] = x.display_name; });
       st.cm = (r[4] || []).map(function (c) { c.display_name = names[c.id] || ''; return c; });
       st.views = {}; (r[6] || []).forEach(function (v) { st.views[v.plant_key] = v.count; });
+      st.mOk = r[8] !== false;
     });
   }
 
@@ -105,6 +107,42 @@
     return '<div class="card"><h2>關於頁</h2><div class="tools"><button class="btn pri" data-a="about">✎ 編輯關於頁</button>' +
       '<a class="btn" target="_blank" href="index.html">到網站看(大廳 →「關於」)</a></div>' +
       '<div class="about-pre">' + (lines.length ? lines.map(function (l) { return l === '' ? '<br>' : '<div>' + esc(l) + '</div>'; }).join('') : '<p class="mute">還沒有內容。</p>') + '</div></div>';
+  }
+
+  // 母株照片:每個有母株照片的個體一列,可以切換公開 / 不公開(預設不公開)
+  function motherRows() {
+    var out = [];
+    st.plants.forEach(function (p) { (p.individuals || []).forEach(function (iv) { if (iv.id && (iv.mother || []).length) out.push({ p: p, iv: iv }); }); });
+    return out;
+  }
+  function thumb(id) { return 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(id) + '=w160'; }
+  function motherTab() {
+    if (!st.mOk) return '<div class="card"><h2>母株照片</h2><p class="bad">資料庫還沒升級。請到 Supabase → SQL Editor 執行 <b>Docs/migrations/swf_007_mother_visibility.sql</b>,再回來按「重新整理」。</p>' +
+      '<p class="mute">在那之前,網站上的母株照片一律不顯示給訪客(你登入時看得到)。</p></div>';
+    var all = motherRows(), pubN = all.filter(function (x) { return x.iv.motherPublic; }).length;
+    var list = all.filter(function (x) { return st.mOnly === 'all' || (st.mOnly === 'pub') === !!x.iv.motherPublic; });
+    var q = st.q.toLowerCase();
+    if (q) list = list.filter(function (x) { return (x.p.name + ' ' + (x.p.latin || '') + ' ' + x.iv.id + ' ' + (x.iv.label || '')).toLowerCase().indexOf(q) >= 0; });
+    var dis = st.busy ? ' disabled' : '';
+    return '<div class="tools"><input type="text" id="q" placeholder="搜尋名稱 / 學名 / ID" value="' + esc(st.q) + '">' +
+        [['all', '全部 ' + all.length], ['pub', '公開 ' + pubN], ['hid', '不公開 ' + (all.length - pubN)]].map(function (k) {
+          return '<span class="chip' + (st.mOnly === k[0] ? ' on' : '') + '" data-m="' + k[0] + '">' + k[1] + '</span>'; }).join('') + '</div>' +
+      '<div class="tools"><span class="mute">母株照片預設不給訪客看;「來源 · 母株」的文字不受影響。照片放進 Drive 各個體的「母株」資料夾,隔天同步後會出現在這裡。</span></div>' +
+      (list.length ? '<div class="tools"><button class="btn sm" data-a="m-bulk" data-on="1"' + dis + '>下面這 ' + list.length + ' 個全部公開</button>' +
+        '<button class="btn sm" data-a="m-bulk" data-on="0"' + dis + '>全部不公開</button></div>' : '') +
+      '<div class="card">' + (list.length ? list.map(function (x) {
+        var pub = !!x.iv.motherPublic, i = st.plants.indexOf(x.p);
+        return '<div class="row"><div class="nm">' + esc(x.p.name) + ' ' + esc(x.iv.label || '') + '<small>' + esc(x.iv.id) + ' · 母株照 ' + x.iv.mother.length + ' 張</small>' +
+            '<div class="m-thumbs">' + x.iv.mother.slice(0, 4).map(function (id) { return '<img src="' + thumb(id) + '" alt="" loading="lazy">'; }).join('') + '</div></div>' +
+          '<span class="badge' + (pub ? ' g' : '') + '">' + (pub ? '公開' : '不公開') + '</span>' +
+          '<button class="btn sm' + (pub ? '' : ' pri') + '" data-a="m-one" data-i="' + i + '" data-id="' + esc(x.iv.id) + '" data-on="' + (pub ? '0' : '1') + '"' + dis + '>' + (pub ? '改成不公開' : '公開') + '</button>' +
+          (x.iv.id ? '<a class="btn sm" target="_blank" href="index.html?id=' + encodeURIComponent(x.iv.id) + '">開啟</a>' : '') + '</div>';
+      }).join('') : '<p class="mute">' + (all.length ? '沒有符合的個體。' : '目前還沒有任何母株照片。') + '</p>') + '</div>';
+  }
+  function setMothers(ivs, on) {
+    if (st.busy) return;
+    st.busy = true; st.err = ''; view();
+    E.setMotherPublic(ivs, on).then(function () { st.busy = false; view(); }, function (er) { st.busy = false; st.err = '沒有更新:' + er.message; view(); });
   }
 
   // 競標
@@ -228,12 +266,12 @@
     var newInq = st.inq.filter(function (x) { return x.status === 'new'; }).length;
     var nCm = st.tab === 'cm' ? 0 : cmNew();
     var nAuc = aucTodo();
-    var tabs = [['plants', '植物'], ['kb', '知識庫'], ['about', '關於頁'], ['auc', '競標' + (nAuc ? '<span class="badge">' + nAuc + '</span>' : '')], ['cm', '留言' + (nCm ? '<span class="badge">' + nCm + '</span>' : '')], ['inq', '詢問單' + (newInq ? '<span class="badge">' + newInq + '</span>' : '')], ['sync', '同步' + (st.inbox.length ? '<span class="badge">' + st.inbox.length + '</span>' : '')]];
+    var tabs = [['plants', '植物'], ['mother', '母株照片'], ['kb', '知識庫'], ['about', '關於頁'], ['auc', '競標' + (nAuc ? '<span class="badge">' + nAuc + '</span>' : '')], ['cm', '留言' + (nCm ? '<span class="badge">' + nCm + '</span>' : '')], ['inq', '詢問單' + (newInq ? '<span class="badge">' + newInq + '</span>' : '')], ['sync', '同步' + (st.inbox.length ? '<span class="badge">' + st.inbox.length + '</span>' : '')]];
     root.innerHTML = '<header><h1>StagwithyouFerns 後台</h1><span class="sp"></span><span class="mute">' + esc(s.user.email || '') + '</span>' +
       '<a class="btn sm" href="index.html">回網站</a><button class="btn sm" data-a="reload">重新整理</button><button class="btn sm" data-a="out">登出</button></header>' +
       (st.err ? '<p class="err">' + esc(st.err) + '</p>' : '') +
       '<div class="tabs">' + tabs.map(function (t) { return '<div class="tab' + (st.tab === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '">' + t[1] + '</div>'; }).join('') + '</div>' +
-      (st.tab === 'plants' ? plantsTab() : st.tab === 'kb' ? kbTab() : st.tab === 'about' ? aboutTab() : st.tab === 'auc' ? aucTab() : st.tab === 'cm' ? cmTab() : st.tab === 'inq' ? inqTab() : syncTab());
+      (st.tab === 'plants' ? plantsTab() : st.tab === 'mother' ? motherTab() : st.tab === 'kb' ? kbTab() : st.tab === 'about' ? aboutTab() : st.tab === 'auc' ? aucTab() : st.tab === 'cm' ? cmTab() : st.tab === 'inq' ? inqTab() : syncTab());
     var q = document.getElementById('q');
     if (q) q.oninput = function () { st.q = q.value; var pos = q.selectionStart; view(); var n = document.getElementById('q'); n.focus(); n.setSelectionRange(pos, pos); };
   }
@@ -241,7 +279,8 @@
   function artById(id) { var K = window.SF_KNOWLEDGE || []; for (var i = 0; i < K.length; i++) if (K[i].id === id) return K[i]; return null; }
 
   root.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-a],[data-tab],[data-only],[data-inq],[data-cm]'); if (!t) return;
+    var t = e.target.closest('[data-a],[data-tab],[data-only],[data-inq],[data-cm],[data-m]'); if (!t) return;
+    if (t.getAttribute('data-m')) { st.mOnly = t.getAttribute('data-m'); return view(); }
     if (t.getAttribute('data-cm')) { st.cmOnly = t.getAttribute('data-cm'); return view(); }
     if (t.getAttribute('data-inq')) { st.inqOnly = t.getAttribute('data-inq'); return view(); }
     if (t.getAttribute('data-tab')) { st.tab = t.getAttribute('data-tab'); return view(); }
@@ -260,6 +299,20 @@
         .then(function () { st.busy = false; view(); }, function (er) { st.busy = false; st.err = '排序沒有成功:' + er.message; view(); });
     }
     else if (a === 'about') E.about(view);
+    else if (a === 'm-one') {
+      var mp = st.plants[+t.getAttribute('data-i')], mid = t.getAttribute('data-id');
+      var miv = mp && (mp.individuals || []).filter(function (x) { return x.id === mid; })[0];
+      if (miv) setMothers([miv], t.getAttribute('data-on') === '1');
+    }
+    else if (a === 'm-bulk') {
+      var on = t.getAttribute('data-on') === '1', ql = st.q.toLowerCase();
+      var ivs = motherRows().filter(function (x) { return st.mOnly === 'all' || (st.mOnly === 'pub') === !!x.iv.motherPublic; })
+        .filter(function (x) { return !ql || (x.p.name + ' ' + (x.p.latin || '') + ' ' + x.iv.id + ' ' + (x.iv.label || '')).toLowerCase().indexOf(ql) >= 0; })
+        .map(function (x) { return x.iv; }).filter(function (iv) { return !!iv.motherPublic !== on; });
+      if (!ivs.length) return;
+      E.modal({ title: on ? '全部公開?' : '全部不公開?', hint: '會把 ' + ivs.length + ' 個個體的母株照片改成' + (on ? '公開(所有訪客都看得到)' : '不公開') + '。',
+        extra: [{ label: '確定', cls: 'pri', onClick: function (close) { close(); setMothers(ivs, on); } }] });
+    }
     else if (a === 'auc-new') E.auction({ plants: st.plants }, reloadAuc);
     else if (a === 'auc-edit') E.auction({ row: aucById(t.getAttribute('data-id')) }, reloadAuc);
     else if (a === 'auc-cancel') E.cancelAuction(aucById(t.getAttribute('data-id')), reloadAuc);

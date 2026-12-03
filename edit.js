@@ -5,6 +5,8 @@
      .sources(plant, indiv|null, done)     編輯來源 · 母株文字(indiv 為 null 時在視窗裡選個體)
      .setCover(plant, indiv, photo, scope, done)   scope = 'plant'(並鎖定)或 'indiv'
      .coverPicker(plant, done)             從這株所有照片裡挑封面
+     .loadMothers(plants)                  Promise<boolean> 管理者:補讀不公開的母株照片(訪客的資料裡沒有),填回各個體的 mother
+     .setMotherPublic(indivs, on)          Promise 母株照片公開 / 不公開(indivs = 個體物件陣列,會直接更新它們的 motherPublic)
      .photoNote(entry, done)               寫 / 改某張照片下方的說明(entry = timeline 裡那一筆,會直接更新它的 note)
      .article(article|null, done)          編輯 / 新增知識庫文章
      .removeArticle(article, done)         刪除文章(先隱藏,隔天寫回檔案時真正移除)
@@ -144,6 +146,41 @@
           if (done) done();
         });
       }
+    });
+  }
+
+  // ---------- 母株照片公開開關 ----------
+  function loadMothers(plants) {
+    if (!A || !A.session()) return Promise.resolve(false);
+    return A.api('GET', 'photos?select=drive_id,individual_id,sort&kind=eq.mother&order=individual_id.asc,sort.asc,drive_id.asc&limit=5000').then(function (rows) {
+      var by = {}; (rows || []).forEach(function (r) { (by[r.individual_id] = by[r.individual_id] || []).push(r.drive_id); });
+      var changed = false;
+      (plants || []).forEach(function (p) {
+        (p.individuals || []).forEach(function (iv) {
+          if (!iv.id) return;
+          var want = by[iv.id] || [], have = iv.mother || [];
+          if (want.join() !== have.join()) { changed = true; if (want.length) iv.mother = want; else delete iv.mother; }
+        });
+      });
+      return changed;
+    }, function () { return false; });
+  }
+  function setMotherPublic(indivs, on) {
+    var ids = (indivs || []).filter(function (iv) { return iv && iv.id; }).map(function (iv) { return iv.id; });
+    if (!ids.length) return Promise.resolve([]);
+    var chunks = [];
+    for (var i = 0; i < ids.length; i += 80) chunks.push(ids.slice(i, i + 80));
+    return Promise.all(chunks.map(function (c) {
+      return A.api('PATCH', 'individuals?id=in.(' + c.map(function (v) { return enc('"' + v + '"'); }).join(',') + ')',
+        { mother_public: !!on, web_edited: true }, 'return=representation');
+    })).then(function (res) {
+      var n = res.reduce(function (s, r) { return s + ((r && r.length) || 0); }, 0);
+      if (n !== ids.length) throw new Error('只改到 ' + n + ' / ' + ids.length + ' 個個體(可能不是管理者帳號)。');
+      indivs.forEach(function (iv) { if (on) iv.motherPublic = true; else delete iv.motherPublic; });
+      return ids;
+    }, function (e) {
+      if (/mother_public/.test((e && e.message) || '')) throw new Error('資料庫還沒升級,請先在 Supabase 執行 swf_007_mother_visibility.sql。');
+      throw e;
     });
   }
 
@@ -469,7 +506,7 @@
   function safe(fn) { return function () { try { return fn.apply(null, arguments); } catch (e) { modal({ title: '無法編輯', hint: e.message }); } }; }
 
   window.SWFEdit = { ready: ready, modal: modal, login: login, account: account, note: safe(note), sources: safe(sources), setCover: setCover,
-    coverPicker: safe(coverPicker), photoNote: safe(photoNote), article: safe(article), removeArticle: safe(removeArticle),
+    coverPicker: safe(coverPicker), photoNote: safe(photoNote), loadMothers: loadMothers, setMotherPublic: setMotherPublic, article: safe(article), removeArticle: safe(removeArticle),
     loadPrivate: loadPrivate, mergePrivate: mergePrivate, clearPrivate: clearPrivate,
     about: safe(about), moveArticle: moveArticle,
     auction: safe(auction), cancelAuction: safe(cancelAuction), auctionBidders: auctionBidders };

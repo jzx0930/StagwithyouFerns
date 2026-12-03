@@ -83,7 +83,8 @@ def build():
                 warn.append('個體沒有 id,略過:%s %s' % (p['name'], iv.get('label'))); continue
             T['individuals'].append({'id': iid, 'plant_key': key, 'label': iv.get('label') or '',
                                      'name': iv.get('name') or '', 'cover': iv.get('cover') or '',
-                                     'mother_info': iv.get('motherInfo'), 'is_public': True, 'sort': ii})
+                                     'mother_info': iv.get('motherInfo'), 'mother_public': bool(iv.get('motherPublic')),
+                                     'is_public': True, 'sort': ii})
             for kind, items in (('timeline', iv.get('timeline') or []),
                                 ('mother', [{'photo': m} for m in (iv.get('mother') or [])])):
                 for k, t in enumerate(items):
@@ -149,7 +150,7 @@ FLAGGED = {'plants': ('key',), 'individuals': ('id',), 'plant_notes': ('plant_ke
 # 私人內容(admin_only = true):只存在資料庫、不在公開檔案裡 → 匯入不覆蓋、對齊時不刪
 PRIVATE = {'articles': ('id',), 'article_cats': ('name',)}
 # 這幾張表只有部分欄位歸網頁管(封面、照片說明);其他欄位(名稱、學名、分類、日期…)仍然跟著檔案走
-WEB_FIELDS = {'plants': ('cover', 'cover_locked'), 'individuals': ('cover',), 'photos': ('note',)}
+WEB_FIELDS = {'plants': ('cover', 'cover_locked'), 'individuals': ('cover', 'mother_public'), 'photos': ('note',)}
 
 
 def split_web_edited(rows, pk, edited):
@@ -195,6 +196,10 @@ def main():
     for t, pk in FLAGGED.items():           # 網頁改過、還沒寫回檔案的列
         r = requests.get(url + '/rest/v1/%s?select=%s&web_edited=eq.true&limit=10000' % (t, ','.join(pk)), headers=H, timeout=60)
         edited[t] = {tuple(x[k] for k in pk) for x in r.json()} if r.status_code == 200 else set()
+    # 母株照片公開開關(swf_007 才加的欄位):還沒執行時先不送這個欄位,其他照常匯入
+    r = requests.get(url + '/rest/v1/individuals?select=mother_public&limit=1', headers=H, timeout=60)
+    if r.status_code != 200:
+        for row in T['individuals']: row.pop('mother_public', None)
     private = {}
     for t, pk in PRIVATE.items():           # 私人列(還沒執行 swf_003 時沒有這個欄位 → 當作沒有)
         r = requests.get(url + '/rest/v1/%s?select=%s&admin_only=eq.true&limit=10000' % (t, ','.join(pk)), headers=H, timeout=60)
