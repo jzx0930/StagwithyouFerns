@@ -1,7 +1,7 @@
 # 1) 把網頁/後台改過的內容寫回檔案 2) 讀 Google Drive「植物照片」更新 data.json(與介質照片)
 # 3) commit 4) 對齊 Supabase。
 # 需要 repo Secrets:GOOGLE_API_KEY、SUPABASE_URL、SUPABASE_SERVICE_KEY
-# 手動執行:Actions -> Drive sync -> Run workflow(預設「只預演」,不會改任何東西)
+# 手動執行:Actions -> Drive sync -> Run workflow(預設直接同步;勾「只預演」則只列出會變動什麼,不改任何東西)
 name: Drive sync
 
 on:
@@ -10,7 +10,7 @@ on:
       dry_run:
         description: '只預演(不寫入、不 commit)'
         type: boolean
-        default: true
+        default: false
       force:
         description: '略過「一次變動過多」的安全中止'
         type: boolean

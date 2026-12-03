@@ -242,7 +242,7 @@
     var zh = { plant_notes: '介紹', sources: '來源·母株', plants: '植物封面', individuals: '個體封面', articles: '文章', about: '關於頁' };
     return '<div class="card"><h2>立即同步</h2>' +
       '<p class="mute">每天凌晨 3:10 會自動:把網頁上的修改寫回 GitHub 的檔案 → 讀 Drive 新照片 → 更新網站。<br>' +
-      '想現在就跑:按下面的按鈕到 GitHub,點「Run workflow」,把「只預演」的勾取消,再按綠色的 Run workflow。大約 1–2 分鐘完成。</p>' +
+      '想現在就跑:按下面的按鈕到 GitHub,點「Run workflow」,再按綠色的 Run workflow(「只預演」不要勾)。大約 2 分鐘完成,完成後網站重新整理就看得到。在 Drive 刪掉的照片,同步後網站也會跟著移除。</p>' +
       (repo ? '<a class="btn pri" target="_blank" href="https://github.com/' + esc(repo) + '/actions/workflows/sync.yml">到 GitHub 執行同步</a>' : '') +
       '<p class="mute" style="margin-top:12px">尚未寫回檔案的網頁修改:' + (st.pending === null ? '—'
         : (st.pending || []).some(function (x) { return x[1] === null; }) ? '<span class="bad">資料庫還沒升級,請先在 Supabase 執行 swf_002_web_edit.sql,否則無法儲存。</span>'
@@ -254,7 +254,7 @@
       }).join('') : '<p class="mute">沒有待確認的事項。</p>') + '</div>' +
       '<div class="card"><h2>最近的同步紀錄</h2>' + (st.runs.length ? st.runs.map(function (r) {
         var s = r.summary || {}, parts = [];
-        [['photos', '照片'], ['mother', '母株照'], ['diary', '日記'], ['individuals', '新個體'], ['plants', '新植物'], ['moved', '搬移'], ['removed', '移除個體'], ['notes', '文字'], ['media', '介質圖']]
+        [['photos', '照片'], ['mother', '母株照'], ['diary', '日記'], ['individuals', '新個體'], ['plants', '新植物'], ['moved', '搬移'], ['removed', '移除個體'], ['deleted', '刪除照片'], ['notes', '文字'], ['media', '介質圖']]
           .forEach(function (k) { if (s[k[0]]) parts.push(k[1] + ' ' + s[k[0]]); });
         return '<div class="row"><div class="nm">' + when(r.finished_at || r.started_at) + ' <span class="' + (r.status === 'ok' ? 'ok' : 'bad') + '">' + (r.status === 'ok' ? '成功' : esc(r.status)) + '</span>' +
           '<small>' + (parts.join('、') || '沒有變動') + (s.inbox ? ';待確認 ' + s.inbox : '') + '</small></div></div>';
