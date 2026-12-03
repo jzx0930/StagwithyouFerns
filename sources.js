@@ -9,6 +9,9 @@ window.PLANT_SOURCES = {
   "天紫玉": {
     "": { source: "Frank Fu(墨栽)2026/03/15", mother: "" }
   },
+  "拉根": {
+    "": { source: "高宸仔 2026/08/01", mother: "" }
+  },
   "烏羽玉": {
     "": { source: "大漠園藝", mother: "" }
   },
@@ -25,5 +28,8 @@ window.PLANT_SOURCES = {
     "#03": { source: "Hui Chuan Shin 2026/03/18", mother: "" },
     "#04": { source: "Cactaceae Hsu 2026/10/12", mother: "" },
     "#06": { source: "葉小葵 2026/08/31", mother: "" }
+  },
+  "黑刺鳳頭": {
+    "": { source: "高宸仔 2026/08/01", mother: "" }
   },
 };
