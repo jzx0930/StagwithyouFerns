@@ -9,6 +9,7 @@ StagwithyouFerns 每日自動同步:Google Drive(公開資料夾)-> data.json
   * 日記-diary/YYYY.MM.DD/ = 日記(.txt = 當日文字)
   * 介質/<名稱>/ = 知識庫「介質介紹」的照片
   * 新個體、新植物依規則自動發 ID(發出後不改、不重用)
+  * Drive 上刪掉(或丟到垃圾桶、搬出植物資料夾)的照片,網站也跟著移除;只有這株資料夾完整讀到才動,整株資料夾不見則只回報
 規則明確的自動套用;有疑問的(改名、照片不見、散落照片、命名不合規…)不動資料,
 只列進「收件匣」(寫到執行摘要,並在有金鑰時寫進 Supabase swf.sync_inbox)。
 
@@ -106,6 +107,7 @@ def walk(drive, root):
             for f in items:
                 if f['mimeType'] == FOLDER and f['name'].strip() not in IGNORE_ROOT:
                     level.append(f['id']); names[f['id']] = f['name']
+    drive.denied_ids = set(drive.denied)              # 讀不到的資料夾 ID(判斷「照片真的被刪了」時要排除)
     drive.denied = {names.get(k, k): v for k, v in drive.denied.items()}
     return tree
 
@@ -175,11 +177,12 @@ def parse_plant_title(title, cat, genus):
 
 # ---------------------------------------------------------------- 主流程
 class Sync:
-    def __init__(self, data, tree, read_text, knowledge_src=None):
+    def __init__(self, data, tree, read_text, knowledge_src=None, denied=None):
         self.d, self.tree, self.read_text = data, tree, read_text
+        self.denied = set(denied or ())       # 這次讀不到的資料夾 ID
         self.kb = knowledge_src
         self.inbox, self.log, self.n = [], [], {'photos': 0, 'mother': 0, 'diary': 0, 'individuals': 0, 'plants': 0,
-                                                'notes': 0, 'media': 0, 'moved': 0, 'removed': 0}
+                                                'notes': 0, 'media': 0, 'moved': 0, 'removed': 0, 'deleted': 0}
         self.ids = data['_ids']
         self.by_fid = {p['fid']: p for p in data['plants'] if p.get('fid')}
         self.known = {}
@@ -408,7 +411,7 @@ class Sync:
                 iv['timeline'].append({'date': date, 'tag': '', 'note': note if note is not None else old, 'photo': f['id']})
                 self.known[f['id']] = (dp, iv, 'timeline'); self.n['diary'] += 1
                 self.log.append('+ 日記 %s' % date)
-            if note is not None and note != old:
+            if note is not None and note != old and any(t['date'] == date for t in iv['timeline']):   # 只剩文字、沒有照片的日期不算
                 for t in iv['timeline']:
                     if t['date'] == date: t['note'] = note
                 self.n['notes'] += 1; self.log.append('~ 日記文字 %s' % date)
@@ -476,6 +479,70 @@ class Sync:
                        {m for iv in p['individuals'] for m in (iv.get('mother') or [])}
                 if p.get('cover') and p['cover'] not in allp: p['cover'] = ''
 
+    def reachable(self):
+        """從「植物照片」根目錄走得到的所有資料夾 ID(只算一次)"""
+        if getattr(self, '_reach', None) is None:
+            seen, stack = set(), [DRIVE_ROOT]
+            while stack:
+                f = stack.pop()
+                if f in seen: continue
+                seen.add(f); stack += [x['id'] for x in self.kids(f) if x['mimeType'] == FOLDER]
+            self._reach = seen
+        return self._reach
+
+    def readable(self, p):
+        """這株的 Drive 資料夾(含所有子資料夾)這次有沒有完整讀到。讀不完整就不能斷定照片被刪了。"""
+        fid = p.get('fid')
+        if not fid or fid not in self.reachable(): return False   # 植物資料夾本身不見了(整株刪除 / 搬走)→ 交給人決定
+        stack = [fid]
+        while stack:
+            f = stack.pop()
+            if f in self.denied: return False
+            stack += [x['id'] for x in self.kids(f) if x['mimeType'] == FOLDER]
+        return True
+
+    def remove_deleted(self):
+        """網站在用、但 Drive 已經找不到的照片(刪除、丟到垃圾桶、搬出植物資料夾)→ 從網站移除。
+        只在這株的資料夾完整讀到時才移除;整個植物資料夾不見、或有子資料夾讀不到時,只回報、不動。"""
+        gone, keep = [], {}
+        for ph, (p, iv, kind) in self.known.items():
+            if re.match(r'^https?:', ph) or ph in self.seen: continue
+            if self.readable(p): gone.append((ph, p, iv, kind))
+            else: keep.setdefault(p['name'], []).append(ph)
+        for name, lst in keep.items():
+            self.flag('missing', name, '%s:%d 張網站在用的照片在 Drive 找不到,但這株的資料夾沒有完整讀到(整株被刪除或搬走?),先不動' % (name, len(lst)),
+                      plant=name, photos=lst)
+        hit = {}
+        for ph, p, iv, kind in gone:
+            if kind == 'mother':
+                iv['mother'] = [m for m in iv.get('mother') or [] if m != ph]
+                if not iv['mother']: del iv['mother']
+            else:
+                old = next((t for t in iv['timeline'] if t['photo'] == ph), None)
+                iv['timeline'] = [t for t in iv['timeline'] if t['photo'] != ph]
+                if old and old.get('note') and p['category'] == '日記':      # 日記當天的文字跟著留在同一天的其他照片上
+                    for t in iv['timeline']:
+                        if t.get('date') == old.get('date') and not t.get('note'): t['note'] = old['note']
+            if iv.get('cover') == ph: iv['cover'] = ''
+            if p.get('cover') == ph: p['cover'] = ''; p.pop('coverLocked', None)   # 鎖定的封面被刪了 → 解鎖、重新挑
+            self.n['deleted'] += 1
+            k = (p['name'], iv.get('label') or '', kind); hit[k] = hit.get(k, 0) + 1
+            self.touched.add(id(iv))
+        for (name, lab_, kind), c in hit.items():
+            self.log.append('- 刪除 %d 張%s:%s %s(Drive 上已經沒有)' % (c, '母株照' if kind == 'mother' else '照片', name, lab_))
+        # 照片刪光、Drive 上也沒有自己資料夾的編號個體 → 移除並退役(和搬移後的規則一樣)
+        for p in {id(x[1]): x[1] for x in gone}.values():
+            if p['category'] == '日記': continue
+            for iv in list(p.get('individuals', [])):
+                if id(iv) not in self.touched: continue
+                if iv['timeline'] or iv.get('mother'): continue
+                if (p.get('fid'), labnum(iv.get('label'))) in self.folders: continue
+                if not (iv.get('label') or len(p['individuals']) > 1): continue
+                p['individuals'].remove(iv); self.n['removed'] += 1
+                if iv.get('id'):
+                    self.ids.setdefault('retired', {})[iv['id']] = '%s %s:照片在 Drive 已全部刪除,此號不再使用' % (p['name'], iv.get('label') or '')
+                self.log.append('- 個體 %s %s %s 照片已全部刪除、也沒有資料夾,移除並退役' % (p['name'], iv.get('label') or '', iv.get('id', '')))
+
     def run(self):
         cats = {re.sub(r'[A-Za-z]+$', '', c['name']) for c in self.d.get('categories', [])}
         for f in [x for x in self.kids(DRIVE_ROOT) if x['mimeType'] == FOLDER]:
@@ -486,13 +553,7 @@ class Sync:
             elif zh in cats: self.do_category(zh, f)
             else: self.flag('folder', f['id'], '植物照片 根目錄有不認得的資料夾「%s」' % title)
         self.apply_moves()
-        # 網站在用、但 Drive 已找不到的照片(只回報,不自動刪)
-        gone = {}
-        for ph, (p, iv, kind) in self.known.items():
-            if re.match(r'^https?:', ph): continue
-            if ph not in self.seen: gone.setdefault(p['name'], []).append(ph)
-        for name, lst in gone.items():
-            self.flag('missing', name, '%s:%d 張網站在用的照片在 Drive 找不到(可能被刪除或移走)' % (name, len(lst)), plant=name, photos=lst)
+        self.remove_deleted()
         # 排序 / 封面 / 入手日
         for p in self.d['plants']:
             for iv in p.get('individuals', []):
@@ -521,7 +582,7 @@ class Sync:
     def changed(self): return sum(self.n.values()) > 0
     def summary(self):
         zh = {'photos': '時間軸照片', 'mother': '母株照', 'diary': '日記照片', 'individuals': '新個體', 'plants': '新植物',
-              'notes': '文字更新', 'media': '介質照片', 'moved': '搬移/改分類', 'removed': '移除個體'}
+              'notes': '文字更新', 'media': '介質照片', 'moved': '搬移/改分類', 'removed': '移除個體', 'deleted': '刪除照片'}
         s = '、'.join('%s %d' % (zh[k], v) for k, v in self.n.items() if v) or '沒有變動'
         return s + ';待確認 %d 項' % len(self.inbox)
 
@@ -568,7 +629,7 @@ def main():
     if len(tree) < 50 or files < 500:
         print('讀到的內容異常地少(可能是金鑰或分享權限問題),為安全起見不做任何變更。'); sys.exit(1)
     try:
-        s = Sync(data, tree, drive.read_text, kb).run()
+        s = Sync(data, tree, drive.read_text, kb, denied=getattr(drive, 'denied_ids', set())).run()
     except Exception as e:
         push_supabase(None, 'error', str(e)); raise
     print('結果:' + s.summary())
@@ -576,7 +637,7 @@ def main():
     for i in s.inbox: print('  ? ' + i['title'])
     for k in drive.denied: s.inbox.append({'kind': 'denied', 'title': '資料夾「%s」讀不到(分享權限不是公開?),裡面的照片這次沒有檢查' % k, 'payload': {'key': 'denied:' + k}})
     if (s.n['photos'] + s.n['diary'] > 300 or s.n['plants'] > 15 or s.n['individuals'] > 40
-            or s.n['moved'] > 150 or s.n['removed'] > 20) and not FORCE:
+            or s.n['moved'] > 150 or s.n['removed'] > 20 or s.n['deleted'] > 60) and not FORCE:
         print('一次變動太多,為安全起見不寫入;確認無誤請用 --force 重跑。'); push_supabase(s, 'error', '\n變動過多,未寫入'); sys.exit(1)
     gs = os.environ.get('GITHUB_STEP_SUMMARY')
     if gs:
