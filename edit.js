@@ -125,8 +125,7 @@
 
   function sources(plant, indiv, done) {
     needKey(plant);
-    var ivs = plant.individuals || [];
-    if (!ivs.length) throw new Error('這株還沒有個體,無法填來源 · 母株。');
+    var ivs = (plant.individuals || []).length ? plant.individuals : [{ label: '' }];   // 還沒有個體(空資料夾)也能先填,存在「無編號」這一格
     var cur = indiv || ivs[0];
     function cell(iv) { return (window.PLANT_SOURCES && window.PLANT_SOURCES[plant.name] && window.PLANT_SOURCES[plant.name][iv.label || '']) || {}; }
     function val(iv) { var s = cell(iv); return { source: s.source || '', mother: s.mother || '' }; }
@@ -134,7 +133,7 @@
     if (!indiv && ivs.length > 1) fields.push({ key: 'iv', label: '個體', type: 'select', value: String(ivs.indexOf(cur)),
       options: ivs.map(function (iv, i) { return { value: String(i), text: labelOf(iv) }; }),
       onChange: function (i, box) { cur = ivs[+i]; var x = val(cur); box.querySelector('#sfe-source').value = x.source; box.querySelector('#sfe-mother').value = x.mother; } });
-    fields.push({ key: 'source', label: '來源(跟誰買、哪裡來)', type: 'area', rows: 3, value: v0.source });
+    fields.push({ key: 'source', label: '來源 / 購買資訊(跟誰買、在哪買、價格、日期…)', type: 'area', rows: 4, value: v0.source });
     fields.push({ key: 'mother', label: '母株(母本資訊)', type: 'area', rows: 4, value: v0.mother });
     modal({
       title: '來源 · 母株:' + plant.name + (indiv ? ' ' + (indiv.label || '') : ''),

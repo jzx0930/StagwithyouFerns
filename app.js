@@ -824,6 +824,7 @@
   // 來源 · 母株:文字只有管理者看得到(資料庫 swf.sources,管理者登入後由 SWFEdit.loadSources 讀進 PLANT_SOURCES);
   // 照片取自個體的 mother(由 Drive「母株」夾同步),公開與否看 motherPublic
   function motherSection(sel, cur) {
+    if (!sel || sel.category === '日記') return '';
     // 文字優先序:Drive「母株」夾的 .txt(driveSource / driveMother)> 網站上填的(source / mother)
     var S = (window.PLANT_SOURCES && PLANT_SOURCES[sel.name] && PLANT_SOURCES[sel.name][(cur && cur.label) || '']) || {};
     var md = (cur && cur.motherInfo) || {};                     // 舊資料(2026-12-03 前)
@@ -834,7 +835,7 @@
     var pub = !!(cur && cur.motherPublic);
     var photos = (state.admin || pub) ? allPhotos : [];          // 母株照片預設不公開,後台「母株照片」分頁可以打開
     var hasText = src.source || src.mother;
-    if (!hasText && !photos.length && !(state.admin && cur && cur.id)) return '';
+    if (!hasText && !photos.length && !(state.admin && cur)) return '';      // 管理者:還沒有個體 / 照片的植物也能填
     var rows = '';
     if (src && src.source) rows += '<div class="mother-row"><span class="mk">來源</span><span class="mv">' + fmtNote(src.source) + '</span></div>';
     if (src && src.mother) rows += '<div class="mother-row"><span class="mk">母株</span><span class="mv">' + fmtNote(src.mother) + '</span></div>';
@@ -844,7 +845,7 @@
         '<img src="' + esc(url) + '" alt="母株" loading="lazy" decoding="async" onerror="this.style.display=\'none\'"></div>';
     }).join('') + '</div>' : '';
     return '<div class="mother-sec" data-lay="detail.mother">' +
-      '<div class="tl-head"><h2>來源 · 母株</h2>' + (state.admin && cur && cur.id ? edBtn('ed-src', '✎ 編輯') : '') + '</div>' +
+      '<div class="tl-head"><h2>來源 · 母株</h2>' + (state.admin && cur ? edBtn('ed-src', '✎ 編輯') : '') + '</div>' +
       '<div class="mother-body">' + rows +
         (state.admin && hasText ? '<div class="m-private">🔒 來源 · 母株文字只有你登入後看得到</div>' : '') +
         (state.admin && photos.length ? '<div class="ed-bar"><span class="ed-on">' + (pub ? '👁 母株照片:公開中' : '🔒 母株照片:不公開(訪客看不到)') + '</span>' +
