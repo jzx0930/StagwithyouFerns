@@ -272,8 +272,16 @@
       (st.err ? '<p class="err">' + esc(st.err) + '</p>' : '') +
       '<div class="tabs">' + tabs.map(function (t) { return '<div class="tab' + (st.tab === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '">' + t[1] + '</div>'; }).join('') + '</div>' +
       (st.tab === 'plants' ? plantsTab() : st.tab === 'mother' ? motherTab() : st.tab === 'kb' ? kbTab() : st.tab === 'about' ? aboutTab() : st.tab === 'auc' ? aucTab() : st.tab === 'cm' ? cmTab() : st.tab === 'inq' ? inqTab() : syncTab());
+    // 搜尋框:每打一個字就重畫清單。注音 / 拼音輸入法「選字中」不能重畫(會把正在組字的框整個換掉,打不出中文),
+    // 所以組字期間先不動,選好字(compositionend)才更新
     var q = document.getElementById('q');
-    if (q) q.oninput = function () { st.q = q.value; var pos = q.selectionStart; view(); var n = document.getElementById('q'); n.focus(); n.setSelectionRange(pos, pos); };
+    if (q) {
+      var composing = false;
+      var apply = function () { st.q = q.value; var pos = q.selectionStart; view(); var n = document.getElementById('q'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } };
+      q.addEventListener('compositionstart', function () { composing = true; });
+      q.addEventListener('compositionend', function () { composing = false; apply(); });
+      q.addEventListener('input', function (e) { if (composing || e.isComposing) return; apply(); });
+    }
   }
 
   function artById(id) { var K = window.SF_KNOWLEDGE || []; for (var i = 0; i < K.length; i++) if (K[i].id === id) return K[i]; return null; }
