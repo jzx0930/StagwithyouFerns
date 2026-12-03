@@ -6339,6 +6339,20 @@
             }
           ],
           "id": "PA-012-005"
+        },
+        {
+          "label": "#02",
+          "name": "綴化",
+          "cover": "",
+          "timeline": [],
+          "id": "PA-012-006"
+        },
+        {
+          "label": "#10",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PA-012-007"
         }
       ],
       "pid": "PA-012",
@@ -7962,6 +7976,13 @@
             }
           ],
           "id": "CA-009-006"
+        },
+        {
+          "label": "#05",
+          "name": "綴化還原多頭銀冠玉",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-009-007"
         }
       ],
       "pid": "CA-009",
@@ -9956,6 +9977,13 @@
             }
           ],
           "id": "EU-019-002"
+        },
+        {
+          "label": "#03",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "EU-019-003"
         }
       ],
       "pid": "EU-019",
@@ -13452,6 +13480,28 @@
       "individuals": [],
       "pid": "CX-025",
       "fid": "1jXiGbKHbSGeMLoHAYap0vbc2zp9WP4if"
+    },
+    {
+      "name": "老花籠",
+      "latin": "",
+      "category": "仙人掌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "CA-056",
+      "fid": "11NBPGv8odjpS4VZzml9dhUrgFY8JKIo9"
+    },
+    {
+      "name": "辛頓花籠",
+      "latin": "",
+      "category": "仙人掌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "CA-057",
+      "fid": "1Dzjy2sv3fnN-9sq2vh1o3_7K82QOi9KA"
     }
   ],
   "_ids": {
@@ -13468,7 +13518,7 @@
     },
     "counters": {
       "PL": 63,
-      "CA": 55,
+      "CA": 57,
       "EU": 32,
       "CX": 25,
       "SU": 9,
