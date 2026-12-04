@@ -6956,23 +6956,30 @@
       "cover": "1i9YYU_zW30qF4a4F9jMN-zEYVXB0P9iz",
       "individuals": [
         {
-          "label": "",
+          "label": "#01",
           "cover": "1i9YYU_zW30qF4a4F9jMN-zEYVXB0P9iz",
           "timeline": [
             {
               "date": "2026.08.30",
-              "tag": "",
+              "tag": "#01",
               "note": "",
               "photo": "1i9YYU_zW30qF4a4F9jMN-zEYVXB0P9iz"
             },
             {
               "date": "2026.10.31",
-              "tag": "",
+              "tag": "#01",
               "note": "",
               "photo": "1_sEq513hTzLIK22hr13gehXBXXaTpSX5"
             }
           ],
           "id": "CA-020-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-020-002"
         }
       ],
       "pid": "CA-020",
@@ -8168,6 +8175,27 @@
             }
           ],
           "id": "CA-004-002"
+        },
+        {
+          "label": "#03",
+          "name": "龜甲兜",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-004-003"
+        },
+        {
+          "label": "#04",
+          "name": "五稜複稜V斑兜",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-004-004"
+        },
+        {
+          "label": "#05",
+          "name": "五稜V斑兜",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-004-005"
         }
       ],
       "pid": "CA-004",
@@ -9125,6 +9153,20 @@
           "cover": "",
           "timeline": [],
           "id": "CX-004-007"
+        },
+        {
+          "label": "#06",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CX-004-008"
+        },
+        {
+          "label": "#07",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CX-004-009"
         }
       ],
       "pid": "CX-004",
@@ -14506,6 +14548,120 @@
       "individuals": [],
       "pid": "CA-060",
       "fid": "1OMvl2bXI4eo6X2RP2157RJJuygsEHZsy"
+    },
+    {
+      "name": "仙人掌樹",
+      "latin": "Cylindropuntia spinosior",
+      "category": "仙人掌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "CA-061",
+      "fid": "1GtwooaL5wFQBJdQ0W-r43zFFs1w5d8LX"
+    },
+    {
+      "name": "白日夢",
+      "latin": "Gymnocalycium mihanovichii ‘Day Dream’",
+      "category": "仙人掌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "CA-062",
+      "fid": "1e_llThWToxv8LSEF2i6DMTXft-yZRHjJ"
+    },
+    {
+      "name": "白王丸",
+      "latin": "Mammillaria parkinsonii",
+      "category": "仙人掌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "CA-063",
+      "fid": "1hxW41oNzBf8Q-lXr27iEGtjl29FsqEp_"
+    },
+    {
+      "name": "豐明丸",
+      "latin": "Mammillaria bombycina",
+      "category": "仙人掌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "CA-064",
+      "fid": "1HwcmIGwTttgHoK7N68T5cCybayaBI1uN"
+    },
+    {
+      "name": "雲系交種",
+      "latin": "M",
+      "category": "仙人掌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "CA-065",
+      "fid": "1mVbuM2nodt92W5OsQ979bYSrAu2Ure4h"
+    },
+    {
+      "name": "巨鳳之卵",
+      "latin": "Boophone haemanthoides",
+      "category": "塊根",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CX-026-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CX-026-002"
+        }
+      ],
+      "pid": "CX-026",
+      "fid": "1hdTSNq_CU2UlZVsVjCymAbJ6z64Ypn_D"
+    },
+    {
+      "name": "藻粒大戟",
+      "latin": "Euphorbia longetuberculosa",
+      "category": "大戟",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "EU-033",
+      "fid": "1k2UG4L2cmoJHcNbJfCdC525mfbR2n7Bw"
+    },
+    {
+      "name": "柏金",
+      "latin": "Platycerium ‘Birkin’ (P. willinckii ‘Foong Si Qi’ (Sporeling Selected))",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PL-018",
+      "fid": "1jobP7AwCn_bLJG3pTxt9jZ-WziuwlTgR"
+    },
+    {
+      "name": "血蠍",
+      "latin": "Agave pablocarrilloi × (×Mangave ‘Bloodspot’)",
+      "category": "龍舌蘭",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "AG-006",
+      "fid": "14kriG0dUq4jCWudRAAPXT3SzpMlu3You"
     }
   ],
   "_ids": {
@@ -14522,13 +14678,13 @@
     },
     "counters": {
       "PL": 66,
-      "CA": 60,
-      "EU": 32,
-      "CX": 25,
+      "CA": 65,
+      "EU": 33,
+      "CX": 26,
       "SU": 9,
       "FO": 17,
       "PA": 15,
-      "AG": 5
+      "AG": 6
     },
     "speciesSlots": {
       "alcicorne": "PL-001",
