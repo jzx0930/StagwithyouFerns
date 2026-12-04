@@ -2458,6 +2458,12 @@
           "cover": "1MgVLc822drifvFqUVr41T-7R7L-rvRpb",
           "timeline": [
             {
+              "date": "2025.10.11",
+              "tag": "#17",
+              "note": "",
+              "photo": "1m8bODz7sapvwYGuvPdGOx_iMMj4mu_F1"
+            },
+            {
               "date": "2026.01.10",
               "tag": "#17",
               "note": "",
@@ -3897,6 +3903,12 @@
           "cover": "1jCmgK2HlWgxluN8o-SuK25vgLbhNRWED",
           "timeline": [
             {
+              "date": "2025.10.11",
+              "tag": "",
+              "note": "",
+              "photo": "1SJsTRWZLx4Bca3cpxr8ErzagiVxQE17w"
+            },
+            {
               "date": "2026.07.17",
               "tag": "",
               "note": "",
@@ -4183,6 +4195,12 @@
           "label": "#02",
           "cover": "1lCupZpihh4y2nN38e1yfs1-1q5ioVe1O",
           "timeline": [
+            {
+              "date": "2025.08.28",
+              "tag": "#02",
+              "note": "",
+              "photo": "1piGVzkb5yzsIxap-HPlki8FuuWDMxFTL"
+            },
             {
               "date": "2026.08.22",
               "tag": "#02",
@@ -8174,7 +8192,8 @@
               "photo": "1R0uwzrhIEgPA9WkjTsTpO85vNArd5p4_"
             }
           ],
-          "id": "CA-004-002"
+          "id": "CA-004-002",
+          "name": "密白點細雪"
         },
         {
           "label": "#03",
@@ -8196,6 +8215,13 @@
           "cover": "",
           "timeline": [],
           "id": "CA-004-005"
+        },
+        {
+          "label": "#06",
+          "name": "爪細",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-004-006"
         }
       ],
       "pid": "CA-004",
@@ -12050,16 +12076,23 @@
         {
           "label": "#01",
           "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-040-001"
+        },
+        {
+          "label": "#03",
+          "name": "",
           "cover": "1-z7szJ1Z5osLSjqeGhKIUaerwLhQZA3u",
           "timeline": [
             {
               "date": "2026.10.14",
-              "tag": "#01",
+              "tag": "#03",
               "note": "",
               "photo": "1-z7szJ1Z5osLSjqeGhKIUaerwLhQZA3u"
             }
           ],
-          "id": "CA-040-001"
+          "id": "CA-040-003"
         }
       ],
       "pid": "CA-040",
@@ -12459,6 +12492,12 @@
           "cover": "1Y-J1QLdJsel80qiBP-k9b1e1755Y19m3",
           "timeline": [
             {
+              "date": "2025.10.11",
+              "tag": "",
+              "note": "",
+              "photo": "1Dp5cagk317t-ZxHqdHOy_vyRjlXl5lQn"
+            },
+            {
               "date": "2026.10.14",
               "tag": "",
               "note": "",
@@ -12684,6 +12723,12 @@
           "name": "",
           "cover": "1i2eGsWWOyEecNvv8c3gYmTpUKM_H-TEQ",
           "timeline": [
+            {
+              "date": "2025.08.28",
+              "tag": "",
+              "note": "",
+              "photo": "1_0lQNmt4p-qvQWiZ7YztIv3HgsjQbCBT"
+            },
             {
               "date": "2026.10.14",
               "tag": "",
@@ -13889,6 +13934,98 @@
       "individuals": [],
       "pid": "AG-006",
       "fid": "14kriG0dUq4jCWudRAAPXT3SzpMlu3You"
+    },
+    {
+      "name": "怒濤牡丹",
+      "latin": "Ariocarpus ‘Cauliflower’ retusus",
+      "category": "仙人掌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "CA-066",
+      "fid": "1NCq3RGz9HQ-PoTtxOnsFA2tyOIm41FVG"
+    },
+    {
+      "name": "酷斯拉牡丹",
+      "latin": "Ariocarpus fissuratus ‘Godzilla’",
+      "category": "仙人掌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "CA-067",
+      "fid": "1bCR0dptYLePaa-2F2QtHYxG21ra4_fy3"
+    },
+    {
+      "name": "蜥蜴皮",
+      "latin": "Copiapoa hypogaea ‘Lizard Skin’",
+      "category": "仙人掌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-068-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-068-002"
+        }
+      ],
+      "pid": "CA-068",
+      "fid": "1koc9mNpXEf1lRj3yqCDAJdEjMxrLvbZb"
+    },
+    {
+      "name": "亞皇",
+      "latin": "Platycerium Kitshakoodiense ( P. ridleyi x P. coronarium)",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PL-067",
+      "fid": "1hdvwDSYLurA_iHIP4p6DIkBcGIx26XYj"
+    },
+    {
+      "name": "姬嚴龍",
+      "latin": "Agave titanota",
+      "category": "龍舌蘭",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "AG-007",
+      "fid": "1O5dUh0ptbj4ddRcr5SV0aaR45fXXC-03"
+    },
+    {
+      "name": "瀧雷",
+      "latin": "Agave ‘Burnt Burgundy’",
+      "category": "龍舌蘭",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "AG-008",
+      "fid": "1pxEPfuiO73u678w6jq7FUgsnY5CHX1lu"
+    },
+    {
+      "name": "黑刺",
+      "latin": "Agave titanota ‘Black Thorn’",
+      "category": "龍舌蘭",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "AG-009",
+      "fid": "1MJlK1Mp1knrPHwQdbogCyPQXQALlYzV-"
     }
   ],
   "_ids": {
@@ -13904,14 +14041,14 @@
       "龍舌蘭": "AG"
     },
     "counters": {
-      "PL": 66,
-      "CA": 65,
+      "PL": 67,
+      "CA": 68,
       "EU": 33,
       "CX": 26,
       "SU": 9,
       "FO": 17,
       "PA": 15,
-      "AG": 6
+      "AG": 9
     },
     "speciesSlots": {
       "alcicorne": "PL-001",
