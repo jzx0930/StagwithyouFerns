@@ -13648,6 +13648,58 @@
       ],
       "pid": "PL-064",
       "fid": "1DULTjH8pp6pWFdeJkfkWhbMIgA0FzYXg"
+    },
+    {
+      "name": "夜銀",
+      "latin": "Platycerium veitchii ‘NYX’",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PL-015-037"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PL-015-038"
+        }
+      ],
+      "pid": "PL-015",
+      "fid": "1jzJWjXpJDePnjy8rcOyFk-SYd24gPcpD"
+    },
+    {
+      "name": "雷電 x HFG",
+      "latin": "(P. bifurcatum ‘Mt.Lewis’ x P. veitchii ‘Wild’) ‘Rydeen’ x P. veitchii ‘HFG’",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PL-065-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PL-065-002"
+        }
+      ],
+      "pid": "PL-065",
+      "fid": "1DK5K6sK3YhxE4aT7BJbksSMYc8Ut20os"
     }
   ],
   "_ids": {
@@ -13663,7 +13715,7 @@
       "龍舌蘭": "AG"
     },
     "counters": {
-      "PL": 64,
+      "PL": 65,
       "CA": 59,
       "EU": 32,
       "CX": 25,
@@ -13707,7 +13759,7 @@
       "PL-012": 5,
       "PL-013": 1,
       "PL-014": 2,
-      "PL-015": 36,
+      "PL-015": 38,
       "PL-016": 1,
       "PL-017": 5,
       "PL-018": 39
