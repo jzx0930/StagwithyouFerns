@@ -3102,7 +3102,12 @@
               "photo": "1X-symvdeWvksYGZQhGsDgiThBQhDmZJM"
             }
           ],
-          "id": "PL-018-025"
+          "id": "PL-018-025",
+          "mother": [
+            "10pgY1fP6jMdnltr454IkRqhAX7TGRyvh",
+            "1fGsTyqBdlUMXuVBy5D5Fk5yZr5bNE_UI",
+            "1QBMd5mJUy8gAP9_AIQ-JfW7ox_6VNaYL"
+          ]
         }
       ],
       "pid": "PL-018",
@@ -4843,7 +4848,7 @@
             {
               "date": "2026.08.02",
               "tag": "#02",
-              "note": "",
+              "note": "死亡",
               "photo": "1h2gyi70-a6AcfrAeWlOYSJkVRqppPlOf"
             }
           ],
@@ -13700,6 +13705,17 @@
       ],
       "pid": "PL-065",
       "fid": "1DK5K6sK3YhxE4aT7BJbksSMYc8Ut20os"
+    },
+    {
+      "name": "白女巫",
+      "latin": "Platycerium ‘White Witch’",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PL-066",
+      "fid": "1Dtv1fVUzihnIKIvwSPrrTLOLvjLMzCDK"
     }
   ],
   "_ids": {
@@ -13715,7 +13731,7 @@
       "龍舌蘭": "AG"
     },
     "counters": {
-      "PL": 65,
+      "PL": 66,
       "CA": 59,
       "EU": 32,
       "CX": 25,
