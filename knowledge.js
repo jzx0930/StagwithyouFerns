@@ -154,7 +154,7 @@ window.SF_KNOWLEDGE = [
 
 /* ---------- 照顧環境 › 仙人掌原產地養護(依原產地條件換算,2026-11-19) ---------- */
 { id:'care-aztekium', cat:'照顧環境', group:'仙人掌', title:'花籠屬(Aztekium)原產地養護', lead:'長在石膏與石灰岩的垂直崖縫、幾乎沒有有機質,所以養法核心是:全礦物顆粒介質加石灰石、乾透才澆、不給氮肥。', body:[
-  '適用:辛頓花籠、五星花籠、老花籠、薄葉花籠(帝王冠)。收藏中為薄葉花籠(Aztekium ritteri)與紅龍花籠(Aztekium hintonii,即辛頓花籠)。',
+  '適用:老花籠(Aztekium ritteri)、辛頓花籠(Aztekium hintonii)、五星花籠(紅龍花籠)(Aztekium valdezii);同樣長在石膏崖壁的薄葉花籠(帝王冠)(Geohintonia mexicana)也可以參照。',
   '',
   '# 原產地環境',
   '• 分布:墨西哥東北部新萊昂州(Nuevo León)的極小範圍。花籠(A. ritteri)集中在 Rayones 河谷,海拔約 850–1,050 m;辛頓花籠(A. hintonii)在 Galeana 一帶,海拔約 1,200 m。五星花籠一般指 2011 年發表、多為 5 稜的 A. valdezii(目前常被併入 A. ritteri)。',
@@ -175,7 +175,7 @@ window.SF_KNOWLEDGE = [
   '# 注意',
   '• 花籠(A. ritteri)長得極慢,自根苗要好幾年才開花;想長快一點多半靠嫁接,自根就耐心等,不要用多澆水、多施肥來催。',
   '• 謝花容易卡在頂部的毛裡悶爛,開花期保持通風,殘花乾掉後再輕輕夾掉。',
-  '• 「帝王冠」這個名字在市場上用法不一,也常和同樣生長在 Galeana 石膏丘、與辛頓花籠同域的 Geohintonia mexicana 混在一起;購入時以標籤學名為準,兩者養法可以互相參考。'
+  '• 收藏中的薄葉花籠(帝王冠)是帝王冠屬的 Geohintonia mexicana,和辛頓花籠一樣長在 Galeana 一帶的石膏丘;市場上「帝王冠」這個名字用法不一,購入時以標籤學名為準,兩者養法可以互相參考。'
 ]},
 
 { id:'care-ariocarpus', cat:'照顧環境', group:'仙人掌', title:'岩牡丹屬(Ariocarpus)原產地養護', lead:'整株平貼地面、靠肥大的蘿蔔狀主根儲水,生長在石灰岩或石膏粉質地上,所以要深盆、全礦物鈣質介質、強光,水只在生長期給,而且要乾透才澆。', body:[
@@ -204,7 +204,7 @@ window.SF_KNOWLEDGE = [
 ]},
 
 { id:'care-astrophytum', cat:'照顧環境', group:'仙人掌', title:'星球屬(Astrophytum)原產地養護', lead:'同一屬裡從低地灌叢下的兜(星兜)到高原石灰岩坡的鸞鳳玉、極乾的大鳳玉都有,共通點是排水要快、乾透再澆,兜要半遮蔭,大鳳玉要最乾最曬。', body:[
-  '適用:銀沙鸞鳳玉(Astrophytum myriostigma)、紫兜(A. asterias)、大鳳玉(A. capricorne)。',
+  '適用:銀沙鸞鳳玉(Astrophytum myriostigma)、兜(A. asterias,收藏有紫兜、密白點細雪、龜甲兜、五稜複稜V斑兜、五稜V斑兜、爪細等個體)、大鳳玉(A. capricorne)。',
   '',
   '# 原產地環境',
   '• 分布:兜(A. asterias)分布在美墨邊界低地,包括德州 Starr 郡和墨西哥塔毛利帕斯(Tamaulipas)、新萊昂(Nuevo León),海拔只有約 20–100 m;鸞鳳玉在墨西哥中北部高原,例如聖路易斯波托西(San Luis Potosí)一帶,海拔約 700–2,000 m(各資料說法不一);大鳳玉在科阿韋拉(Coahuila)的奇瓦瓦沙漠。',

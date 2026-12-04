@@ -8094,7 +8094,7 @@
       "fid": "1kdcWOA0vW2KLcQby9X1hgUnbEFFcteMC"
     },
     {
-      "name": "紫兜",
+      "name": "兜",
       "latin": "Astrophytum asterias",
       "category": "仙人掌",
       "date": "2026.08.18",
@@ -11998,8 +11998,8 @@
       "fid": "1qHC_hk17B9ohfoFo4mRcTc8tT3Qa2x85"
     },
     {
-      "name": "薄葉花籠",
-      "latin": "Aztekium ritteri",
+      "name": "薄葉花籠(帝王冠)",
+      "latin": "Geohintonia mexicana",
       "category": "仙人掌",
       "date": "2026.10.14",
       "note": "",
@@ -13589,8 +13589,8 @@
       "fid": "1uHSlwD5wP7WvYpuKErHRTbzmuAlhZ4TP"
     },
     {
-      "name": "紅龍花籠",
-      "latin": "Aztekium hintonii",
+      "name": "五星花籠(紅龍花籠)",
+      "latin": "Aztekium valdezii",
       "category": "仙人掌",
       "date": "",
       "note": "",
@@ -13623,7 +13623,7 @@
     },
     {
       "name": "老花籠",
-      "latin": "",
+      "latin": "Aztekium ritteri",
       "category": "仙人掌",
       "date": "",
       "note": "",
@@ -13649,7 +13649,7 @@
     },
     {
       "name": "辛頓花籠",
-      "latin": "",
+      "latin": "Aztekium hintonii",
       "category": "仙人掌",
       "date": "",
       "note": "",

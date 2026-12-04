@@ -394,7 +394,15 @@ class Sync:
                 p['category'] = cat; self.n['moved'] += 1
             # Drive 是唯一真相:植物資料夾的名稱改了 → 網站的名稱跟著改(ID、照片、介紹、留言都不變)
             nm, _lat = parse_plant_title(f['name'], cat, genus)
-            if nm and not CJK.search(nm): nm = None    # 只有英文的資料夾名稱只在建立時用;之後不拿來改名(格式差異太多,避免誤改)
+            if not nm or not CJK.search(nm): nm = _lat = None   # 名稱不合規(_lat 是原因文字)或只有英文:不拿來改名 / 改學名(只有英文的只在建立時用)
+            # 學名也跟著資料夾(網站原本的學名比較完整、以資料夾學名開頭的,就不動)
+            if _lat and not same_latin(_lat, p.get('latin')) and p['category'] != '日記':
+                if len(self.renames) >= 15 and not FORCE:
+                    self.flag('rename', p['fid'] + ':latin', '%s:資料夾學名改成「%s」(這次改動太多,先不自動改)' % (p['name'], _lat),
+                              plant=p['name'], to=_lat, pid=p.get('pid', ''), drive=p['fid'])
+                else:
+                    self.renames.append((None, None)); self.log.append('~ 學名 %s:%s → %s' % (p['name'], p.get('latin') or '(空白)', _lat))
+                    p['latin'] = _lat; self.n['renamed'] += 1
             if nm and nm != p['name'] and p['category'] != '日記':
                 if any(x is not p and x['name'] == nm for x in self.d['plants']):
                     self.flag('rename', p['fid'], '%s:資料夾名稱改成「%s」,但這個名稱已經有另一株在用,網站沒有跟著改' % (p['name'], nm),
@@ -648,9 +656,17 @@ class Sync:
 
 
 # ---------------------------------------------------------------- Supabase 紀錄(選用)
+def same_latin(folder_lat, data_lat):
+    """資料夾學名和網站學名算不算一樣:忽略引號樣式、空白、大小寫;網站學名以資料夾學名開頭(網站寫得更完整)也算一樣"""
+    def norm(x): return re.sub(r'\s+', ' ', re.sub(r"[‘’'`\"]", "'", x or '')).strip().lower()
+    a, b = norm(folder_lat), norm(data_lat)
+    return bool(a) and (a == b or b.startswith(a))
+
+
 def rename_note_keys(src, renames):
     """plant-notes.js 一行一株:  "植物名": "介紹",  → 把舊名的 key 換成新名(新名已經有介紹就不動)"""
     for old, new in renames:
+        if not old or not new: continue
         ko, kn = json.dumps(old, ensure_ascii=False), json.dumps(new, ensure_ascii=False)
         if re.search(r'^  ' + re.escape(kn) + r': ', src, re.M): continue
         src = re.sub(r'^  ' + re.escape(ko) + r': ', lambda m: '  ' + kn + ': ', src, count=1, flags=re.M)
