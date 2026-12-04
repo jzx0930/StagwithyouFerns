@@ -205,6 +205,7 @@ class Sync:
         self.seen = {}        # photo id -> (plant, individual or None, kind, file) 這次在 Drive 看到的位置
         self.folders = set()  # (plant fid, 個體編號):Drive 上存在的 #NN 夾
         self.touched = set()  # 有照片被搬動的個體 id()
+        self.ivfolder = {}      # (plant fid, 個體編號) -> Drive 上 #NN 資料夾的 ID(收件匣「前往處理」用)
         self.mother_texts = {}  # (plant key, 個體 label) -> {'source','mother'}:Drive 母株夾 .txt 的文字(只寫進資料庫,不進公開的 data.json)
 
     def kids(self, fid): return self.tree.get(fid, [])
@@ -344,7 +345,7 @@ class Sync:
                     self.flag('folder', sub['id'], '%s:不認得的子資料夾「%s」(不是 #編號 也不是 母株)' % (p['name'], sub['name']), plant=p['name'])
                 continue
             num, nick = int(m.group(1)), m.group(2).strip()
-            self.folders.add((p['fid'], num))
+            self.folders.add((p['fid'], num)); self.ivfolder[(p['fid'], num)] = sub['id']
             iv = next((x for x in p['individuals'] if labnum(x.get('label')) == num), None)
             sub_items = self.kids(sub['id'])
             if iv is None:                                 # 空的 #NN 夾也建立個體並發號(網站先顯示,照片之後再補)
@@ -384,7 +385,7 @@ class Sync:
                  'individuals': [], 'pid': pid, 'fid': f['id']}
             self.d['plants'].append(p); self.by_fid[f['id']] = p; self.n['plants'] += 1
             self.log.append('+ 植物 %s %s %s' % (name, pid, latin))
-            self.flag('new_plant', f['id'], '新植物「%s」(%s %s)已建立,還沒有植物介紹' % (name, pid, latin), plant=name)
+            self.flag('new_plant', f['id'], '新植物「%s」(%s %s)已建立,還沒有植物介紹' % (name, pid, latin), plant=name, pid=pid, drive=f['id'])
         else:
             if p['category'] != cat:
                 self.log.append('~ 分類 %s:%s → %s(ID 不變)' % (p['name'], p['category'], cat))
@@ -554,6 +555,22 @@ class Sync:
                     self.ids.setdefault('retired', {})[iv['id']] = '%s %s:照片在 Drive 已全部刪除,此號不再使用' % (p['name'], iv.get('label') or '')
                 self.log.append('- 個體 %s %s %s 照片已全部刪除、也沒有資料夾,移除並退役' % (p['name'], iv.get('label') or '', iv.get('id', '')))
 
+    def flag_empty(self):
+        """每次同步都檢查:還沒有任何照片的個體(空的 #NN 夾)與空的植物夾 → 收件匣提醒。
+        放進照片後,下一次同步會自動把這則提醒標成已處理(push_supabase)。"""
+        for p in self.d['plants']:
+            if p['category'] == '日記' or not p.get('fid') or not self.readable(p): continue
+            ivs = p.get('individuals', [])
+            empty = [iv for iv in ivs if iv.get('label') and not iv['timeline'] and not iv.get('mother')]
+            if empty:
+                labs = sorted((iv['label'] for iv in empty), key=labnum)
+                one = self.ivfolder.get((p['fid'], labnum(labs[0]))) if len(labs) == 1 else None
+                self.flag('empty', '%s:%s' % (p['fid'], ','.join(labs)),
+                          '%s:%s 還沒有照片(資料夾是空的)' % (p['name'], '、'.join(labs)),
+                          plant=p['name'], pid=p.get('pid', ''), drive=one or p['fid'])
+            elif not any(iv['timeline'] or iv.get('mother') for iv in ivs):
+                self.flag('empty', p['fid'], '%s:植物資料夾裡還沒有照片' % p['name'], plant=p['name'], pid=p.get('pid', ''), drive=p['fid'])
+
     def remove_empty_ghosts(self):
         """沒有任何照片、Drive 上也已經沒有自己 #NN 夾的編號個體(例:空夾被改名或刪掉)→ 移除並退役。
         只看資料夾完整讀到的植物;有照片的個體不在這裡處理。"""
@@ -579,6 +596,7 @@ class Sync:
         self.apply_moves()
         self.remove_deleted()
         self.remove_empty_ghosts()
+        self.flag_empty()
         # 2026-12-03 前存在 data.json 的來源 · 母株文字(公開)→ 拿掉;文字改由 push_mother_texts 寫進資料庫
         for p in self.d['plants']:
             for iv in p.get('individuals', []):
@@ -675,6 +693,13 @@ def push_supabase(sync, status, err=''):
         new = [i for i in sync.inbox if i['payload']['key'] not in have]
         if new:
             requests.post(base + 'sync_inbox', headers=H, timeout=30, data=json.dumps(new, ensure_ascii=False).encode('utf-8'))
+        if status == 'ok':                     # 「還沒有照片」這類每次都重新檢查的提醒:這次沒再出現 = 已補上照片 → 自動標成已處理
+            now_keys = {i['payload']['key'] for i in sync.inbox}
+            r = requests.get(base + 'sync_inbox?select=id,payload&status=eq.open&kind=eq.empty&limit=1000', headers=H, timeout=30)
+            done = [x['id'] for x in (r.json() if r.ok else []) if (x.get('payload') or {}).get('key') not in now_keys]
+            for i in range(0, len(done), 100):
+                requests.patch(base + 'sync_inbox?id=in.(%s)' % ','.join(str(x) for x in done[i:i + 100]), headers=H, timeout=30,
+                               data=json.dumps({'status': 'applied', 'resolved_at': datetime.now(timezone.utc).isoformat()}).encode('utf-8'))
     except Exception as e:
         print('(寫入 Supabase 紀錄失敗,不影響同步:%s)' % e)
 
