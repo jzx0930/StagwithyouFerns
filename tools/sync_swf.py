@@ -194,7 +194,7 @@ class Sync:
         self.denied = set(denied or ())       # 這次讀不到的資料夾 ID
         self.kb = knowledge_src
         self.inbox, self.log, self.n = [], [], {'photos': 0, 'mother': 0, 'diary': 0, 'individuals': 0, 'plants': 0,
-                                                'notes': 0, 'media': 0, 'moved': 0, 'removed': 0, 'deleted': 0}
+                                                'notes': 0, 'media': 0, 'moved': 0, 'removed': 0, 'deleted': 0, 'renamed': 0}
         self.ids = data['_ids']
         self.by_fid = {p['fid']: p for p in data['plants'] if p.get('fid')}
         self.known = {}
@@ -205,6 +205,7 @@ class Sync:
         self.seen = {}        # photo id -> (plant, individual or None, kind, file) 這次在 Drive 看到的位置
         self.folders = set()  # (plant fid, 個體編號):Drive 上存在的 #NN 夾
         self.touched = set()  # 有照片被搬動的個體 id()
+        self.renames = []       # [(舊名, 新名)]:Drive 植物資料夾改名 → 網站跟著改(main 會一起改 plant-notes.js 的 key)
         self.ivfolder = {}      # (plant fid, 個體編號) -> Drive 上 #NN 資料夾的 ID(收件匣「前往處理」用)
         self.mother_texts = {}  # (plant key, 個體 label) -> {'source','mother'}:Drive 母株夾 .txt 的文字(只寫進資料庫,不進公開的 data.json)
 
@@ -354,7 +355,8 @@ class Sync:
                 iv = {'label': '#%02d' % num, 'name': nick, 'cover': '', 'timeline': [], 'id': self.new_individual_id(p['pid'])}
                 p['individuals'].append(iv); self.n['individuals'] += 1
                 self.log.append('+ 個體 %s %s %s' % (p['name'], iv['label'], iv['id']))
-            elif nick and not iv.get('name'):
+            elif nick and nick != (iv.get('name') or ''):   # 個體夾的暱稱改了 → 跟著改
+                if iv.get('name'): self.log.append('~ 個體暱稱 %s %s:%s → %s' % (p['name'], iv.get('label') or '', iv['name'], nick)); self.n['renamed'] += 1
                 iv['name'] = nick
             self.add_timeline(p, iv, [f for f in sub_items if is_img(f)])
             for s in [f for f in sub_items if f['mimeType'] == FOLDER and f['name'].strip() == '母株']:
@@ -390,10 +392,19 @@ class Sync:
             if p['category'] != cat:
                 self.log.append('~ 分類 %s:%s → %s(ID 不變)' % (p['name'], p['category'], cat))
                 p['category'] = cat; self.n['moved'] += 1
-            t = f['name'].strip()
-            zh = t.split('-', 1)[0].strip() if ('-' in t and CJK.search(t.split('-', 1)[0])) else None
-            if zh and zh != p['name']:
-                self.flag('rename', p['fid'], '%s:資料夾中文名改成「%s」,網站尚未跟著改' % (p['name'], zh), plant=p['name'], to=zh)
+            # Drive 是唯一真相:植物資料夾的名稱改了 → 網站的名稱跟著改(ID、照片、介紹、留言都不變)
+            nm, _lat = parse_plant_title(f['name'], cat, genus)
+            if nm and not CJK.search(nm): nm = None    # 只有英文的資料夾名稱只在建立時用;之後不拿來改名(格式差異太多,避免誤改)
+            if nm and nm != p['name'] and p['category'] != '日記':
+                if any(x is not p and x['name'] == nm for x in self.d['plants']):
+                    self.flag('rename', p['fid'], '%s:資料夾名稱改成「%s」,但這個名稱已經有另一株在用,網站沒有跟著改' % (p['name'], nm),
+                              plant=p['name'], to=nm, pid=p.get('pid', ''), drive=p['fid'])
+                elif len(self.renames) >= 15 and not FORCE:   # 一次改名太多(可能是誤操作)→ 先不改,只提醒
+                    self.flag('rename', p['fid'], '%s:資料夾名稱改成「%s」(這次改名的株數太多,先不自動改;確認無誤請用 --force 同步)' % (p['name'], nm),
+                              plant=p['name'], to=nm, pid=p.get('pid', ''), drive=p['fid'])
+                else:
+                    self.renames.append((p['name'], nm)); self.log.append('~ 改名 %s → %s(%s,ID 不變)' % (p['name'], nm, p.get('pid', '')))
+                    p['name'] = nm; self.n['renamed'] += 1
         self.do_plant(p, f)
 
     def do_diary(self, folder):
@@ -631,12 +642,21 @@ class Sync:
     def changed(self): return sum(self.n.values()) > 0
     def summary(self):
         zh = {'photos': '時間軸照片', 'mother': '母株照', 'diary': '日記照片', 'individuals': '新個體', 'plants': '新植物',
-              'notes': '文字更新', 'media': '介質照片', 'moved': '搬移/改分類', 'removed': '移除個體', 'deleted': '刪除照片'}
+              'notes': '文字更新', 'media': '介質照片', 'moved': '搬移/改分類', 'removed': '移除個體', 'deleted': '刪除照片', 'renamed': '改名'}
         s = '、'.join('%s %d' % (zh[k], v) for k, v in self.n.items() if v) or '沒有變動'
         return s + ';待確認 %d 項' % len(self.inbox)
 
 
 # ---------------------------------------------------------------- Supabase 紀錄(選用)
+def rename_note_keys(src, renames):
+    """plant-notes.js 一行一株:  "植物名": "介紹",  → 把舊名的 key 換成新名(新名已經有介紹就不動)"""
+    for old, new in renames:
+        ko, kn = json.dumps(old, ensure_ascii=False), json.dumps(new, ensure_ascii=False)
+        if re.search(r'^  ' + re.escape(kn) + r': ', src, re.M): continue
+        src = re.sub(r'^  ' + re.escape(ko) + r': ', lambda m: '  ' + kn + ': ', src, count=1, flags=re.M)
+    return src
+
+
 def push_mother_texts(sync):
     """Drive 母株夾 .txt 的文字 → swf.sources 的 drive_source / drive_mother(只有管理者讀得到)。
     有變才寫;.txt 被刪掉(而且這株資料夾完整讀到)→ 清空。資料庫還沒執行 swf_008 就略過。"""
@@ -745,6 +765,10 @@ def main():
         if new != raw.rstrip('\n'):
             open(dj, 'w', encoding='utf-8').write(new)
         if s.kb != kb: open(kj, 'w', encoding='utf-8').write(s.kb)
+        if s.renames:                           # 植物改名 → plant-notes.js 的介紹跟著換 key(不然介紹會對不到)
+            nj = os.path.join(ROOT, 'plant-notes.js')
+            src = open(nj, encoding='utf-8', newline='').read(); out = rename_note_keys(src, s.renames)
+            if out != src: open(nj, 'w', encoding='utf-8', newline='').write(out)
     push_supabase(s, 'ok')
     push_mother_texts(s)
 

@@ -275,7 +275,7 @@
       '<p class="mute" style="margin-top:10px">「還沒有照片」每天同步都會重新檢查:補上照片後自動消失;還沒補的話,就算按了已處理或忽略,隔天同步還是會再提醒。</p></div>' +
       '<div class="card"><h2>最近的同步紀錄</h2>' + (st.runs.length ? st.runs.map(function (r) {
         var s = r.summary || {}, parts = [];
-        [['photos', '照片'], ['mother', '母株照'], ['diary', '日記'], ['individuals', '新個體'], ['plants', '新植物'], ['moved', '搬移'], ['removed', '移除個體'], ['deleted', '刪除照片'], ['notes', '文字'], ['media', '介質圖']]
+        [['photos', '照片'], ['mother', '母株照'], ['diary', '日記'], ['individuals', '新個體'], ['plants', '新植物'], ['moved', '搬移'], ['renamed', '改名'], ['removed', '移除個體'], ['deleted', '刪除照片'], ['notes', '文字'], ['media', '介質圖']]
           .forEach(function (k) { if (s[k[0]]) parts.push(k[1] + ' ' + s[k[0]]); });
         return '<div class="row"><div class="nm">' + when(r.finished_at || r.started_at) + ' <span class="' + (r.status === 'ok' ? 'ok' : 'bad') + '">' + (r.status === 'ok' ? '成功' : esc(r.status)) + '</span>' +
           '<small>' + (parts.join('、') || '沒有變動') + (s.inbox ? ';待確認 ' + s.inbox : '') + '</small></div></div>';
