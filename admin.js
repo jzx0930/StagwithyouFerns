@@ -30,7 +30,7 @@
       return Promise.all([E.loadPrivate(), E.loadMothers(st.plants), E.loadSources(st.plants)]);      // 私人知識庫、不公開的母株照片(只有管理者讀得到)
     }).then(function () {
       return Promise.all([
-        A.api('GET', 'sync_inbox?select=id,created_at,kind,title,status&status=eq.open&order=created_at.desc&limit=200'),
+        A.api('GET', 'sync_inbox?select=id,created_at,kind,title,status,payload&status=eq.open&order=created_at.desc&limit=200'),
         A.api('GET', 'sync_runs?select=id,started_at,finished_at,status,summary&order=id.desc&limit=8'),
         Promise.all(['plant_notes', 'sources', 'plants', 'individuals', 'articles', 'about'].map(function (t) {
           return A.api('GET', t + '?select=web_edited&web_edited=eq.true&limit=1000').then(function (r) { return [t, (r || []).length]; }, function () { return [t, null]; });
@@ -235,7 +235,20 @@
   }
 
   var KIND = { new_plant: '新植物', rename: '改名', missing: '照片不見', duplicate: '重複上傳', loose: '散落照片', diary_loose: '日記散照',
-               naming: '命名不合規', folder: '不認得的資料夾', media: '介質', denied: '讀不到', mother_place: '母株位置' };
+               naming: '命名不合規', folder: '不認得的資料夾', media: '介質', denied: '讀不到', mother_place: '母株位置', empty: '還沒有照片' };
+  // 收件匣「前往處理」:依種類決定去哪裡。回傳 { href } 開新分頁,或 { note: 植物 } 直接開介紹編輯視窗
+  function isDriveId(v) { return /^[A-Za-z0-9_-]{20,}$/.test(v || ''); }
+  function inboxTarget(x) {
+    var pl = x.payload || {}, key = String(pl.key || ''), id = key.slice(key.indexOf(':') + 1).split(':')[0];
+    var plant = pl.plant ? st.plants.filter(function (p) { return p.name === pl.plant; })[0] : null;
+    var site = plant && plant.pid ? 'index.html?id=' + encodeURIComponent(plant.pid) : (pl.pid ? 'index.html?id=' + encodeURIComponent(pl.pid) : '');
+    var folder = isDriveId(pl.drive) ? pl.drive : (isDriveId(id) ? id : '');
+    var drive = folder ? 'https://drive.google.com/drive/folders/' + folder : '';
+    if (x.kind === 'new_plant') return plant ? { note: plant } : (site ? { href: site } : (drive ? { href: drive } : null));
+    if (x.kind === 'missing' || x.kind === 'rename') return site ? { href: site } : (drive ? { href: drive } : null);
+    if (x.kind === 'duplicate') return isDriveId(pl.photo) ? { href: 'https://drive.google.com/file/d/' + pl.photo + '/view' } : null;
+    return drive ? { href: drive } : (site ? { href: site } : null);     // 還沒有照片、命名、母株位置、散落照片、不認得的資料夾、介質 → Drive 資料夾
+  }
   function syncTab() {
     var repo = CFG.repo || '';
     var pend = (st.pending || []).filter(function (x) { return x[1]; });
@@ -250,8 +263,15 @@
       '<div class="card"><h2>收件匣 <span class="mute">' + st.inbox.length + ' 項待確認</span></h2>' + (st.inbox.length ? st.inbox.map(function (x) {
         return '<div class="row"><div class="nm"><span class="badge">' + esc(KIND[x.kind] || x.kind) + '</span> ' + esc(x.title) + '<small>' + when(x.created_at) + '</small></div>' +
           '<button class="btn sm" data-a="inbox" data-id="' + x.id + '" data-s="applied">已處理</button>' +
-          '<button class="btn sm" data-a="inbox" data-id="' + x.id + '" data-s="ignored">忽略</button></div>';
-      }).join('') : '<p class="mute">沒有待確認的事項。</p>') + '</div>' +
+          '<button class="btn sm" data-a="inbox" data-id="' + x.id + '" data-s="ignored">忽略</button>' +
+          (function () {
+            var g = inboxTarget(x);
+            if (!g) return '';
+            return g.note ? '<button class="btn sm pri" data-a="inbox-go" data-id="' + x.id + '">前往處理</button>'
+                          : '<a class="btn sm pri" target="_blank" rel="noopener" href="' + esc(g.href) + '">前往處理</a>';
+          })() + '</div>';
+      }).join('') : '<p class="mute">沒有待確認的事項。</p>') +
+      '<p class="mute" style="margin-top:10px">「還沒有照片」每天同步都會重新檢查:補上照片後自動消失;還沒補的話,就算按了已處理或忽略,隔天同步還是會再提醒。</p></div>' +
       '<div class="card"><h2>最近的同步紀錄</h2>' + (st.runs.length ? st.runs.map(function (r) {
         var s = r.summary || {}, parts = [];
         [['photos', '照片'], ['mother', '母株照'], ['diary', '日記'], ['individuals', '新個體'], ['plants', '新植物'], ['moved', '搬移'], ['removed', '移除個體'], ['deleted', '刪除照片'], ['notes', '文字'], ['media', '介質圖']]
@@ -362,6 +382,14 @@
           st.inq.forEach(function (x) { if (String(x.id) === t.getAttribute('data-id')) x.status = t.getAttribute('data-s'); });
           st.err = ''; view();
         }).then(null, function (er) { st.err = '狀態沒有更新:' + er.message; view(); });
+    }
+    else if (a === 'inbox-go') {                 // 新植物:直接開介紹編輯視窗,存檔後這則自動標成已處理
+      var ix = st.inbox.filter(function (x) { return String(x.id) === t.getAttribute('data-id'); })[0];
+      var g = ix && inboxTarget(ix);
+      if (g && g.note) E.note(g.note, function () {
+        A.api('PATCH', 'sync_inbox?id=eq.' + ix.id, { status: 'applied', resolved_at: new Date().toISOString() }, 'return=minimal')
+          .then(function () { st.inbox = st.inbox.filter(function (y) { return y.id !== ix.id; }); view(); }, function () { view(); });
+      });
     }
     else if (a === 'inbox') {
       t.disabled = true;
