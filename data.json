@@ -366,7 +366,7 @@
       "fid": "1sTC_nO51kFDV0DKNVQ4bV2DDHVRMXfa8"
     },
     {
-      "name": "Namo",
+      "name": "(深綠類)",
       "latin": "Platycerium ‘Namo’",
       "category": "鹿角蕨",
       "date": "2026.08.29",
@@ -2354,7 +2354,7 @@
         },
         {
           "label": "#02",
-          "name": "Wild",
+          "name": "Wild 彩虹園子",
           "cover": "1b4dyKjUTbOv-o3SIP6bRs4ZMm24p6eg4",
           "timeline": [
             {
@@ -7956,7 +7956,8 @@
           "mother": [
             "1FFTdcAf0jYKIL4sqliRtnhRQMnujMNGY",
             "1Yl_4oel0X75UyHJYnl49qG2fcX24_WyW"
-          ]
+          ],
+          "name": "6"
         },
         {
           "label": "#04",
@@ -8094,7 +8095,7 @@
       "fid": "1kdcWOA0vW2KLcQby9X1hgUnbEFFcteMC"
     },
     {
-      "name": "紫兜",
+      "name": "兜",
       "latin": "Astrophytum asterias",
       "category": "仙人掌",
       "date": "2026.08.18",
@@ -9120,6 +9121,34 @@
             }
           ],
           "id": "CX-008-002"
+        },
+        {
+          "label": "#03",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CX-008-003"
+        },
+        {
+          "label": "#04",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CX-008-004"
+        },
+        {
+          "label": "#05",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CX-008-005"
+        },
+        {
+          "label": "#06",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CX-008-006"
         }
       ],
       "pid": "CX-008",
@@ -10451,48 +10480,55 @@
       "cover": "1VFb9HZ7VXymTZ1UJPPQt95-0ohGgCb7K",
       "individuals": [
         {
-          "label": "",
+          "label": "#01",
           "name": "",
           "cover": "1VFb9HZ7VXymTZ1UJPPQt95-0ohGgCb7K",
           "timeline": [
             {
               "date": "2026.05.16",
-              "tag": "",
+              "tag": "#01",
               "note": "",
               "photo": "1ySW-yLgkYzCwfndVGYGZv21QHiaBEV-4"
             },
             {
               "date": "2026.06.02",
-              "tag": "",
+              "tag": "#01",
               "note": "",
               "photo": "1nz-e0P2XG8tqB3KpVnoRhGKRztzFwP3m"
             },
             {
               "date": "2026.06.03",
-              "tag": "",
+              "tag": "#01",
               "note": "",
               "photo": "1GGyqST75bprkRhWOxemwiBRXEwQOA-sE"
             },
             {
               "date": "2026.07.13",
-              "tag": "",
+              "tag": "#01",
               "note": "",
               "photo": "1oZQZvzxYSkYalRUJfeq_DjoQNNinFKhL"
             },
             {
               "date": "2026.08.22",
-              "tag": "",
+              "tag": "#01",
               "note": "",
               "photo": "1VFb9HZ7VXymTZ1UJPPQt95-0ohGgCb7K"
             },
             {
               "date": "2026.09.26",
-              "tag": "",
+              "tag": "#01",
               "note": "",
               "photo": "1oFmrzAgWv33ZOF2az8oAn0QkhIrxOI2E"
             }
           ],
           "id": "EU-008-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "EU-008-002"
         }
       ],
       "pid": "EU-008",
@@ -11411,23 +11447,37 @@
       "cover": "19kQySEj3paG9aL-daxX65ZgpasnCGFAM",
       "individuals": [
         {
-          "label": "",
+          "label": "#01",
           "cover": "19kQySEj3paG9aL-daxX65ZgpasnCGFAM",
           "timeline": [
             {
               "date": "2026.09.27",
-              "tag": "",
+              "tag": "#01",
               "note": "",
               "photo": "19kQySEj3paG9aL-daxX65ZgpasnCGFAM"
             },
             {
               "date": "2026.10.31",
-              "tag": "",
+              "tag": "#01",
               "note": "",
               "photo": "1dDUnSIvbgaSmvrtetjaQdtnqQn9HQHDl"
             }
           ],
           "id": "EU-025-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "EU-025-002"
+        },
+        {
+          "label": "#03",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "EU-025-003"
         }
       ],
       "pid": "EU-025",
@@ -11998,7 +12048,7 @@
       "fid": "1qHC_hk17B9ohfoFo4mRcTc8tT3Qa2x85"
     },
     {
-      "name": "薄葉花籠",
+      "name": "薄葉花籠(帝王冠)",
       "latin": "Aztekium ritteri",
       "category": "仙人掌",
       "date": "2026.10.14",
@@ -13589,7 +13639,7 @@
       "fid": "1uHSlwD5wP7WvYpuKErHRTbzmuAlhZ4TP"
     },
     {
-      "name": "紅龍花籠",
+      "name": "五星花籠(紅龍花籠)",
       "latin": "Aztekium hintonii",
       "category": "仙人掌",
       "date": "",
@@ -14026,6 +14076,105 @@
       "individuals": [],
       "pid": "AG-009",
       "fid": "1MJlK1Mp1knrPHwQdbogCyPQXQALlYzV-"
+    },
+    {
+      "name": "奇隆丸",
+      "latin": "Mammillaria spinosissima ‘Un Pico’",
+      "category": "仙人掌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "CA-069",
+      "fid": "1cK-H2B2uRGXcdU1wkH3qO0Ozk3uD4TgV"
+    },
+    {
+      "name": "子孫球",
+      "latin": "Rebutia minuscula",
+      "category": "仙人掌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "CA-070",
+      "fid": "1hSW7Nu5gvfqH2ArVv9g1AV80jmxwTDdg"
+    },
+    {
+      "name": "安柏棒槌",
+      "latin": "Pachypodium ambongense",
+      "category": "棒槌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PA-016-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PA-016-002"
+        },
+        {
+          "label": "#03",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PA-016-003"
+        },
+        {
+          "label": "#04",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PA-016-004"
+        }
+      ],
+      "pid": "PA-016",
+      "fid": "1DW_kUFGzpByJ3HhxKoE-YiS8LufpNRx9"
+    },
+    {
+      "name": "曼博棒槌",
+      "latin": "Pachypodium menabeum",
+      "category": "棒槌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PA-017-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PA-017-002"
+        }
+      ],
+      "pid": "PA-017",
+      "fid": "1bjT6WJSb6TcROdpDMKYVDayUXFJ7Z4hy"
+    },
+    {
+      "name": "蘇菲亞瓶幹",
+      "latin": "Pachypodium sofiense",
+      "category": "棒槌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PA-018",
+      "fid": "1_y3YjNhPzAGDabBa1yN-ZHpcLeWhjxpg"
     }
   ],
   "_ids": {
@@ -14042,12 +14191,12 @@
     },
     "counters": {
       "PL": 67,
-      "CA": 68,
+      "CA": 70,
       "EU": 33,
       "CX": 26,
       "SU": 9,
       "FO": 17,
-      "PA": 15,
+      "PA": 18,
       "AG": 9
     },
     "speciesSlots": {
