@@ -6,7 +6,7 @@
   'use strict';
   var A = window.SWFAuth, E = window.SWFEdit, CFG = window.SWF_BACKEND || {};
   var root = document.getElementById('root');
-  var st = { tab: 'plants', q: '', only: 'all', plants: [], inbox: [], runs: [], pending: null, err: '', inq: [], inqOnly: 'new', busy: false, cm: [], cmOnly: 'all', views: {}, auc: [], aucOk: true, mOnly: 'all', mOk: true };
+  var st = { tab: 'plants', q: '', qs: '', only: 'all', plants: [], inbox: [], runs: [], pending: null, err: '', inq: [], inqOnly: 'new', busy: false, cm: [], cmOnly: 'all', views: {}, auc: [], aucOk: true, mOnly: 'all', mOk: true };
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
   function when(iso) { if (!iso) return ''; var d = new Date(iso); return d.getFullYear() + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + ('0' + d.getDate()).slice(-2) + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
@@ -59,23 +59,45 @@
   }
 
   // ---------- 畫面 ----------
+  // 賣家 / 來源·母株文字搜尋:比對每個個體的來源、母株(網站填的 + Drive 母株夾 .txt),回傳符合的格子
+  function srcHits(p, qs) {
+    var S = (window.PLANT_SOURCES || {})[p.name] || {}, out = [];
+    Object.keys(S).forEach(function (lab) {
+      var c = S[lab] || {}, txt = [c.driveSource, c.source, c.driveMother, c.mother].filter(Boolean).join('\n');
+      if (txt && txt.toLowerCase().indexOf(qs) >= 0) {
+        var iv = (p.individuals || []).filter(function (x) { return (x.label || '') === lab; })[0];
+        var line = txt.split('\n').filter(function (l) { return l.toLowerCase().indexOf(qs) >= 0; })[0] || txt;
+        out.push({ lab: lab, iv: iv, line: line });
+      }
+    });
+    return out.sort(function (a, b) { return (a.lab || '~').localeCompare(b.lab || '~', 'en', { numeric: true }); });
+  }
   function plantsTab() {
-    var q = st.q.toLowerCase();
+    var q = st.q.toLowerCase(), qs = st.qs.trim().toLowerCase(), hits = {};
     var list = st.plants.filter(function (p) {
       if (st.only === 'nonote' && hasNote(p)) return false;
+      if (qs) { var h = srcHits(p, qs); if (!h.length) return false; hits[p.key || p.name] = h; }
       if (!q) return true;
       return (p.name + ' ' + (p.latin || '') + ' ' + (p.pid || '') + ' ' + p.category).toLowerCase().indexOf(q) >= 0;
     });
+    var nHit = 0; Object.keys(hits).forEach(function (k) { nHit += hits[k].length; });
     if (st.only === 'hot') list = list.slice().sort(function (a, b) { return (st.views[b.key] || 0) - (st.views[a.key] || 0); });
     var missing = st.plants.filter(function (p) { return !hasNote(p); }).length;
     return '<div class="tools"><input type="text" id="q" placeholder="搜尋名稱 / 學名 / ID" value="' + esc(st.q) + '">' +
+      '<input type="text" id="qs" placeholder="🔒 搜尋賣家 / 來源 · 母株" value="' + esc(st.qs) + '">' +
       '<span class="chip' + (st.only === 'all' ? ' on' : '') + '" data-only="all">全部 ' + st.plants.length + '</span>' +
       '<span class="chip' + (st.only === 'nonote' ? ' on' : '') + '" data-only="nonote">缺介紹 ' + missing + '</span>' +
       '<span class="chip' + (st.only === 'hot' ? ' on' : '') + '" data-only="hot">依瀏覽數排序</span></div>' +
+      (qs ? '<div class="tools"><span class="mute">「' + esc(st.qs.trim()) + '」:' + list.length + ' 株、' + nHit + ' 個個體符合(來源 · 母株文字只有你看得到)</span></div>' : '') +
       '<div class="card">' + (list.length ? list.slice(0, 300).map(function (p) {
         var i = st.plants.indexOf(p);
         return '<div class="row"><div class="nm">' + esc(p.name) + '<small>' + esc(p.pid || '') + ' · ' + esc(p.category) + ' · ' + (p.individuals || []).length + ' 個體 · ' + photos(p) + ' 張' + (st.views[p.key] ? ' · 👁 ' + st.views[p.key] : '') + '</small>' +
-          (hasNote(p) ? '' : '<span class="badge">缺介紹</span>') + (p.coverLocked ? '<span class="badge g">封面已鎖定</span>' : '') + '</div>' +
+          (hasNote(p) ? '' : '<span class="badge">缺介紹</span>') + (p.coverLocked ? '<span class="badge g">封面已鎖定</span>' : '') +
+          (hits[p.key || p.name] ? '<div class="src-hits">' + hits[p.key || p.name].map(function (h) {
+            var nm = h.lab ? h.lab + (h.iv && h.iv.name ? ' ' + h.iv.name : '') : ((p.individuals || []).length ? '共用' : '');
+            return '<div>' + (h.iv && h.iv.id ? '<a target="_blank" href="index.html?id=' + encodeURIComponent(h.iv.id) + '">' + esc(nm) + '</a>' : esc(nm)) +
+              (nm ? ':' : '') + esc(h.line.length > 80 ? h.line.slice(0, 80) + '…' : h.line) + '</div>';
+          }).join('') + '</div>' : '') + '</div>' +
           '<button class="btn sm" data-a="note" data-i="' + i + '">介紹</button>' +
           '<button class="btn sm" data-a="src" data-i="' + i + '">來源·母株</button>' +
           '<button class="btn sm" data-a="cover" data-i="' + i + '">封面</button>' +
@@ -299,14 +321,15 @@
       (st.tab === 'plants' ? plantsTab() : st.tab === 'mother' ? motherTab() : st.tab === 'kb' ? kbTab() : st.tab === 'about' ? aboutTab() : st.tab === 'auc' ? aucTab() : st.tab === 'cm' ? cmTab() : st.tab === 'inq' ? inqTab() : syncTab());
     // 搜尋框:每打一個字就重畫清單。注音 / 拼音輸入法「選字中」不能重畫(會把正在組字的框整個換掉,打不出中文),
     // 所以組字期間先不動,選好字(compositionend)才更新
-    var q = document.getElementById('q');
-    if (q) {
+    [['q', 'q'], ['qs', 'qs']].forEach(function (k) {
+      var q = document.getElementById(k[0]);
+      if (!q) return;
       var composing = false;
-      var apply = function () { st.q = q.value; var pos = q.selectionStart; view(); var n = document.getElementById('q'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } };
+      var apply = function () { st[k[1]] = q.value; var pos = q.selectionStart; view(); var n = document.getElementById(k[0]); if (n) { n.focus(); n.setSelectionRange(pos, pos); } };
       q.addEventListener('compositionstart', function () { composing = true; });
       q.addEventListener('compositionend', function () { composing = false; apply(); });
       q.addEventListener('input', function (e) { if (composing || e.isComposing) return; apply(); });
-    }
+    });
   }
 
   function artById(id) { var K = window.SF_KNOWLEDGE || []; for (var i = 0; i < K.length; i++) if (K[i].id === id) return K[i]; return null; }
