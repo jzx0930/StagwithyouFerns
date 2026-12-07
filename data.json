@@ -1539,25 +1539,6 @@
       "cover": "1vOhqG_yylfF0yU0DwXmH_UhySrejGo7D",
       "individuals": [
         {
-          "label": "#02",
-          "cover": "1bk2c3NLfHTSQGSw8cRsXo8agomEvBN56",
-          "timeline": [
-            {
-              "date": "2026.10.14",
-              "tag": "#02",
-              "note": "",
-              "photo": "1bk2c3NLfHTSQGSw8cRsXo8agomEvBN56"
-            },
-            {
-              "date": "2026.10.31",
-              "tag": "#02",
-              "note": "",
-              "photo": "1LPv_KEfLLF34ZLuF9InQWhlLSAFIDxNF"
-            }
-          ],
-          "id": "PL-008-002"
-        },
-        {
           "label": "#01",
           "name": "",
           "cover": "1eQ6gNr3GXMx3EpONT4wMxezeq6subj4C",
@@ -1588,6 +1569,25 @@
             }
           ],
           "id": "PL-008-003"
+        },
+        {
+          "label": "#02",
+          "cover": "1bk2c3NLfHTSQGSw8cRsXo8agomEvBN56",
+          "timeline": [
+            {
+              "date": "2026.10.14",
+              "tag": "#02",
+              "note": "",
+              "photo": "1bk2c3NLfHTSQGSw8cRsXo8agomEvBN56"
+            },
+            {
+              "date": "2026.10.31",
+              "tag": "#02",
+              "note": "",
+              "photo": "1LPv_KEfLLF34ZLuF9InQWhlLSAFIDxNF"
+            }
+          ],
+          "id": "PL-008-002"
         }
       ],
       "pid": "PL-008",
@@ -1875,482 +1875,72 @@
       "cover": "19_N473XnwhRrExU95xaNTV2XQ6KDANIC",
       "individuals": [
         {
-          "label": "#08",
-          "name": "Jacksonii",
-          "cover": "1LeTRh1MTytF7KP9ZMyrKorsynqfvzg1T",
+          "label": "#01",
+          "name": "Auburn River",
+          "cover": "1qv6a_rsIiVlMIwbqGb3arZ1ZzoQHoA9_",
           "timeline": [
             {
-              "date": "2026.01.10",
-              "tag": "#08",
+              "date": "2025.10.19",
+              "tag": "#01",
               "note": "",
-              "photo": "1JVYeES8QBcWLjvvVNnO7malgPp2DbBja"
+              "photo": "1-mmJAISNUm-NCrVUkUP1KhNRt1pRNtBn"
+            },
+            {
+              "date": "2026.01.10",
+              "tag": "#01",
+              "note": "",
+              "photo": "1yih4yqTfFV5K7pmJgOzX1Q5So7H15k37"
             },
             {
               "date": "2026.01.17",
-              "tag": "#08",
+              "tag": "#01",
               "note": "",
-              "photo": "1rEVHWEZQNVIAOOh9vW8ZNvvT7sCUk80m"
+              "photo": "1S6rDd_VHwZ_AX3x4oc44cLSxPujLhMYF"
             },
             {
               "date": "2026.01.29",
-              "tag": "#08",
+              "tag": "#01",
               "note": "",
-              "photo": "1YEQ1cGsj8UPvuU7z82az7bWhfx4qTJRG"
+              "photo": "12z-rz9JKx3Gjn5TPQdZufKd1tb9vpQI7"
             },
             {
-              "date": "2026.08.22",
-              "tag": "#08",
+              "date": "2026.03.02",
+              "tag": "#01",
               "note": "",
-              "photo": "1uOahM7x_iriLQA6UWSQ84up_ZRCXDtRa"
+              "photo": "1Ls3zwm5mLaluTDXgL0eLCyYr1L00Yo8u"
             },
             {
-              "date": "2026.08.27",
-              "tag": "#08",
+              "date": "2026.03.06",
+              "tag": "#01",
               "note": "",
-              "photo": "1LeTRh1MTytF7KP9ZMyrKorsynqfvzg1T"
-            },
-            {
-              "date": "2026.10.14",
-              "tag": "#08",
-              "note": "",
-              "photo": "15Z722vSEgdfD3EHfUflae1k-U-aIwMS_"
-            },
-            {
-              "date": "2026.11.05",
-              "tag": "#08",
-              "note": "",
-              "photo": "1MYFdnDUlPypnJqeVbyR4Bc5svcPwH5HQ"
-            }
-          ],
-          "mother": [
-            "1OIJ7EinZb2kuptg21izbNRP8G6RBcIk_"
-          ],
-          "id": "PL-015-008"
-        },
-        {
-          "label": "#04",
-          "name": "Wild",
-          "cover": "1EWpdJRAiuuE5eumHoPcSQti9aMeSleFh",
-          "timeline": [
-            {
-              "date": "2026.01.10",
-              "tag": "#04",
-              "note": "",
-              "photo": "1-ru9RZ3xOc-W3IcwWiZd9dqeoO4arSyR"
-            },
-            {
-              "date": "2026.01.17",
-              "tag": "#04",
-              "note": "",
-              "photo": "1N52AeSYKOoDupWr5JsGMrDgXWaoSklor"
-            },
-            {
-              "date": "2026.01.29",
-              "tag": "#04",
-              "note": "",
-              "photo": "1837YMF3B-xqm3s4WSrg3g8rLebKCIbsm"
-            },
-            {
-              "date": "2026.03.19",
-              "tag": "#04",
-              "note": "",
-              "photo": "1U6MKsXrxRvvLq3JPJ4VgCytfK0otxBxl"
+              "photo": "1AX8GWm0cN51g5eAS2eemYGKi7Yl5G1UW"
             },
             {
               "date": "2026.04.29",
-              "tag": "#04",
+              "tag": "#01",
               "note": "",
-              "photo": "1lC0oE4lf22CWyfwLbaQFyHNOaZdad-Cq"
+              "photo": "1wX3aLKWhhWagy06DNx9YTDnWYjkND2_d"
             },
             {
               "date": "2026.08.22",
-              "tag": "#04",
+              "tag": "#01",
               "note": "",
-              "photo": "1U7TdyynsejHgm_Lx1p-2IlnVd1HvLwSJ"
+              "photo": "1qv6a_rsIiVlMIwbqGb3arZ1ZzoQHoA9_"
             },
             {
-              "date": "2026.08.27",
-              "tag": "#04",
+              "date": "2026.10.24",
+              "tag": "#01",
               "note": "",
-              "photo": "1EWpdJRAiuuE5eumHoPcSQti9aMeSleFh"
+              "photo": "1Qn24UWMa0qUEf1DZfrI_Sel97PO-VMDW"
             },
             {
-              "date": "2026.10.14",
-              "tag": "#04",
+              "date": "2026.10.31",
+              "tag": "#01",
               "note": "",
-              "photo": "13QtE7-BOpM9TJgpTJtqsnh7pcdFQIx6u"
+              "photo": "1_P69D5_vAQaCmeo8hiPA6lRwIxNjF-4z"
             }
           ],
-          "id": "PL-015-004"
-        },
-        {
-          "label": "#30",
-          "name": "Wild",
-          "cover": "1v6ilSI0-9c2IiF9hQCVXgRUo98eBqM9S",
-          "timeline": [
-            {
-              "date": "2026.08.22",
-              "tag": "#30",
-              "note": "",
-              "photo": "1v6ilSI0-9c2IiF9hQCVXgRUo98eBqM9S"
-            }
-          ],
-          "mother": [
-            "1iP9PNr39LQtDznMdQigAbjdGgEEuWHf0"
-          ],
-          "id": "PL-015-030"
-        },
-        {
-          "label": "#15",
-          "name": "AuberRiver chief sp酋長",
-          "cover": "1ho-EcneezxTCZOT8N8A_qpuABUHUnE3l",
-          "timeline": [
-            {
-              "date": "2026.01.17",
-              "tag": "#15",
-              "note": "",
-              "photo": "1eQtF51SmHNHiEQ0wcUptz_4MIHgFYrzh"
-            },
-            {
-              "date": "2026.01.29",
-              "tag": "#15",
-              "note": "",
-              "photo": "1yw76qVA_JPRCz_26DQ5HLbtyyRvSjD3g"
-            },
-            {
-              "date": "2026.08.22",
-              "tag": "#15",
-              "note": "",
-              "photo": "1ho-EcneezxTCZOT8N8A_qpuABUHUnE3l"
-            }
-          ],
-          "id": "PL-015-015"
-        },
-        {
-          "label": "#22",
-          "name": "High Finger",
-          "cover": "1C53kgu5u8dUUzZ4xvebPRKUwzUOIOIe1",
-          "timeline": [
-            {
-              "date": "2026.08.22",
-              "tag": "#22",
-              "note": "",
-              "photo": "1C53kgu5u8dUUzZ4xvebPRKUwzUOIOIe1"
-            },
-            {
-              "date": "2026.10.14",
-              "tag": "#22",
-              "note": "",
-              "photo": "1rOggvI_1E1KkjTFVHvNhw3g3lGl9f-yx"
-            }
-          ],
-          "mother": [
-            "1js97UVQcLOlo03aaCYKETkYTGvR3aZCh"
-          ],
-          "id": "PL-015-022"
-        },
-        {
-          "label": "#23",
-          "name": "High Finger",
-          "cover": "1JvcmgJjXAMQnJN1VFrnLLzM-fMvGnXhc",
-          "timeline": [
-            {
-              "date": "2026.08.22",
-              "tag": "#23",
-              "note": "",
-              "photo": "1JvcmgJjXAMQnJN1VFrnLLzM-fMvGnXhc"
-            }
-          ],
-          "mother": [
-            "1XD5FoUKJCeoI67Uenn_hMuM2CKZKkIMm"
-          ],
-          "id": "PL-015-023"
-        },
-        {
-          "label": "#20",
-          "name": "Wild",
-          "cover": "1CqaIdpfc7Vwn6tsmVcqQAJTxjFBCTTFr",
-          "timeline": [
-            {
-              "date": "2026.01.29",
-              "tag": "#20",
-              "note": "",
-              "photo": "1vipxi_s4-BOnSN7n9BFcVMCwNrcI2URf"
-            },
-            {
-              "date": "2026.08.22",
-              "tag": "#20",
-              "note": "",
-              "photo": "1CqaIdpfc7Vwn6tsmVcqQAJTxjFBCTTFr"
-            },
-            {
-              "date": "2026.10.14",
-              "tag": "#20",
-              "note": "",
-              "photo": "1q1rhYEH1e5WPSPmAei0cb8qoZKZLI6OR"
-            }
-          ],
-          "mother": [
-            "184kyt8in8siUGMi0T0_MsxYSKt87yct0"
-          ],
-          "id": "PL-015-020"
-        },
-        {
-          "label": "#03",
-          "name": "High Finger AUS",
-          "cover": "1RaXIikt73O3GXXw1YIiwj0vOvh6Tk8-Y",
-          "timeline": [
-            {
-              "date": "2025.10.21",
-              "tag": "#03",
-              "note": "",
-              "photo": "1c9Pc125NR5xwzerGrZnsTMAHq3gJT4zX"
-            },
-            {
-              "date": "2026.08.22",
-              "tag": "#03",
-              "note": "",
-              "photo": "1RaXIikt73O3GXXw1YIiwj0vOvh6Tk8-Y"
-            }
-          ],
-          "id": "PL-015-003"
-        },
-        {
-          "label": "#24",
-          "name": "Auburn River",
-          "cover": "1bNXiMjw_yXQz9013Y65W6fjSYVZn4EZQ",
-          "timeline": [
-            {
-              "date": "2026.08.22",
-              "tag": "#24",
-              "note": "",
-              "photo": "1bNXiMjw_yXQz9013Y65W6fjSYVZn4EZQ"
-            },
-            {
-              "date": "2026.10.14",
-              "tag": "#24",
-              "note": "",
-              "photo": "1xypss_KLcjsT35VonL_9NWlf3rz_bzi6"
-            }
-          ],
-          "mother": [
-            "1Ls40d8xwtiBQ8qNmlx2QlzPCtVL8TJNN"
-          ],
-          "id": "PL-015-024"
-        },
-        {
-          "label": "#29",
-          "name": "High Finger",
-          "cover": "13Gk4QGsNLK6-1knykGlzofcTKCY-cc5M",
-          "timeline": [
-            {
-              "date": "2026.08.22",
-              "tag": "#29",
-              "note": "",
-              "photo": "13Gk4QGsNLK6-1knykGlzofcTKCY-cc5M"
-            },
-            {
-              "date": "2026.09.04",
-              "tag": "#29",
-              "note": "",
-              "photo": "1rcy-vepPDEfosCbfenT0Za8fgT8z1fut"
-            },
-            {
-              "date": "2026.10.14",
-              "tag": "#29",
-              "note": "",
-              "photo": "1_OHC8r0Pizzb9tkHKCGxH9BUFWZCtRpE"
-            }
-          ],
-          "mother": [
-            "1h3r2xHkBlIQNR42YAUv-JKOy_0lFpkf9"
-          ],
-          "id": "PL-015-029"
-        },
-        {
-          "label": "#14",
-          "name": "Wild SBD#7 鹿角有毒的野銀7號",
-          "cover": "18sH3fvE9T_5YHyTCqHLJjCgQ1HKORv0i",
-          "timeline": [
-            {
-              "date": "2026.01.10",
-              "tag": "#14",
-              "note": "",
-              "photo": "1kYc_Kc7eBSnWwSeCAPnNb441yTzOjhg-"
-            },
-            {
-              "date": "2026.01.17",
-              "tag": "#14",
-              "note": "",
-              "photo": "1YmdRZh--FO9X-H3kNuf6ezHnAy8DXomc"
-            },
-            {
-              "date": "2026.01.29",
-              "tag": "#14",
-              "note": "",
-              "photo": "1yq_JiEMR6Uh_yP4r1a6je2Af60TP9G1C"
-            },
-            {
-              "date": "2026.08.22",
-              "tag": "#14",
-              "note": "",
-              "photo": "18sH3fvE9T_5YHyTCqHLJjCgQ1HKORv0i"
-            }
-          ],
-          "id": "PL-015-014"
-        },
-        {
-          "label": "#26",
-          "name": "High Finger",
-          "cover": "18efoCZFG7LjK91R62RpSlgmav6kU1s5Z",
-          "timeline": [
-            {
-              "date": "2026.08.22",
-              "tag": "#26",
-              "note": "",
-              "photo": "18efoCZFG7LjK91R62RpSlgmav6kU1s5Z"
-            }
-          ],
-          "mother": [
-            "1qy71s7BrVhkK5TULfyNSPCX2DcpKDkp0"
-          ],
-          "id": "PL-015-026"
-        },
-        {
-          "label": "#21",
-          "name": "Auburn River",
-          "cover": "1Oqp0yUyzsfr0uo5yIFUJc284sT6wVZyW",
-          "timeline": [
-            {
-              "date": "2026.01.10",
-              "tag": "#21",
-              "note": "",
-              "photo": "1uy9IV-s1Nhz2WMepjDp_y5dazx95Zv5J"
-            },
-            {
-              "date": "2026.01.17",
-              "tag": "#21",
-              "note": "",
-              "photo": "1v26j4BGJlRh615F7TROnMNTTLV1Kp0mB"
-            },
-            {
-              "date": "2026.08.22",
-              "tag": "#21",
-              "note": "",
-              "photo": "1Oqp0yUyzsfr0uo5yIFUJc284sT6wVZyW"
-            },
-            {
-              "date": "2026.09.04",
-              "tag": "#21",
-              "note": "",
-              "photo": "1xdHCXX0RyauCY7pHIGS0gXCrw1uOtxDz"
-            },
-            {
-              "date": "2026.09.17",
-              "tag": "#21",
-              "note": "",
-              "photo": "19Ve-5dC6aSmBXZAGpfupWqQVZFL79XHS"
-            },
-            {
-              "date": "2026.10.14",
-              "tag": "#21",
-              "note": "",
-              "photo": "1l4x7HI9mxmEIHI4aXLZhGVLL8S3lcwup"
-            }
-          ],
-          "id": "PL-015-021"
-        },
-        {
-          "label": "#25",
-          "name": "Auburn River",
-          "cover": "1jN6n76anqwF7GCjfKfFpPWZuZefTnfhb",
-          "timeline": [
-            {
-              "date": "2026.08.22",
-              "tag": "#25",
-              "note": "",
-              "photo": "1jN6n76anqwF7GCjfKfFpPWZuZefTnfhb"
-            },
-            {
-              "date": "2026.10.14",
-              "tag": "#25",
-              "note": "",
-              "photo": "1-h0LElL0tE8OWuzmZfReZjFYHjUhIoFu"
-            }
-          ],
-          "mother": [
-            "1m281pPfdsF3M2GJnaB0tFlAjHWnYlGOi"
-          ],
-          "id": "PL-015-025"
-        },
-        {
-          "label": "#28",
-          "name": "High Finger",
-          "cover": "1kU0G__FA33Cpz1O8fEwz4nL9wubOs5NF",
-          "timeline": [
-            {
-              "date": "2026.08.22",
-              "tag": "#28",
-              "note": "",
-              "photo": "1kU0G__FA33Cpz1O8fEwz4nL9wubOs5NF"
-            }
-          ],
-          "mother": [
-            "15vpdLb6zLMTKfPas7hnzKgWFLZAOPuYc"
-          ],
-          "id": "PL-015-028"
-        },
-        {
-          "label": "#27",
-          "name": "High Finger",
-          "cover": "1m7icpp6fOtAVRPlf_X64qrpDu3pvLUF7",
-          "timeline": [
-            {
-              "date": "2026.08.22",
-              "tag": "#27",
-              "note": "",
-              "photo": "1m7icpp6fOtAVRPlf_X64qrpDu3pvLUF7"
-            }
-          ],
-          "mother": [
-            "14uXCqenjnWC8ob4CkYPjlUlyU98Y0u48"
-          ],
-          "id": "PL-015-027"
-        },
-        {
-          "label": "#19",
-          "name": "High Finger",
-          "cover": "1RUpNHFWWC2VrYt9tNAhFwJuAm7o1FulU",
-          "timeline": [
-            {
-              "date": "2026.01.10",
-              "tag": "#19",
-              "note": "",
-              "photo": "1VsCa11n7_q8dvi8csDN6OyjSQIr8iK-c"
-            },
-            {
-              "date": "2026.01.17",
-              "tag": "#19",
-              "note": "",
-              "photo": "1o3Smxplta-VI288K2tWXTWlKaxV1Tnt6"
-            },
-            {
-              "date": "2026.01.29",
-              "tag": "#19",
-              "note": "",
-              "photo": "1iGe-mdhFj2MblUYyOtJjr22RXd7cX9gd"
-            },
-            {
-              "date": "2026.08.22",
-              "tag": "#19",
-              "note": "",
-              "photo": "1RUpNHFWWC2VrYt9tNAhFwJuAm7o1FulU"
-            }
-          ],
-          "mother": [
-            "1uoKZCavu77UfphanVxDGezMMX51l3qgm"
-          ],
-          "id": "PL-015-019"
+          "id": "PL-015-001"
         },
         {
           "label": "#02",
@@ -2430,97 +2020,276 @@
           "id": "PL-015-002"
         },
         {
-          "label": "#18",
-          "name": "Auburn River",
-          "cover": "1B-i8CUpJ646tbrx51UdU0_Lr9RekL4Tu",
+          "label": "#03",
+          "name": "High Finger AUS",
+          "cover": "1RaXIikt73O3GXXw1YIiwj0vOvh6Tk8-Y",
           "timeline": [
             {
-              "date": "2026.08.22",
-              "tag": "#18",
+              "date": "2025.10.21",
+              "tag": "#03",
               "note": "",
-              "photo": "1B-i8CUpJ646tbrx51UdU0_Lr9RekL4Tu"
-            },
-            {
-              "date": "2026.10.14",
-              "tag": "#18",
-              "note": "",
-              "photo": "1GgH4QW_-HGeOiJgSXgN_5Md0EgUOWPex"
-            }
-          ],
-          "mother": [
-            "1vcIVCrHwlLcmmIEydslQUs2aDmtGA8RJ"
-          ],
-          "id": "PL-015-018"
-        },
-        {
-          "label": "#17",
-          "name": "Auburn River",
-          "cover": "1MgVLc822drifvFqUVr41T-7R7L-rvRpb",
-          "timeline": [
-            {
-              "date": "2025.10.11",
-              "tag": "#17",
-              "note": "",
-              "photo": "1m8bODz7sapvwYGuvPdGOx_iMMj4mu_F1"
-            },
-            {
-              "date": "2026.01.10",
-              "tag": "#17",
-              "note": "",
-              "photo": "1EQE8_nhUDknZdkq2ornkwrX52a0Y5trh"
-            },
-            {
-              "date": "2026.01.17",
-              "tag": "#17",
-              "note": "",
-              "photo": "1kcb_sUppAFfg1wSrY4TI1yrSG22y0KZ9"
+              "photo": "1c9Pc125NR5xwzerGrZnsTMAHq3gJT4zX"
             },
             {
               "date": "2026.08.22",
-              "tag": "#17",
+              "tag": "#03",
               "note": "",
-              "photo": "1MgVLc822drifvFqUVr41T-7R7L-rvRpb"
+              "photo": "1RaXIikt73O3GXXw1YIiwj0vOvh6Tk8-Y"
             }
           ],
-          "id": "PL-015-017"
+          "id": "PL-015-003"
         },
         {
-          "label": "#16",
+          "label": "#04",
           "name": "Wild",
-          "cover": "1EMXhXQavnzRWNBq3x8go9E-539IyJXDT",
+          "cover": "1EWpdJRAiuuE5eumHoPcSQti9aMeSleFh",
           "timeline": [
             {
               "date": "2026.01.10",
-              "tag": "#16",
+              "tag": "#04",
               "note": "",
-              "photo": "16joUgOleWLjd6bTcz_Q3KX-DgI8i1kMs"
+              "photo": "1-ru9RZ3xOc-W3IcwWiZd9dqeoO4arSyR"
             },
             {
               "date": "2026.01.17",
-              "tag": "#16",
+              "tag": "#04",
               "note": "",
-              "photo": "16wI6NbPoXzG49149mXrnx_OiJMfUIeHI"
+              "photo": "1N52AeSYKOoDupWr5JsGMrDgXWaoSklor"
             },
             {
               "date": "2026.01.29",
-              "tag": "#16",
+              "tag": "#04",
               "note": "",
-              "photo": "1hEHlfQfZd7RpAMblhOD09GEUO6m_sJTQ"
+              "photo": "1837YMF3B-xqm3s4WSrg3g8rLebKCIbsm"
+            },
+            {
+              "date": "2026.03.19",
+              "tag": "#04",
+              "note": "",
+              "photo": "1U6MKsXrxRvvLq3JPJ4VgCytfK0otxBxl"
+            },
+            {
+              "date": "2026.04.29",
+              "tag": "#04",
+              "note": "",
+              "photo": "1lC0oE4lf22CWyfwLbaQFyHNOaZdad-Cq"
             },
             {
               "date": "2026.08.22",
-              "tag": "#16",
+              "tag": "#04",
               "note": "",
-              "photo": "1EMXhXQavnzRWNBq3x8go9E-539IyJXDT"
+              "photo": "1U7TdyynsejHgm_Lx1p-2IlnVd1HvLwSJ"
+            },
+            {
+              "date": "2026.08.27",
+              "tag": "#04",
+              "note": "",
+              "photo": "1EWpdJRAiuuE5eumHoPcSQti9aMeSleFh"
             },
             {
               "date": "2026.10.14",
-              "tag": "#16",
+              "tag": "#04",
               "note": "",
-              "photo": "1JJbPwmjxjnz0P3Io4RBus0qleXq-isIF"
+              "photo": "13QtE7-BOpM9TJgpTJtqsnh7pcdFQIx6u"
             }
           ],
-          "id": "PL-015-016"
+          "id": "PL-015-004"
+        },
+        {
+          "label": "#05",
+          "name": "Auburn River",
+          "cover": "1RKqHOnlgfsYJdp9I4VQIg96KqavcK5H2",
+          "timeline": [
+            {
+              "date": "2026.01.17",
+              "tag": "#05",
+              "note": "",
+              "photo": "1PJV40FD4rgKbOol3AJeA6W212YdtEd1B"
+            },
+            {
+              "date": "2026.01.29",
+              "tag": "#05",
+              "note": "",
+              "photo": "1PEbPu3dXnQqqy7QVluBXu31K6-cESj4p"
+            },
+            {
+              "date": "2026.08.22",
+              "tag": "#05",
+              "note": "",
+              "photo": "1RKqHOnlgfsYJdp9I4VQIg96KqavcK5H2"
+            },
+            {
+              "date": "2026.10.14",
+              "tag": "#05",
+              "note": "",
+              "photo": "13bYBG-rDkEKs_ES3nEXYYhWgWUMNq-6r"
+            }
+          ],
+          "mother": [
+            "1RZ5pOrO6GmVk0hvPDIv0z5clb1iyl-aC"
+          ],
+          "id": "PL-015-005"
+        },
+        {
+          "label": "#06",
+          "name": "Auburn River",
+          "cover": "1NOHLU5rvd0Hi_JP_swOc4042tMYmcCgD",
+          "timeline": [
+            {
+              "date": "2026.01.17",
+              "tag": "#06",
+              "note": "",
+              "photo": "1AW2C7MlCYloqHPdCRwTOn7vtWt3tXY8n"
+            },
+            {
+              "date": "2026.01.29",
+              "tag": "#06",
+              "note": "",
+              "photo": "1o6gToCxsxXWbc79A712VHgdK_SkZvIWX"
+            },
+            {
+              "date": "2026.08.22",
+              "tag": "#06",
+              "note": "",
+              "photo": "1NOHLU5rvd0Hi_JP_swOc4042tMYmcCgD"
+            },
+            {
+              "date": "2026.10.14",
+              "tag": "#06",
+              "note": "",
+              "photo": "1mZZsOmuPdmqFIThaFDdrvVAHAbI8Qw3U"
+            }
+          ],
+          "mother": [
+            "1RmFhx5NTsgHrgEbirD3yUt55v7kS8osh"
+          ],
+          "id": "PL-015-006"
+        },
+        {
+          "label": "#07",
+          "name": "炎陽",
+          "cover": "1_hUC4cCOFj_mJldF4v0I9ayfd8Bz_oWg",
+          "timeline": [
+            {
+              "date": "2026.01.10",
+              "tag": "#07",
+              "note": "",
+              "photo": "1NZHSUS_ZItzRgZfq1MqdEQk8RlS4NlaW"
+            },
+            {
+              "date": "2026.01.17",
+              "tag": "#07",
+              "note": "",
+              "photo": "1z_1abrvwCw9j9EL0hJWFg5APWzFG6S2Z"
+            },
+            {
+              "date": "2026.01.20",
+              "tag": "#07",
+              "note": "",
+              "photo": "1YuZLn_lfiS87f7bCHNFPRqwoiKj0CvJp"
+            },
+            {
+              "date": "2026.01.29",
+              "tag": "#07",
+              "note": "",
+              "photo": "1LJy-gcSSg08-HBLcyhQ0q_4gVSJ_7qa8"
+            },
+            {
+              "date": "2026.08.22",
+              "tag": "#07",
+              "note": "",
+              "photo": "1_hUC4cCOFj_mJldF4v0I9ayfd8Bz_oWg"
+            },
+            {
+              "date": "2026.10.14",
+              "tag": "#07",
+              "note": "",
+              "photo": "1vBJqkxIZ7Fk5m4s5TiqVr2K_atr_UJuK"
+            }
+          ],
+          "mother": [
+            "1jcOqMHy6LRLtPokHbskhk4w07_yvSA8E"
+          ],
+          "id": "PL-015-007"
+        },
+        {
+          "label": "#08",
+          "name": "Jacksonii",
+          "cover": "1LeTRh1MTytF7KP9ZMyrKorsynqfvzg1T",
+          "timeline": [
+            {
+              "date": "2026.01.10",
+              "tag": "#08",
+              "note": "",
+              "photo": "1JVYeES8QBcWLjvvVNnO7malgPp2DbBja"
+            },
+            {
+              "date": "2026.01.17",
+              "tag": "#08",
+              "note": "",
+              "photo": "1rEVHWEZQNVIAOOh9vW8ZNvvT7sCUk80m"
+            },
+            {
+              "date": "2026.01.29",
+              "tag": "#08",
+              "note": "",
+              "photo": "1YEQ1cGsj8UPvuU7z82az7bWhfx4qTJRG"
+            },
+            {
+              "date": "2026.08.22",
+              "tag": "#08",
+              "note": "",
+              "photo": "1uOahM7x_iriLQA6UWSQ84up_ZRCXDtRa"
+            },
+            {
+              "date": "2026.08.27",
+              "tag": "#08",
+              "note": "",
+              "photo": "1LeTRh1MTytF7KP9ZMyrKorsynqfvzg1T"
+            },
+            {
+              "date": "2026.10.14",
+              "tag": "#08",
+              "note": "",
+              "photo": "15Z722vSEgdfD3EHfUflae1k-U-aIwMS_"
+            },
+            {
+              "date": "2026.11.05",
+              "tag": "#08",
+              "note": "",
+              "photo": "1MYFdnDUlPypnJqeVbyR4Bc5svcPwH5HQ"
+            }
+          ],
+          "mother": [
+            "1OIJ7EinZb2kuptg21izbNRP8G6RBcIk_"
+          ],
+          "id": "PL-015-008"
+        },
+        {
+          "label": "#09",
+          "name": "Katsu",
+          "cover": "1qaHVTSw43vTWVX8VftGETawicfxCNC0W",
+          "timeline": [
+            {
+              "date": "2026.01.29",
+              "tag": "#09",
+              "note": "",
+              "photo": "1BNr2GoR3mss6loyx-UX_hmZjblAmsTNS"
+            },
+            {
+              "date": "2026.08.22",
+              "tag": "#09",
+              "note": "",
+              "photo": "1qaHVTSw43vTWVX8VftGETawicfxCNC0W"
+            },
+            {
+              "date": "2026.10.14",
+              "tag": "#09",
+              "note": "",
+              "photo": "15AWjpFNQmcaJNhMsqwg4FT-ZMCRzxFhh"
+            }
+          ],
+          "id": "PL-015-009"
         },
         {
           "label": "#10",
@@ -2622,121 +2391,6 @@
           "id": "PL-015-012"
         },
         {
-          "label": "#01",
-          "name": "Auburn River",
-          "cover": "1qv6a_rsIiVlMIwbqGb3arZ1ZzoQHoA9_",
-          "timeline": [
-            {
-              "date": "2025.10.19",
-              "tag": "#01",
-              "note": "",
-              "photo": "1-mmJAISNUm-NCrVUkUP1KhNRt1pRNtBn"
-            },
-            {
-              "date": "2026.01.10",
-              "tag": "#01",
-              "note": "",
-              "photo": "1yih4yqTfFV5K7pmJgOzX1Q5So7H15k37"
-            },
-            {
-              "date": "2026.01.17",
-              "tag": "#01",
-              "note": "",
-              "photo": "1S6rDd_VHwZ_AX3x4oc44cLSxPujLhMYF"
-            },
-            {
-              "date": "2026.01.29",
-              "tag": "#01",
-              "note": "",
-              "photo": "12z-rz9JKx3Gjn5TPQdZufKd1tb9vpQI7"
-            },
-            {
-              "date": "2026.03.02",
-              "tag": "#01",
-              "note": "",
-              "photo": "1Ls3zwm5mLaluTDXgL0eLCyYr1L00Yo8u"
-            },
-            {
-              "date": "2026.03.06",
-              "tag": "#01",
-              "note": "",
-              "photo": "1AX8GWm0cN51g5eAS2eemYGKi7Yl5G1UW"
-            },
-            {
-              "date": "2026.04.29",
-              "tag": "#01",
-              "note": "",
-              "photo": "1wX3aLKWhhWagy06DNx9YTDnWYjkND2_d"
-            },
-            {
-              "date": "2026.08.22",
-              "tag": "#01",
-              "note": "",
-              "photo": "1qv6a_rsIiVlMIwbqGb3arZ1ZzoQHoA9_"
-            },
-            {
-              "date": "2026.10.24",
-              "tag": "#01",
-              "note": "",
-              "photo": "1Qn24UWMa0qUEf1DZfrI_Sel97PO-VMDW"
-            },
-            {
-              "date": "2026.10.31",
-              "tag": "#01",
-              "note": "",
-              "photo": "1_P69D5_vAQaCmeo8hiPA6lRwIxNjF-4z"
-            }
-          ],
-          "id": "PL-015-001"
-        },
-        {
-          "label": "#07",
-          "name": "炎陽",
-          "cover": "1_hUC4cCOFj_mJldF4v0I9ayfd8Bz_oWg",
-          "timeline": [
-            {
-              "date": "2026.01.10",
-              "tag": "#07",
-              "note": "",
-              "photo": "1NZHSUS_ZItzRgZfq1MqdEQk8RlS4NlaW"
-            },
-            {
-              "date": "2026.01.17",
-              "tag": "#07",
-              "note": "",
-              "photo": "1z_1abrvwCw9j9EL0hJWFg5APWzFG6S2Z"
-            },
-            {
-              "date": "2026.01.20",
-              "tag": "#07",
-              "note": "",
-              "photo": "1YuZLn_lfiS87f7bCHNFPRqwoiKj0CvJp"
-            },
-            {
-              "date": "2026.01.29",
-              "tag": "#07",
-              "note": "",
-              "photo": "1LJy-gcSSg08-HBLcyhQ0q_4gVSJ_7qa8"
-            },
-            {
-              "date": "2026.08.22",
-              "tag": "#07",
-              "note": "",
-              "photo": "1_hUC4cCOFj_mJldF4v0I9ayfd8Bz_oWg"
-            },
-            {
-              "date": "2026.10.14",
-              "tag": "#07",
-              "note": "",
-              "photo": "1vBJqkxIZ7Fk5m4s5TiqVr2K_atr_UJuK"
-            }
-          ],
-          "mother": [
-            "1jcOqMHy6LRLtPokHbskhk4w07_yvSA8E"
-          ],
-          "id": "PL-015-007"
-        },
-        {
           "label": "#13",
           "name": "Wild",
           "cover": "1osCz63D-kcyJa8UXF6v1UBnRgyBwwQnE",
@@ -2763,129 +2417,446 @@
           "id": "PL-015-013"
         },
         {
-          "label": "#05",
-          "name": "Auburn River",
-          "cover": "1RKqHOnlgfsYJdp9I4VQIg96KqavcK5H2",
+          "label": "#14",
+          "name": "Wild SBD#7 鹿角有毒的野銀7號",
+          "cover": "18sH3fvE9T_5YHyTCqHLJjCgQ1HKORv0i",
+          "timeline": [
+            {
+              "date": "2026.01.10",
+              "tag": "#14",
+              "note": "",
+              "photo": "1kYc_Kc7eBSnWwSeCAPnNb441yTzOjhg-"
+            },
+            {
+              "date": "2026.01.17",
+              "tag": "#14",
+              "note": "",
+              "photo": "1YmdRZh--FO9X-H3kNuf6ezHnAy8DXomc"
+            },
+            {
+              "date": "2026.01.29",
+              "tag": "#14",
+              "note": "",
+              "photo": "1yq_JiEMR6Uh_yP4r1a6je2Af60TP9G1C"
+            },
+            {
+              "date": "2026.08.22",
+              "tag": "#14",
+              "note": "",
+              "photo": "18sH3fvE9T_5YHyTCqHLJjCgQ1HKORv0i"
+            }
+          ],
+          "id": "PL-015-014"
+        },
+        {
+          "label": "#15",
+          "name": "AuberRiver chief sp酋長",
+          "cover": "1ho-EcneezxTCZOT8N8A_qpuABUHUnE3l",
           "timeline": [
             {
               "date": "2026.01.17",
-              "tag": "#05",
+              "tag": "#15",
               "note": "",
-              "photo": "1PJV40FD4rgKbOol3AJeA6W212YdtEd1B"
+              "photo": "1eQtF51SmHNHiEQ0wcUptz_4MIHgFYrzh"
             },
             {
               "date": "2026.01.29",
-              "tag": "#05",
+              "tag": "#15",
               "note": "",
-              "photo": "1PEbPu3dXnQqqy7QVluBXu31K6-cESj4p"
+              "photo": "1yw76qVA_JPRCz_26DQ5HLbtyyRvSjD3g"
             },
             {
               "date": "2026.08.22",
-              "tag": "#05",
+              "tag": "#15",
               "note": "",
-              "photo": "1RKqHOnlgfsYJdp9I4VQIg96KqavcK5H2"
-            },
-            {
-              "date": "2026.10.14",
-              "tag": "#05",
-              "note": "",
-              "photo": "13bYBG-rDkEKs_ES3nEXYYhWgWUMNq-6r"
+              "photo": "1ho-EcneezxTCZOT8N8A_qpuABUHUnE3l"
             }
           ],
-          "mother": [
-            "1RZ5pOrO6GmVk0hvPDIv0z5clb1iyl-aC"
-          ],
-          "id": "PL-015-005"
+          "id": "PL-015-015"
         },
         {
-          "label": "#06",
-          "name": "Auburn River",
-          "cover": "1NOHLU5rvd0Hi_JP_swOc4042tMYmcCgD",
+          "label": "#16",
+          "name": "Wild",
+          "cover": "1EMXhXQavnzRWNBq3x8go9E-539IyJXDT",
           "timeline": [
+            {
+              "date": "2026.01.10",
+              "tag": "#16",
+              "note": "",
+              "photo": "16joUgOleWLjd6bTcz_Q3KX-DgI8i1kMs"
+            },
             {
               "date": "2026.01.17",
-              "tag": "#06",
+              "tag": "#16",
               "note": "",
-              "photo": "1AW2C7MlCYloqHPdCRwTOn7vtWt3tXY8n"
+              "photo": "16wI6NbPoXzG49149mXrnx_OiJMfUIeHI"
             },
             {
               "date": "2026.01.29",
-              "tag": "#06",
+              "tag": "#16",
               "note": "",
-              "photo": "1o6gToCxsxXWbc79A712VHgdK_SkZvIWX"
+              "photo": "1hEHlfQfZd7RpAMblhOD09GEUO6m_sJTQ"
             },
             {
               "date": "2026.08.22",
-              "tag": "#06",
+              "tag": "#16",
               "note": "",
-              "photo": "1NOHLU5rvd0Hi_JP_swOc4042tMYmcCgD"
+              "photo": "1EMXhXQavnzRWNBq3x8go9E-539IyJXDT"
             },
             {
               "date": "2026.10.14",
-              "tag": "#06",
+              "tag": "#16",
               "note": "",
-              "photo": "1mZZsOmuPdmqFIThaFDdrvVAHAbI8Qw3U"
+              "photo": "1JJbPwmjxjnz0P3Io4RBus0qleXq-isIF"
             }
           ],
-          "mother": [
-            "1RmFhx5NTsgHrgEbirD3yUt55v7kS8osh"
-          ],
-          "id": "PL-015-006"
+          "id": "PL-015-016"
         },
         {
-          "label": "#09",
-          "name": "Katsu",
-          "cover": "1qaHVTSw43vTWVX8VftGETawicfxCNC0W",
-          "timeline": [
-            {
-              "date": "2026.01.29",
-              "tag": "#09",
-              "note": "",
-              "photo": "1BNr2GoR3mss6loyx-UX_hmZjblAmsTNS"
-            },
-            {
-              "date": "2026.08.22",
-              "tag": "#09",
-              "note": "",
-              "photo": "1qaHVTSw43vTWVX8VftGETawicfxCNC0W"
-            },
-            {
-              "date": "2026.10.14",
-              "tag": "#09",
-              "note": "",
-              "photo": "15AWjpFNQmcaJNhMsqwg4FT-ZMCRzxFhh"
-            }
-          ],
-          "id": "PL-015-009"
-        },
-        {
-          "label": "#32",
-          "cover": "1Jc2jvWzVjF2hzJ5wEeJswxXIed8cqiuN",
-          "timeline": [
-            {
-              "date": "2026.10.14",
-              "tag": "#32",
-              "note": "",
-              "photo": "1Jc2jvWzVjF2hzJ5wEeJswxXIed8cqiuN"
-            },
-            {
-              "date": "2026.10.31",
-              "tag": "#32",
-              "note": "",
-              "photo": "1jG2RIaGJ-VKi2Xwf4KaBTZvCAv7t6kgx"
-            },
-            {
-              "date": "2026.11.29",
-              "tag": "#32",
-              "note": "",
-              "photo": "1448Qi41HKdUSpGpfSjWUZ9pAgwr_-3Rz"
-            }
-          ],
-          "mother": [
-            "1Qz8AHsTUXYDldFY3NBH66BgoX-ylewBL"
-          ],
+          "label": "#17",
           "name": "Auburn River",
-          "id": "PL-015-032"
+          "cover": "1MgVLc822drifvFqUVr41T-7R7L-rvRpb",
+          "timeline": [
+            {
+              "date": "2025.10.11",
+              "tag": "#17",
+              "note": "",
+              "photo": "1m8bODz7sapvwYGuvPdGOx_iMMj4mu_F1"
+            },
+            {
+              "date": "2026.01.10",
+              "tag": "#17",
+              "note": "",
+              "photo": "1EQE8_nhUDknZdkq2ornkwrX52a0Y5trh"
+            },
+            {
+              "date": "2026.01.17",
+              "tag": "#17",
+              "note": "",
+              "photo": "1kcb_sUppAFfg1wSrY4TI1yrSG22y0KZ9"
+            },
+            {
+              "date": "2026.08.22",
+              "tag": "#17",
+              "note": "",
+              "photo": "1MgVLc822drifvFqUVr41T-7R7L-rvRpb"
+            }
+          ],
+          "id": "PL-015-017"
+        },
+        {
+          "label": "#18",
+          "name": "Auburn River",
+          "cover": "1B-i8CUpJ646tbrx51UdU0_Lr9RekL4Tu",
+          "timeline": [
+            {
+              "date": "2026.08.22",
+              "tag": "#18",
+              "note": "",
+              "photo": "1B-i8CUpJ646tbrx51UdU0_Lr9RekL4Tu"
+            },
+            {
+              "date": "2026.10.14",
+              "tag": "#18",
+              "note": "",
+              "photo": "1GgH4QW_-HGeOiJgSXgN_5Md0EgUOWPex"
+            }
+          ],
+          "mother": [
+            "1vcIVCrHwlLcmmIEydslQUs2aDmtGA8RJ"
+          ],
+          "id": "PL-015-018"
+        },
+        {
+          "label": "#19",
+          "name": "High Finger",
+          "cover": "1RUpNHFWWC2VrYt9tNAhFwJuAm7o1FulU",
+          "timeline": [
+            {
+              "date": "2026.01.10",
+              "tag": "#19",
+              "note": "",
+              "photo": "1VsCa11n7_q8dvi8csDN6OyjSQIr8iK-c"
+            },
+            {
+              "date": "2026.01.17",
+              "tag": "#19",
+              "note": "",
+              "photo": "1o3Smxplta-VI288K2tWXTWlKaxV1Tnt6"
+            },
+            {
+              "date": "2026.01.29",
+              "tag": "#19",
+              "note": "",
+              "photo": "1iGe-mdhFj2MblUYyOtJjr22RXd7cX9gd"
+            },
+            {
+              "date": "2026.08.22",
+              "tag": "#19",
+              "note": "",
+              "photo": "1RUpNHFWWC2VrYt9tNAhFwJuAm7o1FulU"
+            }
+          ],
+          "mother": [
+            "1uoKZCavu77UfphanVxDGezMMX51l3qgm"
+          ],
+          "id": "PL-015-019"
+        },
+        {
+          "label": "#20",
+          "name": "Wild",
+          "cover": "1CqaIdpfc7Vwn6tsmVcqQAJTxjFBCTTFr",
+          "timeline": [
+            {
+              "date": "2026.01.29",
+              "tag": "#20",
+              "note": "",
+              "photo": "1vipxi_s4-BOnSN7n9BFcVMCwNrcI2URf"
+            },
+            {
+              "date": "2026.08.22",
+              "tag": "#20",
+              "note": "",
+              "photo": "1CqaIdpfc7Vwn6tsmVcqQAJTxjFBCTTFr"
+            },
+            {
+              "date": "2026.10.14",
+              "tag": "#20",
+              "note": "",
+              "photo": "1q1rhYEH1e5WPSPmAei0cb8qoZKZLI6OR"
+            }
+          ],
+          "mother": [
+            "184kyt8in8siUGMi0T0_MsxYSKt87yct0"
+          ],
+          "id": "PL-015-020"
+        },
+        {
+          "label": "#21",
+          "name": "Auburn River",
+          "cover": "1Oqp0yUyzsfr0uo5yIFUJc284sT6wVZyW",
+          "timeline": [
+            {
+              "date": "2026.01.10",
+              "tag": "#21",
+              "note": "",
+              "photo": "1uy9IV-s1Nhz2WMepjDp_y5dazx95Zv5J"
+            },
+            {
+              "date": "2026.01.17",
+              "tag": "#21",
+              "note": "",
+              "photo": "1v26j4BGJlRh615F7TROnMNTTLV1Kp0mB"
+            },
+            {
+              "date": "2026.08.22",
+              "tag": "#21",
+              "note": "",
+              "photo": "1Oqp0yUyzsfr0uo5yIFUJc284sT6wVZyW"
+            },
+            {
+              "date": "2026.09.04",
+              "tag": "#21",
+              "note": "",
+              "photo": "1xdHCXX0RyauCY7pHIGS0gXCrw1uOtxDz"
+            },
+            {
+              "date": "2026.09.17",
+              "tag": "#21",
+              "note": "",
+              "photo": "19Ve-5dC6aSmBXZAGpfupWqQVZFL79XHS"
+            },
+            {
+              "date": "2026.10.14",
+              "tag": "#21",
+              "note": "",
+              "photo": "1l4x7HI9mxmEIHI4aXLZhGVLL8S3lcwup"
+            }
+          ],
+          "id": "PL-015-021"
+        },
+        {
+          "label": "#22",
+          "name": "High Finger",
+          "cover": "1C53kgu5u8dUUzZ4xvebPRKUwzUOIOIe1",
+          "timeline": [
+            {
+              "date": "2026.08.22",
+              "tag": "#22",
+              "note": "",
+              "photo": "1C53kgu5u8dUUzZ4xvebPRKUwzUOIOIe1"
+            },
+            {
+              "date": "2026.10.14",
+              "tag": "#22",
+              "note": "",
+              "photo": "1rOggvI_1E1KkjTFVHvNhw3g3lGl9f-yx"
+            }
+          ],
+          "mother": [
+            "1js97UVQcLOlo03aaCYKETkYTGvR3aZCh"
+          ],
+          "id": "PL-015-022"
+        },
+        {
+          "label": "#23",
+          "name": "High Finger",
+          "cover": "1JvcmgJjXAMQnJN1VFrnLLzM-fMvGnXhc",
+          "timeline": [
+            {
+              "date": "2026.08.22",
+              "tag": "#23",
+              "note": "",
+              "photo": "1JvcmgJjXAMQnJN1VFrnLLzM-fMvGnXhc"
+            }
+          ],
+          "mother": [
+            "1XD5FoUKJCeoI67Uenn_hMuM2CKZKkIMm"
+          ],
+          "id": "PL-015-023"
+        },
+        {
+          "label": "#24",
+          "name": "Auburn River",
+          "cover": "1bNXiMjw_yXQz9013Y65W6fjSYVZn4EZQ",
+          "timeline": [
+            {
+              "date": "2026.08.22",
+              "tag": "#24",
+              "note": "",
+              "photo": "1bNXiMjw_yXQz9013Y65W6fjSYVZn4EZQ"
+            },
+            {
+              "date": "2026.10.14",
+              "tag": "#24",
+              "note": "",
+              "photo": "1xypss_KLcjsT35VonL_9NWlf3rz_bzi6"
+            }
+          ],
+          "mother": [
+            "1Ls40d8xwtiBQ8qNmlx2QlzPCtVL8TJNN"
+          ],
+          "id": "PL-015-024"
+        },
+        {
+          "label": "#25",
+          "name": "Auburn River",
+          "cover": "1jN6n76anqwF7GCjfKfFpPWZuZefTnfhb",
+          "timeline": [
+            {
+              "date": "2026.08.22",
+              "tag": "#25",
+              "note": "",
+              "photo": "1jN6n76anqwF7GCjfKfFpPWZuZefTnfhb"
+            },
+            {
+              "date": "2026.10.14",
+              "tag": "#25",
+              "note": "",
+              "photo": "1-h0LElL0tE8OWuzmZfReZjFYHjUhIoFu"
+            }
+          ],
+          "mother": [
+            "1m281pPfdsF3M2GJnaB0tFlAjHWnYlGOi"
+          ],
+          "id": "PL-015-025"
+        },
+        {
+          "label": "#26",
+          "name": "High Finger",
+          "cover": "18efoCZFG7LjK91R62RpSlgmav6kU1s5Z",
+          "timeline": [
+            {
+              "date": "2026.08.22",
+              "tag": "#26",
+              "note": "",
+              "photo": "18efoCZFG7LjK91R62RpSlgmav6kU1s5Z"
+            }
+          ],
+          "mother": [
+            "1qy71s7BrVhkK5TULfyNSPCX2DcpKDkp0"
+          ],
+          "id": "PL-015-026"
+        },
+        {
+          "label": "#27",
+          "name": "High Finger",
+          "cover": "1m7icpp6fOtAVRPlf_X64qrpDu3pvLUF7",
+          "timeline": [
+            {
+              "date": "2026.08.22",
+              "tag": "#27",
+              "note": "",
+              "photo": "1m7icpp6fOtAVRPlf_X64qrpDu3pvLUF7"
+            }
+          ],
+          "mother": [
+            "14uXCqenjnWC8ob4CkYPjlUlyU98Y0u48"
+          ],
+          "id": "PL-015-027"
+        },
+        {
+          "label": "#28",
+          "name": "High Finger",
+          "cover": "1kU0G__FA33Cpz1O8fEwz4nL9wubOs5NF",
+          "timeline": [
+            {
+              "date": "2026.08.22",
+              "tag": "#28",
+              "note": "",
+              "photo": "1kU0G__FA33Cpz1O8fEwz4nL9wubOs5NF"
+            }
+          ],
+          "mother": [
+            "15vpdLb6zLMTKfPas7hnzKgWFLZAOPuYc"
+          ],
+          "id": "PL-015-028"
+        },
+        {
+          "label": "#29",
+          "name": "High Finger",
+          "cover": "13Gk4QGsNLK6-1knykGlzofcTKCY-cc5M",
+          "timeline": [
+            {
+              "date": "2026.08.22",
+              "tag": "#29",
+              "note": "",
+              "photo": "13Gk4QGsNLK6-1knykGlzofcTKCY-cc5M"
+            },
+            {
+              "date": "2026.09.04",
+              "tag": "#29",
+              "note": "",
+              "photo": "1rcy-vepPDEfosCbfenT0Za8fgT8z1fut"
+            },
+            {
+              "date": "2026.10.14",
+              "tag": "#29",
+              "note": "",
+              "photo": "1_OHC8r0Pizzb9tkHKCGxH9BUFWZCtRpE"
+            }
+          ],
+          "mother": [
+            "1h3r2xHkBlIQNR42YAUv-JKOy_0lFpkf9"
+          ],
+          "id": "PL-015-029"
+        },
+        {
+          "label": "#30",
+          "name": "Wild",
+          "cover": "1v6ilSI0-9c2IiF9hQCVXgRUo98eBqM9S",
+          "timeline": [
+            {
+              "date": "2026.08.22",
+              "tag": "#30",
+              "note": "",
+              "photo": "1v6ilSI0-9c2IiF9hQCVXgRUo98eBqM9S"
+            }
+          ],
+          "mother": [
+            "1iP9PNr39LQtDznMdQigAbjdGgEEuWHf0"
+          ],
+          "id": "PL-015-030"
         },
         {
           "label": "#31",
@@ -2971,27 +2942,33 @@
           "id": "PL-015-031"
         },
         {
-          "label": "#34",
-          "name": "Wild彩虹園子",
-          "cover": "13e8SGEPs-gm4CejPcTGdP9wxw8oVZQPg",
+          "label": "#32",
+          "cover": "1Jc2jvWzVjF2hzJ5wEeJswxXIed8cqiuN",
           "timeline": [
             {
-              "date": "2026.10.31",
-              "tag": "#34",
+              "date": "2026.10.14",
+              "tag": "#32",
               "note": "",
-              "photo": "1j3VjIDs4Lwngc9HcAdYQYswKCEnnm7Bk"
+              "photo": "1Jc2jvWzVjF2hzJ5wEeJswxXIed8cqiuN"
+            },
+            {
+              "date": "2026.10.31",
+              "tag": "#32",
+              "note": "",
+              "photo": "1jG2RIaGJ-VKi2Xwf4KaBTZvCAv7t6kgx"
             },
             {
               "date": "2026.11.29",
-              "tag": "#34",
+              "tag": "#32",
               "note": "",
-              "photo": "1ByTIVHX2x4tEDD1ng5xdF7_Ryn2KE_0q"
+              "photo": "1448Qi41HKdUSpGpfSjWUZ9pAgwr_-3Rz"
             }
           ],
           "mother": [
-            "13e8SGEPs-gm4CejPcTGdP9wxw8oVZQPg"
+            "1Qz8AHsTUXYDldFY3NBH66BgoX-ylewBL"
           ],
-          "id": "PL-015-034"
+          "name": "Auburn River",
+          "id": "PL-015-032"
         },
         {
           "label": "#33",
@@ -3015,6 +2992,29 @@
             "1mzYW-lG7pCkxuqU-6Cy1otWPSPQBE7Wv"
           ],
           "id": "PL-015-033"
+        },
+        {
+          "label": "#34",
+          "name": "Wild彩虹園子",
+          "cover": "13e8SGEPs-gm4CejPcTGdP9wxw8oVZQPg",
+          "timeline": [
+            {
+              "date": "2026.10.31",
+              "tag": "#34",
+              "note": "",
+              "photo": "1j3VjIDs4Lwngc9HcAdYQYswKCEnnm7Bk"
+            },
+            {
+              "date": "2026.11.29",
+              "tag": "#34",
+              "note": "",
+              "photo": "1ByTIVHX2x4tEDD1ng5xdF7_Ryn2KE_0q"
+            }
+          ],
+          "mother": [
+            "13e8SGEPs-gm4CejPcTGdP9wxw8oVZQPg"
+          ],
+          "id": "PL-015-034"
         }
       ],
       "pid": "PL-015",
@@ -3592,54 +3592,6 @@
       "cover": "1nhVyVixEKmXxPTY72yZpou_WRkqLcS87",
       "individuals": [
         {
-          "label": "#04",
-          "cover": "1GGETlT1Gk-rAbQOPcAfaMi3MjLjTbgzv",
-          "timeline": [
-            {
-              "date": "2026.10.05",
-              "tag": "#04",
-              "note": "",
-              "photo": "1GGETlT1Gk-rAbQOPcAfaMi3MjLjTbgzv"
-            }
-          ],
-          "mother": [
-            "1hFstsztI_pNcVbIICoqb3qlwJ8WYdvGQ"
-          ],
-          "id": "PL-029-004"
-        },
-        {
-          "label": "#03",
-          "cover": "1lvhH8VurAAO4cMNIKhRWJ6JXdv_BbVkn",
-          "timeline": [
-            {
-              "date": "2026.10.05",
-              "tag": "#03",
-              "note": "",
-              "photo": "1lvhH8VurAAO4cMNIKhRWJ6JXdv_BbVkn"
-            }
-          ],
-          "mother": [
-            "1esmNqqi_W7sK0M7rqBiYjsg4Gwrrnff6"
-          ],
-          "id": "PL-029-003"
-        },
-        {
-          "label": "#02",
-          "cover": "1fQ7oQxv6FkeahHH3G3Oyd-VGxMdXHkvV",
-          "timeline": [
-            {
-              "date": "2026.10.05",
-              "tag": "#02",
-              "note": "",
-              "photo": "1fQ7oQxv6FkeahHH3G3Oyd-VGxMdXHkvV"
-            }
-          ],
-          "mother": [
-            "1fGQWTpB5NrlmJLD9OEVRMlpCXc6ScQ7P"
-          ],
-          "id": "PL-029-002"
-        },
-        {
           "label": "#01",
           "name": "",
           "cover": "1Dk3zGDwJ601zIV2IW2qNJXRQzKwxT9rW",
@@ -3703,6 +3655,54 @@
             "1Im7dJFNA0VUU60nkecTAgMEc3e6p9YXw"
           ],
           "id": "PL-029-005"
+        },
+        {
+          "label": "#02",
+          "cover": "1fQ7oQxv6FkeahHH3G3Oyd-VGxMdXHkvV",
+          "timeline": [
+            {
+              "date": "2026.10.05",
+              "tag": "#02",
+              "note": "",
+              "photo": "1fQ7oQxv6FkeahHH3G3Oyd-VGxMdXHkvV"
+            }
+          ],
+          "mother": [
+            "1fGQWTpB5NrlmJLD9OEVRMlpCXc6ScQ7P"
+          ],
+          "id": "PL-029-002"
+        },
+        {
+          "label": "#03",
+          "cover": "1lvhH8VurAAO4cMNIKhRWJ6JXdv_BbVkn",
+          "timeline": [
+            {
+              "date": "2026.10.05",
+              "tag": "#03",
+              "note": "",
+              "photo": "1lvhH8VurAAO4cMNIKhRWJ6JXdv_BbVkn"
+            }
+          ],
+          "mother": [
+            "1esmNqqi_W7sK0M7rqBiYjsg4Gwrrnff6"
+          ],
+          "id": "PL-029-003"
+        },
+        {
+          "label": "#04",
+          "cover": "1GGETlT1Gk-rAbQOPcAfaMi3MjLjTbgzv",
+          "timeline": [
+            {
+              "date": "2026.10.05",
+              "tag": "#04",
+              "note": "",
+              "photo": "1GGETlT1Gk-rAbQOPcAfaMi3MjLjTbgzv"
+            }
+          ],
+          "mother": [
+            "1hFstsztI_pNcVbIICoqb3qlwJ8WYdvGQ"
+          ],
+          "id": "PL-029-004"
         }
       ],
       "pid": "PL-029",
@@ -5090,31 +5090,6 @@
       "cover": "13uI0RIg19LrGzeuAxtEAjT7xGUdpinHK",
       "individuals": [
         {
-          "label": "#02",
-          "cover": "1ux0byw6N_ZNzoxYLODliRC05eOCYK2XK",
-          "timeline": [
-            {
-              "date": "2026.10.14",
-              "tag": "#02",
-              "note": "",
-              "photo": "1ux0byw6N_ZNzoxYLODliRC05eOCYK2XK"
-            },
-            {
-              "date": "2026.10.14",
-              "tag": "#02",
-              "note": "",
-              "photo": "1kzrDXHpQo52YTjdz7j5rj8y84t0WiOMt"
-            },
-            {
-              "date": "2026.10.14",
-              "tag": "#02",
-              "note": "",
-              "photo": "15haflSfeiZzVrDFBwPRHEwl1h6jhTiLS"
-            }
-          ],
-          "id": "PL-018-011"
-        },
-        {
           "label": "#01",
           "name": "",
           "cover": "1ac6Xx_okIcJjj18r5U9n2YgJR7zFhT90",
@@ -5163,6 +5138,31 @@
             }
           ],
           "id": "PL-018-012"
+        },
+        {
+          "label": "#02",
+          "cover": "1ux0byw6N_ZNzoxYLODliRC05eOCYK2XK",
+          "timeline": [
+            {
+              "date": "2026.10.14",
+              "tag": "#02",
+              "note": "",
+              "photo": "1ux0byw6N_ZNzoxYLODliRC05eOCYK2XK"
+            },
+            {
+              "date": "2026.10.14",
+              "tag": "#02",
+              "note": "",
+              "photo": "1kzrDXHpQo52YTjdz7j5rj8y84t0WiOMt"
+            },
+            {
+              "date": "2026.10.14",
+              "tag": "#02",
+              "note": "",
+              "photo": "15haflSfeiZzVrDFBwPRHEwl1h6jhTiLS"
+            }
+          ],
+          "id": "PL-018-011"
         }
       ],
       "pid": "PL-018",
@@ -5822,6 +5822,13 @@
       "cover": "1DXxEIbNEzpIpGvJJaUnf1iy60256ePUu",
       "individuals": [
         {
+          "label": "#01",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PL-018-006"
+        },
+        {
           "label": "#02",
           "cover": "1DXxEIbNEzpIpGvJJaUnf1iy60256ePUu",
           "timeline": [
@@ -5839,13 +5846,6 @@
             }
           ],
           "id": "PL-018-005"
-        },
-        {
-          "label": "#01",
-          "name": "",
-          "cover": "",
-          "timeline": [],
-          "id": "PL-018-006"
         },
         {
           "label": "#03",
@@ -6324,6 +6324,13 @@
           "id": "PA-012-001"
         },
         {
+          "label": "#02",
+          "name": "綴化",
+          "cover": "",
+          "timeline": [],
+          "id": "PA-012-006"
+        },
+        {
           "label": "#03",
           "cover": "1BrZHM0ano-zIT3HND4bUrehZXSwFAGKl",
           "timeline": [
@@ -6375,13 +6382,6 @@
             }
           ],
           "id": "PA-012-005"
-        },
-        {
-          "label": "#02",
-          "name": "綴化",
-          "cover": "",
-          "timeline": [],
-          "id": "PA-012-006"
         },
         {
           "label": "#10",
@@ -7805,16 +7805,6 @@
       "cover": "1u1Z4qJa_QjE68FJAoFo3J2T0fmzTVXEm",
       "individuals": [
         {
-          "label": "#02",
-          "cover": "1u1Z4qJa_QjE68FJAoFo3J2T0fmzTVXEm",
-          "timeline": [],
-          "id": "CA-009-002",
-          "mother": [
-            "1u1Z4qJa_QjE68FJAoFo3J2T0fmzTVXEm",
-            "1Sg2Cb5bfKqIZtAU0c-IB3rt-qsCrhvUI"
-          ]
-        },
-        {
           "label": "#01",
           "cover": "1qIZkGPviX95LD57ubphO4njiFAU0yrRZ",
           "timeline": [
@@ -7912,6 +7902,16 @@
           "id": "CA-009-001"
         },
         {
+          "label": "#02",
+          "cover": "1u1Z4qJa_QjE68FJAoFo3J2T0fmzTVXEm",
+          "timeline": [],
+          "id": "CA-009-002",
+          "mother": [
+            "1u1Z4qJa_QjE68FJAoFo3J2T0fmzTVXEm",
+            "1Sg2Cb5bfKqIZtAU0c-IB3rt-qsCrhvUI"
+          ]
+        },
+        {
           "label": "#03-1",
           "cover": "18Veeg7U_kRRkDlGJx9oJIzIeABVGRzPJ",
           "timeline": [
@@ -7960,6 +7960,41 @@
           "name": ""
         },
         {
+          "label": "#03-2",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-009-008"
+        },
+        {
+          "label": "#03-3",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-009-009"
+        },
+        {
+          "label": "#03-4",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-009-010"
+        },
+        {
+          "label": "#03-5",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-009-011"
+        },
+        {
+          "label": "#03-6",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-009-012"
+        },
+        {
           "label": "#04",
           "name": "長毛疣銀冠",
           "cover": "16QtgehtjMzZq4MWlaj9cY8WYGDspbsic",
@@ -7998,6 +8033,13 @@
           "id": "CA-009-004"
         },
         {
+          "label": "#05",
+          "name": "綴化還原多頭銀冠玉",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-009-007"
+        },
+        {
           "label": "#06",
           "name": "",
           "cover": "1Q2F2hhA8sggBMJGqoERrRji6vZ7q586v",
@@ -8020,48 +8062,6 @@
             }
           ],
           "id": "CA-009-006"
-        },
-        {
-          "label": "#05",
-          "name": "綴化還原多頭銀冠玉",
-          "cover": "",
-          "timeline": [],
-          "id": "CA-009-007"
-        },
-        {
-          "label": "#03-2",
-          "name": "",
-          "cover": "",
-          "timeline": [],
-          "id": "CA-009-008"
-        },
-        {
-          "label": "#03-3",
-          "name": "",
-          "cover": "",
-          "timeline": [],
-          "id": "CA-009-009"
-        },
-        {
-          "label": "#03-4",
-          "name": "",
-          "cover": "",
-          "timeline": [],
-          "id": "CA-009-010"
-        },
-        {
-          "label": "#03-5",
-          "name": "",
-          "cover": "",
-          "timeline": [],
-          "id": "CA-009-011"
-        },
-        {
-          "label": "#03-6",
-          "name": "",
-          "cover": "",
-          "timeline": [],
-          "id": "CA-009-012"
         }
       ],
       "pid": "CA-009",
@@ -8075,19 +8075,6 @@
       "note": "",
       "cover": "1vwVWkJhhN41STDQYAn54vODMftscUcYG",
       "individuals": [
-        {
-          "label": "#02",
-          "cover": "1vwVWkJhhN41STDQYAn54vODMftscUcYG",
-          "timeline": [
-            {
-              "date": "2026.08.22",
-              "tag": "#02",
-              "note": "",
-              "photo": "1vwVWkJhhN41STDQYAn54vODMftscUcYG"
-            }
-          ],
-          "id": "CA-010-002"
-        },
         {
           "label": "#01",
           "cover": "1tOR1F1_2wBzhwVmROzMyG2KI7V-wHXRi",
@@ -8124,6 +8111,19 @@
             }
           ],
           "id": "CA-010-001"
+        },
+        {
+          "label": "#02",
+          "cover": "1vwVWkJhhN41STDQYAn54vODMftscUcYG",
+          "timeline": [
+            {
+              "date": "2026.08.22",
+              "tag": "#02",
+              "note": "",
+              "photo": "1vwVWkJhhN41STDQYAn54vODMftscUcYG"
+            }
+          ],
+          "id": "CA-010-002"
         }
       ],
       "pid": "CA-010",
@@ -9198,6 +9198,20 @@
       "cover": "1ucxAC0ke00jgG4ZLHO7pbLbdDG-nTd2U",
       "individuals": [
         {
+          "label": "#01",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CX-004-004"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CX-004-005"
+        },
+        {
           "label": "#03",
           "cover": "1ucxAC0ke00jgG4ZLHO7pbLbdDG-nTd2U",
           "timeline": [
@@ -9215,20 +9229,6 @@
             }
           ],
           "id": "CX-004-003"
-        },
-        {
-          "label": "#01",
-          "name": "",
-          "cover": "",
-          "timeline": [],
-          "id": "CX-004-004"
-        },
-        {
-          "label": "#02",
-          "name": "",
-          "cover": "",
-          "timeline": [],
-          "id": "CX-004-005"
         },
         {
           "label": "#04",
@@ -9867,26 +9867,6 @@
       "cover": "1bv8hYIAl_GolIlVyQ0Sjx73ff9tp7686",
       "individuals": [
         {
-          "label": "#02",
-          "name": "",
-          "cover": "1_LPFK3b01h3ROJl6N4Kf1vr0CBia0iYs",
-          "timeline": [
-            {
-              "date": "2026.10.14",
-              "tag": "#02",
-              "note": "",
-              "photo": "1_LPFK3b01h3ROJl6N4Kf1vr0CBia0iYs"
-            },
-            {
-              "date": "2026.10.31",
-              "tag": "#02",
-              "note": "",
-              "photo": "1dVev_5SNSSjU9TJf2n_d0o0CpbWSrQ4h"
-            }
-          ],
-          "id": "EU-016-002"
-        },
-        {
           "label": "#01",
           "name": "",
           "cover": "1VaRV_QNRcDU96SVUoiBkG8Rqkfns13sv",
@@ -9923,6 +9903,26 @@
             }
           ],
           "id": "EU-016-003"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "1_LPFK3b01h3ROJl6N4Kf1vr0CBia0iYs",
+          "timeline": [
+            {
+              "date": "2026.10.14",
+              "tag": "#02",
+              "note": "",
+              "photo": "1_LPFK3b01h3ROJl6N4Kf1vr0CBia0iYs"
+            },
+            {
+              "date": "2026.10.31",
+              "tag": "#02",
+              "note": "",
+              "photo": "1dVev_5SNSSjU9TJf2n_d0o0CpbWSrQ4h"
+            }
+          ],
+          "id": "EU-016-002"
         }
       ],
       "pid": "EU-016",
@@ -11564,19 +11564,6 @@
       "cover": "1zFUyWfAoUw-MEaAW4TCwNAm4nV_Ud2Xh",
       "individuals": [
         {
-          "label": "#02",
-          "cover": "1zFUyWfAoUw-MEaAW4TCwNAm4nV_Ud2Xh",
-          "timeline": [
-            {
-              "date": "2026.10.14",
-              "tag": "#02",
-              "note": "",
-              "photo": "1zFUyWfAoUw-MEaAW4TCwNAm4nV_Ud2Xh"
-            }
-          ],
-          "id": "EU-026-002"
-        },
-        {
           "label": "#01",
           "cover": "1_fx9M53Pq4AOd0cWtDNmCr8k-hLcdtHx",
           "timeline": [
@@ -11601,6 +11588,19 @@
           ],
           "name": "母",
           "id": "EU-026-001"
+        },
+        {
+          "label": "#02",
+          "cover": "1zFUyWfAoUw-MEaAW4TCwNAm4nV_Ud2Xh",
+          "timeline": [
+            {
+              "date": "2026.10.14",
+              "tag": "#02",
+              "note": "",
+              "photo": "1zFUyWfAoUw-MEaAW4TCwNAm4nV_Ud2Xh"
+            }
+          ],
+          "id": "EU-026-002"
         }
       ],
       "pid": "EU-026",
@@ -11614,28 +11614,6 @@
       "note": "",
       "cover": "1ttE5TznB0VGhCEZBw5sF2krwAwUqwegI",
       "individuals": [
-        {
-          "label": "#02",
-          "cover": "1ttE5TznB0VGhCEZBw5sF2krwAwUqwegI",
-          "timeline": [
-            {
-              "date": "2026.10.05",
-              "tag": "#02",
-              "note": "",
-              "photo": "1ttE5TznB0VGhCEZBw5sF2krwAwUqwegI"
-            },
-            {
-              "date": "2026.10.14",
-              "tag": "#02",
-              "note": "",
-              "photo": "1sFak4vgRVp1zlbfRPDuxn_maSrfg1vqx"
-            }
-          ],
-          "mother": [
-            "1_xW7gdcFlKQYHaczRalWa0tKitvUBSWf"
-          ],
-          "id": "PL-042-002"
-        },
         {
           "label": "#01",
           "cover": "1Af1wA-BmG0CuHf88PDJxzZTFK4faTfE9",
@@ -11657,6 +11635,28 @@
             "1KjZV4ajgKx2-n12Hqv90dVqrkyi2cFJn"
           ],
           "id": "PL-042-001"
+        },
+        {
+          "label": "#02",
+          "cover": "1ttE5TznB0VGhCEZBw5sF2krwAwUqwegI",
+          "timeline": [
+            {
+              "date": "2026.10.05",
+              "tag": "#02",
+              "note": "",
+              "photo": "1ttE5TznB0VGhCEZBw5sF2krwAwUqwegI"
+            },
+            {
+              "date": "2026.10.14",
+              "tag": "#02",
+              "note": "",
+              "photo": "1sFak4vgRVp1zlbfRPDuxn_maSrfg1vqx"
+            }
+          ],
+          "mother": [
+            "1_xW7gdcFlKQYHaczRalWa0tKitvUBSWf"
+          ],
+          "id": "PL-042-002"
         }
       ],
       "pid": "PL-042",
@@ -11835,19 +11835,6 @@
       "cover": "1wHxQ2fbxiLUF-cM7aKjrbopK14LX-OOT",
       "individuals": [
         {
-          "label": "#02",
-          "cover": "1wHxQ2fbxiLUF-cM7aKjrbopK14LX-OOT",
-          "timeline": [
-            {
-              "date": "2026.10.14",
-              "tag": "",
-              "note": "",
-              "photo": "1wHxQ2fbxiLUF-cM7aKjrbopK14LX-OOT"
-            }
-          ],
-          "id": "PL-044-002"
-        },
-        {
           "label": "#01",
           "name": "",
           "cover": "1ve23EWmBwaQP59Ut86bps9P56jmkgi2G",
@@ -11869,6 +11856,19 @@
             "1ve23EWmBwaQP59Ut86bps9P56jmkgi2G"
           ],
           "id": "PL-044-001"
+        },
+        {
+          "label": "#02",
+          "cover": "1wHxQ2fbxiLUF-cM7aKjrbopK14LX-OOT",
+          "timeline": [
+            {
+              "date": "2026.10.14",
+              "tag": "",
+              "note": "",
+              "photo": "1wHxQ2fbxiLUF-cM7aKjrbopK14LX-OOT"
+            }
+          ],
+          "id": "PL-044-002"
         }
       ],
       "pid": "PL-044",
@@ -12091,18 +12091,18 @@
       "cover": "1liJCIOrxxmvziRbfUyOXrRsroB8YRmIB",
       "individuals": [
         {
-          "label": "#03",
+          "label": "#01",
           "name": "",
-          "cover": "1liJCIOrxxmvziRbfUyOXrRsroB8YRmIB",
+          "cover": "19gH7zwIt-xnAsLv8aI0u467PG8idiFQH",
           "timeline": [
             {
               "date": "2026.10.14",
-              "tag": "#03",
+              "tag": "#01",
               "note": "",
-              "photo": "1liJCIOrxxmvziRbfUyOXrRsroB8YRmIB"
+              "photo": "19gH7zwIt-xnAsLv8aI0u467PG8idiFQH"
             }
           ],
-          "id": "CA-039-003"
+          "id": "CA-039-001"
         },
         {
           "label": "#02",
@@ -12119,18 +12119,18 @@
           "id": "CA-039-002"
         },
         {
-          "label": "#01",
+          "label": "#03",
           "name": "",
-          "cover": "19gH7zwIt-xnAsLv8aI0u467PG8idiFQH",
+          "cover": "1liJCIOrxxmvziRbfUyOXrRsroB8YRmIB",
           "timeline": [
             {
               "date": "2026.10.14",
-              "tag": "#01",
+              "tag": "#03",
               "note": "",
-              "photo": "19gH7zwIt-xnAsLv8aI0u467PG8idiFQH"
+              "photo": "1liJCIOrxxmvziRbfUyOXrRsroB8YRmIB"
             }
           ],
-          "id": "CA-039-001"
+          "id": "CA-039-003"
         }
       ],
       "pid": "CA-039",
@@ -12145,6 +12145,13 @@
       "cover": "18GSy_0Qwcif2rSsoPHfDQn1I60fJhnII",
       "individuals": [
         {
+          "label": "#01",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-040-001"
+        },
+        {
           "label": "#02",
           "name": "",
           "cover": "18GSy_0Qwcif2rSsoPHfDQn1I60fJhnII",
@@ -12157,13 +12164,6 @@
             }
           ],
           "id": "CA-040-002"
-        },
-        {
-          "label": "#01",
-          "name": "",
-          "cover": "",
-          "timeline": [],
-          "id": "CA-040-001"
         },
         {
           "label": "#03",
@@ -12192,18 +12192,18 @@
       "cover": "1aPFpJHoS-IH59nlKggGQURW0_lAfufn6",
       "individuals": [
         {
-          "label": "#03",
+          "label": "#01",
           "name": "",
-          "cover": "1aPFpJHoS-IH59nlKggGQURW0_lAfufn6",
+          "cover": "1_H7s4MEkGOHZzcqHiGtdtdVdjlWA40tQ",
           "timeline": [
             {
               "date": "2026.10.14",
-              "tag": "#03",
+              "tag": "#01",
               "note": "",
-              "photo": "1aPFpJHoS-IH59nlKggGQURW0_lAfufn6"
+              "photo": "1_H7s4MEkGOHZzcqHiGtdtdVdjlWA40tQ"
             }
           ],
-          "id": "CA-041-003"
+          "id": "CA-041-001"
         },
         {
           "label": "#02",
@@ -12220,18 +12220,18 @@
           "id": "CA-041-002"
         },
         {
-          "label": "#01",
+          "label": "#03",
           "name": "",
-          "cover": "1_H7s4MEkGOHZzcqHiGtdtdVdjlWA40tQ",
+          "cover": "1aPFpJHoS-IH59nlKggGQURW0_lAfufn6",
           "timeline": [
             {
               "date": "2026.10.14",
-              "tag": "#01",
+              "tag": "#03",
               "note": "",
-              "photo": "1_H7s4MEkGOHZzcqHiGtdtdVdjlWA40tQ"
+              "photo": "1aPFpJHoS-IH59nlKggGQURW0_lAfufn6"
             }
           ],
-          "id": "CA-041-001"
+          "id": "CA-041-003"
         }
       ],
       "pid": "CA-041",
@@ -12735,20 +12735,6 @@
       "cover": "1VUmKVIswSErp8bLROdJrXjmP3M3F--vw",
       "individuals": [
         {
-          "label": "#02",
-          "name": "",
-          "cover": "1VUmKVIswSErp8bLROdJrXjmP3M3F--vw",
-          "timeline": [
-            {
-              "date": "2026.10.14",
-              "tag": "#02",
-              "note": "",
-              "photo": "1VUmKVIswSErp8bLROdJrXjmP3M3F--vw"
-            }
-          ],
-          "id": "PL-047-002"
-        },
-        {
           "label": "#01",
           "name": "",
           "cover": "1yPU-0JOBozEYKSFFMopLqG8sjNZQh6hg",
@@ -12761,6 +12747,20 @@
             }
           ],
           "id": "PL-047-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "1VUmKVIswSErp8bLROdJrXjmP3M3F--vw",
+          "timeline": [
+            {
+              "date": "2026.10.14",
+              "tag": "#02",
+              "note": "",
+              "photo": "1VUmKVIswSErp8bLROdJrXjmP3M3F--vw"
+            }
+          ],
+          "id": "PL-047-002"
         }
       ],
       "pid": "PL-047",
