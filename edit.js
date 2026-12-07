@@ -146,6 +146,11 @@
       mark();
     }
     function nDirty() { return Object.keys(drafts).length; }
+    function focusSource() {                                      // 游標放到「來源」欄最後面
+      var b = box(), t = b && b.querySelector('#sfe-source');
+      if (!t || !t.focus) return;
+      t.focus(); if (t.setSelectionRange) { var n = (t.value || '').length; t.setSelectionRange(n, n); }
+    }
     function mark() {
       var b = box(); if (!b) return;
       var sel = b.querySelector('#sfe-iv');
@@ -160,6 +165,7 @@
         stash();                                                  // 先記住剛剛那格(還沒存)
         cur = ivs[+i]; var x = shown(+i), m = b.querySelector('.sfe-err'); if (m) m.textContent = '';
         b.querySelector('#sfe-source').value = x.source; b.querySelector('#sfe-mother').value = x.mother;
+        focusSource();                                            // 選好個體 → 游標直接在「來源」欄,不用再點
       } });
     fields.push({ key: 'source', label: '來源 / 購買資訊(跟誰買、在哪買、價格、日期…)', type: 'area', rows: 4, value: v0.source });
     fields.push({ key: 'mother', label: '母株(母本資訊)', type: 'area', rows: 4, value: v0.mother });
@@ -192,6 +198,7 @@
     if (M && M.el) ['#sfe-source', '#sfe-mother'].forEach(function (q) {
       var t = M.el.querySelector(q); if (t && t.addEventListener) t.addEventListener('input', function () { stash(); });
     });
+    focusSource();                                                // 一打開就可以直接打字
   }
 
   // ---------- 來源 · 母株文字(只有管理者讀得到)----------
