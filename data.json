@@ -1544,6 +1544,12 @@
           "cover": "1eQ6gNr3GXMx3EpONT4wMxezeq6subj4C",
           "timeline": [
             {
+              "date": "2026.02.18",
+              "tag": "#01",
+              "note": "",
+              "photo": "1iQG_SoEqdL1LHGCNe8F9oqEKw6letnX_"
+            },
+            {
               "date": "2026.08.02",
               "tag": "#01",
               "note": "",
@@ -1879,6 +1885,12 @@
           "name": "Auburn River",
           "cover": "1qv6a_rsIiVlMIwbqGb3arZ1ZzoQHoA9_",
           "timeline": [
+            {
+              "date": "2025.05.14",
+              "tag": "#01",
+              "note": "",
+              "photo": "1auCmm4tyJ8ZKIChb3aUZgC4V99TACN7F"
+            },
             {
               "date": "2025.10.19",
               "tag": "#01",
@@ -7902,7 +7914,7 @@
           "id": "CA-009-001"
         },
         {
-          "label": "#02",
+          "label": "#02-1",
           "cover": "1u1Z4qJa_QjE68FJAoFo3J2T0fmzTVXEm",
           "timeline": [],
           "id": "CA-009-002",
@@ -7910,6 +7922,76 @@
             "1u1Z4qJa_QjE68FJAoFo3J2T0fmzTVXEm",
             "1Sg2Cb5bfKqIZtAU0c-IB3rt-qsCrhvUI"
           ]
+        },
+        {
+          "label": "#02-2",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-009-015"
+        },
+        {
+          "label": "#02-3",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-009-016"
+        },
+        {
+          "label": "#02-4",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-009-017"
+        },
+        {
+          "label": "#02-5",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-009-018"
+        },
+        {
+          "label": "#02-6",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-009-019"
+        },
+        {
+          "label": "#02-7",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-009-020"
+        },
+        {
+          "label": "#02-8",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-009-021"
+        },
+        {
+          "label": "#02-9",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-009-022"
+        },
+        {
+          "label": "#02-10",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-009-013"
+        },
+        {
+          "label": "#02-11",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-009-014"
         },
         {
           "label": "#03-1",
@@ -14698,6 +14780,43 @@
       "mother": [
         "1cFqGvaASiGfoLngXLtkgkAkX59UL_x6V"
       ]
+    },
+    {
+      "name": "德雷瓶幹",
+      "latin": "Pachypodium rosulatum ‘drakei’",
+      "category": "棒槌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PA-019-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PA-019-002"
+        }
+      ],
+      "pid": "PA-019",
+      "fid": "1oTY0aTqAXmDhB-4bsW4KeoobBSmbPaPl"
+    },
+    {
+      "name": "謎團棒槌(隱密瓶幹)",
+      "latin": "Pachypodium enigmaticum",
+      "category": "棒槌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PA-020",
+      "fid": "1RQrJjPSkHY2cHzdE0hxHTJJf-uHSxg5g"
     }
   ],
   "_ids": {
@@ -14719,7 +14838,7 @@
       "CX": 26,
       "SU": 9,
       "FO": 17,
-      "PA": 18,
+      "PA": 20,
       "AG": 20
     },
     "speciesSlots": {
