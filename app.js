@@ -828,8 +828,21 @@
   // 來源 · 母株:文字只有管理者看得到(資料庫 swf.sources,管理者登入後由 SWFEdit.loadSources 讀進 PLANT_SOURCES);
   // 照片取自個體的 mother(由 Drive「母株」夾同步),公開與否看 motherPublic
   // 這個個體要顯示哪一組母株照片:自己的「母株」夾有照片就用自己的;沒有就用植物層的共用母株
+  // 優先序:自己的母株照 → 同一組子編號裡有母株照的那個(#03-2 ~ #03-6 用 #03-1 的,子編號小的優先)→ 植物層共用母株
+  function motherSib(sel, cur) {
+    var m = String((cur && cur.label) || '').match(/^#\s*(\d+)-\d+/);
+    if (!m || !sel) return null;
+    var best = null, bn = Infinity;
+    (sel.individuals || []).forEach(function (x) {
+      var k = String(x.label || '').match(/^#\s*(\d+)-(\d+)/);
+      if (x === cur || !k || +k[1] !== +m[1] || !(x.mother || []).length) return;
+      if (+k[2] < bn) { bn = +k[2]; best = x; }
+    });
+    return best;
+  }
   function motherBox(sel, cur) {
     if (cur && (cur.mother || []).length) return cur;
+    var sib = motherSib(sel, cur); if (sib) return sib;
     var sm = sel && sel.sharedMother;
     return (sm && (sm.mother || []).length) ? sm : cur;
   }
@@ -838,12 +851,15 @@
     // 文字優先序:Drive「母株」夾的 .txt(driveSource / driveMother)> 網站上填的(source / mother)
     var SP = (window.PLANT_SOURCES && PLANT_SOURCES[sel.name]) || {};
     var S = SP[(cur && cur.label) || ''] || {};
-    if (!(S.driveSource || S.driveMother || S.source || S.mother) && sel.sharedMother) S = SP[''] || {};   // 個體沒填 → 用植物層共用母株夾的文字
+    var filled = function (c) { return !!(c && (c.driveSource || c.driveMother || c.source || c.mother)); };
+    var sib0 = filled(S) ? null : motherSib(sel, cur);
+    if (!filled(S) && sib0 && filled(SP[sib0.label])) S = SP[sib0.label];          // 個體沒填 → 同組子編號(#03-1)的文字
+    if (!filled(S) && sel.sharedMother) S = SP[''] || {};                            // 再沒有 → 植物層共用母株夾的文字
     var md = (cur && cur.motherInfo) || {};                     // 舊資料(2026-12-03 前)
     var src = state.admin
       ? { source: S.driveSource || md.source || S.source || '', mother: S.driveMother || md.mother || S.mother || '' }
       : { source: '', mother: '' };                              // 訪客一律看不到來源 · 母株文字
-    var box = motherBox(sel, cur), shared = !!box && box === sel.sharedMother;
+    var box = motherBox(sel, cur), shared = !!box && box === sel.sharedMother, fromSib = !!box && box !== cur && !shared;
     var allPhotos = (box && box.mother) || [];
     var pub = !!(box && box.motherPublic);
     var photos = (state.admin || pub) ? allPhotos : [];          // 母株照片預設不公開,後台「母株照片」分頁可以打開
@@ -862,7 +878,7 @@
       '<div class="mother-body">' + rows +
         (state.admin && hasText ? '<div class="m-private">🔒 來源 · 母株文字只有你登入後看得到</div>' : '') +
         (state.admin && photos.length ? '<div class="ed-bar"><span class="ed-on">' + (pub ? '👁 母株照片:公開中' : '🔒 母株照片:不公開(訪客看不到)') +
-          (shared ? '(共用母株:沒有自己母株夾的個體都顯示這組)' : '') + '</span>' +
+          (shared ? '(共用母株:沒有自己母株夾的個體都顯示這組)' : fromSib ? '(和 ' + esc(box.label) + ' 共用)' : '') + '</span>' +
           edBtn('ed-mpub', pub ? '改成不公開' : '改成公開', ' data-on="' + (pub ? '0' : '1') + '"') + '</div>' : '') +
         pics + (!hasText && !photos.length ? '<div class="ed-empty">尚未填寫來源 · 母株</div>' : '') + '</div></div>';
   }
