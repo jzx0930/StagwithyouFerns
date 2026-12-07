@@ -8355,6 +8355,13 @@
           "cover": "",
           "timeline": [],
           "id": "CA-004-006"
+        },
+        {
+          "label": "#07",
+          "name": "1錦",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-004-007"
         }
       ],
       "pid": "CA-004",
@@ -15034,6 +15041,201 @@
       ],
       "pid": "PA-022",
       "fid": "1-3ZNsokZ9ZwmP63XsQ-esdpKaxqxszQV"
+    },
+    {
+      "name": "彼岸花(石蒜)",
+      "latin": "Lycoris radiata (紅花)",
+      "category": "塊根",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "CX-027",
+      "fid": "1AkxGlGvVuoCv0Sww8jaCSVJc_6R-BgWI"
+    },
+    {
+      "name": "三角象",
+      "latin": "Platycerium ‘Kankluay Batman’ (P. stemaria x P. elephantotis)",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PL-068",
+      "fid": "1KMfIwLoGZPhFa5YlwOmpaH5QCeSKb3wr"
+    },
+    {
+      "name": "侏儒巨大",
+      "latin": "Platycerium superbum (Dwarf)",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PL-014",
+      "fid": "1_3uEOswXhffxOpNl_B9nT8D5TfkrXpBJ"
+    },
+    {
+      "name": "夢幻",
+      "latin": "Platycerium willinckii ‘Mew’ (Dwarf)",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PL-018",
+      "fid": "1bwPRtZB7CI0WpwXThgQG5PAPkFk_Xipb"
+    },
+    {
+      "name": "泡泡蘇打",
+      "latin": "Platycerium ‘Pop Soda’ (P. veitchii 'Kagerou' x P.ridleyi)",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PL-069",
+      "fid": "1iOos_svxev_txK1MzbprGaBBiNymvwFH"
+    },
+    {
+      "name": "玉扇",
+      "latin": "Platycerium ‘Erawan’ (P. madagascariense × P. elephantotis)",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PL-070",
+      "fid": "12eKez1Vn52DUgsIGkaydagmyZ66CHfAB"
+    },
+    {
+      "name": "珠寶",
+      "latin": "Platycerium willinckii ‘Jewel’ (Dwarf)",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PL-018",
+      "fid": "1JoinultXmPFj__KyL8OAanVDLZUb4ZPE"
+    },
+    {
+      "name": "野貓 x 龍鱗",
+      "latin": "Platycerium willinckii ‘Wild Cat’ x P. hillii 'Dragon Scale'",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PL-071",
+      "fid": "1S0YkbRAYRXcSijhaU_sPQEs11sJwYRLb"
+    },
+    {
+      "name": "馬圓象",
+      "latin": "Platycerium alcicorne ⨯ P. elephantotis",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PL-001",
+      "fid": "1BCBTdbO_tQ4eLhhGHZw5PEO0n9BDdeoV"
+    },
+    {
+      "name": "龍鱗 x FSQ",
+      "latin": "Platycerium hillii 'Dragon Scale' x P. willinckii ‘Foong Si Qi’",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PL-072-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PL-072-002"
+        }
+      ],
+      "pid": "PL-072",
+      "fid": "1pMrlunsazr-UJT8vjJ4FAOXHmbwqQ9zF"
+    },
+    {
+      "name": "三宅雷神縞斑",
+      "latin": "Agave potatorum 'Miyake' (striata)",
+      "category": "龍舌蘭",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "AG-021",
+      "fid": "1zu0aIkamGeoaeBRh8yjdhyWHK9PMOp1-"
+    },
+    {
+      "name": "曲刺八雷",
+      "latin": "Agave macroacantha × A. potatorum",
+      "category": "龍舌蘭",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "AG-022-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "AG-022-002"
+        }
+      ],
+      "pid": "AG-022",
+      "fid": "1LwMGAJ48RUv3HQmucGoSF4MlpI9fUTOx"
+    },
+    {
+      "name": "雷神覆輪",
+      "latin": "Agave potatorum ‘Marginata’",
+      "category": "龍舌蘭",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "AG-023",
+      "fid": "1DkYqJQu83jD3FOTG7oYYKWloDkEfWbLK"
+    },
+    {
+      "name": "霍利達(姬青蓮)",
+      "latin": "Agave horrida",
+      "category": "龍舌蘭",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "AG-024",
+      "fid": "1x51aQKuqwcfCIy5EW2ZPKVLZncLPohrK"
+    },
+    {
+      "name": "鸚鵡嘴白中斑",
+      "latin": "Agave desmetiana ‘Mediopicta Alba’",
+      "category": "龍舌蘭",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "AG-025",
+      "fid": "1Mr7bSN-R4W3qu9Ppc3Lrk9uNMZ8BukUM"
     }
   ],
   "_ids": {
@@ -15049,14 +15251,14 @@
       "龍舌蘭": "AG"
     },
     "counters": {
-      "PL": 67,
+      "PL": 72,
       "CA": 75,
       "EU": 33,
-      "CX": 26,
+      "CX": 27,
       "SU": 11,
       "FO": 17,
       "PA": 22,
-      "AG": 20
+      "AG": 25
     },
     "speciesSlots": {
       "alcicorne": "PL-001",
