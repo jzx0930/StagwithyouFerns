@@ -14669,6 +14669,35 @@
       ],
       "pid": "AG-019",
       "fid": "1E32Vn9-D52p6oCtg1vZE8M1YT9Rxj2J0"
+    },
+    {
+      "name": "巨獸嚴龍",
+      "latin": "Agave titanota ‘Behemoth’",
+      "category": "龍舌蘭",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "AG-020-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "AG-020-002"
+        }
+      ],
+      "pid": "AG-020",
+      "fid": "1xB9Z2lBCWels1GyiEA2jeDXfVNanIPEl",
+      "mother": [
+        "1cFqGvaASiGfoLngXLtkgkAkX59UL_x6V"
+      ]
     }
   ],
   "_ids": {
@@ -14691,7 +14720,7 @@
       "SU": 9,
       "FO": 17,
       "PA": 18,
-      "AG": 19
+      "AG": 20
     },
     "speciesSlots": {
       "alcicorne": "PL-001",
