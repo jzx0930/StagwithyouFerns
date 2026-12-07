@@ -8328,17 +8328,34 @@
       "cover": "1UwZ9NigOiHALD7KcAr5VzjpltC9hXOgK",
       "individuals": [
         {
-          "label": "",
+          "label": "#01",
           "cover": "1UwZ9NigOiHALD7KcAr5VzjpltC9hXOgK",
           "timeline": [
             {
               "date": "2026.08.30",
-              "tag": "",
+              "tag": "#01",
               "note": "",
               "photo": "1UwZ9NigOiHALD7KcAr5VzjpltC9hXOgK"
             }
           ],
           "id": "AG-004-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "1u9aRhETJile8v-3vLQfo7GbWbkLXrMOF",
+          "timeline": [
+            {
+              "date": "2026.05.30",
+              "tag": "#02",
+              "note": "",
+              "photo": "1u9aRhETJile8v-3vLQfo7GbWbkLXrMOF"
+            }
+          ],
+          "id": "AG-004-002",
+          "mother": [
+            "1KaC-a-5rBcLdH6Qo7bUOO20d98vUODHR"
+          ]
         }
       ],
       "pid": "AG-004",
@@ -8922,6 +8939,13 @@
             }
           ],
           "id": "CX-006-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CX-006-002"
         }
       ],
       "pid": "CX-006",
@@ -10615,6 +10639,20 @@
             }
           ],
           "id": "EU-022-003"
+        },
+        {
+          "label": "#04",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "EU-022-004"
+        },
+        {
+          "label": "#05",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "EU-022-005"
         }
       ],
       "pid": "EU-022",
@@ -13370,6 +13408,13 @@
             }
           ],
           "id": "EU-031-002"
+        },
+        {
+          "label": "#03",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "EU-031-003"
         }
       ],
       "pid": "EU-031",
@@ -14081,12 +14126,41 @@
     },
     {
       "name": "姬嚴龍",
-      "latin": "Agave titanota",
+      "latin": "Agave titanota ‘Dwarf’",
       "category": "龍舌蘭",
-      "date": "",
+      "date": "2026.05.29",
       "note": "",
-      "cover": "",
-      "individuals": [],
+      "cover": "1Lma-2j8vAXIWTq_a5OwuIAC96_gJdCv-",
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "",
+          "cover": "1Lma-2j8vAXIWTq_a5OwuIAC96_gJdCv-",
+          "timeline": [
+            {
+              "date": "2026.05.29",
+              "tag": "#01",
+              "note": "",
+              "photo": "1Lma-2j8vAXIWTq_a5OwuIAC96_gJdCv-"
+            }
+          ],
+          "id": "AG-007-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "1CuNv2Bkdra6OExYsLHuza-bZ1U9CTw39",
+          "timeline": [
+            {
+              "date": "2026.12.07",
+              "tag": "#02",
+              "note": "",
+              "photo": "1CuNv2Bkdra6OExYsLHuza-bZ1U9CTw39"
+            }
+          ],
+          "id": "AG-007-002"
+        }
+      ],
       "pid": "AG-007",
       "fid": "1O5dUh0ptbj4ddRcr5SV0aaR45fXXC-03"
     },
@@ -14094,10 +14168,25 @@
       "name": "瀧雷",
       "latin": "Agave ‘Burnt Burgundy’",
       "category": "龍舌蘭",
-      "date": "",
+      "date": "2026.12.07",
       "note": "",
-      "cover": "",
-      "individuals": [],
+      "cover": "17DAer3viWwjp6hGWcpuD10CAdBgt-g7O",
+      "individuals": [
+        {
+          "label": "",
+          "name": "",
+          "cover": "17DAer3viWwjp6hGWcpuD10CAdBgt-g7O",
+          "timeline": [
+            {
+              "date": "2026.12.07",
+              "tag": "",
+              "note": "",
+              "photo": "17DAer3viWwjp6hGWcpuD10CAdBgt-g7O"
+            }
+          ],
+          "id": "AG-008-001"
+        }
+      ],
       "pid": "AG-008",
       "fid": "1pxEPfuiO73u678w6jq7FUgsnY5CHX1lu"
     },
@@ -14105,10 +14194,25 @@
       "name": "黑刺",
       "latin": "Agave titanota ‘Black Thorn’",
       "category": "龍舌蘭",
-      "date": "",
+      "date": "2026.12.07",
       "note": "",
-      "cover": "",
-      "individuals": [],
+      "cover": "1zCpGV-wGYa81z5vGxCwhUpMz2y5Yx5ZJ",
+      "individuals": [
+        {
+          "label": "",
+          "name": "",
+          "cover": "1zCpGV-wGYa81z5vGxCwhUpMz2y5Yx5ZJ",
+          "timeline": [
+            {
+              "date": "2026.12.07",
+              "tag": "",
+              "note": "",
+              "photo": "1zCpGV-wGYa81z5vGxCwhUpMz2y5Yx5ZJ"
+            }
+          ],
+          "id": "AG-009-001"
+        }
+      ],
       "pid": "AG-009",
       "fid": "1MJlK1Mp1knrPHwQdbogCyPQXQALlYzV-"
     },
@@ -14210,6 +14314,361 @@
       "individuals": [],
       "pid": "PA-018",
       "fid": "1_y3YjNhPzAGDabBa1yN-ZHpcLeWhjxpg"
+    },
+    {
+      "name": "天使之翼",
+      "latin": "Platycerium willinckii 'Wings of Angel' (Dwarf)",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PL-018-040"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PL-018-041"
+        },
+        {
+          "label": "#03",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PL-018-042"
+        },
+        {
+          "label": "#04",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PL-018-043"
+        }
+      ],
+      "pid": "PL-018",
+      "fid": "1YlXwWJJfhWRxhjgS1WTihHUSk3TLwZkr"
+    },
+    {
+      "name": "凱撒嚴龍",
+      "latin": "Agave titanota ‘Caesar’",
+      "category": "龍舌蘭",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "AG-010",
+      "fid": "1g3PvyCuCaRG3HuFGG2LglRjcx2GAjl7y"
+    },
+    {
+      "name": "圓葉拇指",
+      "latin": "Agave titanota ‘Filigree’",
+      "category": "龍舌蘭",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "AG-011-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "AG-011-002"
+        },
+        {
+          "label": "#03",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "AG-011-003"
+        }
+      ],
+      "pid": "AG-011",
+      "fid": "17JmjS6rtXRuwNWLeNunNOl4mvccg0Rsj",
+      "mother": [
+        "1nBI6qMpBQqDh0N2Vljbi6EtBCV0IFsDg",
+        "1ZoedFgCYQSlv3R9mTt-b7POhx8uPeO1V"
+      ]
+    },
+    {
+      "name": "屈原(屈原之舞扇)",
+      "latin": "Agave palmeri ‘Kutsugen-no-Maiougi’",
+      "category": "龍舌蘭",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "AG-012-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "AG-012-002"
+        },
+        {
+          "label": "#03",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "AG-012-003"
+        }
+      ],
+      "pid": "AG-012",
+      "fid": "1FePa-5gxB-jET9EC7VVEZy79Bgt0xhB2",
+      "mother": [
+        "1EW0kH5D0Qeq7RJucZHatMlZEkWuJgTfn"
+      ]
+    },
+    {
+      "name": "海王嚴龍",
+      "latin": "Agave titanota ‘Sea King’",
+      "category": "龍舌蘭",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "AG-013-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "AG-013-002"
+        },
+        {
+          "label": "#03",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "AG-013-003"
+        },
+        {
+          "label": "#04",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "AG-013-004"
+        }
+      ],
+      "pid": "AG-013",
+      "fid": "15wO46UbeSSKM1iOoOtKzuAMcd8AbPTTS",
+      "mother": [
+        "1dU7XPhNi9YKcWuN4-6DhnDhK666k_HM5",
+        "1uwfq1Kv6q0H5jmh91LIY3PVcbItbGr8f"
+      ]
+    },
+    {
+      "name": "熊貓嚴龍",
+      "latin": "Agave titanota ‘Panda’",
+      "category": "龍舌蘭",
+      "date": "2026.05.30",
+      "note": "",
+      "cover": "1cJZ730K5YdNQ_07zG6lYOvCieCAk9VF9",
+      "individuals": [
+        {
+          "label": "",
+          "name": "",
+          "cover": "1cJZ730K5YdNQ_07zG6lYOvCieCAk9VF9",
+          "timeline": [
+            {
+              "date": "2026.05.30",
+              "tag": "",
+              "note": "",
+              "photo": "1cJZ730K5YdNQ_07zG6lYOvCieCAk9VF9"
+            }
+          ],
+          "id": "AG-014-001"
+        }
+      ],
+      "pid": "AG-014",
+      "fid": "1Fvu6yMSzSaTE_hEDZbejQfYrsggx7pQk"
+    },
+    {
+      "name": "皮卡丘",
+      "latin": "Agave titanota ‘Pikachu’",
+      "category": "龍舌蘭",
+      "date": "2026.05.30",
+      "note": "",
+      "cover": "1cDlBUOefzlSrJeA43l9UQRhcDsu9Bppn",
+      "individuals": [
+        {
+          "label": "",
+          "name": "",
+          "cover": "1cDlBUOefzlSrJeA43l9UQRhcDsu9Bppn",
+          "timeline": [
+            {
+              "date": "2026.05.30",
+              "tag": "",
+              "note": "",
+              "photo": "1cDlBUOefzlSrJeA43l9UQRhcDsu9Bppn"
+            }
+          ],
+          "id": "AG-015-001"
+        }
+      ],
+      "pid": "AG-015",
+      "fid": "13Lw4gV7lk5rGFDT3vavv2N8v4fDHdsnd"
+    },
+    {
+      "name": "美系(藍嚴龍)",
+      "latin": "Agave titanota ‘Blue’",
+      "category": "龍舌蘭",
+      "date": "2026.05.30",
+      "note": "",
+      "cover": "1jCYc0mVeRPryVmsuY6W2B-bBeiT-QTt4",
+      "individuals": [
+        {
+          "label": "",
+          "name": "",
+          "cover": "1jCYc0mVeRPryVmsuY6W2B-bBeiT-QTt4",
+          "timeline": [
+            {
+              "date": "2026.05.30",
+              "tag": "",
+              "note": "",
+              "photo": "1jCYc0mVeRPryVmsuY6W2B-bBeiT-QTt4"
+            }
+          ],
+          "id": "AG-016-001"
+        }
+      ],
+      "pid": "AG-016",
+      "fid": "1t_B6vsTSTrfuBRU8YZ7rM55SuNG9fo0a"
+    },
+    {
+      "name": "逆刺",
+      "latin": "Agave titanota ‘Inverse Thorn’",
+      "category": "龍舌蘭",
+      "date": "2026.05.29",
+      "note": "",
+      "cover": "1Ux-uLGlB-trFsi2Z8O3UqnTDDqOejv6O",
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "",
+          "cover": "1Ux-uLGlB-trFsi2Z8O3UqnTDDqOejv6O",
+          "timeline": [
+            {
+              "date": "2026.05.29",
+              "tag": "#01",
+              "note": "",
+              "photo": "1Ux-uLGlB-trFsi2Z8O3UqnTDDqOejv6O"
+            }
+          ],
+          "id": "AG-017-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "AG-017-002"
+        },
+        {
+          "label": "#03",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "AG-017-003"
+        },
+        {
+          "label": "#04",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "AG-017-004"
+        }
+      ],
+      "pid": "AG-017",
+      "fid": "1YHi8xbopGnFQCH869X_OEJ4_PAd9rUbe"
+    },
+    {
+      "name": "金鯨",
+      "latin": "Agave titanota ‘金鯨’",
+      "category": "龍舌蘭",
+      "date": "2026.05.30",
+      "note": "",
+      "cover": "1tRJzO-y745xdq4GiYBj2Xc0oo6s3xeRY",
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "",
+          "cover": "1tRJzO-y745xdq4GiYBj2Xc0oo6s3xeRY",
+          "timeline": [
+            {
+              "date": "2026.12.07",
+              "tag": "#01",
+              "note": "",
+              "photo": "1tRJzO-y745xdq4GiYBj2Xc0oo6s3xeRY"
+            }
+          ],
+          "id": "AG-018-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "1KPmQJQ7AXnpFnGTCqdRGx12HCmShfjSV",
+          "timeline": [
+            {
+              "date": "2026.05.30",
+              "tag": "#02",
+              "note": "",
+              "photo": "1KPmQJQ7AXnpFnGTCqdRGx12HCmShfjSV"
+            }
+          ],
+          "id": "AG-018-002"
+        }
+      ],
+      "pid": "AG-018",
+      "fid": "1bJKwx2TkspEFy2PLSM81U3nKZDIfU0Ew"
+    },
+    {
+      "name": "黑帝斯嚴龍",
+      "latin": "Agave titanota ‘Hades’",
+      "category": "龍舌蘭",
+      "date": "",
+      "note": "",
+      "cover": "1o2h88trZy-_y_1rIa8WryhH6U2rAl3Ay",
+      "individuals": [
+        {
+          "label": "",
+          "name": "",
+          "cover": "1o2h88trZy-_y_1rIa8WryhH6U2rAl3Ay",
+          "timeline": [],
+          "id": "AG-019-001",
+          "mother": [
+            "1o2h88trZy-_y_1rIa8WryhH6U2rAl3Ay"
+          ]
+        }
+      ],
+      "pid": "AG-019",
+      "fid": "1E32Vn9-D52p6oCtg1vZE8M1YT9Rxj2J0"
     }
   ],
   "_ids": {
@@ -14232,7 +14691,7 @@
       "SU": 9,
       "FO": 17,
       "PA": 18,
-      "AG": 9
+      "AG": 19
     },
     "speciesSlots": {
       "alcicorne": "PL-001",
@@ -14272,7 +14731,7 @@
       "PL-015": 38,
       "PL-016": 1,
       "PL-017": 5,
-      "PL-018": 39
+      "PL-018": 43
     },
     "retired": {
       "CA-031": "兜:2026-11-06 併入 紫兜 CA-004-001(同一株重複建檔),此號不再使用",
