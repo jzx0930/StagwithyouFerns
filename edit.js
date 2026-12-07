@@ -40,7 +40,7 @@
     '.sfe-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}' +
     '.sfe-btn{cursor:pointer;border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit;border-radius:999px;padding:7px 16px;font:inherit;font-size:14px}' +
     '.sfe-btn:hover{border-color:#7fd4a2}.sfe-btn.pri{background:#7fd4a2;color:#0b1410;border-color:#7fd4a2;font-weight:600}.sfe-btn.danger{color:#ff9a9a;border-color:rgba(255,120,120,.5)}' +
-    '.sfe-btn[disabled]{opacity:.5;cursor:default}.sfe-err{color:#ff9a9a;font-size:13px;min-height:1.2em;margin-top:8px}' +
+    '.sfe-btn[disabled]{opacity:.5;cursor:default}.sfe-err{color:#ff9a9a;font-size:13px;min-height:1.2em;margin-top:8px}.sfe-err.sfe-ok{color:#8fd9a8}' +
     '.sfe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:8px 0 14px}' +
     '.sfe-ph{border:1px solid rgba(255,255,255,.12);border-radius:10px;overflow:hidden;font-size:12px}.sfe-ph img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#0c1011}' +
     '.sfe-ph div{padding:6px;display:flex;flex-direction:column;gap:4px}.sfe-ph .cur{color:#7fd4a2}.sfe-ph button{font-size:12px;padding:3px 8px}' +
@@ -66,7 +66,7 @@
     back.innerHTML = '<div class="sfe-box" role="dialog" aria-modal="true"><h3>' + esc(opts.title) + '</h3>' +
       (opts.hint ? '<p class="sfe-hint">' + esc(opts.hint) + '</p>' : '') + fields + (opts.html || '') +
       '<div class="sfe-row">' + (opts.onSave ? '<button class="sfe-btn pri" data-k="save">' + esc(opts.saveLabel || '儲存') + '</button>' : '') +
-      '<button class="sfe-btn" data-k="cancel">' + (opts.onSave ? '取消' : '關閉') + '</button>' +
+      '<button class="sfe-btn" data-k="cancel">' + (opts.onSave && !opts.keepOpen ? '取消' : '關閉') + '</button>' +
       (opts.extra || []).map(function (x, i) { return '<button class="sfe-btn ' + (x.cls || '') + '" data-x="' + i + '">' + esc(x.label) + '</button>'; }).join('') +
       '</div><div class="sfe-err" role="alert"></div></div>';
     document.body.appendChild(back);
@@ -86,7 +86,11 @@
       if (b.getAttribute('data-k') === 'cancel') return close();
       if (b.getAttribute('data-k') === 'save') {
         err.textContent = ''; busy(true);
-        Promise.resolve().then(function () { return opts.onSave(values()); }).then(close, fail);
+        Promise.resolve().then(function () { return opts.onSave(values()); }).then(function () {
+          if (!opts.keepOpen) return close();
+          busy(false); err.className = 'sfe-err sfe-ok'; err.textContent = '已儲存 ✓';   // 儲存後視窗留著,選項停在原本那一格
+          clearTimeout(back._okT); back._okT = setTimeout(function () { if (err.textContent === '已儲存 ✓') err.textContent = ''; }, 2500);
+        }, function (e) { err.className = 'sfe-err'; fail(e); });
         return;
       }
       var xi = b.getAttribute('data-x');
@@ -132,10 +136,11 @@
     var v0 = val(cur), fields = [];
     if (!indiv && ivs.length > 1) fields.push({ key: 'iv', label: '個體', type: 'select', value: String(ivs.indexOf(cur)),
       options: ivs.map(function (iv, i) { return { value: String(i), text: labelOf(iv) }; }),
-      onChange: function (i, box) { cur = ivs[+i]; var x = val(cur); box.querySelector('#sfe-source').value = x.source; box.querySelector('#sfe-mother').value = x.mother; } });
+      onChange: function (i, box) { cur = ivs[+i]; var x = val(cur); var m = box.querySelector('.sfe-err'); if (m) m.textContent = ''; box.querySelector('#sfe-source').value = x.source; box.querySelector('#sfe-mother').value = x.mother; } });
     fields.push({ key: 'source', label: '來源 / 購買資訊(跟誰買、在哪買、價格、日期…)', type: 'area', rows: 4, value: v0.source });
     fields.push({ key: 'mother', label: '母株(母本資訊)', type: 'area', rows: 4, value: v0.mother });
     modal({
+      keepOpen: true,   // 儲存後不關視窗,方便接著改下一個個體
       title: '來源 · 母株:' + plant.name + (indiv ? ' ' + (indiv.label || '') : ''),
       hint: '🔒 這些文字只有你登入後看得到,訪客看不到。\n如果這個個體在 Drive 的「母株」資料夾放了 .txt,會優先顯示那份文字' +
         ((cell(cur).driveSource || cell(cur).driveMother) ? '(這個個體目前就有:' + [cell(cur).driveSource, cell(cur).driveMother].filter(Boolean).join(' / ').slice(0, 60) + ')。' : '。'),
