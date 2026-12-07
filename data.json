@@ -6693,23 +6693,24 @@
       "cover": "11aTxO7a1W-kqN_Sv2F0dVv5YiuPP7aiB",
       "individuals": [
         {
-          "label": "",
+          "label": "#01",
           "cover": "11aTxO7a1W-kqN_Sv2F0dVv5YiuPP7aiB",
           "timeline": [
             {
               "date": "2026.07.13",
-              "tag": "",
+              "tag": "#01",
               "note": "",
               "photo": "11aTxO7a1W-kqN_Sv2F0dVv5YiuPP7aiB"
-            },
-            {
-              "date": "2026.07.13",
-              "tag": "",
-              "note": "",
-              "photo": "1HheqdrX9G2C1n0BxvbJUozFm80t4Bt48"
             }
           ],
           "id": "PA-007-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PA-007-002"
         }
       ],
       "pid": "PA-007",
@@ -13570,7 +13571,7 @@
     },
     {
       "name": "鬼精棒",
-      "latin": "鬼精棒",
+      "latin": "Pachypodium rutenbergianum",
       "category": "棒槌",
       "date": "2026.10.31",
       "note": "",
@@ -13581,6 +13582,12 @@
           "name": "",
           "cover": "1gR7F35H6yMgijV9mX7vyCN84fNdMbvgi",
           "timeline": [
+            {
+              "date": "2026.07.13",
+              "tag": "",
+              "note": "",
+              "photo": "1HheqdrX9G2C1n0BxvbJUozFm80t4Bt48"
+            },
             {
               "date": "2026.10.31",
               "tag": "",
@@ -14817,6 +14824,25 @@
       "individuals": [],
       "pid": "PA-020",
       "fid": "1RQrJjPSkHY2cHzdE0hxHTJJf-uHSxg5g"
+    },
+    {
+      "name": "巴洛尼棒槌樹",
+      "latin": "Pachypodium baronii",
+      "category": "棒槌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PA-021-001"
+        }
+      ],
+      "pid": "PA-021",
+      "fid": "1qVOkFwTrIaAs9acY4NX4xPB2qFqO3NU9"
     }
   ],
   "_ids": {
@@ -14838,7 +14864,7 @@
       "CX": 26,
       "SU": 9,
       "FO": 17,
-      "PA": 20,
+      "PA": 21,
       "AG": 20
     },
     "speciesSlots": {
