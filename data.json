@@ -8357,11 +8357,25 @@
           "id": "CA-004-006"
         },
         {
-          "label": "#07",
-          "name": "1錦",
+          "label": "#07-1",
+          "name": "錦",
           "cover": "",
           "timeline": [],
           "id": "CA-004-007"
+        },
+        {
+          "label": "#07-2",
+          "name": "錦",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-004-008"
+        },
+        {
+          "label": "#07-3",
+          "name": "錦",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-004-009"
         }
       ],
       "pid": "CA-004",
@@ -15236,6 +15250,105 @@
       "individuals": [],
       "pid": "AG-025",
       "fid": "1Mr7bSN-R4W3qu9Ppc3Lrk9uNMZ8BukUM"
+    },
+    {
+      "name": "鹿角皇冠",
+      "latin": "Platycerium willinckii ‘Antler Crown’ (Dwarf)",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PL-018",
+      "fid": "1MbIXtddq2fEU6n7l9QAmTxXrqRzkF9_L"
+    },
+    {
+      "name": "五色萬代",
+      "latin": "Agave lophantha ‘Quadricolor’",
+      "category": "龍舌蘭",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "AG-026",
+      "fid": "1FfyZ6lEOXIRe-Rs6DrX5Cs0btnZPouzR"
+    },
+    {
+      "name": "八荒殿",
+      "latin": "Agave macroacantha",
+      "category": "龍舌蘭",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "AG-027",
+      "fid": "1kK51gVKnUgrzcvgclM4244KYOLZnIrGI"
+    },
+    {
+      "name": "快銀",
+      "latin": "Agave desmettiana ‘Quicksilver’",
+      "category": "龍舌蘭",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "AG-028",
+      "fid": "1hG2SQVvuCqvAhxgHZKEVVeEQkYHds8aL"
+    },
+    {
+      "name": "璀璨之星",
+      "latin": "Agave ‘HYB’",
+      "category": "龍舌蘭",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "AG-029",
+      "fid": "1lVJJYyhUWB7rO0Uo-2PNdH3rYzoAaAcV"
+    },
+    {
+      "name": "甲蟹",
+      "latin": "Agave isthmensis",
+      "category": "龍舌蘭",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "AG-030",
+      "fid": "1ukho0FiVpNqSylRYLZbnySR7W-wWsRW5"
+    },
+    {
+      "name": "萬花筒",
+      "latin": "Agave Mangave ‘Kaleidoscope’",
+      "category": "龍舌蘭",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "AG-031",
+      "fid": "148fX_bF1KuiE66Ain1On5ZWnXD_g2_U7"
+    },
+    {
+      "name": "血雨",
+      "latin": "Agave ×Mangave ‘Bloodspot’",
+      "category": "龍舌蘭",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "AG-032",
+      "fid": "10dF_4Fj8YWeL6r3cHaxmGwGJrcpZIVlg"
+    },
+    {
+      "name": "銀河旅人",
+      "latin": "Agave desmettiana ‘Galactic Traveller’",
+      "category": "龍舌蘭",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "AG-033",
+      "fid": "1lpUKVNNWYTR6dj_gV5_HX-eTumHu5ukH"
     }
   ],
   "_ids": {
@@ -15258,7 +15371,7 @@
       "SU": 11,
       "FO": 17,
       "PA": 22,
-      "AG": 25
+      "AG": 33
     },
     "speciesSlots": {
       "alcicorne": "PL-001",
