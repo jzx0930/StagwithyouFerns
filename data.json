@@ -11571,7 +11571,7 @@
       "fid": "1l5ogcFV-1ZQpNvl3JwIceHIwYkTgWnpO"
     },
     {
-      "name": "白帝錦",
+      "name": "帝錦",
       "latin": "Euphorbia lactea ‘White Ghost’",
       "category": "大戟",
       "date": "2026.09.27",
@@ -11579,23 +11579,31 @@
       "cover": "1y9K-G8iKQlgq3K7gTEuU2nHHdvr2TuXi",
       "individuals": [
         {
-          "label": "",
+          "label": "#01",
           "cover": "1y9K-G8iKQlgq3K7gTEuU2nHHdvr2TuXi",
           "timeline": [
             {
               "date": "2026.09.27",
-              "tag": "",
+              "tag": "#01",
               "note": "",
               "photo": "1y9K-G8iKQlgq3K7gTEuU2nHHdvr2TuXi"
             },
             {
               "date": "2026.11.01",
-              "tag": "",
+              "tag": "#01",
               "note": "",
               "photo": "1iZzORRjZvArm7FNA5GI4lQ3yn2_bh60B"
             }
           ],
-          "id": "EU-024-001"
+          "id": "EU-024-001",
+          "name": "白帝錦 ‘White Ghost’"
+        },
+        {
+          "label": "#02",
+          "name": "春峰綴化(cristata)",
+          "cover": "",
+          "timeline": [],
+          "id": "EU-024-002"
         }
       ],
       "pid": "EU-024",
@@ -13609,9 +13617,9 @@
       "fid": "11RPP9jUSq5pRJLAxHxkK111bVqnsE1eR"
     },
     {
-      "name": "牡丹",
-      "latin": "牡丹",
-      "category": "多肉",
+      "name": "花牡丹",
+      "latin": "Ariocarpus furfuraceus",
+      "category": "仙人掌",
       "date": "2026.10.31",
       "note": "",
       "cover": "1Z4Ie8zZFewcrJYcpMRMk_-1T3d_Vr0NY",
@@ -14163,7 +14171,7 @@
     },
     {
       "name": "怒濤牡丹",
-      "latin": "Ariocarpus ‘Cauliflower’ retusus",
+      "latin": "Ariocarpus retusus ‘Cauliflower’",
       "category": "仙人掌",
       "date": "",
       "note": "",
@@ -14857,6 +14865,121 @@
       ],
       "pid": "PA-021",
       "fid": "1qVOkFwTrIaAs9acY4NX4xPB2qFqO3NU9"
+    },
+    {
+      "name": "金虎",
+      "latin": "Echinocactus grusonii",
+      "category": "仙人掌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-071-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-071-002"
+        },
+        {
+          "label": "#03",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-071-003"
+        }
+      ],
+      "pid": "CA-071",
+      "fid": "1NWMhvSvkMfJ29tA20aTx4m9gPvWMeTcX"
+    },
+    {
+      "name": "多紋柱綴化",
+      "latin": "Echinopsis pachanoi",
+      "category": "仙人掌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "綴化 cristata",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-072-001"
+        }
+      ],
+      "pid": "CA-072",
+      "fid": "15ExMMqfKEzZKjj9sCQ5MIfnpNBCKwhqU"
+    },
+    {
+      "name": "姬春心",
+      "latin": "Mammillaria humboldtii ‘caespitosa’",
+      "category": "仙人掌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "CA-073",
+      "fid": "1PUnCVEiAK0NW-06cueMTS72xewRyP66l"
+    },
+    {
+      "name": "滿月(雪白丸)",
+      "latin": "Mammillaria candida",
+      "category": "仙人掌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "CA-074",
+      "fid": "1nWZs3yu7HH6gf9XKNku0jVZif0fKfOpH"
+    },
+    {
+      "name": "金手指",
+      "latin": "Mammillaria elongata",
+      "category": "仙人掌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "綴化 cristata",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-075-001"
+        }
+      ],
+      "pid": "CA-075",
+      "fid": "1_D_InJWfaOwRdmf9CtOyLS5BOadsZVPZ"
+    },
+    {
+      "name": "綠之鈴",
+      "latin": "Curio rowleyanus",
+      "category": "多肉",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "SU-010",
+      "fid": "1tDVGf1MoFO9Vr6pPlfHOZC-blrbYw_zw"
+    },
+    {
+      "name": "繪卷玉露",
+      "latin": "Haworthia cooperi",
+      "category": "多肉",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "SU-011",
+      "fid": "1fMUhJM49Ca-grORnOAOccft2RCb6WuL8"
     }
   ],
   "_ids": {
@@ -14873,10 +14996,10 @@
     },
     "counters": {
       "PL": 67,
-      "CA": 70,
+      "CA": 75,
       "EU": 33,
       "CX": 26,
-      "SU": 9,
+      "SU": 11,
       "FO": 17,
       "PA": 21,
       "AG": 20
