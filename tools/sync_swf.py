@@ -126,7 +126,8 @@ def labnum(l):
 
 
 # 個體編號:#03、#03-1(子編號:同一批分出來的幾株,例 #03-1、#03-2 …)
-FOLDER_LAB = re.compile(r'^#\s*(\d+)(?:-(\d+)(?=$|[-\s]))?[-\s]*(.*)$')
+# 子編號後面可以直接接暱稱:#07-1錦 = #07-1、暱稱「錦」(暱稱要用數字開頭請用空格:#02 3頭)
+FOLDER_LAB = re.compile(r'^#\s*(\d+)(?:-(\d+))?[-\s]*(.*)$')
 def iv_order(iv):
     """個體排序鍵:#03 → (0,3,0);#03-1 → (0,3,1);沒編號 → (1,0,0)"""
     m = re.match(r'^#\s*(\d+)(?:-(\d+))?', (iv.get('label') or '').strip())
@@ -135,7 +136,7 @@ def iv_order(iv):
 
 def labkey(l):
     """個體 label → 比對用的鍵:'#3' / '#03' → '#03';'#03-1' → '#03-1';沒有編號 → None"""
-    m = re.match(r'^#\s*(\d+)(?:-(\d+)(?=$|[-\s]))?', (l or '').strip())
+    m = re.match(r'^#\s*(\d+)(?:-(\d+))?', (l or '').strip())
     if not m: return None
     return '#%02d' % int(m.group(1)) + ('-%d' % int(m.group(2)) if m.group(2) else '')
 def labsort(l):
@@ -325,17 +326,27 @@ class Sync:
         for f in imgs:
             k = self.known.get(f['id'])
             if k and k[0] is p: owners[id(k[1])] = k[1]
-        if len(owners) != 1: return None
-        src = next(iter(owners.values()))
-        k0 = labkey(src.get('label'))
-        own_place = (k0 in keys) if k0 else any(t['photo'] in loose_ids for t in src['timeline'])
-        if own_place: return None
+        src = None
+        if len(owners) == 1:
+            src = next(iter(owners.values()))
+            k0 = labkey(src.get('label'))
+            own_place = (k0 in keys) if k0 else any(t['photo'] in loose_ids for t in src['timeline'])
+            if own_place: return None
+        elif not owners and not imgs:
+            # 空的 #07-1 夾:原本有個沒照片的 #07(資料夾已改名成 #07-1…)→ 子編號最小的那個沿用原 ID
+            m = re.match(r'^(#\d+)-(\d+)$', key)
+            if not m or m.group(1) in keys: return None
+            subs = [int(k.split('-')[1]) for k in keys if re.match(r'^%s-\d+$' % re.escape(m.group(1)), k)]
+            if int(m.group(2)) != min(subs): return None
+            src = next((x for x in p['individuals'] if labkey(x.get('label')) == m.group(1)
+                        and not x['timeline'] and not x.get('mother')), None)
+        if src is None: return None
         old = src.get('label') or ''
         src['label'] = key
         for t in src['timeline']:
             if (t.get('tag') or '') == old: t['tag'] = src['label']
-        if nick and not src.get('name'): src['name'] = nick
-        elif not nick and re.fullmatch(r'\d+', src.get('name') or ''): src['name'] = ''   # 舊版把「#03-1」的 1 當成暱稱,清掉
+        if nick: src['name'] = nick                                     # 暱稱跟著資料夾
+        elif re.fullmatch(r'\d+', src.get('name') or ''): src['name'] = ''   # 舊版把「#03-1」的 1 當成暱稱,清掉
         self.n['moved'] += 1
         self.log.append('~ 個體改編號 %s %s → %s(ID %s 不變)' % (p['name'], old or '(無編號)', src['label'], src.get('id', '')))
         return src
