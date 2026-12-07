@@ -125,6 +125,18 @@ def labnum(l):
     m = re.search(r'\d+', l or ''); return int(m.group()) if m else -1
 
 
+# 個體編號:#03、#03-1(子編號:同一批分出來的幾株,例 #03-1、#03-2 …)
+FOLDER_LAB = re.compile(r'^#\s*(\d+)(?:-(\d+)(?=$|[-\s]))?[-\s]*(.*)$')
+def labkey(l):
+    """個體 label → 比對用的鍵:'#3' / '#03' → '#03';'#03-1' → '#03-1';沒有編號 → None"""
+    m = re.match(r'^#\s*(\d+)(?:-(\d+)(?=$|[-\s]))?', (l or '').strip())
+    if not m: return None
+    return '#%02d' % int(m.group(1)) + ('-%d' % int(m.group(2)) if m.group(2) else '')
+def labsort(l):
+    m = re.match(r'^#\s*(\d+)(?:-(\d+))?', (l or '').strip())
+    return (int(m.group(1)), int(m.group(2) or 0)) if m else (-1, 0)
+
+
 def photo_date(f):
     """檔名 -> EXIF -> 上傳時間(台灣時區),回 YYYY.MM.DD"""
     n = f['name']
@@ -207,7 +219,7 @@ class Sync:
                 for t in iv.get('timeline', []): self.known[t['photo']] = (p, iv, 'timeline')
                 for m in iv.get('mother') or []: self.known[m] = (p, iv, 'mother')
         self.seen = {}        # photo id -> (plant, individual or None, kind, file) 這次在 Drive 看到的位置
-        self.folders = set()  # (plant fid, 個體編號):Drive 上存在的 #NN 夾
+        self.folders = set()  # (plant fid, 個體編號鍵 labkey):Drive 上存在的 #NN / #NN-N 夾
         self.touched = set()  # 有照片被搬動的個體 id()
         self.renames = []       # [(舊名, 新名)]:Drive 植物資料夾改名 → 網站跟著改(main 會一起改 plant-notes.js 的 key)
         self.ivfolder = {}      # (plant fid, 個體編號) -> Drive 上 #NN 資料夾的 ID(收件匣「前往處理」用)
@@ -296,7 +308,7 @@ class Sync:
             self.log.append('+ 個體 %s %s' % (p['name'], iv['id'])); return iv
         return None
 
-    def relabel_into(self, p, num, nick, sub_items, nums, loose_ids):
+    def relabel_into(self, p, key, nick, sub_items, keys, loose_ids):
         """新的 #NN 夾裡如果全是「同一個既有個體」的舊照片,而那個個體自己已沒有位置
         (無編號且植物夾已無它的散照,或它原本的 #夾 不在了)→ 視為改編號:沿用原 ID,不另發新號。"""
         imgs = [f for f in sub_items if is_img(f)]
@@ -308,14 +320,15 @@ class Sync:
             if k and k[0] is p: owners[id(k[1])] = k[1]
         if len(owners) != 1: return None
         src = next(iter(owners.values()))
-        n0 = labnum(src.get('label'))
-        own_place = (n0 in nums) if n0 >= 0 else any(t['photo'] in loose_ids for t in src['timeline'])
+        k0 = labkey(src.get('label'))
+        own_place = (k0 in keys) if k0 else any(t['photo'] in loose_ids for t in src['timeline'])
         if own_place: return None
         old = src.get('label') or ''
-        src['label'] = '#%02d' % num
+        src['label'] = key
         for t in src['timeline']:
             if (t.get('tag') or '') == old: t['tag'] = src['label']
         if nick and not src.get('name'): src['name'] = nick
+        elif not nick and re.fullmatch(r'\d+', src.get('name') or ''): src['name'] = ''   # 舊版把「#03-1」的 1 當成暱稱,清掉
         self.n['moved'] += 1
         self.log.append('~ 個體改編號 %s %s → %s(ID %s 不變)' % (p['name'], old or '(無編號)', src['label'], src.get('id', '')))
         return src
@@ -323,8 +336,7 @@ class Sync:
     def do_plant(self, p, folder):
         items = self.kids(folder['id'])
         loose = [f for f in items if is_img(f)]
-        nums = {int(m.group(1)) for m in (re.match(r'^#\s*(\d+)', f['name'].strip()) for f in items
-                                          if f['mimeType'] == FOLDER) if m}
+        keys = {labkey(f['name']) for f in items if f['mimeType'] == FOLDER and labkey(f['name'])}
         loose_ids = {f['id'] for f in loose}
         if loose:
             iv = self.default_indiv(p, True)
@@ -344,21 +356,29 @@ class Sync:
                         if is_img(f): self.seen[f['id']] = (p, None, 'mother', f)
                     self.flag('mother_place', sub['id'], '%s:植物資料夾裡的「母株」有照片或文字,但這株有 #編號個體夾,不知道屬於哪一個;請搬到各個體夾裡的「母株」' % p['name'], plant=p['name'])
                 continue
-            m = re.match(r'^#\s*(\d+)[-\s]*(.*)$', sub['name'].strip())
+            m = FOLDER_LAB.match(sub['name'].strip())
             if not m:
                 if self.kids(sub['id']):
                     self.flag('folder', sub['id'], '%s:不認得的子資料夾「%s」(不是 #編號 也不是 母株)' % (p['name'], sub['name']), plant=p['name'])
                 continue
-            num, nick = int(m.group(1)), m.group(2).strip()
-            self.folders.add((p['fid'], num)); self.ivfolder[(p['fid'], num)] = sub['id']
-            iv = next((x for x in p['individuals'] if labnum(x.get('label')) == num), None)
+            key, nick = labkey(sub['name']), m.group(3).strip()
+            if (p['fid'], key) in self.folders:            # 同一個編號有兩個資料夾(例 #03-甲、#03-乙)→ 提醒,第二個先不處理
+                for f in self.kids(sub['id']):
+                    if is_img(f): self.seen[f['id']] = (p, None, 'timeline', f)
+                self.flag('naming', sub['id'], '%s:有兩個資料夾都是 %s(%s),請改成不同編號,例如 %s-1、%s-2' % (p['name'], key, sub['name'], key, key),
+                          plant=p['name'], pid=p.get('pid', ''), drive=sub['id'])
+                continue
+            self.folders.add((p['fid'], key)); self.ivfolder[(p['fid'], key)] = sub['id']
+            iv = next((x for x in p['individuals'] if labkey(x.get('label')) == key), None)
             sub_items = self.kids(sub['id'])
             if iv is None:                                 # 空的 #NN 夾也建立個體並發號(網站先顯示,照片之後再補)
-                iv = self.relabel_into(p, num, nick, sub_items, nums, loose_ids)
+                iv = self.relabel_into(p, key, nick, sub_items, keys, loose_ids)
             if iv is None:
-                iv = {'label': '#%02d' % num, 'name': nick, 'cover': '', 'timeline': [], 'id': self.new_individual_id(p['pid'])}
+                iv = {'label': key, 'name': nick, 'cover': '', 'timeline': [], 'id': self.new_individual_id(p['pid'])}
                 p['individuals'].append(iv); self.n['individuals'] += 1
                 self.log.append('+ 個體 %s %s %s' % (p['name'], iv['label'], iv['id']))
+            elif not nick and re.fullmatch(r'\d+', iv.get('name') or ''):   # 舊版把「#03-6」的 6 當成暱稱,清掉
+                iv['name'] = ''; self.n['renamed'] += 1
             elif nick and nick != (iv.get('name') or ''):   # 個體夾的暱稱改了 → 跟著改
                 if iv.get('name'): self.log.append('~ 個體暱稱 %s %s:%s → %s' % (p['name'], iv.get('label') or '', iv['name'], nick)); self.n['renamed'] += 1
                 iv['name'] = nick
@@ -503,7 +523,7 @@ class Sync:
                 photos = {t['photo'] for t in iv['timeline']} | set(iv.get('mother') or [])
                 if iv.get('cover') and iv['cover'] not in photos: iv['cover'] = ''
                 if (id(iv) in self.touched and not photos and p['category'] != '日記'
-                        and (p.get('fid'), labnum(iv.get('label'))) not in self.folders
+                        and (p.get('fid'), labkey(iv.get('label'))) not in self.folders
                         and (iv.get('label') or len(p['individuals']) > 1)):
                     p['individuals'].remove(iv); self.n['removed'] += 1
                     if iv.get('id'):
@@ -571,7 +591,7 @@ class Sync:
             for iv in list(p.get('individuals', [])):
                 if id(iv) not in self.touched: continue
                 if iv['timeline'] or iv.get('mother'): continue
-                if (p.get('fid'), labnum(iv.get('label'))) in self.folders: continue
+                if (p.get('fid'), labkey(iv.get('label'))) in self.folders: continue
                 if not (iv.get('label') or len(p['individuals']) > 1): continue
                 p['individuals'].remove(iv); self.n['removed'] += 1
                 if iv.get('id'):
@@ -586,8 +606,8 @@ class Sync:
             ivs = p.get('individuals', [])
             empty = [iv for iv in ivs if iv.get('label') and not iv['timeline'] and not iv.get('mother')]
             if empty:
-                labs = sorted((iv['label'] for iv in empty), key=labnum)
-                one = self.ivfolder.get((p['fid'], labnum(labs[0]))) if len(labs) == 1 else None
+                labs = sorted((iv['label'] for iv in empty), key=labsort)
+                one = self.ivfolder.get((p['fid'], labkey(labs[0]))) if len(labs) == 1 else None
                 self.flag('empty', '%s:%s' % (p['fid'], ','.join(labs)),
                           '%s:%s 還沒有照片(資料夾是空的)' % (p['name'], '、'.join(labs)),
                           plant=p['name'], pid=p.get('pid', ''), drive=one or p['fid'])
@@ -601,7 +621,7 @@ class Sync:
             if p['category'] == '日記' or not self.readable(p): continue
             for iv in list(p.get('individuals', [])):
                 if not iv.get('label') or iv['timeline'] or iv.get('mother'): continue
-                if (p.get('fid'), labnum(iv.get('label'))) in self.folders: continue
+                if (p.get('fid'), labkey(iv.get('label'))) in self.folders: continue
                 p['individuals'].remove(iv); self.n['removed'] += 1
                 if iv.get('id'):
                     self.ids.setdefault('retired', {})[iv['id']] = '%s %s:空的個體資料夾已不在 Drive 上,此號不再使用' % (p['name'], iv['label'])

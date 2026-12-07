@@ -180,7 +180,8 @@
   }
   // 個體顯示:有暱稱→「暱稱（#NN）」;只有編號→「#NN」;只有暱稱→「暱稱」;都沒有→「未編號」
   // 個體編號排序用:從 label 取出數字(#08→8);無編號→-1(排最前)
-  function indivNum(lb) { var m = String(lb == null ? '' : lb).match(/\d+/); return m ? parseInt(m[0], 10) : -1; }
+  // #03 → 3;#03-1 → 3.001(子編號排在主編號後面);沒有編號 → -1
+  function indivNum(lb) { var m = String(lb == null ? '' : lb).match(/(\d+)(?:-(\d+))?/); return m ? parseInt(m[1], 10) + (m[2] ? parseInt(m[2], 10) / 1000 : 0) : -1; }
   // 預設選最小編號的個體(#01 優先);無編號者排最後
   function firstIndivIndex(indivs) {
     var best = 0, bestn = Infinity;
