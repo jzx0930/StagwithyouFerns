@@ -127,6 +127,12 @@ def labnum(l):
 
 # 個體編號:#03、#03-1(子編號:同一批分出來的幾株,例 #03-1、#03-2 …)
 FOLDER_LAB = re.compile(r'^#\s*(\d+)(?:-(\d+)(?=$|[-\s]))?[-\s]*(.*)$')
+def iv_order(iv):
+    """個體排序鍵:#03 → (0,3,0);#03-1 → (0,3,1);沒編號 → (1,0,0)"""
+    m = re.match(r'^#\s*(\d+)(?:-(\d+))?', (iv.get('label') or '').strip())
+    return (0, int(m.group(1)), int(m.group(2) or 0)) if m else (1, 0, 0)
+
+
 def labkey(l):
     """個體 label → 比對用的鍵:'#3' / '#03' → '#03';'#03-1' → '#03-1';沒有編號 → None"""
     m = re.match(r'^#\s*(\d+)(?:-(\d+)(?=$|[-\s]))?', (l or '').strip())
@@ -648,6 +654,10 @@ class Sync:
                     self.log.append('~ 來源·母株文字移出公開檔案 %s %s' % (p['name'], iv.get('label') or ''))
         # 排序 / 封面 / 入手日
         for p in self.d['plants']:
+            if p.get('category') != '日記':   # 個體依編號排:#01、#02、#03、#03-1、#03-2…;沒編號的放最後
+                srt = sorted(p.get('individuals', []), key=iv_order)
+                if srt != p.get('individuals', []):
+                    p['individuals'] = srt; self.reordered = True
             for iv in p.get('individuals', []):
                 iv['timeline'].sort(key=lambda t: t.get('date', ''))
                 if not iv.get('cover'):
@@ -671,7 +681,7 @@ class Sync:
         assert len(fids) == len(set(fids)), 'fid 重複'
         json.loads(json.dumps(self.d, ensure_ascii=False))
 
-    def changed(self): return sum(self.n.values()) > 0
+    def changed(self): return sum(self.n.values()) > 0 or getattr(self, 'reordered', False)
     def summary(self):
         zh = {'photos': '時間軸照片', 'mother': '母株照', 'diary': '日記照片', 'individuals': '新個體', 'plants': '新植物',
               'notes': '文字更新', 'media': '介質照片', 'moved': '搬移/改分類', 'removed': '移除個體', 'deleted': '刪除照片', 'renamed': '改名'}

@@ -125,7 +125,7 @@
 
   function sources(plant, indiv, done) {
     needKey(plant);
-    var ivs = (plant.individuals || []).length ? plant.individuals : [{ label: '' }];   // 還沒有個體(空資料夾)也能先填,存在「無編號」這一格
+    var ivs = (plant.individuals || []).length ? (window.SWF && window.SWF.sortIndivs ? window.SWF.sortIndivs([{ individuals: plant.individuals.slice() }])[0].individuals : plant.individuals) : [{ label: '' }];   // 還沒有個體(空資料夾)也能先填,存在「無編號」這一格
     var cur = indiv || ivs[0];
     function cell(iv) { return (window.PLANT_SOURCES && window.PLANT_SOURCES[plant.name] && window.PLANT_SOURCES[plant.name][iv.label || '']) || {}; }
     function val(iv) { var s = cell(iv); return { source: s.source || '', mother: s.mother || '' }; }

@@ -219,6 +219,7 @@
       .then(function (d) {
         if (d && Array.isArray(d.plants)) {
           state.data = d.plants;
+          if (window.SWF && window.SWF.sortIndivs) window.SWF.sortIndivs(state.data);   // 個體依編號排(#01、#02、#03-1…),data.json 退回時也一樣
           state.cats = Array.isArray(d.categories) ? d.categories : null;
         } else { state.data = []; }
         if (window.SWFEdit && window.SWFEdit.mergePrivate) window.SWFEdit.mergePrivate();   // 資料重讀後把私人知識庫併回來(管理者才有)

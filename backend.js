@@ -32,6 +32,17 @@
   }
 
   function bySort(a, b) { return (a.sort || 0) - (b.sort || 0); }
+  // 個體依編號排:#01、#02、#03、#03-1、#03-2…;沒編號的放最後(所有植物同一規則)
+  function ivKey(lb) { var m = String(lb || '').match(/^#\s*(\d+)(?:-(\d+))?/); return m ? [0, +m[1], +(m[2] || 0)] : [1, 0, 0]; }
+  function byLabel(a, b) { var x = ivKey(a.label), y = ivKey(b.label); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; }
+  function sortIndivs(plants) {
+    (plants || []).forEach(function (p) {
+      if (p.category === '日記' || !Array.isArray(p.individuals)) return;
+      p.individuals = p.individuals.map(function (iv, i) { return { iv: iv, i: i }; })
+        .sort(function (a, b) { return byLabel(a.iv, b.iv) || a.i - b.i; }).map(function (o) { return o.iv; });
+    });
+    return plants;
+  }
 
   // 資料列 → data.json 形狀(純函式,方便測試)
   function assemble(t) {
@@ -83,6 +94,7 @@
     });
     var cats = (t.article_cats || []).slice().sort(bySort).map(function (c) { return c.name; });
     var about = (t.about && t.about[0]) || null;
+    sortIndivs(plants);
     return { plants: plants, categories: categories, notes: notes, sources: sources, articles: articles, articleCats: cats, about: about };
   }
 
@@ -124,5 +136,5 @@
     }, function (e) { clearTimeout(timer); throw e; });
   }
 
-  window.SWF = { enabled: enabled, loadAll: loadAll, _assemble: assemble };
+  window.SWF = { enabled: enabled, loadAll: loadAll, sortIndivs: sortIndivs, _assemble: assemble };
 })();
