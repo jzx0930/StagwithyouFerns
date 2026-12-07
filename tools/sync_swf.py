@@ -229,6 +229,8 @@ class Sync:
         self.seen = {}        # photo id -> (plant, individual or None, kind, file) 這次在 Drive 看到的位置
         self.folders = set()  # (plant fid, 個體編號鍵 labkey):Drive 上存在的 #NN / #NN-N 夾
         self.touched = set()  # 有照片被搬動的個體 id()
+        self.relabels = []      # [(plant key, 舊編號, 新編號)]:個體資料夾改編號(含互換)→ 資料庫的來源 · 母株文字跟著搬
+        self.meta = False       # 只有資料夾 ID 之類的資訊變了,也要寫檔
         self.renames = []       # [(舊名, 新名)]:Drive 植物資料夾改名 → 網站跟著改(main 會一起改 plant-notes.js 的 key)
         self.ivfolder = {}      # (plant fid, 個體編號) -> Drive 上 #NN 資料夾的 ID(收件匣「前往處理」用)
         self.mother_texts = {}  # (plant key, 個體 label) -> {'source','mother'}:Drive 母株夾 .txt 的文字(只寫進資料庫,不進公開的 data.json)
@@ -316,6 +318,49 @@ class Sync:
             self.log.append('+ 個體 %s %s' % (p['name'], iv['id'])); return iv
         return None
 
+    def relabel(self, p, iv, key):
+        """個體改編號:ID、照片、說明、封面、競標都跟著個體走;來源 · 母株文字由 push_label_moves 在資料庫搬過去"""
+        old = iv.get('label') or ''
+        if old == key: return
+        iv['label'] = key
+        for t in iv['timeline']:
+            if (t.get('tag') or '') == old: t['tag'] = key
+        self.relabels.append((plant_key(p), old, key)); self.n['moved'] += 1
+        self.log.append('~ 個體改編號 %s %s → %s(ID %s 不變,照片與資料跟著走)' % (p['name'], old or '(無編號)', key, iv.get('id', '')))
+
+    def sole_owner(self, p, sub_items):
+        """資料夾裡(含母株夾)已知的照片全部屬於同一個個體 → 回傳那個個體;沒有照片或混在一起 → None"""
+        imgs = [f for f in sub_items if is_img(f)]
+        for s_ in [f for f in sub_items if f['mimeType'] == FOLDER and f['name'].strip() == '母株']:
+            imgs += [f for f in self.kids(s_['id']) if is_img(f)]
+        owners = {id(k[1]): k[1] for k in (self.known.get(f['id']) for f in imgs) if k and k[0] is p and k[1] is not p}
+        return next(iter(owners.values())) if len(owners) == 1 else None
+
+    def assign_folders(self, p, items, present):
+        """這株每個 #NN 資料夾 → 哪個個體。個體跟著資料夾走(改編號、互換編號,ID 與資料都不變):
+        A. 記過的 Drive 資料夾 ID;B. 資料夾裡的照片全都屬於同一個個體(第一次記 ID 前就換過編號);C. 編號一樣"""
+        ivs, assign, used, cand, seen_k = p['individuals'], {}, set(), [], set()
+        for f in items:
+            k = labkey(f['name']) if f['mimeType'] == FOLDER and FOLDER_LAB.match(f['name'].strip()) else None
+            if k and k not in seen_k: seen_k.add(k); cand.append((f, k))
+        for f, k in cand:
+            iv = next((x for x in ivs if x.get('folder') == f['id']), None)
+            if iv is not None and id(iv) not in used: assign[f['id']] = iv; used.add(id(iv))
+        free = lambda x: id(x) not in used and (not x.get('folder') or x['folder'] not in present)
+        claims = {}
+        for f, k in cand:
+            if f['id'] in assign: continue
+            o = self.sole_owner(p, self.kids(f['id']))
+            if o is not None and free(o): claims.setdefault(id(o), []).append((f, o))
+        for lst in claims.values():
+            if len(lst) == 1: assign[lst[0][0]['id']] = lst[0][1]; used.add(id(lst[0][1]))
+        for f, k in cand:
+            if f['id'] in assign: continue
+            iv = next((x for x in ivs if labkey(x.get('label')) == k and free(x)), None)
+            if iv is not None: assign[f['id']] = iv; used.add(id(iv))
+        self._used = used
+        return assign
+
     def relabel_into(self, p, key, nick, sub_items, keys, loose_ids):
         """新的 #NN 夾裡如果全是「同一個既有個體」的舊照片,而那個個體自己已沒有位置
         (無編號且植物夾已無它的散照,或它原本的 #夾 不在了)→ 視為改編號:沿用原 ID,不另發新號。"""
@@ -340,21 +385,18 @@ class Sync:
             if int(m.group(2)) != min(subs): return None
             src = next((x for x in p['individuals'] if labkey(x.get('label')) == m.group(1)
                         and not x['timeline'] and not x.get('mother')), None)
-        if src is None: return None
-        old = src.get('label') or ''
-        src['label'] = key
-        for t in src['timeline']:
-            if (t.get('tag') or '') == old: t['tag'] = src['label']
+        if src is None or id(src) in getattr(self, '_used', set()): return None   # 已經被別的資料夾認走
+        self.relabel(p, src, key)
         if nick: src['name'] = nick                                     # 暱稱跟著資料夾
         elif re.fullmatch(r'\d+', src.get('name') or ''): src['name'] = ''   # 舊版把「#03-1」的 1 當成暱稱,清掉
-        self.n['moved'] += 1
-        self.log.append('~ 個體改編號 %s %s → %s(ID %s 不變)' % (p['name'], old or '(無編號)', src['label'], src.get('id', '')))
         return src
 
     def do_plant(self, p, folder):
         items = self.kids(folder['id'])
         loose = [f for f in items if is_img(f)]
         keys = {labkey(f['name']) for f in items if f['mimeType'] == FOLDER and labkey(f['name'])}
+        present = {f['id'] for f in items if f['mimeType'] == FOLDER}
+        assign = self.assign_folders(p, items, present)
         loose_ids = {f['id'] for f in loose}
         if loose:
             iv = self.default_indiv(p, True)
@@ -386,8 +428,9 @@ class Sync:
                           plant=p['name'], pid=p.get('pid', ''), drive=sub['id'])
                 continue
             self.folders.add((p['fid'], key)); self.ivfolder[(p['fid'], key)] = sub['id']
-            iv = next((x for x in p['individuals'] if labkey(x.get('label')) == key), None)
             sub_items = self.kids(sub['id'])
+            iv = assign.get(sub['id'])
+            if iv is not None: self.relabel(p, iv, key)    # 資料夾改了編號 → 個體跟著改,ID 與資料不變
             if iv is None:                                 # 空的 #NN 夾也建立個體並發號(網站先顯示,照片之後再補)
                 iv = self.relabel_into(p, key, nick, sub_items, keys, loose_ids)
             if iv is None:
@@ -399,6 +442,7 @@ class Sync:
             elif nick and nick != (iv.get('name') or ''):   # 個體夾的暱稱改了 → 跟著改
                 if iv.get('name'): self.log.append('~ 個體暱稱 %s %s:%s → %s' % (p['name'], iv.get('label') or '', iv['name'], nick)); self.n['renamed'] += 1
                 iv['name'] = nick
+            if iv.get('folder') != sub['id']: iv['folder'] = sub['id']; self.meta = True   # 記住個體的 Drive 資料夾 ID
             self.add_timeline(p, iv, [f for f in sub_items if is_img(f)])
             for s in [f for f in sub_items if f['mimeType'] == FOLDER and f['name'].strip() == '母株']:
                 self.add_mother(p, iv, s['id'])
@@ -692,7 +736,7 @@ class Sync:
         assert len(fids) == len(set(fids)), 'fid 重複'
         json.loads(json.dumps(self.d, ensure_ascii=False))
 
-    def changed(self): return sum(self.n.values()) > 0 or getattr(self, 'reordered', False)
+    def changed(self): return sum(self.n.values()) > 0 or getattr(self, 'reordered', False) or self.meta
     def summary(self):
         zh = {'photos': '時間軸照片', 'mother': '母株照', 'diary': '日記照片', 'individuals': '新個體', 'plants': '新植物',
               'notes': '文字更新', 'media': '介質照片', 'moved': '搬移/改分類', 'removed': '移除個體', 'deleted': '刪除照片', 'renamed': '改名'}
@@ -754,6 +798,31 @@ def push_mother_texts(sync):
             print('來源·母株文字(只有管理者看得到):更新 %d 筆、清除 %d 筆%s' % (n_set, n_clear, (',%d 筆稍後再試' % n_fail) if n_fail else ''))
     except Exception as e:
         print('(寫入來源·母株文字失敗,不影響同步:%s)' % e)
+
+
+def push_label_moves(sync):
+    """個體改編號 / 互換編號 → swf.sources(來源 · 母株文字,以 植物+編號 為鍵)跟著搬。
+    先全部搬到暫時的編號,再搬到新編號,互換(#01 ↔ #03)也不會撞在一起。"""
+    url, key = os.environ.get('SUPABASE_URL'), os.environ.get('SUPABASE_SERVICE_KEY')
+    if not url or not key or DRY or not sync.relabels: return
+    import requests
+    H = {'apikey': key, 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json',
+         'Content-Profile': 'swf', 'Accept-Profile': 'swf', 'Prefer': 'return=representation'}
+    base = url.rstrip('/') + '/rest/v1/sources?'
+    q = lambda pk, lab: 'plant_key=eq.%s&label=eq.%s' % (requests.utils.quote(pk, safe=''), requests.utils.quote(lab, safe=''))
+    moved, tmp = 0, []
+    try:
+        for pk, old, new in sync.relabels:
+            t = '~move~%s' % new
+            r = requests.patch(base + q(pk, old), headers=H, timeout=60, data=json.dumps({'label': t}).encode('utf-8'))
+            if r.status_code < 300 and r.json(): tmp.append((pk, t, new))
+        for pk, t, new in tmp:
+            r = requests.patch(base + q(pk, t), headers=H, timeout=60, data=json.dumps({'label': new}).encode('utf-8'))
+            if r.status_code < 300: moved += 1
+            else: print('(來源 · 母株文字搬到 %s 失敗:%s)' % (new, r.text[:200]))
+        if moved: print('來源 · 母株文字跟著改編號的個體搬了 %d 筆' % moved)
+    except Exception as e:
+        print('(搬移來源 · 母株文字失敗,不影響同步:%s)' % e)
 
 
 def push_supabase(sync, status, err=''):
@@ -825,6 +894,7 @@ def main():
         new = json.dumps(s.d, ensure_ascii=False, indent=2)
         if new != raw.rstrip('\n'):
             open(dj, 'w', encoding='utf-8').write(new)
+        push_label_moves(s)                     # 個體改編號 → 資料庫裡的來源 · 母株文字跟著搬
         if s.kb != kb: open(kj, 'w', encoding='utf-8').write(s.kb)
         if s.renames:                           # 植物改名 → plant-notes.js 的介紹跟著換 key(不然介紹會對不到)
             nj = os.path.join(ROOT, 'plant-notes.js')
