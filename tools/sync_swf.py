@@ -172,6 +172,10 @@ def parse_plant_title(title, cat, genus):
     t = re.sub(r'\s+', ' ', title.strip())
     if '-' in t and CJK.search(t.split('-', 1)[0]):
         name, sci = [x.strip() for x in t.split('-', 1)]
+        if re.fullmatch(r'[(（][^)）]*[)）]', name):      # 「(深綠類)-P. ‘Namo’」:括號裡是標記不是名稱 → 名稱用品種名
+            q = re.search(r"[‘'’]([^‘’']+)[’']", sci)
+            if not q: return None, '夾名「-」前面只有括號標記,沒有名稱'
+            name = q.group(1).strip()
     elif CJK.search(t) and not re.search(r'[A-Za-z]{3,}', t):
         name, sci = t, ''
     else:
