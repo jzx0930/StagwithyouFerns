@@ -9768,6 +9768,13 @@
             }
           ],
           "id": "EU-012-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "EU-012-002"
         }
       ],
       "pid": "EU-012",
@@ -10771,6 +10778,13 @@
           "cover": "",
           "timeline": [],
           "id": "EU-022-005"
+        },
+        {
+          "label": "#06",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "EU-022-006"
         }
       ],
       "pid": "EU-022",
@@ -12579,8 +12593,8 @@
       "fid": "1fQw16V_Jfh3QeSr3ZVXTd7y6TkJMND7T"
     },
     {
-      "name": "豔姬士童",
-      "latin": "Frailea castanea",
+      "name": "艷肌仕童",
+      "latin": "Frailea castanea ‘nitens’",
       "category": "仙人掌",
       "date": "2026.10.14",
       "note": "",
@@ -13604,15 +13618,8 @@
         {
           "label": "#01",
           "name": "",
-          "cover": "14QFxemhNpBa2d5e5pJVTGo-SyuP1Gxs9",
-          "timeline": [
-            {
-              "date": "2026.10.31",
-              "tag": "#01",
-              "note": "",
-              "photo": "14QFxemhNpBa2d5e5pJVTGo-SyuP1Gxs9"
-            }
-          ],
+          "cover": "",
+          "timeline": [],
           "id": "PA-014-001"
         },
         {
@@ -13628,6 +13635,20 @@
             }
           ],
           "id": "PA-014-002"
+        },
+        {
+          "label": "#03",
+          "name": "",
+          "cover": "14QFxemhNpBa2d5e5pJVTGo-SyuP1Gxs9",
+          "timeline": [
+            {
+              "date": "2026.10.31",
+              "tag": "#03",
+              "note": "",
+              "photo": "14QFxemhNpBa2d5e5pJVTGo-SyuP1Gxs9"
+            }
+          ],
+          "id": "PA-014-003"
         }
       ],
       "pid": "PA-014",
@@ -15349,6 +15370,165 @@
       "individuals": [],
       "pid": "AG-033",
       "fid": "1lpUKVNNWYTR6dj_gV5_HX-eTumHu5ukH"
+    },
+    {
+      "name": "獅子岩",
+      "latin": "Cereus peruvianus",
+      "category": "仙人掌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "綴化(cristata)",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-076-001"
+        }
+      ],
+      "pid": "CA-076",
+      "fid": "1Zr3_jDJig35aHKptCKho3LUIb-tCqXHc"
+    },
+    {
+      "name": "香水岩桐",
+      "latin": "Sinningia tubiflora",
+      "category": "塊根",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "CX-028",
+      "fid": "1VAIH5UxXYB7QkV64Qsfnh7c8bOCgQGIN"
+    },
+    {
+      "name": "子吹神玉",
+      "latin": "Euphorbia obeas",
+      "category": "大戟",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "EU-034",
+      "fid": "11p7trg5vVzLwi-QVCCuBMVeL_mfIE7u3"
+    },
+    {
+      "name": "玉麟寶",
+      "latin": "Euphorbia globosa",
+      "category": "大戟",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "EU-035",
+      "fid": "1UUHZxa6EvN8VfcwgLpKybcymUxHDVgFv"
+    },
+    {
+      "name": "天馬空",
+      "latin": "Pachypodium succulentum",
+      "category": "棒槌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PA-023",
+      "fid": "1KFuK_BjvQg0PhMsUAoJ-EbI82VUPJ9Gg"
+    },
+    {
+      "name": "拉摩森霸王樹",
+      "latin": "Pachypodium lamerei ‘ramosum’",
+      "category": "棒槌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PA-024",
+      "fid": "1_NbVEJg-lg3m3UnWjWHRyhqa_WtKZ-OF"
+    },
+    {
+      "name": "斐賀霸王樹",
+      "latin": "Pachypodium lamerei ‘fiherense’",
+      "category": "棒槌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PA-025-001"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PA-025-002"
+        },
+        {
+          "label": "#03",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PA-025-003"
+        }
+      ],
+      "pid": "PA-025",
+      "fid": "1dkD1iYRY-ghxmc0fW_rHhNIi3z1I4jut"
+    },
+    {
+      "name": "迪氏棒槌",
+      "latin": "Pachypodium decaryi",
+      "category": "棒槌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PA-026",
+      "fid": "1WjW9XDKcMZglbmkh9Vu7jQcMzYoo1gSe"
+    },
+    {
+      "name": "雙色瓶幹",
+      "latin": "Pachypodium bicolor",
+      "category": "棒槌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PA-027",
+      "fid": "1LC0tmxVXJSUrCp6F9mrKV-OSu4GcmNWN"
+    },
+    {
+      "name": "魔界玉",
+      "latin": "Pachypodium makayense",
+      "category": "棒槌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PA-028-001"
+        }
+      ],
+      "pid": "PA-028",
+      "fid": "1fPzSM7gxNEm5IsKK7i8qM1NQoeqeu0pg"
+    },
+    {
+      "name": "魚骨",
+      "latin": "Platycerium willinckii ‘Fishbone’ (Dwarf)",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PL-018",
+      "fid": "15D-__Xm18lJ3SOAOacCOBNkkF07_laKl"
     }
   ],
   "_ids": {
@@ -15365,12 +15545,12 @@
     },
     "counters": {
       "PL": 72,
-      "CA": 75,
-      "EU": 33,
-      "CX": 27,
+      "CA": 76,
+      "EU": 35,
+      "CX": 28,
       "SU": 11,
       "FO": 17,
-      "PA": 22,
+      "PA": 28,
       "AG": 33
     },
     "speciesSlots": {
