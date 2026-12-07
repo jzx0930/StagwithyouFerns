@@ -186,6 +186,11 @@
           var want = by[iv.id] || [], have = iv.mother || [];
           if (want.join() !== have.join()) { changed = true; if (want.length) iv.mother = want; else delete iv.mother; }
         });
+        if (p.key && p.category !== '日記') {                     // 植物層共用母株(隱藏個體 M-<代碼>)
+          var sw = by['M-' + p.key] || [], sm = p.sharedMother;
+          if (sw.length && !sm) { p.sharedMother = { id: 'M-' + p.key, label: '共用母株', mother: sw, motherPublic: false }; changed = true; }
+          else if (sm && sw.join() !== (sm.mother || []).join()) { sm.mother = sw; changed = true; }
+        }
       });
       return changed;
     }, function () { return false; });

@@ -150,6 +150,13 @@ def apply_covers(data, plant_rows, indiv_rows):
         else: p.pop('coverLocked', None)
         n += 1
     for r in indiv_rows:
+        if str(r.get('id') or '').startswith('M-'):      # 植物層共用母株的公開開關 → data.json 植物的 motherPublic
+            p = by_key.get(r.get('plant_key'))
+            if p is not None and 'mother_public' in r:
+                if r['mother_public']: p['motherPublic'] = True
+                else: p.pop('motherPublic', None)
+                n += 1
+            continue
         iv = by_id.get(r['id'])
         if iv is None: continue
         iv['cover'] = r.get('cover') or ''; n += 1

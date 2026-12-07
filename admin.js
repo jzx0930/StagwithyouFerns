@@ -112,7 +112,10 @@
   // 母株照片:每個有母株照片的個體一列,可以切換公開 / 不公開(預設不公開)
   function motherRows() {
     var out = [];
-    st.plants.forEach(function (p) { (p.individuals || []).forEach(function (iv) { if (iv.id && (iv.mother || []).length) out.push({ p: p, iv: iv }); }); });
+    st.plants.forEach(function (p) {
+      (p.individuals || []).forEach(function (iv) { if (iv.id && (iv.mother || []).length) out.push({ p: p, iv: iv }); });
+      var sm = p.sharedMother; if (sm && sm.id && (sm.mother || []).length) out.push({ p: p, iv: sm });   // 植物層共用母株
+    });
     return out;
   }
   function thumb(id) { return 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(id) + '=w160'; }
@@ -132,11 +135,12 @@
         '<button class="btn sm" data-a="m-bulk" data-on="0"' + dis + '>全部不公開</button></div>' : '') +
       '<div class="card">' + (list.length ? list.map(function (x) {
         var pub = !!x.iv.motherPublic, i = st.plants.indexOf(x.p);
-        return '<div class="row"><div class="nm">' + esc(x.p.name) + ' ' + esc(x.iv.label || '') + '<small>' + esc(x.iv.id) + ' · 母株照 ' + x.iv.mother.length + ' 張</small>' +
+        var sh = x.iv === x.p.sharedMother;
+        return '<div class="row"><div class="nm">' + esc(x.p.name) + ' ' + esc(x.iv.label || '') + '<small>' + (sh ? '沒有自己母株夾的個體都顯示這組' : esc(x.iv.id)) + ' · 母株照 ' + x.iv.mother.length + ' 張</small>' +
             '<div class="m-thumbs">' + x.iv.mother.slice(0, 4).map(function (id) { return '<img src="' + thumb(id) + '" alt="" loading="lazy">'; }).join('') + '</div></div>' +
           '<span class="badge' + (pub ? ' g' : '') + '">' + (pub ? '公開' : '不公開') + '</span>' +
           '<button class="btn sm' + (pub ? '' : ' pri') + '" data-a="m-one" data-i="' + i + '" data-id="' + esc(x.iv.id) + '" data-on="' + (pub ? '0' : '1') + '"' + dis + '>' + (pub ? '改成不公開' : '公開') + '</button>' +
-          (x.iv.id ? '<a class="btn sm" target="_blank" href="index.html?id=' + encodeURIComponent(x.iv.id) + '">開啟</a>' : '') + '</div>';
+          (x.iv.id ? '<a class="btn sm" target="_blank" href="index.html?id=' + encodeURIComponent(sh ? (x.p.pid || '') : x.iv.id) + '">開啟</a>' : '') + '</div>';
       }).join('') : '<p class="mute">' + (all.length ? '沒有符合的個體。' : '目前還沒有任何母株照片。') + '</p>') + '</div>';
   }
   function setMothers(ivs, on) {
@@ -330,7 +334,7 @@
     else if (a === 'about') E.about(view);
     else if (a === 'm-one') {
       var mp = st.plants[+t.getAttribute('data-i')], mid = t.getAttribute('data-id');
-      var miv = mp && (mp.individuals || []).filter(function (x) { return x.id === mid; })[0];
+      var miv = mp && ((mp.individuals || []).concat(mp.sharedMother ? [mp.sharedMother] : [])).filter(function (x) { return x.id === mid; })[0];
       if (miv) setMothers([miv], t.getAttribute('data-on') === '1');
     }
     else if (a === 'm-bulk') {

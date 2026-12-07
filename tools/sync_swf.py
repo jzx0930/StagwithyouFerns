@@ -224,6 +224,7 @@ class Sync:
             for iv in p.get('individuals', []):
                 for t in iv.get('timeline', []): self.known[t['photo']] = (p, iv, 'timeline')
                 for m in iv.get('mother') or []: self.known[m] = (p, iv, 'mother')
+            for m in p.get('mother') or []: self.known[m] = (p, p, 'mother')   # 植物層的共用母株(個體自己沒有母株夾時用它)
         self.seen = {}        # photo id -> (plant, individual or None, kind, file) 這次在 Drive 看到的位置
         self.folders = set()  # (plant fid, 個體編號鍵 labkey):Drive 上存在的 #NN / #NN-N 夾
         self.touched = set()  # 有照片被搬動的個體 id()
@@ -298,7 +299,7 @@ class Sync:
             if f['id'] in self.known: continue
             iv.setdefault('mother', []).append(f['id'])
             self.known[f['id']] = (p, iv, 'mother'); self.n['mother'] += 1
-            self.log.append('+ 母株照 %s %s' % (p['name'], iv.get('label') or ''))
+            self.log.append('+ 母株照 %s %s' % (p['name'], '共用' if iv is p else (iv.get('label') or '')))
         txts = [x for x in items if is_txt(x)]
         if txts:                                   # 來源 · 母株文字只有管理者看得到 → 收集起來寫進資料庫,不放進公開的 data.json
             self.mother_texts[(plant_key(p), iv.get('label') or '')] = parse_mother_txt(self.read_text(txts[0]['id']))
@@ -355,12 +356,11 @@ class Sync:
         for sub in [f for f in items if f['mimeType'] == FOLDER]:
             if sub['name'].strip() == '母株':
                 has = any(is_img(x) or is_txt(x) for x in self.kids(sub['id']))
+                if keys:                                 # 有 #NN 個體夾 → 植物這一層的母株 = 共用母株(個體夾裡沒有自己的母株時顯示它)
+                    self.add_mother(p, p, sub['id'])
+                    continue
                 iv = self.default_indiv(p, has)
                 if iv is not None and has: self.add_mother(p, iv, sub['id'])
-                elif has:                                # 有 #NN 個體夾時,植物夾這一層的母株夾不知道屬於哪個個體
-                    for f in self.kids(sub['id']):
-                        if is_img(f): self.seen[f['id']] = (p, None, 'mother', f)
-                    self.flag('mother_place', sub['id'], '%s:植物資料夾裡的「母株」有照片或文字,但這株有 #編號個體夾,不知道屬於哪一個;請搬到各個體夾裡的「母株」' % p['name'], plant=p['name'])
                 continue
             m = FOLDER_LAB.match(sub['name'].strip())
             if not m:
@@ -496,7 +496,7 @@ class Sync:
 
     def apply_moves(self):
         """Drive 是唯一真相:照片被搬到別的個體夾 / 母株夾 → 網站跟著搬;搬空且沒有資料夾的個體移除並退役。"""
-        lab = lambda iv: iv.get('label') or '(無編號)'
+        lab = lambda iv: '共用' if iv.get('individuals') is not None else (iv.get('label') or '(無編號)')
         groups, affected = {}, set()
         for ph, (p0, iv0, k0) in list(self.known.items()):
             s = self.seen.get(ph)
@@ -537,7 +537,7 @@ class Sync:
                     self.log.append('- 個體 %s %s %s 已無照片也沒有資料夾,移除並退役' % (p['name'], lab(iv), iv.get('id', '')))
             if not p.get('coverLocked'):
                 allp = {t['photo'] for iv in p['individuals'] for t in iv['timeline']} | \
-                       {m for iv in p['individuals'] for m in (iv.get('mother') or [])}
+                       {m for iv in p['individuals'] for m in (iv.get('mother') or [])} | set(p.get('mother') or [])
                 if p.get('cover') and p['cover'] not in allp: p['cover'] = ''
 
     def reachable(self):
@@ -587,7 +587,7 @@ class Sync:
             if iv.get('cover') == ph: iv['cover'] = ''
             if p.get('cover') == ph: p['cover'] = ''; p.pop('coverLocked', None)   # 鎖定的封面被刪了 → 解鎖、重新挑
             self.n['deleted'] += 1
-            k = (p['name'], iv.get('label') or '', kind); hit[k] = hit.get(k, 0) + 1
+            k = (p['name'], '共用' if iv is p else (iv.get('label') or ''), kind); hit[k] = hit.get(k, 0) + 1
             self.touched.add(id(iv))
         for (name, lab_, kind), c in hit.items():
             self.log.append('- 刪除 %d 張%s:%s %s(Drive 上已經沒有)' % (c, '母株照' if kind == 'mother' else '照片', name, lab_))
@@ -765,7 +765,7 @@ def push_supabase(sync, status, err=''):
             requests.post(base + 'sync_inbox', headers=H, timeout=30, data=json.dumps(new, ensure_ascii=False).encode('utf-8'))
         if status == 'ok':                     # 「還沒有照片」這類每次都重新檢查的提醒:這次沒再出現 = 已補上照片 → 自動標成已處理
             now_keys = {i['payload']['key'] for i in sync.inbox}
-            r = requests.get(base + 'sync_inbox?select=id,payload&status=eq.open&kind=eq.empty&limit=1000', headers=H, timeout=30)
+            r = requests.get(base + 'sync_inbox?select=id,payload&status=eq.open&kind=in.(empty,mother_place)&limit=1000', headers=H, timeout=30)
             done = [x['id'] for x in (r.json() if r.ok else []) if (x.get('payload') or {}).get('key') not in now_keys]
             for i in range(0, len(done), 100):
                 requests.patch(base + 'sync_inbox?id=in.(%s)' % ','.join(str(x) for x in done[i:i + 100]), headers=H, timeout=30,

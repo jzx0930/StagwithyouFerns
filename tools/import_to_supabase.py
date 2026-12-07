@@ -39,6 +39,10 @@ def plant_key(p):
     return hashlib.sha1((p.get('fid') or p['name']).encode('utf-8')).hexdigest()[:10]
 
 
+SHARED_LABEL = '共用母株'
+def shared_mother_id(key): return 'M-' + key   # 植物層共用母株的隱藏個體 ID(不是正式個體編號,不會發給任何個體)
+
+
 def load_content():
     """JS 內容檔 -> dict。優先用 node 即時轉;沒有 node 就用 Docs/import/content.json。"""
     try:
@@ -96,6 +100,20 @@ def build():
                     T['photos'].append({'drive_id': ph, 'individual_id': iid, 'kind': kind,
                                         'date': t.get('date') or '', 'tag': t.get('tag') or '',
                                         'note': t.get('note') or '', 'sort': k, 'trashed': False})
+        # 植物層的共用母株(Drive 植物夾裡、和 #NN 並排的「母株」)→ 存成一個隱藏的個體「M-<植物代碼>」,
+        # 沿用母株照片的公開開關(mother_public)與讀取權限;backend.js 讀回來時會變回植物的 mother,不會出現在個體清單
+        if not diary and p.get('mother'):
+            sid = shared_mother_id(key)
+            T['individuals'].append({'id': sid, 'plant_key': key, 'label': SHARED_LABEL, 'name': '', 'cover': '',
+                                     'mother_info': None, 'mother_public': bool(p.get('motherPublic')),
+                                     'is_public': True, 'sort': 9999})
+            for k, ph in enumerate(p['mother']):
+                if not ph or ph in seen_photo:
+                    if ph: warn.append('照片重複出現,只保留第一次:%s(%s / %s)' % (ph, seen_photo[ph], sid))
+                    continue
+                seen_photo[ph] = sid
+                T['photos'].append({'drive_id': ph, 'individual_id': sid, 'kind': 'mother', 'date': '', 'tag': '',
+                                    'note': '', 'sort': k, 'trashed': False})
 
     for k, v in (d.get('_ids') or {}).items():
         T['id_state'].append({'key': k, 'value': v})

@@ -145,6 +145,8 @@
       });
       if (x.motherPublic && (x.mother || []).indexOf(c) >= 0) ok = true;
     });
+    var sm = p.sharedMother;
+    if (sm && sm.motherPublic && (sm.mother || []).indexOf(c) >= 0) ok = true;
     if (ok) return c;
     return latest ? latest.photo : '';
   }
@@ -825,16 +827,25 @@
 
   // 來源 · 母株:文字只有管理者看得到(資料庫 swf.sources,管理者登入後由 SWFEdit.loadSources 讀進 PLANT_SOURCES);
   // 照片取自個體的 mother(由 Drive「母株」夾同步),公開與否看 motherPublic
+  // 這個個體要顯示哪一組母株照片:自己的「母株」夾有照片就用自己的;沒有就用植物層的共用母株
+  function motherBox(sel, cur) {
+    if (cur && (cur.mother || []).length) return cur;
+    var sm = sel && sel.sharedMother;
+    return (sm && (sm.mother || []).length) ? sm : cur;
+  }
   function motherSection(sel, cur) {
     if (!sel || sel.category === '日記') return '';
     // 文字優先序:Drive「母株」夾的 .txt(driveSource / driveMother)> 網站上填的(source / mother)
-    var S = (window.PLANT_SOURCES && PLANT_SOURCES[sel.name] && PLANT_SOURCES[sel.name][(cur && cur.label) || '']) || {};
+    var SP = (window.PLANT_SOURCES && PLANT_SOURCES[sel.name]) || {};
+    var S = SP[(cur && cur.label) || ''] || {};
+    if (!(S.driveSource || S.driveMother || S.source || S.mother) && sel.sharedMother) S = SP[''] || {};   // 個體沒填 → 用植物層共用母株夾的文字
     var md = (cur && cur.motherInfo) || {};                     // 舊資料(2026-12-03 前)
     var src = state.admin
       ? { source: S.driveSource || md.source || S.source || '', mother: S.driveMother || md.mother || S.mother || '' }
       : { source: '', mother: '' };                              // 訪客一律看不到來源 · 母株文字
-    var allPhotos = (cur && cur.mother) || [];
-    var pub = !!(cur && cur.motherPublic);
+    var box = motherBox(sel, cur), shared = !!box && box === sel.sharedMother;
+    var allPhotos = (box && box.mother) || [];
+    var pub = !!(box && box.motherPublic);
     var photos = (state.admin || pub) ? allPhotos : [];          // 母株照片預設不公開,後台「母株照片」分頁可以打開
     var hasText = src.source || src.mother;
     if (!hasText && !photos.length && !(state.admin && cur)) return '';      // 管理者:還沒有個體 / 照片的植物也能填
@@ -850,7 +861,8 @@
       '<div class="tl-head"><h2>來源 · 母株</h2>' + (state.admin && cur ? edBtn('ed-src', '✎ 編輯') : '') + '</div>' +
       '<div class="mother-body">' + rows +
         (state.admin && hasText ? '<div class="m-private">🔒 來源 · 母株文字只有你登入後看得到</div>' : '') +
-        (state.admin && photos.length ? '<div class="ed-bar"><span class="ed-on">' + (pub ? '👁 母株照片:公開中' : '🔒 母株照片:不公開(訪客看不到)') + '</span>' +
+        (state.admin && photos.length ? '<div class="ed-bar"><span class="ed-on">' + (pub ? '👁 母株照片:公開中' : '🔒 母株照片:不公開(訪客看不到)') +
+          (shared ? '(共用母株:沒有自己母株夾的個體都顯示這組)' : '') + '</span>' +
           edBtn('ed-mpub', pub ? '改成不公開' : '改成公開', ' data-on="' + (pub ? '0' : '1') + '"') + '</div>' : '') +
         pics + (!hasText && !photos.length ? '<div class="ed-empty">尚未填寫來源 · 母株</div>' : '') + '</div></div>';
   }
@@ -1054,7 +1066,7 @@
     else if (act === 'ed-about') { window.SWFEdit.about(render); }
     else if (act === 'ed-mpub') {
       t.textContent = '儲存中…';
-      window.SWFEdit.setMotherPublic([curIndiv()], t.getAttribute('data-on') === '1').then(render, function (e) { t.textContent = (e && e.message) || '失敗'; });
+      window.SWFEdit.setMotherPublic([motherBox(curPlant(), curIndiv())], t.getAttribute('data-on') === '1').then(render, function (e) { t.textContent = (e && e.message) || '失敗'; });
     }
     else if (act === 'ed-pnote') {
       var pv = curIndiv(), ph0 = t.getAttribute('data-photo'), ent = null;

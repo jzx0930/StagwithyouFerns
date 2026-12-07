@@ -32,12 +32,17 @@
   }
 
   function bySort(a, b) { return (a.sort || 0) - (b.sort || 0); }
+  // 植物層共用母株:Drive 植物夾裡和 #NN 並排的「母株」。資料庫存成隱藏個體 M-<植物代碼>;
+  // 網站上是 plant.sharedMother = { id, label, mother: [...], motherPublic },個體自己沒有母株照時顯示它
+  function isShared(id) { return /^M-/.test(String(id || '')); }
   // 個體依編號排:#01、#02、#03、#03-1、#03-2…;沒編號的放最後(所有植物同一規則)
   function ivKey(lb) { var m = String(lb || '').match(/^#\s*(\d+)(?:-(\d+))?/); return m ? [0, +m[1], +(m[2] || 0)] : [1, 0, 0]; }
   function byLabel(a, b) { var x = ivKey(a.label), y = ivKey(b.label); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; }
   function sortIndivs(plants) {
     (plants || []).forEach(function (p) {
       if (p.category === '日記' || !Array.isArray(p.individuals)) return;
+      if (!p.sharedMother && (p.mother || []).length)            // 退回 data.json 時:植物的 mother / motherPublic
+        p.sharedMother = { id: p.key ? 'M-' + p.key : '', label: '共用母株', mother: p.mother.slice(), motherPublic: !!p.motherPublic };
       p.individuals = p.individuals.map(function (iv, i) { return { iv: iv, i: i }; })
         .sort(function (a, b) { return byLabel(a.iv, b.iv) || a.i - b.i; }).map(function (o) { return o.iv; });
     });
@@ -56,7 +61,13 @@
       if (!diary && p.pid) o.pid = p.pid;
       if (p.cover_locked) o.coverLocked = true;
       o.key = p.key;
-      o.individuals = (indByPlant[p.key] || []).slice().sort(bySort).map(function (iv) {
+      var mine = indByPlant[p.key] || [];
+      var shared = mine.filter(function (iv) { return isShared(iv.id); })[0];   // 植物層的共用母株(隱藏個體 M-<代碼>)
+      if (shared && !diary) {
+        o.sharedMother = { id: shared.id, label: '共用母株', motherPublic: !!shared.mother_public,
+          mother: (phByInd[shared.id] || []).slice().sort(bySort).filter(function (x) { return x.kind === 'mother'; }).map(function (x) { return x.drive_id; }) };
+      }
+      o.individuals = mine.filter(function (iv) { return !isShared(iv.id); }).slice().sort(bySort).map(function (iv) {
         var ph = (phByInd[iv.id] || []).slice().sort(bySort);
         var v = { label: iv.label || '', name: iv.name || '', cover: iv.cover || '' };
         if (!diary) v.id = iv.id;
@@ -136,5 +147,5 @@
     }, function (e) { clearTimeout(timer); throw e; });
   }
 
-  window.SWF = { enabled: enabled, loadAll: loadAll, sortIndivs: sortIndivs, _assemble: assemble };
+  window.SWF = { enabled: enabled, loadAll: loadAll, sortIndivs: sortIndivs, isShared: isShared, _assemble: assemble };
 })();
