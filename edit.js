@@ -72,7 +72,8 @@
     document.body.appendChild(back);
     var err = back.querySelector('.sfe-err');
     function close() { document.removeEventListener('keydown', onKey); if (back.parentNode) back.parentNode.removeChild(back); }
-    function onKey(e) { if (e.key === 'Escape') close(); }
+    function tryClose() { if (!opts.beforeClose || opts.beforeClose() !== false) close(); }   // 有沒存的內容時先問
+    function onKey(e) { if (e.key === 'Escape') tryClose(); }
     document.addEventListener('keydown', onKey);
     function values() { var v = {}; (opts.fields || []).forEach(function (f) { v[f.key] = back.querySelector('#sfe-' + f.key).value; }); return v; }
     function busy(on) { [].forEach.call(back.querySelectorAll('button'), function (b) { b.disabled = on; }); }
@@ -83,7 +84,7 @@
     back.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('button') : null;
       if (!b) return;
-      if (b.getAttribute('data-k') === 'cancel') return close();
+      if (b.getAttribute('data-k') === 'cancel') return tryClose();
       if (b.getAttribute('data-k') === 'save') {
         err.textContent = ''; busy(true);
         Promise.resolve().then(function () { return opts.onSave(values()); }).then(function () {
@@ -130,31 +131,66 @@
   function sources(plant, indiv, done) {
     needKey(plant);
     var ivs = (plant.individuals || []).length ? (window.SWF && window.SWF.sortIndivs ? window.SWF.sortIndivs([{ individuals: plant.individuals.slice() }])[0].individuals : plant.individuals) : [{ label: '' }];   // 還沒有個體(空資料夾)也能先填,存在「無編號」這一格
+    if (indiv && ivs.indexOf(indiv) < 0) ivs = [indiv];          // 從植物頁開(指定個體)時只編這一個
     var cur = indiv || ivs[0];
     function cell(iv) { return (window.PLANT_SOURCES && window.PLANT_SOURCES[plant.name] && window.PLANT_SOURCES[plant.name][iv.label || '']) || {}; }
     function val(iv) { var s = cell(iv); return { source: s.source || '', mother: s.mother || '' }; }
-    var v0 = val(cur), fields = [];
-    if (!indiv && ivs.length > 1) fields.push({ key: 'iv', label: '個體', type: 'select', value: String(ivs.indexOf(cur)),
+    // 多個個體一起填:切換個體時先把目前這格的內容暫存(drafts),最後按一次「儲存」全部一起存
+    var drafts = {}, M = null;
+    function box() { return M && M.el; }
+    function shown(i) { return drafts[i] || val(ivs[i]); }
+    function stash() {
+      var b = box(); if (!b) return;
+      var i = ivs.indexOf(cur), x = { source: b.querySelector('#sfe-source').value, mother: b.querySelector('#sfe-mother').value }, base = val(cur);
+      if (x.source !== base.source || x.mother !== base.mother) drafts[i] = x; else delete drafts[i];
+      mark();
+    }
+    function nDirty() { return Object.keys(drafts).length; }
+    function mark() {
+      var b = box(); if (!b) return;
+      var sel = b.querySelector('#sfe-iv');
+      if (sel && sel.options) [].forEach.call(sel.options, function (o) { o.textContent = labelOf(ivs[+o.value]) + (drafts[o.value] ? '  ●未儲存' : ''); });
+      var btn = b.querySelector('[data-k="save"]'), n = nDirty();
+      if (btn) btn.textContent = n > 1 ? '儲存(' + n + ' 個個體)' : '儲存';
+    }
+    var v0 = shown(ivs.indexOf(cur)), fields = [];
+    if (!indiv && ivs.length > 1) fields.push({ key: 'iv', label: '個體(可以一個一個切換填寫,最後按一次「儲存」全部一起存)', type: 'select', value: String(ivs.indexOf(cur)),
       options: ivs.map(function (iv, i) { return { value: String(i), text: labelOf(iv) }; }),
-      onChange: function (i, box) { cur = ivs[+i]; var x = val(cur); var m = box.querySelector('.sfe-err'); if (m) m.textContent = ''; box.querySelector('#sfe-source').value = x.source; box.querySelector('#sfe-mother').value = x.mother; } });
+      onChange: function (i, b) {
+        stash();                                                  // 先記住剛剛那格(還沒存)
+        cur = ivs[+i]; var x = shown(+i), m = b.querySelector('.sfe-err'); if (m) m.textContent = '';
+        b.querySelector('#sfe-source').value = x.source; b.querySelector('#sfe-mother').value = x.mother;
+      } });
     fields.push({ key: 'source', label: '來源 / 購買資訊(跟誰買、在哪買、價格、日期…)', type: 'area', rows: 4, value: v0.source });
     fields.push({ key: 'mother', label: '母株(母本資訊)', type: 'area', rows: 4, value: v0.mother });
-    modal({
-      keepOpen: true,   // 儲存後不關視窗,方便接著改下一個個體
+    M = modal({
+      keepOpen: true,   // 儲存後不關視窗,方便接著改
       title: '來源 · 母株:' + plant.name + (indiv ? ' ' + (indiv.label || '') : ''),
       hint: '🔒 這些文字只有你登入後看得到,訪客看不到。\n如果這個個體在 Drive 的「母株」資料夾放了 .txt,會優先顯示那份文字' +
         ((cell(cur).driveSource || cell(cur).driveMother) ? '(這個個體目前就有:' + [cell(cur).driveSource, cell(cur).driveMother].filter(Boolean).join(' / ').slice(0, 60) + ')。' : '。'),
       fields: fields,
-      onSave: function (v) {
-        // 只存在資料庫(只有管理者讀得到),不寫回任何公開檔案
-        var row = { plant_key: plant.key, label: cur.label || '', source: v.source.trim(), mother: v.mother.trim() };
-        return A.api('POST', 'sources?on_conflict=plant_key,label', [row], UPSERT).then(mustHit).then(function () {
+      beforeClose: function () { stash(); return !nDirty() || window.confirm('還有 ' + nDirty() + ' 個個體改了沒有儲存,確定要關閉嗎?'); },
+      onSave: function () {
+        stash();
+        var idx = Object.keys(drafts);
+        if (!idx.length) return Promise.resolve();
+        // 只存在資料庫(只有管理者讀得到),不寫回任何公開檔案;改過的個體一次送出
+        var rows = idx.map(function (i) { return { plant_key: plant.key, label: ivs[+i].label || '', source: drafts[i].source.trim(), mother: drafts[i].mother.trim() }; });
+        return A.api('POST', 'sources?on_conflict=plant_key,label', rows, UPSERT).then(mustHit).then(function () {
           var S = window.PLANT_SOURCES = window.PLANT_SOURCES || {};
-          var o = (S[plant.name] = S[plant.name] || {})[row.label] = Object.assign({}, cell(cur));
-          o.source = row.source; o.mother = row.mother;
+          rows.forEach(function (row, k) {
+            var o = (S[plant.name] = S[plant.name] || {})[row.label] = Object.assign({}, cell(ivs[+idx[k]]));
+            o.source = row.source; o.mother = row.mother;
+          });
+          drafts = {}; mark();
+          var x = val(cur), b = box();                             // 存的時候前後空白會被拿掉,畫面跟著更新
+          if (b) { b.querySelector('#sfe-source').value = x.source; b.querySelector('#sfe-mother').value = x.mother; }
           if (done) done();
         });
       }
+    });
+    if (M && M.el) ['#sfe-source', '#sfe-mother'].forEach(function (q) {
+      var t = M.el.querySelector(q); if (t && t.addEventListener) t.addEventListener('input', function () { stash(); });
     });
   }
 
