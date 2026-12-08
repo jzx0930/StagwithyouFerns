@@ -2995,7 +2995,7 @@
           "mother": [
             "1b8CZ8otveA2X3-AoxsDvvudlxcp4iBX4"
           ],
-          "name": "Veitchii wild三地門鄒大野澳銀正側芽",
+          "name": "Veitchii wild三地門鄒大野奧銀正側芽",
           "id": "PL-015-031",
           "folder": "12BgTS2Ph37nN8680KadlfpQLJghPzebd"
         },
@@ -12211,7 +12211,7 @@
       "fid": "1ViTZC0puH6uyyu77TM7A6oYJlp0qeQoW"
     },
     {
-      "name": "澳銀 × 銀華 × 波哥蘇丹",
+      "name": "奧銀 × 銀華 × 波哥蘇丹",
       "latin": "Platycerium veitchii ‘HFG’ × P. willinckii ‘Bogor sudden’ × P. willinckii ‘Ginka’",
       "category": "鹿角蕨",
       "date": "2026.10.31",
@@ -16302,12 +16302,12 @@
       "category": "爬蟲",
       "date": "2026.12.07",
       "note": "",
-      "cover": "1JWXyECkdXAE1GWuekCDlh2_h1b3wHFkb",
+      "cover": "1hQfhi-w0b9lEtSWOmP0OcSKlo1-cqqUT",
       "individuals": [
         {
           "label": "",
           "name": "",
-          "cover": "1JWXyECkdXAE1GWuekCDlh2_h1b3wHFkb",
+          "cover": "1hQfhi-w0b9lEtSWOmP0OcSKlo1-cqqUT",
           "timeline": [
             {
               "date": "2026.12.07",
@@ -16362,7 +16362,8 @@
         }
       ],
       "pid": "RP-006",
-      "fid": "1Ff49jc7I177MkNO9LD-GEhc9YXiAb_ME"
+      "fid": "1Ff49jc7I177MkNO9LD-GEhc9YXiAb_ME",
+      "coverLocked": true
     }
   ],
   "_ids": {
