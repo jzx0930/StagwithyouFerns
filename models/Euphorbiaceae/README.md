@@ -1,5 +1,8 @@
-# 大戟 Euphorbiaceae 模型資料夾
+# models/Euphorbiaceae · 大戟 的 3D 模型
 
-放入 `Euphorbiaceae.glb`(壓縮後、建議 <15MB),然後在 data.json 把
-「大戟Euphorbiaceae」分類的 `"model"` 從 false 改成 true,網站就會自動載入
-`models/Euphorbiaceae/Euphorbiaceae.glb`。
+| 檔案 | 用途 |
+|---|---|
+| `Euphorbiaceae.glb` | 「大戟」分類的 3D 模型:大廳分類卡、分類頁上方可拖曳旋轉。 |
+| `Euphorbiaceae-poster.webp` | 模型還沒載好時先顯示的封面圖。 |
+
+要換模型:新的 `.glb` 壓縮後用同樣檔名覆蓋(見上一層 `models/README.md`),Push 即可。

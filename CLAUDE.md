@@ -21,7 +21,7 @@
 - `sw.js` 離線快取(有 `?v=` 的 js/css 快取優先 → **改檔一定要 +1 版號**;改快取規則把 sw.js 的 VERSION +1)。`tools/backup_private.bat` 備份只存在資料庫的私人資料到使用者自己的雲端硬碟(`install_backup_schedule.bat` 每週自動)。
 - `staghorn-fern.js`、`orb.js`、`intro.js`、`layout.js`、`config/`、`shop/`、`models/<屬名>/<屬名>.glb`。
 - `貼文文案/` 社群貼文:**寫文案一律存成這裡的 .txt**(圖也放同夾),語氣與結構照 `_品牌語氣範本.txt`(夜色沉靜、emoji 只收尾一個、`中文 · 學名｜產地`、簽名「…慢慢長。🌙 — StagwithyouFerns」)。不推上庫。
-- `tools/` 使用者電腦上跑的 PowerShell/bat(大量改名、日記整理、母株夾、模型壓縮等)。
+- `tools/` 同步 / 匯入匯出 / 分享頁(Actions 跑)與使用者電腦上的 bat(備份、母株夾、日記整理、引號修正、模型壓縮)。**每一層資料夾都有 README.md** 說明每個檔案;新增檔案時順手更新該層 README。
 
 ## data.json 重點
 

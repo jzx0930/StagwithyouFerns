@@ -1,5 +1,8 @@
-# 觀葉 Foliage 模型資料夾
+# models/Foliage · 觀葉 的 3D 模型
 
-放入 `Foliage.glb`(壓縮後、建議 <15MB),再把 data.json 裡「觀葉Foliage」分類的
-`"model"` 改成 true,網站就會自動載入 `models/Foliage/Foliage.glb`。
-(觀葉屬廣義分類,通常用圖片封面即可;要單一 3D 模型才需放這個檔。)
+| 檔案 | 用途 |
+|---|---|
+| `Foliage.glb` | 「觀葉」分類的 3D 模型:大廳分類卡、分類頁上方可拖曳旋轉。 |
+| `Foliage-poster.webp` | 模型還沒載好時先顯示的封面圖。 |
+
+要換模型:新的 `.glb` 壓縮後用同樣檔名覆蓋(見上一層 `models/README.md`),Push 即可。
