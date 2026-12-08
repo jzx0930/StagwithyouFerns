@@ -323,10 +323,11 @@
   // ---------- 統計:分類、個體、照片、賣家的圓環百分比圖 ----------
   var PAL = ['#7fd4a2', '#f1c376', '#8ab4ff', '#ff9a9a', '#c59bff', '#6fd6d6', '#ffb37a', '#b6e36b', '#f28ac9', '#9aa7b8', '#e3d36b', '#4fa3a5',
              '#d98b5f', '#a3c4f3', '#e07a9e', '#8fbf6a', '#b08ee0', '#5fb3e0', '#e6a8d7', '#c9b28a', '#6c8fd9', '#d4e09b'];
-  function donut(title, items, unit, note) {
+  // 圓環百分比圖。items: [{k 名稱, v 數量, list: [{t 文字, n 數量, href 連結}]}];每一列可以點開看細項(哪幾株),超過 8 類的其餘收在「顯示其餘」
+  function donut(title, items, unit, note, extra) {
     items = items.filter(function (x) { return x.v > 0; }).sort(function (a, b) { return b.v - a.v; });
     var total = items.reduce(function (n, x) { return n + x.v; }, 0);
-    if (!total) return '<div class="card st-card"><h2>' + esc(title) + '</h2><p class="mute">還沒有資料。</p></div>';
+    if (!total) return '<div class="card st-card"><h2>' + esc(title) + '</h2>' + (extra || '') + '<p class="mute">還沒有資料。</p></div>';
     var R = 70, C = 2 * Math.PI * R, off = 0;
     var arcs = items.map(function (x, i) {
       var len = x.v / total * C, a = '<circle r="' + R + '" cx="90" cy="90" fill="none" stroke="' + PAL[i % PAL.length] + '" stroke-width="30" stroke-dasharray="' +
@@ -334,14 +335,26 @@
         esc(x.k + ' ' + x.v + ' ' + unit + '(' + (x.v / total * 100).toFixed(1) + '%)') + '</title></circle>';
       off += len; return a;
     }).join('');
-    var legend = items.map(function (x, i) {
-      return '<div class="st-li"><i style="background:' + PAL[i % PAL.length] + '"></i><span class="st-k">' + esc(x.k) + '</span>' +
-        '<span class="st-v">' + x.v + ' ' + unit + '</span><span class="st-p">' + (x.v / total * 100).toFixed(1) + '%</span></div>';
-    }).join('');
-    return '<div class="card st-card"><h2>' + esc(title) + '</h2><div class="st-body">' +
+    function row(x, i) {
+      var pct = x.v / total * 100;
+      var head = '<i style="background:' + PAL[i % PAL.length] + '"></i><span class="st-k">' + esc(x.k) +
+        '<span class="st-bar"><span style="width:' + pct.toFixed(1) + '%;background:' + PAL[i % PAL.length] + '"></span></span></span>' +
+        '<span class="st-v">' + x.v + ' ' + unit + '</span><span class="st-p">' + (x.v / total * 100).toFixed(1) + '%</span>';
+      var list = (x.list || []).slice().sort(function (a, b) { return (b.n || 0) - (a.n || 0) || String(a.t).localeCompare(String(b.t), 'zh-Hant'); });
+      if (!list.length) return '<div class="st-li"><div class="st-sum">' + head + '<span class="st-c"></span></div></div>';
+      return '<details class="st-li"><summary class="st-sum">' + head + '<span class="st-c">▸</span></summary><div class="st-det">' +
+        list.map(function (y) {
+          var t = esc(y.t) + (y.n != null ? ' <b>' + y.n + '</b>' : '');
+          return y.href ? '<a class="st-it" target="_blank" href="' + esc(y.href) + '">' + t + '</a>' : '<span class="st-it">' + t + '</span>';
+        }).join('') + '</div></details>';
+    }
+    var shown = items.slice(0, 8).map(row).join(''), more = items.slice(8);
+    return '<div class="card st-card"><h2>' + esc(title) + '<span class="mute st-n">' + items.length + ' 類</span></h2>' + (extra || '') + '<div class="st-body">' +
       '<svg viewBox="0 0 180 180" class="st-svg" role="img" aria-label="' + esc(title) + '">' + arcs +
         '<text x="90" y="86" text-anchor="middle" class="st-tot">' + total + '</text><text x="90" y="108" text-anchor="middle" class="st-unit">' + esc(unit) + '</text></svg>' +
-      '<div class="st-legend">' + legend + '</div></div>' + (note ? '<p class="mute" style="margin-top:8px">' + note + '</p>' : '') + '</div>';
+      '<div class="st-legend"><div class="st-hd"><span></span><span>類別</span><span class="st-v">數量</span><span class="st-p">占比</span><span></span></div>' + shown +
+        (more.length ? '<details class="st-more"><summary>顯示其餘 ' + more.length + ' 類 ▾</summary>' + more.map(function (x, k) { return row(x, k + 8); }).join('') + '</details>' : '') +
+      '</div></div>' + (note ? '<p class="mute st-note">' + note + '</p>' : '') + '</div>';
   }
   // 來源文字 → 賣家名稱:取第一行,拿掉日期、價格、數字,剩下的當賣家(例「某賣家 2026/05/26」→「某賣家」)
   function sellerOf(txt) {
@@ -363,45 +376,68 @@
     for (var i = 0; i < toks.length; i++) { var w = toks[i].toLowerCase(); if (FERN18[w]) return FERN18[w] + ' ' + w; }
     return '園藝種(未標原種)';
   }
+  function catsOf() {                                            // 每個分類(資料夾)都有一張組成圖;鹿角蕨用原生種圖,爬蟲放最後
+    var cnt = {};
+    st.plants.forEach(function (p) { var c = p.category; if (c && c !== '鹿角蕨' && c !== '日記') cnt[c] = (cnt[c] || 0) + 1; });
+    return Object.keys(cnt).sort(function (a, b) { return (a === '爬蟲') - (b === '爬蟲') || cnt[b] - cnt[a]; });
+  }
   function statsTab() {
-    var byCat = {}, byInd = {}, byPh = {};
+    var G = {};                                                  // 圖名 → { 類別: {v, list} }
+    function add(chart, k, v, item) {
+      var c = G[chart] = G[chart] || {}, g = c[k] = c[k] || { k: k, v: 0, list: [] };
+      g.v += v; if (item) g.list.push(item);
+    }
+    var link = function (p) { return p.pid ? 'index.html?id=' + encodeURIComponent(p.pid) : ''; };
     st.plants.forEach(function (p) {
-      var c = p.category || '未分類';
-      byCat[c] = (byCat[c] || 0) + 1;
-      byInd[c] = (byInd[c] || 0) + (p.individuals || []).length;
-      byPh[c] = (byPh[c] || 0) + photos(p);
+      var c = p.category || '未分類', n = (p.individuals || []).length, ph = photos(p);
+      add('cat', c, 1, { t: p.name, href: link(p) });
+      add('ind', c, n, n ? { t: p.name, n: n, href: link(p) } : null);
+      add('ph', c, ph, ph ? { t: p.name, n: ph, href: link(p) } : null);
+      if (c === '爬蟲') {                                         // 爬蟲:依品種(目標另外標)
+        add('g:' + c, (p.latin || p.name) + (p.wish ? '(目標)' : ''), 1, { t: p.name, href: link(p) });
+      } else if (c !== '鹿角蕨') {                                 // 其他每個分類:「屬」的組成(學名第一個字)
+        var gm = String(p.latin || '').trim().match(/^[×x]?\s*([A-Z][a-z]{2,})/), gn = gm ? gm[1] : '未標屬名';
+        add('g:' + c, gn, 1, { t: p.name + ' · ' + (p.latin || ''), href: link(p) });
+      }
+      if (c === '鹿角蕨') {
+        var g = fernGroup(p.latin), m = Math.max(1, n);
+        add('fsp', g, 1, { t: p.name + ' · ' + (p.latin || ''), href: link(p) });
+        add('find', g, m, { t: p.name, n: m, href: link(p) });
+      }
     });
-    var toItems = function (o) { return Object.keys(o).map(function (k) { return { k: k, v: o[k] }; }); };
     // 賣家:每一個填了來源的個體算一筆(Drive .txt 的文字優先);同名不分大小寫合併,前 11 名以外併成「其他」
-    var S = window.PLANT_SOURCES || {}, sel = {}, disp = {}, filled = 0, empty = 0;
+    var S = window.PLANT_SOURCES || {}, sel = {}, filled = 0, empty = 0;
     st.plants.forEach(function (p) {
       var cells = S[p.name] || {};
-      var labs = (p.individuals || []).map(function (iv) { return iv.label || ''; });
-      if (!labs.length) labs = [''];
-      labs.forEach(function (lab) {
-        var c = cells[lab] || (cells[''] && labs.length > 1 ? cells[''] : null) || {};
+      var ivs = (p.individuals || []).length ? p.individuals : [{ label: '' }];
+      ivs.forEach(function (iv) {
+        var lab = iv.label || '', c = cells[lab] || (cells[''] && ivs.length > 1 ? cells[''] : null) || {};
         var who = sellerOf(c.driveSource || c.source);
         if (!who) { empty++; return; }
-        var key = who.toLowerCase(); filled++;
-        sel[key] = (sel[key] || 0) + 1; if (!disp[key]) disp[key] = who;
+        filled++;
+        var key = who.toLowerCase(), g = sel[key] = sel[key] || { k: who, v: 0, list: [] };
+        g.v++; g.list.push({ t: p.name + (lab ? ' ' + lab : ''), href: iv.id ? 'index.html?id=' + encodeURIComponent(iv.id) : link(p) });
       });
     });
-    var sItems = Object.keys(sel).map(function (k) { return { k: disp[k], v: sel[k] }; }).sort(function (a, b) { return b.v - a.v; });
-    if (sItems.length > 12) { var rest = sItems.slice(11).reduce(function (n, x) { return n + x.v; }, 0); sItems = sItems.slice(0, 11).concat([{ k: '其他(' + (Object.keys(sel).length - 11) + ' 家)', v: rest }]); }
-    var fSp = {}, fInd = {};
-    st.plants.forEach(function (p) {
-      if (p.category !== '鹿角蕨') return;
-      var g = fernGroup(p.latin);
-      fSp[g] = (fSp[g] || 0) + 1; fInd[g] = (fInd[g] || 0) + Math.max(1, (p.individuals || []).length);
-    });
-    return '<div class="st-grid">' +
-      donut('植物種類(依分類)', toItems(byCat), '種') +
-      donut('鹿角蕨:原生種組成(依品種數)', toItems(fSp), '種', '依學名判斷屬於哪個原生種(含它的選拔品種);學名有 × / x 的算雜交種。') +
-      donut('鹿角蕨:原生種組成(依個體數)', toItems(fInd), '株') +
-      donut('個體數(依分類)', toItems(byInd), '株') +
-      donut('照片數(依分類)', toItems(byPh), '張') +
+    var sItems = Object.keys(sel).map(function (k) { return sel[k]; }).sort(function (a, b) { return b.v - a.v; });
+    if (sItems.length > 12) {
+      var rest = sItems.slice(11);
+      sItems = sItems.slice(0, 11).concat([{ k: '其他(' + rest.length + ' 家)', v: rest.reduce(function (n, x) { return n + x.v; }, 0),
+        list: rest.map(function (x) { return { t: x.k, n: x.v }; }) }]);
+    }
+    var items = function (k) { var o = G[k] || {}; return Object.keys(o).map(function (x) { return o[x]; }); };
+    return '<p class="mute" style="margin:0 0 12px">點每一列可以展開,看是哪幾株(點名稱會開啟那株的頁面)。</p><div class="st-grid">' +
+      donut('植物種類(依分類)', items('cat'), '種') +
+      donut('個體數(依分類)', items('ind'), '株') +
+      donut('鹿角蕨:原生種組成(依品種數)', items('fsp'), '種', '依學名判斷屬於哪個原生種(含它的選拔品種);學名有 × / x 的算雜交種。') +
+      donut('鹿角蕨:原生種組成(依個體數)', items('find'), '株') +
+      donut('照片數(依分類)', items('ph'), '張') +
       donut('🔒 賣家 / 來源', sItems, '株', '依「來源 · 母株」的來源文字第一行算(拿掉日期、價格);' + filled + ' 株有填、' + empty + ' 株還沒填。只有你看得到。') +
-      '</div>';
+      '</div><h2 class="st-sec">各分類的組成</h2><div class="st-grid">' +
+      catsOf().map(function (c) {
+        return c === '爬蟲' ? donut('爬蟲:品種', items('g:' + c), '隻', '「(目標)」= 還沒擁有。')
+                            : donut(c + ':屬的組成', items('g:' + c), '種', '依學名的第一個字(屬名)分。');
+      }).join('') + '</div>';
   }
 
   function syncTab() {
