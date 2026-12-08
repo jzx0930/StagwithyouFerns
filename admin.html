@@ -48,6 +48,40 @@
     .btn[disabled]{opacity:.4;cursor:default}
     .m-thumbs{display:flex;gap:6px;margin-top:6px}.m-thumbs img{width:56px;height:56px;object-fit:cover;border-radius:8px;background:#0c1011}
     pre{white-space:pre-wrap;font:12.5px/1.5 ui-monospace,Consolas,monospace;color:var(--mute);margin:6px 0 0}
+    /* 大螢幕:用滿寬度、字和按鈕放大;很寬時植物 / 母株清單排成兩欄 */
+    @media (min-width:1200px){
+      body{font-size:16px}
+      .wrap{max-width:min(1680px,94vw);padding:28px 28px 90px}
+      header h1{font-size:24px}
+      .btn{font-size:15px;padding:7px 16px} .btn.sm{font-size:14px;padding:5px 14px}
+      .tab{padding:10px 18px;font-size:16px}
+      .card{padding:20px 26px} .card h2{font-size:18px}
+      .row{padding:11px 0;gap:12px} .row .nm small{font-size:13.5px}
+      .chip{font-size:14px;padding:5px 14px}
+      .tools{gap:10px} .tools input{max-width:400px}
+      .mute{font-size:14px}
+      .m-thumbs img{width:76px;height:76px}
+      input[type=text],input[type=email],input[type=password]{padding:10px 12px}
+    }
+    @media (min-width:1500px){
+      .card.cols2{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;align-items:start}
+      .card.cols2>.row:nth-of-type(-n+2){border-top:0}
+      .card.cols2>h2,.card.cols2>p,.card.cols2>.tools{grid-column:1/-1}
+    }
+    /* 手機:分頁可以左右滑、搜尋框滿寬、按鈕好按 */
+    @media (max-width:640px){
+      body{font-size:15px}
+      .wrap{padding:14px 10px 70px}
+      header{gap:8px} header h1{font-size:18px;width:100%}
+      .tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+      .tabs::-webkit-scrollbar{display:none}
+      .tab{white-space:nowrap;padding:8px 12px}
+      .card{padding:12px 12px;border-radius:12px}
+      .tools input{max-width:none;flex:1 1 100%}
+      .row .nm{min-width:100%}
+      .row .btn.sm{padding:7px 12px;font-size:13.5px}
+      .chip{padding:5px 12px}
+    }
   </style>
 </head>
 <body>
@@ -55,7 +89,7 @@
   <script src="config/supabase.js?v=3"></script>
   <script src="backend.js?v=7"></script>
   <script src="auth.js?v=3"></script>
-  <script src="edit.js?v=17"></script>
-  <script src="admin.js?v=19"></script>
+  <script src="edit.js?v=18"></script>
+  <script src="admin.js?v=20"></script>
 </body>
 </html>

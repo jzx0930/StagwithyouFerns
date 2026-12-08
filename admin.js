@@ -89,7 +89,7 @@
       '<span class="chip' + (st.only === 'nonote' ? ' on' : '') + '" data-only="nonote">缺介紹 ' + missing + '</span>' +
       '<span class="chip' + (st.only === 'hot' ? ' on' : '') + '" data-only="hot">依瀏覽數排序</span></div>' +
       (qs ? '<div class="tools"><span class="mute">「' + esc(st.qs.trim()) + '」:' + list.length + ' 株、' + nHit + ' 個個體符合(來源 · 母株文字只有你看得到)</span></div>' : '') +
-      '<div class="card">' + (list.length ? list.slice(0, 300).map(function (p) {
+      '<div class="card cols2">' + (list.length ? list.slice(0, 300).map(function (p) {
         var i = st.plants.indexOf(p);
         return '<div class="row"><div class="nm">' + esc(p.name) + '<small>' + esc(p.pid || '') + ' · ' + esc(p.category) + ' · ' + (p.individuals || []).length + ' 個體 · ' + photos(p) + ' 張' + (st.views[p.key] ? ' · 👁 ' + st.views[p.key] : '') + '</small>' +
           (hasNote(p) ? '' : '<span class="badge">缺介紹</span>') + (p.coverLocked ? '<span class="badge g">封面已鎖定</span>' : '') +
@@ -155,7 +155,7 @@
       '<div class="tools"><span class="mute">母株照片預設不給訪客看,可以在這裡逐一公開;「來源 · 母株」的文字一律只有你登入後看得到。照片放進 Drive 各個體的「母株」資料夾,隔天同步後會出現在這裡。</span></div>' +
       (list.length ? '<div class="tools"><button class="btn sm" data-a="m-bulk" data-on="1"' + dis + '>下面這 ' + list.length + ' 個全部公開</button>' +
         '<button class="btn sm" data-a="m-bulk" data-on="0"' + dis + '>全部不公開</button></div>' : '') +
-      '<div class="card">' + (list.length ? list.map(function (x) {
+      '<div class="card cols2">' + (list.length ? list.map(function (x) {
         var pub = !!x.iv.motherPublic, i = st.plants.indexOf(x.p);
         var sh = x.iv === x.p.sharedMother;
         return '<div class="row"><div class="nm">' + esc(x.p.name) + ' ' + esc(x.iv.label || '') + '<small>' + (sh ? '沒有自己母株夾的個體都顯示這組' : esc(x.iv.id)) + ' · 母株照 ' + x.iv.mother.length + ' 張</small>' +

@@ -32,7 +32,7 @@
   function labelOf(iv) { return (iv.label || '無編號') + (iv.name ? ' ' + iv.name : '') + (iv.id ? '(' + iv.id + ')' : ''); }
 
   var CSS = '.sfe-back{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.62);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:5vh 14px}' +
-    '.sfe-box{width:min(720px,100%);background:#141a1b;color:#e9efe9;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:20px 22px;font:15px/1.6 system-ui,"Noto Sans TC",sans-serif}' +
+    '.sfe-box{width:min(720px,100%);background:#141a1b;color:#e9efe9;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:20px 22px;font:15px/1.6 system-ui,"Noto Sans TC",sans-serif}@media(min-width:1200px){.sfe-box{width:min(960px,100%);font-size:16px}}' +
     '.sfe-box h3{margin:0 0 4px;font-size:18px;font-weight:600}.sfe-hint{font-size:13px;opacity:.65;margin:0 0 12px;white-space:pre-line}' +
     '.sfe-f{margin:0 0 12px}.sfe-f label{display:block;font-size:13px;opacity:.75;margin-bottom:4px}' +
     '.sfe-f input,.sfe-f textarea,.sfe-f select{width:100%;box-sizing:border-box;background:#0c1011;color:inherit;border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:8px 10px;font:inherit}' +
