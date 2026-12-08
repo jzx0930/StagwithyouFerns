@@ -167,8 +167,17 @@
   }
   // 封面不能是「不公開」的母株照片:訪客看到的封面若是母株照,改用這株最新的時間軸照片
   // (swf_007 之後訪客的資料裡根本沒有不公開的母株照,所以「不在任何時間軸、也不是公開母株照」就視為不能用)
+  // 預設封面 = 最新的照片(時間軸日期最新的那張);自己選過的封面(植物 coverLocked / 個體 cover)優先
+  function newestPhoto(p, iv) {
+    var best = null;
+    ((iv ? [iv] : (p && p.individuals) || [])).forEach(function (x) {
+      (x.timeline || []).forEach(function (t) { if (t.photo && (!best || String(t.date) >= String(best.date))) best = t; });
+    });
+    return best ? best.photo : '';
+  }
   function visCover(p, iv) {
-    var c = (iv && iv.cover) || (p && p.cover) || '';
+    var c = iv ? (iv.cover || newestPhoto(p, iv) || newestPhoto(p) || (p && p.cover) || '')
+               : ((p && p.coverLocked && p.cover) || newestPhoto(p) || (p && p.cover) || '');
     if (!c || state.admin || !p) return c;
     var ok = false, latest = null;
     (p.individuals || []).forEach(function (x) {
@@ -985,8 +994,12 @@
         '<div class="tl-axis"><div class="line"></div><div class="dot"></div></div>' +
         '<div class="tl-main"><div class="tl-card">' +
           (state.admin && !diaryMode && e.photo ? '<div class="ed-bar ed-cardbar">' +
-            (sel.cover === e.photo ? '<span class="ed-on">★ 植物封面</span>' : edBtn('ed-cover', '設為植物封面', ' data-photo="' + esc(e.photo) + '" data-scope="plant"')) +
-            (cur.id ? (cur.cover === e.photo ? '<span class="ed-on">★ 個體封面</span>' : edBtn('ed-cover', '設為此個體封面', ' data-photo="' + esc(e.photo) + '" data-scope="indiv"')) : '') +
+            ((sel.coverLocked ? sel.cover : newestPhoto(sel)) === e.photo
+              ? '<span class="ed-on">★ 植物封面' + (sel.coverLocked ? '' : '(預設)') + '</span>' + (sel.coverLocked ? edBtn('ed-cover', '還原預設', ' data-photo="" data-scope="plant"') : '')
+              : edBtn('ed-cover', '設為植物封面', ' data-photo="' + esc(e.photo) + '" data-scope="plant"')) +
+            (cur.id ? ((cur.cover || newestPhoto(sel, cur)) === e.photo
+              ? '<span class="ed-on">★ 個體封面' + (cur.cover ? '' : '(預設)') + '</span>' + (cur.cover ? edBtn('ed-cover', '還原預設', ' data-photo="" data-scope="indiv"') : '')
+              : edBtn('ed-cover', '設為此個體封面', ' data-photo="' + esc(e.photo) + '" data-scope="indiv"')) : '') +
           '</div>' : '') + photo +
           (!diaryMode && e.photo && state.admin
             ? (e.note ? '<div class="tl-note">' + fmtNote(e.note) + '<div class="ed-bar ed-notebar">' + edBtn('ed-pnote', '✎ 編輯說明', ' data-photo="' + esc(e.photo) + '"') + '</div></div>'

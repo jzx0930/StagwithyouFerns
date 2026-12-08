@@ -824,11 +824,13 @@ class Sync:
                     p['individuals'] = srt; self.reordered = True
             for iv in p.get('individuals', []):
                 iv['timeline'].sort(key=lambda t: t.get('date', ''))
-                if not iv.get('cover'):
-                    if iv['timeline']: iv['cover'] = iv['timeline'][0]['photo']
-                    elif iv.get('mother'): iv['cover'] = iv['mother'][0]
-            if not p.get('cover') and not p.get('coverLocked'):
-                p['cover'] = next((iv['cover'] for iv in p.get('individuals', []) if iv.get('cover')), '')
+                # 個體封面不再自動填:空白 = 預設,網站顯示這個個體最新的照片(自己選過的才存在 cover)
+            if not p.get('coverLocked'):              # 植物封面預設 = 最新的照片(在後台「還原預設」也是回到這個)
+                tl = [t for iv in p.get('individuals', []) for t in iv['timeline'] if t.get('photo')]
+                newest = max(tl, key=lambda t: t.get('date', '')) ['photo'] if tl else ''
+                if not newest and not p.get('cover'):
+                    newest = next((m for iv in p.get('individuals', []) for m in (iv.get('mother') or [])), '')
+                if newest and p.get('cover') != newest: p['cover'] = newest; self.meta = True
             if p.get('category') == REPTILE:                 # 爬蟲:入手日期 = .txt 寫的;沒寫就用最早的照片;目標(還沒擁有)沒有入手日
                 ds = [t['date'] for iv in p.get('individuals', []) for t in iv['timeline'] if t.get('date')]
                 want = '' if p.get('wish') else (p.get('acquired') or (min(ds) if ds else ''))

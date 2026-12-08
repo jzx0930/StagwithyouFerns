@@ -276,9 +276,13 @@
     });
   }
 
+  // photo = '' → 還原預設(不鎖定、顯示最新的照片)
   function setCover(plant, indiv, photo, scope, done) {
     needKey(plant);
-    var p = scope === 'plant'
+    var p = scope === 'plant' && !photo
+      ? A.api('PATCH', 'plants?key=eq.' + enc(plant.key), { cover: '', cover_locked: false, web_edited: true }, 'return=representation')
+          .then(mustHit).then(function () { plant.cover = ''; delete plant.coverLocked; })
+      : scope === 'plant'
       ? A.api('PATCH', 'plants?key=eq.' + enc(plant.key), { cover: photo, cover_locked: true, web_edited: true }, 'return=representation')
           .then(mustHit).then(function () { plant.cover = photo; plant.coverLocked = true; })
       : A.api('PATCH', 'individuals?id=eq.' + enc(indiv.id), { cover: photo, web_edited: true }, 'return=representation')
@@ -288,25 +292,40 @@
 
   function coverPicker(plant, done) {
     needKey(plant);
+    function newest(ivs) { var b = null; ivs.forEach(function (x) { (x.timeline || []).forEach(function (t) { if (t.photo && (!b || String(t.date) >= String(b.date))) b = t; }); }); return b ? b.photo : ''; }
     function html() {
+      var pc = plant.coverLocked ? plant.cover : newest(plant.individuals || []);      // 目前實際顯示的植物封面
       return (plant.individuals || []).map(function (iv, i) {
         var ph = (iv.timeline || []).slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
         if (!ph.length) return '';
         return '<p class="sfe-sub">' + esc(labelOf(iv)) + '</p><div class="sfe-grid">' + ph.map(function (t) {
           return '<div class="sfe-ph"><img loading="lazy" src="' + esc(thumb(t.photo)) + '" alt=""><div><span>' + esc(t.date || '') +
-            (plant.cover === t.photo ? ' <span class="cur">植物封面</span>' : '') + (iv.cover === t.photo ? ' <span class="cur">個體封面</span>' : '') + '</span>' +
+            (pc === t.photo ? ' <span class="cur">植物封面' + (plant.coverLocked ? '' : '(預設)') + '</span>' : '') +
+            ((iv.cover || newest([iv])) === t.photo ? ' <span class="cur">個體封面' + (iv.cover ? '' : '(預設)') + '</span>' : '') + '</span>' +
             '<button class="sfe-btn" data-ph="' + esc(t.photo) + '" data-iv="' + i + '" data-scope="plant">設為植物封面</button>' +
             (iv.id ? '<button class="sfe-btn" data-ph="' + esc(t.photo) + '" data-iv="' + i + '" data-scope="indiv">設為個體封面</button>' : '') +
             '</div></div>';
         }).join('') + '</div>';
       }).join('') || '<p class="sfe-hint">這株還沒有照片。</p>';
     }
+    function resetBar() {
+      var ivs = (plant.individuals || []).filter(function (iv) { return iv.id && iv.cover; });
+      return '<div class="sfe-row" style="margin:0 0 14px">' +
+        '<button class="sfe-btn" data-reset="plant"' + (plant.coverLocked ? '' : ' disabled') + '>植物封面還原預設(最新照片)</button>' +
+        ivs.map(function (iv) { var i = plant.individuals.indexOf(iv);
+          return '<button class="sfe-btn" data-reset="indiv" data-iv="' + i + '">' + esc(iv.label || '無編號') + ' 個體封面還原預設</button>'; }).join('') +
+        '</div><p class="sfe-hint" style="margin-top:-6px">' + (plant.coverLocked ? '植物封面:你選的(已鎖定)' : '植物封面:預設 · 自動顯示最新的照片') + '</p>';
+    }
     var m = modal({
-      title: '選封面:' + plant.name, hint: '植物封面選定後會鎖定,之後自動同步不會換掉它。', html: '<div id="sfe-cov">' + html() + '</div>',
+      title: '選封面:' + plant.name, hint: '選了之後會鎖定;按「還原預設」就回到自動顯示最新的照片。', html: '<div id="sfe-cov">' + resetBar() + html() + '</div>',
       onClick: function (b) {
+        var rs = b.getAttribute('data-reset');
+        if (rs) return setCover(plant, rs === 'indiv' ? plant.individuals[+b.getAttribute('data-iv')] : null, '', rs, function () {
+          m.el.querySelector('#sfe-cov').innerHTML = resetBar() + html(); if (done) done();
+        });
         var ph = b.getAttribute('data-ph'); if (!ph) return;
         return setCover(plant, plant.individuals[+b.getAttribute('data-iv')], ph, b.getAttribute('data-scope'), function () {
-          m.el.querySelector('#sfe-cov').innerHTML = html(); if (done) done();
+          m.el.querySelector('#sfe-cov').innerHTML = resetBar() + html(); if (done) done();
         });
       }
     });
