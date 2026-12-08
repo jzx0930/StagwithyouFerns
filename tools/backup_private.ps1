@@ -20,7 +20,7 @@ if (-not (Test-Path -LiteralPath $drive)) { $drive = Join-Path $env:USERPROFILE 
 $dest = Join-Path $drive 'SWF私人備份'
 New-Item -ItemType Directory -Path $dest -Force | Out-Null
 
-# 新版金鑰(sb_secret_…)不是 JWT,只能放在 apikey 標頭;放進 Authorization 會被拒(401)。舊版 JWT 金鑰兩個都放。
+# 新版金鑰(sb_secret_…)放在 apikey 標頭即可;舊版 JWT 金鑰兩個都放。
 $H = @{ apikey = $key; 'Accept-Profile' = 'swf' }
 if (-not $key.StartsWith('sb_')) { $H['Authorization'] = "Bearer $key" }
 $tables = [ordered]@{
@@ -40,7 +40,8 @@ foreach ($t in $tables.Keys) {
   $rows = @(); $off = 0; $page = 1000
   try {
     while ($true) {
-      $r = Invoke-RestMethod -Uri ("{0}/rest/v1/{1}?{2}&limit={3}&offset={4}" -f $url, $t, $tables[$t], $page, $off) -Headers $H -Method Get
+      # PowerShell 預設的 User-Agent 以「Mozilla/5.0」開頭,Supabase 會當成瀏覽器而拒絕新版 secret 金鑰(401),所以自訂一個
+      $r = Invoke-RestMethod -Uri ("{0}/rest/v1/{1}?{2}&limit={3}&offset={4}" -f $url, $t, $tables[$t], $page, $off) -Headers $H -Method Get -UserAgent 'backup-tool/1.0'
       $r = @($r); $rows += $r
       if ($r.Count -lt $page) { break }
       $off += $page
