@@ -118,7 +118,7 @@ def build():
                     continue
                 seen_photo[ph] = sid
                 T['photos'].append({'drive_id': ph, 'individual_id': sid, 'kind': 'mother', 'date': '', 'tag': '',
-                                    'note': '', 'sort': k, 'trashed': False})
+                                    'note': '', 'sort': k, 'trashed': False, 'is_video': False})
 
     for k, v in (d.get('_ids') or {}).items():
         T['id_state'].append({'key': k, 'value': v})
@@ -195,6 +195,10 @@ def get_key():
 
 def main():
     T, warn = build()
+    for t in ORDER:                          # 同一張表每一列的欄位要一模一樣(資料庫一次寫多列時,欄位不一致會整批被拒)
+        ks = {tuple(sorted(r)) for r in T[t]}
+        if len(ks) > 1:
+            print('[錯誤] %s 的列欄位不一致:%s' % (t, ' / '.join(','.join(k) for k in ks))); sys.exit(1)
     print('準備匯入:' + '、'.join('%s %d' % (k, len(T[k])) for k in ORDER))
     for w in warn: print('  注意:', w)
     if DUMP:
