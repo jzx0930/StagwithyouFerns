@@ -735,3 +735,9 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   .tlh-nav { display: none; }
   .tl-head { flex-wrap: wrap; gap: 10px; }
 }
+.tlh .tl-card { max-width: none; }
+@media (max-width: 640px) {
+  .sort-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+  .sort-bar::-webkit-scrollbar { display: none; }
+  .chip-s { white-space: nowrap; font-size: 12px; padding: 4px 11px; }
+}
