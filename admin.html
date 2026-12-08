@@ -66,9 +66,8 @@
     /* 植物 / 母株照片清單:每一項是一張獨立小卡(名稱第一行,編號、個體數、張數第二行),上下間距 8px;夠寬時兩欄,中間留明顯空隙 */
     .card.cols2{display:grid;grid-template-columns:1fr;gap:8px 20px;align-items:start}
     .card.cols2>h2,.card.cols2>p,.card.cols2>.tools{grid-column:1/-1}
-    .card.cols2>.row{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:rgba(255,255,255,.02)}
-    .card.cols2>.row:first-of-type{border-top:1px solid var(--line)}
-    .card.cols2>.row:hover{border-color:rgba(127,212,162,.45)}
+    .card.cols2>.row,.card.cols2>.row:first-of-type{border:1px solid rgba(255,255,255,.26);border-radius:12px;padding:10px 14px;background:rgba(255,255,255,.045);box-shadow:0 2px 10px rgba(0,0,0,.25)}
+    .card.cols2>.row:hover{border-color:rgba(127,212,162,.7);background:rgba(127,212,162,.06)}
     .card.cols2 .row .nm small{display:block;margin-left:0;margin-top:2px}
     @media (min-width:1100px){ .card.cols2{grid-template-columns:1fr 1fr} }
     /* 手機:分頁可以左右滑、搜尋框滿寬、按鈕好按 */
