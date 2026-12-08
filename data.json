@@ -6928,6 +6928,14 @@
           ],
           "id": "PA-002-001",
           "folder": "1yP0JV2k9KtAQgsZq_Jb52FH5GU2oN1oK"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PA-002-002",
+          "folder": "1EVDxshtxNKgjfejp-6XPs1kDHUSif-j1"
         }
       ],
       "pid": "PA-002",
@@ -7459,23 +7467,40 @@
       "cover": "15GIgO5TvaWyrrNrbI4zKQDNxxk7zanhs",
       "individuals": [
         {
-          "label": "",
+          "label": "#01",
           "cover": "15GIgO5TvaWyrrNrbI4zKQDNxxk7zanhs",
           "timeline": [
             {
               "date": "2026.08.22",
-              "tag": "",
+              "tag": "#01",
               "note": "",
               "photo": "15GIgO5TvaWyrrNrbI4zKQDNxxk7zanhs"
             },
             {
               "date": "2026.10.14",
-              "tag": "",
+              "tag": "#01",
               "note": "",
               "photo": "1JASaI0pNH0Yr8neVUo-OfMlU-q1y9xhq"
             }
           ],
-          "id": "CA-007-001"
+          "id": "CA-007-001",
+          "folder": "10SQR72VvUIPhQodNs8awGsRDySr8o9HW"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-007-002",
+          "folder": "1zUDwaBhwNuqKWcCCANBcLZLLU95047xA"
+        },
+        {
+          "label": "#03",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-007-003",
+          "folder": "1X0DrynQuVJatbh4P2qaJDJB0RDWxZtT2"
         }
       ],
       "pid": "CA-007",
@@ -7753,72 +7778,81 @@
     },
     {
       "name": "天紫玉",
-      "latin": "Gymnocalycium pflanzii var. albipulpa",
+      "latin": "Gymnocalycium pflanzii 'albipulpa'",
       "category": "仙人掌",
       "date": "2026.08.31",
       "note": "",
       "cover": "1ismrnD1WwOTYahaplVuI_WHjaBOb3X_E",
       "individuals": [
         {
-          "label": "",
+          "label": "#01",
           "cover": "1ismrnD1WwOTYahaplVuI_WHjaBOb3X_E",
           "timeline": [
             {
               "date": "2026.03.19",
-              "tag": "",
+              "tag": "#01",
               "note": "",
               "photo": "1RIA64k-NC6eG1dnu2NqgYyf9W8rffZZJ"
             },
             {
               "date": "2026.08.26",
-              "tag": "",
+              "tag": "#01",
               "note": "",
               "photo": "1ULPkS_jSRrn7om6pmYfUNeOJgX89lp3J"
             },
             {
               "date": "2026.08.31",
-              "tag": "",
+              "tag": "#01",
               "note": "",
               "photo": "1ismrnD1WwOTYahaplVuI_WHjaBOb3X_E"
             },
             {
               "date": "2026.09.26",
-              "tag": "",
+              "tag": "#01",
               "note": "",
               "photo": "1BxzVFPBvtlnQz1VZ_h8mv_s6y5dwgy8N"
             },
             {
               "date": "2026.10.05",
-              "tag": "",
+              "tag": "#01",
               "note": "",
               "photo": "1kbLDxbPaiKc2zpWoYtuTg0-ZyvMdthQt"
             },
             {
               "date": "2026.10.11",
-              "tag": "",
+              "tag": "#01",
               "note": "",
               "photo": "1tBjGU9uH5m-6GWz_WD1d5T5dEwwIeUS_"
             },
             {
               "date": "2026.10.24",
-              "tag": "",
+              "tag": "#01",
               "note": "",
               "photo": "1B4XAVGd0ZTqQ5_hexxeYsDQvhbHPULuD"
             },
             {
               "date": "2026.10.31",
-              "tag": "",
+              "tag": "#01",
               "note": "",
               "photo": "1ZKrRmPCO4wYQJbTj6W9_LxR6HA9OxNgz"
             },
             {
               "date": "2026.11.28",
-              "tag": "",
+              "tag": "#01",
               "note": "",
               "photo": "1UUSP5xgAptl3j5a_HVRRnHq7eBisYq-B"
             }
           ],
-          "id": "CA-025-001"
+          "id": "CA-025-001",
+          "folder": "13g6y-mFSp9FbN99NmPuTUXt9ABEi5Ebb"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-025-002",
+          "folder": "172M4ueYiB4cdJfQi_vul8uT8iI-OTimE"
         }
       ],
       "pid": "CA-025",
@@ -9610,7 +9644,7 @@
       "fid": "1Ic_7s3jNx5x6gvXmIZFdAQahCamikzwX"
     },
     {
-      "name": "圓葉山烏龜",
+      "name": "山烏龜",
       "latin": "Stephania erecta",
       "category": "塊根",
       "date": "2026.05.23",
@@ -9618,29 +9652,79 @@
       "cover": "1vqrJfPEK_hLPNFaV9Gz6ar9PoqyeqBTY",
       "individuals": [
         {
-          "label": "",
+          "label": "#01",
           "cover": "1vqrJfPEK_hLPNFaV9Gz6ar9PoqyeqBTY",
           "timeline": [
             {
               "date": "2025.10.27",
-              "tag": "",
+              "tag": "#01",
               "note": "",
               "photo": "1buy9kaUAEo1fBOfBZDKtshIG12lybrh_"
             },
             {
               "date": "2026.05.09",
-              "tag": "",
+              "tag": "#01",
               "note": "",
               "photo": "1dFUvQkmK9us-5lMB-mxoKiDceMR6PTdm"
             },
             {
               "date": "2026.05.23",
-              "tag": "",
+              "tag": "#01",
               "note": "",
               "photo": "1vqrJfPEK_hLPNFaV9Gz6ar9PoqyeqBTY"
             }
           ],
-          "id": "CX-003-001"
+          "id": "CX-003-001",
+          "name": "圓葉",
+          "folder": "1cGEo97gNdaB3EpWUyenFveVdonjwAHfM"
+        },
+        {
+          "label": "#02",
+          "name": "血藤",
+          "cover": "",
+          "timeline": [],
+          "id": "CX-003-002",
+          "folder": "1zbb1PYm47dVg1noBuciAkbY0l-DxBs62"
+        },
+        {
+          "label": "#03",
+          "name": "血藤",
+          "cover": "",
+          "timeline": [],
+          "id": "CX-003-003",
+          "folder": "17qzju8R-qympNlLth6rGpzUeYWm4VMZ_"
+        },
+        {
+          "label": "#04",
+          "name": "紅藤",
+          "cover": "",
+          "timeline": [],
+          "id": "CX-003-004",
+          "folder": "1LNQwiUiMj9JF2LuYe17rnbqiS9dLavSM"
+        },
+        {
+          "label": "#05",
+          "name": "紅藤",
+          "cover": "",
+          "timeline": [],
+          "id": "CX-003-005",
+          "folder": "1vbyAiQpXXQUeQc45xBMM7ukCEnQ6MtL_"
+        },
+        {
+          "label": "#06",
+          "name": "綠藤",
+          "cover": "",
+          "timeline": [],
+          "id": "CX-003-006",
+          "folder": "1UqlC_e9HnGMv3zVrpRcmc2teSHGLbHH1"
+        },
+        {
+          "label": "#07",
+          "name": "綠藤",
+          "cover": "",
+          "timeline": [],
+          "id": "CX-003-007",
+          "folder": "1bSbN5JwoZAbbvtHhEZeY6RhB0jmMmZ_f"
         }
       ],
       "pid": "CX-003",
@@ -16024,6 +16108,261 @@
       ],
       "pid": "PA-030",
       "fid": "1Sx6Mtjb-NBhydR6WymJgI9SRtA6rQTIH"
+    },
+    {
+      "name": "銀翁玉",
+      "latin": "Eriosyce senilis",
+      "category": "仙人掌",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-078-001",
+          "folder": "1NnZycSka8tlLCAXFYX4U1L50wCQBBqea"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "CA-078-002",
+          "folder": "1b8vubPiAOZ6vWGAe1phZElymOnEFSBut"
+        }
+      ],
+      "pid": "CA-078",
+      "fid": "1ekzQ4VC40ZC4E1frsuxMyXd8O2ietxQk"
+    },
+    {
+      "name": "圓葉琉桑",
+      "latin": "Dorstenia foetida",
+      "category": "塊根",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "CX-029",
+      "fid": "158eIe0NLzRWBc2P26LUAMK02HtXxNb6M"
+    },
+    {
+      "name": "北部鑽文龜",
+      "latin": "北部鑽文龜",
+      "category": "爬蟲",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [
+        {
+          "label": "",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "RP-001-001"
+        }
+      ],
+      "pid": "RP-001",
+      "fid": "1JqKKD5rPblBzwMn9GY2eWTz2MiPboWoy",
+      "wish": true
+    },
+    {
+      "name": "北部鑽紋（藍皮）",
+      "latin": "北部鑽紋（藍皮）",
+      "category": "爬蟲",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [
+        {
+          "label": "",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "RP-002-001"
+        }
+      ],
+      "pid": "RP-002",
+      "fid": "1hBc5BTft55gKI0RDY8YbrzEzn6mr3Udw",
+      "wish": true
+    },
+    {
+      "name": "多頓 圖鑽",
+      "latin": "多頓 圖鑽",
+      "category": "爬蟲",
+      "date": "",
+      "note": "",
+      "cover": "1xP-QsfbhkzONTeyPX113uBydzaNmiFuk",
+      "individuals": [
+        {
+          "label": "",
+          "name": "",
+          "cover": "1xP-QsfbhkzONTeyPX113uBydzaNmiFuk",
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "",
+              "note": "",
+              "photo": "1xP-QsfbhkzONTeyPX113uBydzaNmiFuk"
+            },
+            {
+              "date": "2026.12.08",
+              "tag": "",
+              "note": "",
+              "photo": "1xneea_MbHTtCNdFUEv8KhkUufz96WgKh"
+            },
+            {
+              "date": "2026.12.08",
+              "tag": "",
+              "note": "",
+              "photo": "1Tms8rFfUteFlK8AANceWwBy5PP-bEwOw"
+            },
+            {
+              "date": "2026.12.08",
+              "tag": "",
+              "note": "",
+              "photo": "1xwA87Ec9so2Evg2s01wxxcyMA17VmHGC"
+            }
+          ],
+          "id": "RP-003-001"
+        }
+      ],
+      "pid": "RP-003",
+      "fid": "1DzJP25GaCaLtZD_1zQdlWyus-A3Gg0sk",
+      "wish": true
+    },
+    {
+      "name": "球球",
+      "latin": "班龜",
+      "category": "爬蟲",
+      "date": "2026.12.07",
+      "note": "",
+      "cover": "1U7oRzOhhUaqd86QvYCh7SNijnibHFy8N",
+      "individuals": [
+        {
+          "label": "",
+          "name": "",
+          "cover": "1U7oRzOhhUaqd86QvYCh7SNijnibHFy8N",
+          "timeline": [
+            {
+              "date": "2026.12.07",
+              "tag": "",
+              "note": "",
+              "photo": "1U7oRzOhhUaqd86QvYCh7SNijnibHFy8N"
+            },
+            {
+              "date": "2026.12.07",
+              "tag": "",
+              "note": "",
+              "photo": "1gVsp8a7tsnHq8t3wQumWQ73B_BDhJZEy"
+            },
+            {
+              "date": "2026.12.07",
+              "tag": "",
+              "note": "",
+              "photo": "1ypyUy6gzsCFseVAZvawPA1Oju5prWmy2"
+            },
+            {
+              "date": "2026.12.07",
+              "tag": "",
+              "note": "",
+              "photo": "1cUwOe9FG3Cfq6kGxGE0M2WXMIuKhEABv"
+            }
+          ],
+          "id": "RP-004-001"
+        }
+      ],
+      "pid": "RP-004",
+      "fid": "1LXlkPh0UqH7rT9DQb2onV1BjsxVzngLl"
+    },
+    {
+      "name": "皮皮",
+      "latin": "紅腹側頸龜",
+      "category": "爬蟲",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [
+        {
+          "label": "",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "RP-005-001"
+        }
+      ],
+      "pid": "RP-005",
+      "fid": "1zue8vbcfpmosfATKwbMWhwiEcIJnYMu-"
+    },
+    {
+      "name": "貝果",
+      "latin": "果凍巴西龜",
+      "category": "爬蟲",
+      "date": "2026.12.07",
+      "note": "",
+      "cover": "1JWXyECkdXAE1GWuekCDlh2_h1b3wHFkb",
+      "individuals": [
+        {
+          "label": "",
+          "name": "",
+          "cover": "1JWXyECkdXAE1GWuekCDlh2_h1b3wHFkb",
+          "timeline": [
+            {
+              "date": "2026.12.07",
+              "tag": "",
+              "note": "",
+              "photo": "1JWXyECkdXAE1GWuekCDlh2_h1b3wHFkb"
+            },
+            {
+              "date": "2026.12.07",
+              "tag": "",
+              "note": "",
+              "photo": "1hQfhi-w0b9lEtSWOmP0OcSKlo1-cqqUT"
+            },
+            {
+              "date": "2026.12.07",
+              "tag": "",
+              "note": "",
+              "photo": "1d5NmBhx_6KLHL_hvdXz9gUubGTRBZgR6"
+            },
+            {
+              "date": "2026.12.07",
+              "tag": "",
+              "note": "",
+              "photo": "1D5bKEn4BrSHgaxUUMo_W7e6FoqIhrK61"
+            },
+            {
+              "date": "2026.12.07",
+              "tag": "",
+              "note": "",
+              "photo": "1HboDZkGwxWExO9uEAHyAAp82_74dLzov"
+            },
+            {
+              "date": "2026.12.07",
+              "tag": "",
+              "note": "",
+              "photo": "1rhi3yZeBi99az42fE9HT8Ba83EQC76fQ"
+            },
+            {
+              "date": "2026.12.07",
+              "tag": "",
+              "note": "",
+              "photo": "1sTQLtnkHDxq3SrGCaZFYpca3SAJTDC5x"
+            },
+            {
+              "date": "2026.12.07",
+              "tag": "",
+              "note": "",
+              "photo": "1j8O-u-8WqTjZxhdYXynbzr5LqOW4rMFQ"
+            }
+          ],
+          "id": "RP-006-001"
+        }
+      ],
+      "pid": "RP-006",
+      "fid": "1Ff49jc7I177MkNO9LD-GEhc9YXiAb_ME"
     }
   ],
   "_ids": {
@@ -16036,17 +16375,19 @@
       "多肉": "SU",
       "觀葉": "FO",
       "棒槌": "PA",
-      "龍舌蘭": "AG"
+      "龍舌蘭": "AG",
+      "爬蟲": "RP"
     },
     "counters": {
       "PL": 72,
-      "CA": 77,
+      "CA": 78,
       "EU": 35,
-      "CX": 28,
+      "CX": 29,
       "SU": 13,
       "FO": 17,
       "PA": 30,
-      "AG": 33
+      "AG": 33,
+      "RP": 6
     },
     "speciesSlots": {
       "alcicorne": "PL-001",
