@@ -183,7 +183,13 @@
     if (!v) return null;
     if (/^https?:/i.test(v)) return v;
     if (/[\/.]/.test(v)) return v;   // 站內相對路徑(例 kb-img/xxx.jpg)
-    return 'https://lh3.googleusercontent.com/d/' + v + '=w' + (w || 1000);
+    w = w || 1000;
+    // 手機不用抓比螢幕還大的圖(省流量、載得快);2000 以上是燈箱放大用,照原尺寸
+    if (w < 2000) {
+      var cap = Math.ceil(Math.min(window.innerWidth || 1200, (window.screen && screen.width) || 9999) * Math.min(window.devicePixelRatio || 1, 3) / 100) * 100;
+      if (cap >= 300 && w > cap) w = cap;
+    }
+    return 'https://lh3.googleusercontent.com/d/' + v + '=w' + w;
   }
   // 封面不能是「不公開」的母株照片:訪客看到的封面若是母株照,改用這株最新的時間軸照片
   // (swf_007 之後訪客的資料裡根本沒有不公開的母株照,所以「不在任何時間軸、也不是公開母株照」就視為不能用)
@@ -266,12 +272,28 @@
 
   // ---- 資料載入 ----
   // 動態後端(Supabase)啟用時先讀資料庫;失敗/逾時/沒資料 → 退回靜態 data.json
+  // 介紹(plant-notes.js)與知識庫(knowledge.js)兩個大檔改成「需要才載」:資料庫讀得到時內容直接來自資料庫,
+  // 讀不到(退回 data.json)或資料庫沒有這份內容時才載入檔案。版本號在 index.html 的 window.SWF_LAZY。
+  function loadScript(src) {
+    return new Promise(function (res) {
+      var s = document.createElement('script'); s.src = src; s.async = true;
+      s.onload = s.onerror = function () { res(); };
+      document.head.appendChild(s);
+    });
+  }
+  function ensureStatic() {
+    var L = window.SWF_LAZY || {}, jobs = [];
+    if (!window.PLANT_NOTES && L.notes) jobs.push(loadScript(L.notes));
+    if ((!window.SF_KNOWLEDGE || !window.SF_KNOWLEDGE_CATS) && L.kb) jobs.push(loadScript(L.kb));
+    return Promise.all(jobs);
+  }
   function fetchStatic() {
-    return fetch('./data.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; });
+    return Promise.all([fetch('./data.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }), ensureStatic()])
+      .then(function (r) { return r[0]; });
   }
   function fetchData() {
     if (window.SWF && window.SWF.enabled()) {
-      return window.SWF.loadAll().catch(function (e) {
+      return window.SWF.loadAll().then(function (d) { return ensureStatic().then(function () { return d; }); }, function (e) {
         if (window.console) console.warn('[SWF] 後端讀取失敗,改用 data.json:', e && e.message);
         return fetchStatic();
       });
@@ -742,7 +764,7 @@
 
   // 一張植物卡(分類牆與「我的收藏」共用);i = 這株在 state.data 的位置
   function plantCardHTML(p, i) {
-    var cover = coverImg(visCover(p), 900, p.name);
+    var cover = coverImg(visCover(p), (window.innerWidth || 1200) < 640 ? 420 : 900, p.name);   // 手機一排三張,卡片小
     var ph = cover ? '' : '<div class="placeholder"><span>' + (p.wish ? '還沒有照片' : state.admin ? '＋ 封面照片' : '照片準備中') + '</span></div>';
     return '<div class="plant-card" data-act="open" data-i="' + i + '">' +
       '<div class="pc-cover">' + ph + cover +
@@ -1080,6 +1102,7 @@
       '</div>' +
       '<div class="metrics" data-lay="detail.metrics">' + metricsHtml + '</div>' +
       (SOC && !diaryMode ? SOC.barHTML(sel) : '') +
+      (!diaryMode && cur.id ? '<div class="share-row"><span class="pill-btn share-btn" data-act="share" data-id="' + esc(cur.id) + '" role="button" tabindex="0">↗ 分享這株</span></div>' : '') +
       (AUC && !diaryMode ? AUC.blockHTML(cur.id) : '') +
       shopRow(sel, state.selected, true) +
       (state.admin && !diaryMode ? '<div class="ed-bar ed-center">' + edBtn('ed-note', '✎ 編輯介紹') +
@@ -1225,6 +1248,15 @@
     else if (act === 'back-grid') { state.diaryDate = null; go('grid'); }
     else if (act === 'reptiles') { go('reptiles'); }
     else if (act === 'zoom') { openLightbox(t.getAttribute('data-url')); }
+    else if (act === 'share') {                              // 分享:用 p/<個體 ID>.html(LINE / FB / IG 會顯示這株的照片與介紹)
+      var sid = t.getAttribute('data-id') || '', sp = curPlant();
+      var surl = location.origin + location.pathname.replace(/[^\/]*$/, '') + 'p/' + encodeURIComponent(sid) + '.html';
+      var stitle = (sp ? dispName(sp) : '') + ' · StagwithyouFerns';
+      var copied = function () { t.textContent = '✓ 已複製連結'; setTimeout(function () { t.textContent = '↗ 分享這株'; }, 1600); };
+      if (navigator.share) navigator.share({ title: stitle, url: surl }).catch(function () {});
+      else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(surl).then(copied, function () { window.prompt('複製這個連結:', surl); });
+      else window.prompt('複製這個連結:', surl);
+    }
     else if (act === 'copy-id') {
       var idv = t.getAttribute('data-id') || '';
       if (idv && navigator.clipboard && navigator.clipboard.writeText) {

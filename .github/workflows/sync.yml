@@ -56,6 +56,12 @@ jobs:
           PYTHONIOENCODING: utf-8
         run: python tools/sync_swf.py ${{ inputs.dry_run && '--dry-run' || '' }} ${{ inputs.force && '--force' || '' }}
 
+      - name: Build share pages (p/*.html + sitemap.xml)
+        if: ${{ !inputs.dry_run }}
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python tools/build_share_pages.py
+
       - name: Check files
         run: |
           python -c "import json; json.load(open('data.json', encoding='utf-8'))"
@@ -68,12 +74,12 @@ jobs:
         id: commit
         if: ${{ !inputs.dry_run }}
         run: |
-          if git diff --quiet -- data.json knowledge.js plant-notes.js sources.js about.js; then
+          if git diff --quiet -- data.json knowledge.js plant-notes.js sources.js about.js && [ -z "$(git status --porcelain -- p sitemap.xml)" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git config user.name "swf-sync-bot"
             git config user.email "swf-sync-bot@users.noreply.github.com"
-            git add data.json knowledge.js plant-notes.js sources.js about.js
+            git add data.json knowledge.js plant-notes.js sources.js about.js p sitemap.xml
             git commit -m "Auto sync from Drive"
             git pull --rebase
             git push

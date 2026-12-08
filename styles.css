@@ -673,3 +673,6 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   .rd-go { width: 100%; text-align: right; }
 }
 .metric .v .ago { font-family: var(--mono); font-size: calc(12px * var(--fs-scale)); color: var(--green-mint); margin-left: 10px; letter-spacing: .04em; white-space: nowrap; }
+@media (max-width: 640px) { .metric .v .ago { display: block; margin: 4px 0 0; } }
+.share-row { margin: 6px 0 4px; }
+.share-btn { font-size: 13px; padding: 7px 14px; }
