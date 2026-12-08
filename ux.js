@@ -1,11 +1,10 @@
 /* ===================================================================
-   ux.js —— 介面偏好(深色 / 淺色主題、中文 / English)+ 照片幻燈片
+   ux.js —— 介面偏好(中文 / English)+ 照片幻燈片
    ===================================================================
-   * 主題:<html data-theme="light">,樣式在 styles.css 的「淺色主題」段;記在這台裝置(localStorage swf_theme)
    * 語言:English 時把畫面上的「介面文字」換成英文(植物名稱、介紹、知識庫文章等內容維持中文);
      做法是畫完後掃一遍文字節點,完全符合字典或規則的才換,所以不會動到內容。記在 localStorage swf_lang
    * 幻燈片:SWFUX.slideshow(list, title) 全螢幕輪播,list = [{ src, date, note }]
-   左下角的小圓鈕(☾ / ☀、EN / 中)切換。
+   左下角的小圓鈕「EN / 中」切換。
    =================================================================== */
 (function () {
   var LS = {
@@ -14,14 +13,8 @@
   };
   var root = document.documentElement;
 
-  // ---------------- 主題 ----------------
-  function theme() { return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
-  function setTheme(t) {
-    if (t === 'light') root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
-    LS.set('swf_theme', t);
-    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', t === 'light' ? '#eef3ec' : '#06090a');
-    paintPrefs();
-  }
+  // (淺色主題已依使用者要求移除,2026-12-09)
+  root.removeAttribute('data-theme'); LS.set('swf_theme', 'dark');
 
   // ---------------- 語言 ----------------
   var lang = LS.get('swf_lang') === 'en' ? 'en' : 'zh';
@@ -128,15 +121,13 @@
   var prefs = null;
   function paintPrefs() {
     if (!prefs) return;
-    prefs.innerHTML = '<button type="button" data-p="theme" title="' + (theme() === 'light' ? '切換成深色 / Dark' : '切換成淺色 / Light') + '" aria-label="theme">' + (theme() === 'light' ? '☾' : '☀') + '</button>' +
-      '<button type="button" data-p="lang" title="' + (lang === 'en' ? '中文' : 'English') + '" aria-label="language">' + (lang === 'en' ? '中' : 'EN') + '</button>';
+    prefs.innerHTML = '<button type="button" data-p="lang" title="' + (lang === 'en' ? '中文' : 'English') + '" aria-label="language">' + (lang === 'en' ? '中' : 'EN') + '</button>';
   }
   function mountPrefs() {
     prefs = document.createElement('div'); prefs.className = 'prefs'; document.body.appendChild(prefs); paintPrefs();
     prefs.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
-      if (b.getAttribute('data-p') === 'theme') setTheme(theme() === 'light' ? 'dark' : 'light');
-      else setLang(lang === 'en' ? 'zh' : 'en');
+      if (b.getAttribute('data-p') === 'lang') setLang(lang === 'en' ? 'zh' : 'en');
     });
   }
 
@@ -159,11 +150,18 @@
     el.querySelector('.ss-title').textContent = title || '';
     var prevOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden';
     function preload(k) { var x = list[(k + list.length) % list.length]; if (x) { var im = new Image(); im.src = x.src; } }
+    var token = 0;
     function show(k) {
       i = (k + list.length) % list.length;
-      var it = list[i], next = imgs[1 - front];
-      next.onload = function () { next.classList.add('on'); imgs[front].classList.remove('on'); front = 1 - front; };
-      next.src = it.src; if (next.complete && next.naturalWidth) next.onload();
+      var it = list[i], my = ++token, ni = 1 - front, next = imgs[ni], swapped = false;
+      // 換圖只做一次(圖片已在快取時 onload 也可能再觸發;以前會切兩次 → 兩張都看不到 / 疊在一起)
+      var swap = function () {
+        if (swapped || my !== token) return; swapped = true;
+        imgs[ni].classList.add('on'); imgs[1 - ni].classList.remove('on'); front = ni;
+      };
+      next.onload = swap; next.onerror = swap;
+      if (next.getAttribute('src') !== it.src) next.src = it.src;
+      if (next.complete && next.naturalWidth) swap();
       el.querySelector('.ss-count').textContent = (i + 1) + ' / ' + list.length;
       el.querySelector('.ss-date').textContent = it.date || '';
       el.querySelector('.ss-note').textContent = it.note || '';
@@ -207,7 +205,7 @@
   root.setAttribute('lang', lang === 'en' ? 'en' : 'zh-Hant');
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountPrefs); else mountPrefs();
   window.SWFUX = {
-    slideshow: slideshow, translate: translate, lang: function () { return lang; }, theme: theme, _tr: tr,
+    slideshow: slideshow, translate: translate, lang: function () { return lang; }, _tr: tr,
     afterRender: function (el) { if (lang === 'en') { translate(el || document.body); watch(); } }
   };
 })();
