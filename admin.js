@@ -11,6 +11,20 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
   function when(iso) { if (!iso) return ''; var d = new Date(iso); return d.getFullYear() + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + ('0' + d.getDate()).slice(-2) + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   function hasNote(p) { return !!(window.PLANT_NOTES && window.PLANT_NOTES[p.name]); }
+  // 收件匣「缺介紹」(new_plant):那株已經有介紹了 → 自動標成已處理(不用一筆一筆按)
+  function closeWrittenIntros() {
+    var byPid = {}, byName = {};
+    st.plants.forEach(function (p) { if (p.pid) (byPid[p.pid] = byPid[p.pid] || []).push(p); byName[p.name] = p; });
+    var done = st.inbox.filter(function (x) {
+      if (x.kind !== 'new_plant') return false;
+      var pl = x.payload || {}, cand = byName[pl.plant] ? [byName[pl.plant]] : (byPid[pl.pid] || []);
+      return cand.length === 1 && hasNote(cand[0]);
+    }).map(function (x) { return x.id; });
+    if (!done.length) return;
+    st.inbox = st.inbox.filter(function (x) { return done.indexOf(x.id) < 0; });
+    for (var i = 0; i < done.length; i += 100)
+      A.api('PATCH', 'sync_inbox?id=in.(' + done.slice(i, i + 100).join(',') + ')', { status: 'applied', resolved_at: new Date().toISOString() }).then(null, function () {});
+  }
   function photos(p) { return (p.individuals || []).reduce(function (n, iv) { return n + (iv.timeline || []).length; }, 0); }
 
   // ---------- 登入 ----------
@@ -44,6 +58,7 @@
       ]);
     }).then(function (r) {
       st.inbox = r[0] || []; st.runs = r[1] || []; st.pending = r[2]; st.inq = r[3] || [];
+      closeWrittenIntros();
       var names = {}; (r[5] || []).forEach(function (x) { names[x.id] = x.display_name; });
       st.cm = (r[4] || []).map(function (c) { c.display_name = names[c.id] || ''; return c; });
       st.views = {}; (r[6] || []).forEach(function (v) { st.views[v.plant_key] = v.count; });
@@ -91,8 +106,9 @@
       (qs ? '<div class="tools"><span class="mute">「' + esc(st.qs.trim()) + '」:' + list.length + ' 株、' + nHit + ' 個個體符合(來源 · 母株文字只有你看得到)</span></div>' : '') +
       '<div class="card cols2">' + (list.length ? list.slice(0, 300).map(function (p) {
         var i = st.plants.indexOf(p);
-        return '<div class="row"><div class="nm">' + esc(p.name) + '<small>' + esc(p.pid || '') + ' · ' + esc(p.category) + ' · ' + (p.individuals || []).length + ' 個體 · ' + photos(p) + ' 張' + (st.views[p.key] ? ' · 👁 ' + st.views[p.key] : '') + '</small>' +
-          (hasNote(p) ? '' : '<span class="badge">缺介紹</span>') + (p.coverLocked ? '<span class="badge g">封面已鎖定</span>' : '') +
+        return '<div class="row"><div class="nm">' + esc(p.name) +
+          (hasNote(p) ? '' : ' <span class="badge">缺介紹</span>') + (p.coverLocked ? ' <span class="badge g">封面已鎖定</span>' : '') +
+          '<small>' + esc(p.pid || '') + ' · ' + esc(p.category) + ' · ' + (p.individuals || []).length + ' 個體 · ' + photos(p) + ' 張' + (st.views[p.key] ? ' · 👁 ' + st.views[p.key] : '') + '</small>' +
           (hits[p.key || p.name] ? '<div class="src-hits">' + hits[p.key || p.name].map(function (h) {
             var nm = h.lab ? h.lab + (h.iv && h.iv.name ? ' ' + h.iv.name : '') : ((p.individuals || []).length ? '共用' : '');
             return '<div>' + (h.iv && h.iv.id ? '<a target="_blank" href="index.html?id=' + encodeURIComponent(h.iv.id) + '">' + esc(nm) + '</a>' : esc(nm)) +
@@ -260,7 +276,7 @@
       }).join('') : '<p class="mute">' + (st.inq.length ? '這個狀態沒有詢問單。' : '目前沒有詢問單。訪客在網站上按「購買 / 詢問」送出後會出現在這裡(商店功能目前是關閉的,要等互動功能上線才會有資料)。') + '</p>') + '</div>';
   }
 
-  var KIND = { new_plant: '新植物', rename: '改名', missing: '照片不見', duplicate: '重複上傳', loose: '散落照片', diary_loose: '日記散照',
+  var KIND = { new_plant: '缺介紹', rename: '改名', missing: '照片不見', duplicate: '重複上傳', loose: '散落照片', diary_loose: '日記散照',
                naming: '命名不合規', folder: '不認得的資料夾', media: '介質', denied: '讀不到', mother_place: '母株位置', empty: '還沒有照片' };
   // 收件匣「前往處理」:跟某一株有關的 → 開網站上那一株的頁面(在網頁上直接編輯);另外附「開 Drive」給要在 Drive 補照片 / 搬資料夾的情況。
   // 回傳 { href: 網站頁面或 Drive, drive: 另附的 Drive 連結 }

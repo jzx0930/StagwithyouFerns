@@ -63,11 +63,14 @@
       .m-thumbs img{width:76px;height:76px}
       input[type=text],input[type=email],input[type=password]{padding:10px 12px}
     }
-    @media (min-width:1500px){
-      .card.cols2{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;align-items:start}
-      .card.cols2>.row:nth-of-type(-n+2){border-top:0}
-      .card.cols2>h2,.card.cols2>p,.card.cols2>.tools{grid-column:1/-1}
-    }
+    /* 植物 / 母株照片清單:每一項是一張獨立小卡(名稱第一行,編號、個體數、張數第二行),上下間距 8px;夠寬時兩欄,中間留明顯空隙 */
+    .card.cols2{display:grid;grid-template-columns:1fr;gap:8px 20px;align-items:start}
+    .card.cols2>h2,.card.cols2>p,.card.cols2>.tools{grid-column:1/-1}
+    .card.cols2>.row{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:rgba(255,255,255,.02)}
+    .card.cols2>.row:first-of-type{border-top:1px solid var(--line)}
+    .card.cols2>.row:hover{border-color:rgba(127,212,162,.45)}
+    .card.cols2 .row .nm small{display:block;margin-left:0;margin-top:2px}
+    @media (min-width:1100px){ .card.cols2{grid-template-columns:1fr 1fr} }
     /* 手機:分頁可以左右滑、搜尋框滿寬、按鈕好按 */
     @media (max-width:640px){
       body{font-size:15px}
@@ -90,6 +93,6 @@
   <script src="backend.js?v=7"></script>
   <script src="auth.js?v=3"></script>
   <script src="edit.js?v=18"></script>
-  <script src="admin.js?v=20"></script>
+  <script src="admin.js?v=21"></script>
 </body>
 </html>
