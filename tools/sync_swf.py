@@ -500,8 +500,11 @@ class Sync:
             name, latin = parse_plant_title(f['name'], cat, genus)
             if name is None:
                 self.flag('naming', f['id'], '新資料夾「%s」(%s)沒有建立植物:%s' % (f['name'], cat, latin), folder=f['name']); return
-            if any(x['name'] == name for x in self.d['plants']):
+            uniq = self.free_name(name, cat, latin)         # 中文名一樣、但是不同種(例 鹿角蕨「巨獸」和龍舌蘭「巨獸」)→ 網站內部名稱加分類區分
+            if uniq is None:
                 self.flag('naming', f['id'], '新資料夾「%s」的中文名「%s」已經有另一株在用,沒有建立' % (f['name'], name), folder=f['name']); return
+            if uniq != name: self.log.append('~ 中文名「%s」已經有別株在用,這株在網站內部記成「%s」(顯示仍是「%s」)' % (name, uniq, name))
+            name = uniq
             pid = self.new_pid(cat, latin)
             if not pid:
                 self.flag('naming', f['id'], '新資料夾「%s」在不認得的分類「%s」' % (f['name'], cat), folder=f['name']); return
@@ -525,7 +528,9 @@ class Sync:
                 else:
                     self.renames.append((None, None)); self.log.append('~ 學名 %s:%s → %s' % (p['name'], p.get('latin') or '(空白)', _lat))
                     p['latin'] = _lat; self.n['renamed'] += 1
-            if nm and nm != p['name'] and p['category'] != '日記':
+            if nm and nm != p['name'] and not p['name'].startswith(nm + '(') and p['category'] != '日記':
+                if any(x is not p and x['name'] == nm for x in self.d['plants']):
+                    nm = self.free_name(nm, p['category'], p.get('latin') or '', me=p) or nm   # 同名不同種 → 加分類區分
                 if any(x is not p and x['name'] == nm for x in self.d['plants']):
                     self.flag('rename', p['fid'], '%s:資料夾名稱改成「%s」,但這個名稱已經有另一株在用,網站沒有跟著改' % (p['name'], nm),
                               plant=p['name'], to=nm, pid=p.get('pid', ''), drive=p['fid'])
@@ -536,6 +541,18 @@ class Sync:
                     self.renames.append((p['name'], nm)); self.log.append('~ 改名 %s → %s(%s,ID 不變)' % (p['name'], nm, p.get('pid', '')))
                     p['name'] = nm; self.n['renamed'] += 1
         self.do_plant(p, f)
+
+    def free_name(self, name, cat, latin, me=None):
+        """網站內部的植物名稱要唯一(介紹、來源都用它對應)。中文名已經有別株在用 → 依序試「名稱(分類)」、「名稱(品種)」、「名稱(學名)」;
+        網站顯示時會把結尾的「(分類)」拿掉。都不行回傳 None。"""
+        taken = lambda n: any(x is not me and x['name'] == n for x in self.d['plants'])
+        if not taken(name): return name
+        same = [x for x in self.d['plants'] if x is not me and x['name'] == name]
+        if any(same_latin(latin, x.get('latin')) or same_latin(x.get('latin'), latin) for x in same): return None   # 同名又同種 = 真的重複,交給人確認
+        cv = re.search(r"[‘'](.+?)[’']", latin or '')
+        for c in (name + '(' + cat + ')', name + '(' + cv.group(1) + ')' if cv else '', name + '(' + latin + ')' if latin else ''):
+            if c and not taken(c): return c
+        return None
 
     def do_diary(self, folder):
         dp = next((p for p in self.d['plants'] if p['category'] == '日記'), None)
@@ -740,8 +757,10 @@ class Sync:
                 self.flag('naming', f['id'], '爬蟲資料夾「%s」看不懂:請用「名字-品種」(已擁有)或只寫品種(目標)' % title, folder=title); continue
             p = self.by_fid.get(f['id'])
             if p is None:
-                if any(x['name'] == name for x in self.d['plants']):
+                uniq = self.free_name(name, REPTILE, species)
+                if uniq is None:
                     self.flag('naming', f['id'], '爬蟲資料夾「%s」的名字「%s」已經有別的在用(植物或爬蟲),沒有建立' % (title, name), folder=title); continue
+                name = uniq
                 pid = self.new_pid(REPTILE, species)
                 p = {'name': name, 'latin': species, 'category': REPTILE, 'date': '', 'note': '', 'cover': '',
                      'individuals': [], 'pid': pid, 'fid': f['id']}
@@ -749,7 +768,9 @@ class Sync:
                 self.d['plants'].append(p); self.by_fid[f['id']] = p; self.n['plants'] += 1
                 self.log.append('+ 爬蟲%s %s %s %s' % ('目標' if wish else '', name, pid, species))
             else:
-                if p['name'] != name:
+                if p['name'] != name and not p['name'].startswith(name + '('):
+                    if any(x is not p and x['name'] == name for x in self.d['plants']):
+                        name = self.free_name(name, REPTILE, species, me=p) or name
                     if any(x is not p and x['name'] == name for x in self.d['plants']):
                         self.flag('rename', f['id'], '%s:資料夾改成「%s」,但「%s」已經有別的在用,網站沒有跟著改' % (p['name'], title, name),
                                   plant=p['name'], to=name, pid=p.get('pid', ''), drive=f['id'])
@@ -958,9 +979,9 @@ def push_supabase(sync, status, err=''):
         new = [i for i in sync.inbox if i['payload']['key'] not in have]
         if new:
             requests.post(base + 'sync_inbox', headers=H, timeout=30, data=json.dumps(new, ensure_ascii=False).encode('utf-8'))
-        if status == 'ok':                     # 「還沒有照片」這類每次都重新檢查的提醒:這次沒再出現 = 已補上照片 → 自動標成已處理
+        if status == 'ok':                     # 每次同步都會重新檢查的提醒(還沒有照片、命名不合規、不認得的資料夾、改名衝突…):這次沒再出現 = 已經解決 → 自動標成已處理
             now_keys = {i['payload']['key'] for i in sync.inbox}
-            r = requests.get(base + 'sync_inbox?select=id,payload&status=eq.open&kind=in.(empty,mother_place)&limit=1000', headers=H, timeout=30)
+            r = requests.get(base + 'sync_inbox?select=id,payload&status=eq.open&kind=in.(empty,mother_place,naming,folder,rename,missing,denied,loose)&limit=1000', headers=H, timeout=30)
             done = [x['id'] for x in (r.json() if r.ok else []) if (x.get('payload') or {}).get('key') not in now_keys]
             for i in range(0, len(done), 100):
                 requests.patch(base + 'sync_inbox?id=in.(%s)' % ','.join(str(x) for x in done[i:i + 100]), headers=H, timeout=30,

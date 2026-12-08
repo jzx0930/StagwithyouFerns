@@ -149,6 +149,11 @@
     return '<div class="tl-head" data-lay="detail.growthHead"><h2>成長紀錄</h2><div class="tl-order">體重 / 背甲長</div></div>' +
       '<div class="gc-wrap" data-lay="detail.growth">' + growthChart(ms, 'w', 'g', '體重') + growthChart(ms, 'l', 'cm', '背甲長') + '</div>';
   }
+  // 顯示用的名稱:同名不同種時,同步會在內部名稱後面加「(分類)」區分(例 巨獸(龍舌蘭)),顯示時拿掉
+  function dispName(p) {
+    var n = String((p && p.name) || ''), c = (p && p.category) || '';
+    return c && n.slice(-(c.length + 2)) === '(' + c + ')' ? n.slice(0, -(c.length + 2)) : n;
+  }
   function fmtNote(s) {
     var e = esc(s || '');
     e = e.replace(/\*\*\*([^*\n]+)\*\*\*/g, '<em>$1</em>');
@@ -584,7 +589,7 @@
     box.innerHTML = ms.map(function (m) {
       var zh = catOf(m.p, cats);
       return '<div class="search-item" data-act="search-open" data-i="' + m.i + '" data-iv="' + (m.iv >= 0 ? m.iv : '') + '">' +
-        '<span class="si-name">' + esc(m.p.name) + (m.id ? ' <span class="si-id">' + esc(m.id) + '</span>' : '') + '</span>' +
+        '<span class="si-name">' + esc(dispName(m.p)) + (m.id ? ' <span class="si-id">' + esc(m.id) + '</span>' : '') + '</span>' +
         (m.p.latin ? '<span class="si-latin">' + esc(m.p.latin) + '</span>' : '<span class="si-latin"></span>') +
         '<span class="si-cat">' + esc(zh) + '</span></div>';
     }).join('');
@@ -732,7 +737,7 @@
         (AUC && AUC.liveFor(p.key) ? '<span class="pc-auc">競標中</span>' : '') +
         (SOC && SOC.isFav(p.key) ? '<span class="pc-fav" title="已收藏" aria-label="已收藏">♥</span>' : '') + '</div>' +
       '<div class="pc-body">' +
-        '<div class="pc-name">' + esc(p.name) + '</div>' +
+        '<div class="pc-name">' + esc(dispName(p)) + '</div>' +
         '<div class="pc-latin">' + esc(p.latin || '') + '</div>' +
         '<div class="rule"></div>' +
         '<div class="pc-foot"><span class="pc-date">' + (p.wish ? '還沒擁有' : '入手 ' + esc(p.date || '')) + '</span>' +
@@ -1055,7 +1060,7 @@
       '<span class="pill-btn" data-act="' + (diaryMode ? 'back-grid' : 'lobby-from-detail') + '" data-lay="detail.back">' + (diaryMode ? '← 回到日記列表' : rep ? '← 回到爬蟲世界' : '← 回到照片牆') + '</span>' +
       '<div style="margin:34px 0 12px;" data-lay="detail.title">' +
         '<div class="eyebrow">' + (diaryMode ? 'Diary · ' + esc(state.diaryDate) : rep ? (sel.wish ? 'Wishlist · 目標' : 'Reptile · ' + esc(sel.pid || '') + ' · Growth Log') : 'No. ' + no + ' · Growth Log') + '</div>' +
-        '<h1 class="title" id="sf-dtitle">' + esc(sel.name) + '</h1>' +
+        '<h1 class="title" id="sf-dtitle">' + esc(dispName(sel)) + '</h1>' +
         '<div class="detail-latin" id="sf-dlatin">' + esc(diaryMode ? (state.diaryDate + ' · ' + weekdayOf(state.diaryDate)) : (sel.latin || '')) + '</div>' +
       '</div>' +
       '<div class="metrics" data-lay="detail.metrics">' + metricsHtml + '</div>' +
