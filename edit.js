@@ -298,7 +298,9 @@
       return (plant.individuals || []).map(function (iv, i) {
         var ph = (iv.timeline || []).slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
         if (!ph.length) return '';
-        return '<p class="sfe-sub">' + esc(labelOf(iv)) + '</p><div class="sfe-grid">' + ph.map(function (t) {
+        return '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px"><p class="sfe-sub" style="margin:0">' + esc(labelOf(iv)) + '</p>' +
+          (iv.id && iv.cover ? '<button class="sfe-btn" data-reset="indiv" data-iv="' + i + '">個體封面還原預設</button>' : '') + '</div>' +
+          '<div class="sfe-grid">' + ph.map(function (t) {
           return '<div class="sfe-ph"><img loading="lazy" src="' + esc(thumb(t.photo)) + '" alt=""><div><span>' + esc(t.date || '') +
             (pc === t.photo ? ' <span class="cur">植物封面' + (plant.coverLocked ? '' : '(預設)') + '</span>' : '') +
             ((iv.cover || newest([iv])) === t.photo ? ' <span class="cur">個體封面' + (iv.cover ? '' : '(預設)') + '</span>' : '') + '</span>' +
@@ -309,11 +311,8 @@
       }).join('') || '<p class="sfe-hint">這株還沒有照片。</p>';
     }
     function resetBar() {
-      var ivs = (plant.individuals || []).filter(function (iv) { return iv.id && iv.cover; });
       return '<div class="sfe-row" style="margin:0 0 14px">' +
         '<button class="sfe-btn" data-reset="plant"' + (plant.coverLocked ? '' : ' disabled') + '>植物封面還原預設(最新照片)</button>' +
-        ivs.map(function (iv) { var i = plant.individuals.indexOf(iv);
-          return '<button class="sfe-btn" data-reset="indiv" data-iv="' + i + '">' + esc(iv.label || '無編號') + ' 個體封面還原預設</button>'; }).join('') +
         '</div><p class="sfe-hint" style="margin-top:-6px">' + (plant.coverLocked ? '植物封面:你選的(已鎖定)' : '植物封面:預設 · 自動顯示最新的照片') + '</p>';
     }
     var m = modal({
