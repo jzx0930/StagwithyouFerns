@@ -187,6 +187,15 @@ def parse_measure(text):
     if m: out['l'] = round(float(m.group(1)) / (10 if m.group(2).lower() == 'mm' else 1), 2)
     return out
 
+DATE_IN_TEXT = re.compile(r'(20\d\d)\s*[./\-年]\s*(\d{1,2})\s*[./\-月]\s*(\d{1,2})')
+def text_date(t):
+    """來源 · 母株文字裡第一個日期(例「某賣家 2026/05/26」→ 2026.05.26)"""
+    for m in DATE_IN_TEXT.finditer(t or ''):
+        d = norm_date(*m.groups())
+        if d: return d
+    return ''
+
+
 def parse_reptile_txt(text):
     """爬蟲資料夾的 .txt:
        入手:2026.05.29            → 入手日期(公開)
@@ -249,8 +258,9 @@ def parse_plant_title(title, cat, genus):
 
 # ---------------------------------------------------------------- 主流程
 class Sync:
-    def __init__(self, data, tree, read_text, knowledge_src=None, denied=None):
+    def __init__(self, data, tree, read_text, knowledge_src=None, denied=None, sources=None):
         self.d, self.tree, self.read_text = data, tree, read_text
+        self.db_sources = sources             # 資料庫的來源 · 母株文字 {(plant key, label): row};None = 這次沒讀到(只用 Drive .txt)
         self.denied = set(denied or ())       # 這次讀不到的資料夾 ID
         self.kb = knowledge_src
         self.inbox, self.log, self.n = [], [], {'photos': 0, 'mother': 0, 'diary': 0, 'individuals': 0, 'plants': 0,
@@ -729,6 +739,67 @@ class Sync:
             elif not any(iv['timeline'] or iv.get('mother') for iv in ivs):
                 self.flag('empty', p['fid'], '%s:植物資料夾裡還沒有照片' % p['name'], plant=p['name'], pid=p.get('pid', ''), drive=p['fid'])
 
+    def cell_texts(self, p, lab):
+        """這株某一格(個體編號)的來源 · 母株文字:Drive .txt(這次同步讀到的)優先,再來是網站上填的"""
+        pk, out = plant_key(p), []
+        mt = self.mother_texts.get((pk, lab)) or {}
+        row = (self.db_sources or {}).get((pk, lab)) or {}
+        out += [mt.get('source') or row.get('drive_source') or '', row.get('source') or '',
+                mt.get('mother') or row.get('drive_mother') or '', row.get('mother') or '']
+        return [x for x in out if x]
+
+    def set_acquired(self, p):
+        """個體的入手日 = 來源 · 母株文字裡寫的日期;自己沒寫 → 同組子編號(#03-1)→ 植物層共用那格;都沒有就不設(網站用最早的照片)"""
+        ivs = p.get('individuals', [])
+        def date_of(lab): return next((d for d in (text_date(t) for t in self.cell_texts(p, lab)) if d), '')
+        own = {iv.get('label') or '': date_of(iv.get('label') or '') for iv in ivs}
+        shared = date_of('') if len(ivs) > 1 or any(iv.get('label') for iv in ivs) else ''
+        for iv in ivs:
+            lab = iv.get('label') or ''
+            d = own.get(lab, '')
+            if not d:
+                m = re.match(r'^(#\d+)-(\d+)$', labkey(lab) or '')
+                if m:
+                    sib = sorted((int(re.match(r'^#\d+-(\d+)$', labkey(x.get('label')) or '#0-0').group(1)), own.get(x.get('label') or ''))
+                                 for x in ivs if x is not iv and re.match(r'^%s-\d+$' % re.escape(m.group(1)), labkey(x.get('label')) or '') and own.get(x.get('label') or ''))
+                    d = sib[0][1] if sib else ''
+            d = d or shared
+            if not d and self.db_sources is None: continue        # 資料庫沒讀到:網站上填的日期不知道,保留原本的
+            if (iv.get('acquired') or '') != d:
+                if d: iv['acquired'] = d
+                else: iv.pop('acquired', None)
+                self.meta = True
+
+    def flag_no_date(self):
+        """收件匣「沒有入手時間」:來源 · 母株沒寫日期的個體(網站先用最早的照片日期);寫上日期後下次同步自動消失"""
+        if self.db_sources is None: return                  # 資料庫沒讀到時不判斷(不知道網站上填了什麼)
+        for p in self.d['plants']:
+            if p['category'] == '日記' or not p.get('fid'): continue
+            if p['category'] == REPTILE:
+                if not p.get('wish') and not p.get('acquired'):
+                    self.flag('no_date', p['fid'], '%s:還沒有入手時間(在「爬蟲」資料夾的 .txt 寫「入手:日期」)' % p['name'], plant=p['name'], pid=p.get('pid', ''), drive=p['fid'])
+                continue
+            ivs = p.get('individuals', [])
+            def has_text(iv):                                # 自己、同組子編號、植物層共用那格,任何一格有來源 · 母株文字
+                lab = iv.get('label') or ''
+                if self.cell_texts(p, lab) or ((len(ivs) > 1 or lab) and self.cell_texts(p, '')): return True
+                m = re.match(r'^(#\d+)-\d+$', labkey(lab) or '')
+                return bool(m) and any(self.cell_texts(p, x.get('label') or '') for x in ivs
+                                       if x is not iv and re.match(r'^%s-\d+$' % re.escape(m.group(1)), labkey(x.get('label')) or ''))
+            nos = [iv.get('label') or '' for iv in ivs if not has_text(iv)]
+            if nos:
+                w = '、'.join(sorted((l for l in nos if l), key=labsort)) if any(nos) else ''
+                self.flag('no_source', '%s:%s' % (p['fid'], ','.join(sorted(nos))),
+                          '%s:%s還沒有來源資訊(在「來源 · 母株」填跟誰買、在哪買、日期)' % (p['name'], (w + ' ') if w else ''),
+                          plant=p['name'], pid=p.get('pid', ''), drive=p['fid'])
+            miss = [iv for iv in ivs if not iv.get('acquired')]
+            if not miss: continue
+            labs = [iv.get('label') or '' for iv in miss]
+            what = '、'.join(sorted((l for l in labs if l), key=labsort)) if any(labs) else ''
+            self.flag('no_date', '%s:%s' % (p['fid'], ','.join(sorted(labs))),
+                      '%s:%s還沒有入手時間(在「來源 · 母株」寫上日期,例:賣家 2026/05/30)' % (p['name'], (what + ' ') if what else ''),
+                      plant=p['name'], pid=p.get('pid', ''), drive=p['fid'])
+
     def remove_gone_plants(self):
         """整個資料夾在 Drive 已經不見(刪除 / 丟到垃圾桶)、網站上這筆也沒有任何照片 → 移除並退役 ID。
         有照片的照舊只提醒(remove_deleted 的 missing),交給人決定。這次有資料夾讀不到、或根目錄沒讀到時不動。"""
@@ -870,13 +941,19 @@ class Sync:
                 if not newest and not p.get('cover'):
                     newest = next((m for iv in p.get('individuals', []) for m in (iv.get('mother') or [])), '')
                 if newest and p.get('cover') != newest: p['cover'] = newest; self.meta = True
+            if p.get('category') not in ('日記', REPTILE): self.set_acquired(p)
             if p.get('category') == REPTILE:                 # 爬蟲:入手日期 = .txt 寫的;沒寫就用最早的照片;目標(還沒擁有)沒有入手日
                 ds = [t['date'] for iv in p.get('individuals', []) for t in iv['timeline'] if t.get('date')]
                 want = '' if p.get('wish') else (p.get('acquired') or (min(ds) if ds else ''))
                 if p.get('date') != want: p['date'] = want
+            elif p.get('category') != '日記':              # 植物入手日 = 各個體(來源 · 母株寫的日期,沒寫就用最早的照片)裡最早的
+                eff = [iv.get('acquired') or min([t['date'] for t in iv['timeline'] if t.get('date')] or ['']) for iv in p.get('individuals', [])]
+                eff = [x for x in eff if x]
+                if eff and p.get('date') != min(eff): p['date'] = min(eff); self.meta = True
             elif not p.get('date'):
                 ds = [t['date'] for iv in p.get('individuals', []) for t in iv['timeline'] if t.get('date')]
                 p['date'] = min(ds) if ds else ''
+        self.flag_no_date()
         self.validate()
         return self
 
@@ -954,6 +1031,20 @@ def push_mother_texts(sync):
         print('(寫入來源·母株文字失敗,不影響同步:%s)' % e)
 
 
+def fetch_sources():
+    """讀資料庫的來源 · 母株文字(算入手日期用;只在同步程式裡用,不寫進公開檔案)。讀不到回 None"""
+    url, key = os.environ.get('SUPABASE_URL'), os.environ.get('SUPABASE_SERVICE_KEY')
+    if not url or not key: return None
+    try:
+        import requests
+        H = {'apikey': key, 'Authorization': 'Bearer ' + key, 'Accept-Profile': 'swf'}
+        r = requests.get(url.rstrip('/') + '/rest/v1/sources?select=*&limit=10000', headers=H, timeout=60)
+        if r.status_code != 200: return None
+        return {(x['plant_key'], x.get('label') or ''): x for x in r.json()}
+    except Exception as e:
+        print('(讀資料庫的來源文字失敗,入手日期這次只看 Drive .txt:%s)' % e); return None
+
+
 def push_label_moves(sync):
     """個體改編號 / 互換編號 → swf.sources(來源 · 母株文字,以 植物+編號 為鍵)跟著搬。
     先全部搬到暫時的編號,再搬到新編號,互換(#01 ↔ #03)也不會撞在一起。"""
@@ -999,7 +1090,7 @@ def push_supabase(sync, status, err=''):
             requests.post(base + 'sync_inbox', headers=H, timeout=30, data=json.dumps(new, ensure_ascii=False).encode('utf-8'))
         if status == 'ok':                     # 每次同步都會重新檢查的提醒(還沒有照片、命名不合規、不認得的資料夾、改名衝突…):這次沒再出現 = 已經解決 → 自動標成已處理
             now_keys = {i['payload']['key'] for i in sync.inbox}
-            r = requests.get(base + 'sync_inbox?select=id,payload&status=eq.open&kind=in.(empty,mother_place,naming,folder,rename,missing,denied,loose)&limit=1000', headers=H, timeout=30)
+            r = requests.get(base + 'sync_inbox?select=id,payload&status=eq.open&kind=in.(empty,mother_place,naming,folder,rename,missing,denied,loose,no_date,no_source)&limit=1000', headers=H, timeout=30)
             done = [x['id'] for x in (r.json() if r.ok else []) if (x.get('payload') or {}).get('key') not in now_keys]
             for i in range(0, len(done), 100):
                 requests.patch(base + 'sync_inbox?id=in.(%s)' % ','.join(str(x) for x in done[i:i + 100]), headers=H, timeout=30,
@@ -1033,7 +1124,7 @@ def main():
     if len(tree) < 50 or files < 500:
         print('讀到的內容異常地少(可能是金鑰或分享權限問題),為安全起見不做任何變更。'); sys.exit(1)
     try:
-        s = Sync(data, tree, drive.read_text, kb, denied=getattr(drive, 'denied_ids', set())).run()
+        s = Sync(data, tree, drive.read_text, kb, denied=getattr(drive, 'denied_ids', set()), sources=fetch_sources()).run()
     except Exception as e:
         push_supabase(None, 'error', str(e)); raise
     print('結果:' + s.summary())

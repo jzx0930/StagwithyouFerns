@@ -120,6 +120,13 @@
   var REP = '爬蟲';
   function isRep(p) { return !!p && p.category === REP; }
   function reps() { return (state.data || []).map(function (p, i) { return { p: p, i: i }; }).filter(function (x) { return isRep(x.p); }); }
+  // 入手日:這個個體在「來源 · 母株」寫的日期 → 這個個體最早的照片 → 植物的入手日
+  function acqDate(p, iv) {
+    if (isRep(p) || !iv) return (p && p.date) || '';
+    if (iv.acquired) return iv.acquired;
+    var ds = (iv.timeline || []).map(function (t) { return t.date; }).filter(Boolean).sort();
+    return ds[0] || (p && p.date) || '';
+  }
   function fmtNum(v) { return (Math.round(v * 10) / 10).toString(); }
   // 成長曲線(體重 / 背甲長):純 SVG,一張圖一條線
   function growthChart(list, key, unit, label) {
@@ -1050,7 +1057,7 @@
         '<div class="metric"><div class="k">本篇照片</div><div class="v">' + total + ' 張</div></div>'
       : idMetric +
         (rep && sel.wish ? '<div class="metric"><div class="k">狀態</div><div class="v">目標 · 還沒擁有</div></div>'
-                         : '<div class="metric"><div class="k">' + (rep ? '入手' : '入手 / 種植') + '</div><div class="v">' + esc(sel.date || '') + '</div></div>') +
+                         : '<div class="metric"><div class="k">' + (rep ? '入手' : '入手 / 種植') + '</div><div class="v">' + esc(acqDate(sel, cur)) + '</div></div>') +
         (rep && (sel.measures || []).length ? (function () { var m = sel.measures[sel.measures.length - 1];
           return '<div class="metric"><div class="k">最新紀錄 · ' + esc(m.d) + '</div><div class="v">' + [m.w != null ? fmtNum(m.w) + ' g' : '', m.l != null ? fmtNum(m.l) + ' cm' : ''].filter(Boolean).join(' · ') + '</div></div>'; })() : '') +
         '<div class="metric"><div class="k">累積照片</div><div class="v">' + photoCount(sel) + ' 張</div></div>' +

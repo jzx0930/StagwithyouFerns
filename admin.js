@@ -277,7 +277,8 @@
   }
 
   var KIND = { new_plant: '缺介紹', rename: '改名', missing: '照片不見', duplicate: '重複上傳', loose: '散落照片', diary_loose: '日記散照',
-               naming: '命名不合規', folder: '不認得的資料夾', media: '介質', denied: '讀不到', mother_place: '母株位置', empty: '還沒有照片' };
+               naming: '命名不合規', folder: '不認得的資料夾', media: '介質', denied: '讀不到', mother_place: '母株位置', empty: '還沒有照片',
+               no_date: '沒有入手時間', no_source: '沒有來源資訊' };
   // 收件匣「前往處理」:跟某一株有關的 → 開網站上那一株的頁面(在網頁上直接編輯);另外附「開 Drive」給要在 Drive 補照片 / 搬資料夾的情況。
   // 回傳 { href: 網站頁面或 Drive, drive: 另附的 Drive 連結 }
   function isDriveId(v) { return /^[A-Za-z0-9_-]{20,}$/.test(v || ''); }

@@ -79,7 +79,9 @@ def build():
         T['plants'].append({'key': key, 'pid': pid, 'name': p['name'], 'latin': p.get('latin') or '',
                             'category': p['category'], 'date': p.get('date') or '', 'note': p.get('note') or '',
                             'cover': p.get('cover') or '', 'cover_locked': bool(p.get('coverLocked')),
-                            'extra': {k: p[k] for k in EXTRA_KEYS if p.get(k)},          # 爬蟲:目標 / 入手日 / 體重背甲(swf_009)
+                            'extra': dict({k: p[k] for k in EXTRA_KEYS if p.get(k)},   # 爬蟲:目標 / 入手日 / 體重背甲(swf_009)
+                                          **({'ivAcq': {iv['id']: iv['acquired'] for iv in p.get('individuals') or [] if iv.get('id') and iv.get('acquired')}}
+                                             if any(iv.get('acquired') for iv in p.get('individuals') or []) else {})),   # 個體入手日(來源 · 母株寫的日期)
                             'is_public': True, 'sort': pi})
         if p.get('fid'):
             T['plant_folders'].append({'plant_key': key, 'fid': p['fid']})

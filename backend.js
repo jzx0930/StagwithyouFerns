@@ -64,6 +64,7 @@
       if (ex.wish) o.wish = true;
       if (ex.acquired) o.acquired = ex.acquired;
       if (ex.measures && ex.measures.length) o.measures = ex.measures;
+      var ivAcq = ex.ivAcq || {};                                   // 個體入手日(來源 · 母株寫的日期,同步算好的)
       o.key = p.key;
       var mine = indByPlant[p.key] || [];
       var shared = mine.filter(function (iv) { return isShared(iv.id); })[0];   // 植物層的共用母株(隱藏個體 M-<代碼>)
@@ -79,6 +80,7 @@
         if (mother.length) v.mother = mother;
         if (iv.mother_info) v.motherInfo = iv.mother_info;
         if (iv.mother_public) v.motherPublic = true;
+        if (ivAcq[iv.id]) v.acquired = ivAcq[iv.id];
         v.timeline = ph.filter(function (x) { return x.kind !== 'mother'; }).map(function (x) {
           return { date: x.date || '', tag: x.tag || '', note: x.note || '', photo: x.drive_id };
         });
