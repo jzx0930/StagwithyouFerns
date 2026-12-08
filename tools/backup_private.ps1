@@ -20,7 +20,9 @@ if (-not (Test-Path -LiteralPath $drive)) { $drive = Join-Path $env:USERPROFILE 
 $dest = Join-Path $drive 'SWF私人備份'
 New-Item -ItemType Directory -Path $dest -Force | Out-Null
 
-$H = @{ apikey = $key; Authorization = "Bearer $key"; 'Accept-Profile' = 'swf' }
+# 新版金鑰(sb_secret_…)不是 JWT,只能放在 apikey 標頭;放進 Authorization 會被拒(401)。舊版 JWT 金鑰兩個都放。
+$H = @{ apikey = $key; 'Accept-Profile' = 'swf' }
+if (-not $key.StartsWith('sb_')) { $H['Authorization'] = "Bearer $key" }
 $tables = [ordered]@{
   sources       = 'select=*'
   articles      = 'select=*&admin_only=eq.true'
@@ -33,7 +35,7 @@ $tables = [ordered]@{
   views         = 'select=*'
 }
 $out = [ordered]@{ backup_at = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss'); tables = [ordered]@{} }
-$total = 0
+$total = 0; $fail = 0
 foreach ($t in $tables.Keys) {
   $rows = @(); $off = 0; $page = 1000
   try {
@@ -46,10 +48,14 @@ foreach ($t in $tables.Keys) {
     $out.tables[$t] = $rows; $total += $rows.Count
     Write-Host ("  {0,-14} {1} 筆" -f $t, $rows.Count)
   } catch {
-    Write-Host ("  {0,-14} 讀取失敗(這張表可能還沒建立,略過):{1}" -f $t, $_.Exception.Message)
+    $detail = ''
+    try { $detail = (New-Object IO.StreamReader($_.Exception.Response.GetResponseStream())).ReadToEnd() } catch {}
+    Write-Host ("  {0,-14} 讀取失敗,略過:{1} {2}" -f $t, $_.Exception.Message, $detail)
+    $fail++
   }
 }
 $fn = Join-Path $dest ('swf_backup_' + (Get-Date).ToString('yyyyMMdd_HHmm') + '.json')
 ($out | ConvertTo-Json -Depth 20) | Out-File -LiteralPath $fn -Encoding utf8
 Get-ChildItem -LiteralPath $dest -Filter 'swf_backup_*.json' | Sort-Object Name -Descending | Select-Object -Skip 20 | Remove-Item -Force
+if ($fail -eq $tables.Count) { Remove-Item -LiteralPath $fn -Force; Done '全部讀取失敗,沒有存檔。請把上面的訊息截圖給 Claude。' }
 Done ("完成:共 {0} 筆,存到 {1}" -f $total, $fn)
