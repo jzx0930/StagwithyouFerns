@@ -127,6 +127,14 @@
     var ds = (iv.timeline || []).map(function (t) { return t.date; }).filter(Boolean).sort();
     return ds[0] || (p && p.date) || '';
   }
+  // 距今多久:「1.2 年」(滿 1 年以上用年,未滿 1 年用月、未滿 1 個月用天)
+  function agoHTML(d) {
+    var m = String(d || '').match(/^(\d{4})\.(\d{2})\.(\d{2})$/); if (!m) return '';
+    var days = (Date.now() - new Date(+m[1], +m[2] - 1, +m[3]).getTime()) / 864e5;
+    if (!(days >= 0)) return '';
+    var t = days >= 365 ? (days / 365.25).toFixed(1) + ' 年' : days >= 30 ? Math.floor(days / 30.44) + ' 個月' : Math.floor(days) + ' 天';
+    return '<span class="ago">' + t + '</span>';
+  }
   function fmtNum(v) { return (Math.round(v * 10) / 10).toString(); }
   // 成長曲線(體重 / 背甲長):純 SVG,一張圖一條線
   function growthChart(list, key, unit, label) {
@@ -1057,7 +1065,7 @@
         '<div class="metric"><div class="k">本篇照片</div><div class="v">' + total + ' 張</div></div>'
       : idMetric +
         (rep && sel.wish ? '<div class="metric"><div class="k">狀態</div><div class="v">目標 · 還沒擁有</div></div>'
-                         : '<div class="metric"><div class="k">' + (rep ? '入手' : '入手 / 種植') + '</div><div class="v">' + esc(acqDate(sel, cur)) + '</div></div>') +
+                         : '<div class="metric"><div class="k">' + (rep ? '入手' : '入手 / 種植') + '</div><div class="v">' + esc(acqDate(sel, cur)) + agoHTML(acqDate(sel, cur)) + '</div></div>') +
         (rep && (sel.measures || []).length ? (function () { var m = sel.measures[sel.measures.length - 1];
           return '<div class="metric"><div class="k">最新紀錄 · ' + esc(m.d) + '</div><div class="v">' + [m.w != null ? fmtNum(m.w) + ' g' : '', m.l != null ? fmtNum(m.l) + ' cm' : ''].filter(Boolean).join(' · ') + '</div></div>'; })() : '') +
         '<div class="metric"><div class="k">累積照片</div><div class="v">' + photoCount(sel) + ' 張</div></div>' +

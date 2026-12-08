@@ -672,3 +672,4 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   .rd-pic { width: 64px; height: 64px; border-radius: 14px; }
   .rd-go { width: 100%; text-align: right; }
 }
+.metric .v .ago { font-family: var(--mono); font-size: calc(12px * var(--fs-scale)); color: var(--green-mint); margin-left: 10px; letter-spacing: .04em; white-space: nowrap; }
