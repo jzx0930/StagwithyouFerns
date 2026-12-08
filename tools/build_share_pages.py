@@ -43,7 +43,7 @@ def summary(note, limit=110):
 
 
 def newest_photo(ivs):
-    tl = [t for iv in ivs for t in iv.get('timeline') or [] if t.get('photo')]
+    tl = [t for iv in ivs for t in iv.get('timeline') or [] if t.get('photo') and not t.get('video')]   # 影片不當預覽圖
     return max(tl, key=lambda t: t.get('date') or '')['photo'] if tl else ''
 
 

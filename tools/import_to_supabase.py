@@ -103,7 +103,8 @@ def build():
                     seen_photo[ph] = iid
                     T['photos'].append({'drive_id': ph, 'individual_id': iid, 'kind': kind,
                                         'date': t.get('date') or '', 'tag': t.get('tag') or '',
-                                        'note': t.get('note') or '', 'sort': k, 'trashed': False})
+                                        'note': t.get('note') or '', 'sort': k, 'trashed': False,
+                                        'is_video': bool(t.get('video'))})       # 影片(swf_010)
         # 植物層的共用母株(Drive 植物夾裡、和 #NN 並排的「母株」)→ 存成一個隱藏的個體「M-<植物代碼>」,
         # 沿用母株照片的公開開關(mother_public)與讀取權限;backend.js 讀回來時會變回植物的 mother,不會出現在個體清單
         if not diary and p.get('mother'):
@@ -216,6 +217,10 @@ def main():
     r = requests.get(url + '/rest/v1/individuals?select=mother_public&limit=1', headers=H, timeout=60)
     if r.status_code != 200:
         for row in T['individuals']: row.pop('mother_public', None)
+    r = requests.get(url + '/rest/v1/photos?select=is_video&limit=1', headers=H, timeout=60)
+    if r.status_code != 200:                   # 還沒執行 swf_010(影片)→ 先不寫 is_video
+        print('  (資料庫還沒有 photos.is_video 欄位:影片先當照片寫入,請執行 swf_010_videos.sql)')
+        for row in T['photos']: row.pop('is_video', None)
     r = requests.get(url + '/rest/v1/plants?select=extra&limit=1', headers=H, timeout=60)
     if r.status_code != 200:                   # 還沒執行 swf_009(爬蟲世界)→ 先不寫 extra
         print('  (資料庫還沒有 plants.extra 欄位:爬蟲的目標 / 入手日 / 體重背甲先不寫入,請執行 swf_009_reptiles.sql)')

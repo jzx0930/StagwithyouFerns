@@ -122,6 +122,8 @@ def plant_key(p):
 
 
 def is_img(f): return (f.get('mimeType') or '').startswith('image/')
+def is_video(f): return (f.get('mimeType') or '').startswith('video/')
+def is_media(f): return is_img(f) or is_video(f)        # 時間軸收照片與影片(母株夾只收照片)
 def is_txt(f): return f.get('mimeType') == 'text/plain' or f['name'].lower().endswith('.txt')
 def labnum(l):
     m = re.search(r'\d+', l or ''); return int(m.group()) if m else -1
@@ -338,9 +340,11 @@ class Sync:
         for f in self.dedupe(imgs):
             self.seen[f['id']] = (p, iv, 'timeline', f)
             if f['id'] in self.known: continue
-            iv['timeline'].append({'date': photo_date(f), 'tag': iv.get('label') or '', 'note': '', 'photo': f['id']})
+            node = {'date': photo_date(f), 'tag': iv.get('label') or '', 'note': '', 'photo': f['id']}
+            if is_video(f): node['video'] = True                 # 影片:網站顯示縮圖 + ▶,點了用 Drive 播放器播放
+            iv['timeline'].append(node)
             self.known[f['id']] = (p, iv, 'timeline'); self.n['photos'] += 1
-            self.log.append('+ 照片 %s %s %s' % (p['name'], iv.get('label') or '', photo_date(f)))
+            self.log.append('+ %s %s %s %s' % ('影片' if is_video(f) else '照片', p['name'], iv.get('label') or '', photo_date(f)))
 
     def add_mother(self, p, iv, folder_id):
         items = self.kids(folder_id)
@@ -377,7 +381,7 @@ class Sync:
 
     def sole_owner(self, p, sub_items):
         """資料夾裡(含母株夾)已知的照片全部屬於同一個個體 → 回傳那個個體;沒有照片或混在一起 → None"""
-        imgs = [f for f in sub_items if is_img(f)]
+        imgs = [f for f in sub_items if is_media(f)]
         for s_ in [f for f in sub_items if f['mimeType'] == FOLDER and f['name'].strip() == '母株']:
             imgs += [f for f in self.kids(s_['id']) if is_img(f)]
         owners = {id(k[1]): k[1] for k in (self.known.get(f['id']) for f in imgs) if k and k[0] is p and k[1] is not p}
@@ -411,7 +415,7 @@ class Sync:
     def relabel_into(self, p, key, nick, sub_items, keys, loose_ids):
         """新的 #NN 夾裡如果全是「同一個既有個體」的舊照片,而那個個體自己已沒有位置
         (無編號且植物夾已無它的散照,或它原本的 #夾 不在了)→ 視為改編號:沿用原 ID,不另發新號。"""
-        imgs = [f for f in sub_items if is_img(f)]
+        imgs = [f for f in sub_items if is_media(f)]
         for s_ in [f for f in sub_items if f['mimeType'] == FOLDER and f['name'].strip() == '母株']:
             imgs += [f for f in self.kids(s_['id']) if is_img(f)]
         owners = {}
@@ -440,7 +444,7 @@ class Sync:
 
     def do_plant(self, p, folder):
         items = self.kids(folder['id'])
-        loose = [f for f in items if is_img(f)]
+        loose = [f for f in items if is_media(f)]
         keys = {labkey(f['name']) for f in items if f['mimeType'] == FOLDER and labkey(f['name'])}
         present = {f['id'] for f in items if f['mimeType'] == FOLDER}
         assign = self.assign_folders(p, items, present)
@@ -470,7 +474,7 @@ class Sync:
             key, nick = labkey(sub['name']), m.group(3).strip()
             if (p['fid'], key) in self.folders:            # 同一個編號有兩個資料夾(例 #03-甲、#03-乙)→ 提醒,第二個先不處理
                 for f in self.kids(sub['id']):
-                    if is_img(f): self.seen[f['id']] = (p, None, 'timeline', f)
+                    if is_media(f): self.seen[f['id']] = (p, None, 'timeline', f)
                 self.flag('naming', sub['id'], '%s:有兩個資料夾都是 %s(%s),請改成不同編號,例如 %s-1、%s-2' % (p['name'], key, sub['name'], key, key),
                           plant=p['name'], pid=p.get('pid', ''), drive=sub['id'])
                 continue
@@ -490,7 +494,7 @@ class Sync:
                 if iv.get('name'): self.log.append('~ 個體暱稱 %s %s:%s → %s' % (p['name'], iv.get('label') or '', iv['name'], nick)); self.n['renamed'] += 1
                 iv['name'] = nick
             if iv.get('folder') != sub['id']: iv['folder'] = sub['id']; self.meta = True   # 記住個體的 Drive 資料夾 ID
-            self.add_timeline(p, iv, [f for f in sub_items if is_img(f)])
+            self.add_timeline(p, iv, [f for f in sub_items if is_media(f)])
             for s in [f for f in sub_items if f['mimeType'] == FOLDER and f['name'].strip() == '母株']:
                 self.add_mother(p, iv, s['id'])
 
@@ -569,9 +573,9 @@ class Sync:
         if dp is None: return
         iv = dp['individuals'][0]
         items = self.kids(folder['id'])
-        loose = [f for f in items if is_img(f) and f['id'] not in self.known]
+        loose = [f for f in items if is_media(f) and f['id'] not in self.known]
         if loose: self.flag('diary_loose', folder['id'], '日記:有 %d 張照片沒放進日期資料夾' % len(loose), photos=[f['id'] for f in loose])
-        for f in [x for x in items if is_img(x)]: self.seen[f['id']] = (dp, iv, 'timeline', f)
+        for f in [x for x in items if is_media(x)]: self.seen[f['id']] = (dp, iv, 'timeline', f)
         for sub in [f for f in items if f['mimeType'] == FOLDER]:
             date = sub['name'].strip()
             if not re.match(r'^20\d\d\.\d\d\.\d\d$', date): continue
@@ -579,7 +583,7 @@ class Sync:
             txts = [x for x in sub_items if is_txt(x)]
             note = self.read_text(txts[0]['id']) if txts else None
             old = next((t['note'] for t in iv['timeline'] if t['date'] == date and t.get('note')), '')
-            for f in [x for x in sub_items if is_img(x)]:
+            for f in [x for x in sub_items if is_media(x)]:
                 self.seen[f['id']] = (dp, iv, 'timeline', f)
                 if f['id'] in self.known:
                     if self.known[f['id']][1] is iv:           # 日記照片被搬到別的日期夾 → 跟著改日期
@@ -588,7 +592,7 @@ class Sync:
                                 t['date'] = date; t['note'] = note if note is not None else old
                                 self.n['moved'] += 1; self.log.append('~ 日記照片改日期 → %s' % date)
                     continue
-                iv['timeline'].append({'date': date, 'tag': '', 'note': note if note is not None else old, 'photo': f['id']})
+                iv['timeline'].append(dict({'date': date, 'tag': '', 'note': note if note is not None else old, 'photo': f['id']}, **({'video': True} if is_video(f) else {})))
                 self.known[f['id']] = (dp, iv, 'timeline'); self.n['diary'] += 1
                 self.log.append('+ 日記 %s' % date)
             if note is not None and note != old and any(t['date'] == date for t in iv['timeline']):   # 只剩文字、沒有照片的日期不算
@@ -632,7 +636,9 @@ class Sync:
             if k1 == 'timeline':
                 d = (node or {}).get('date') or photo_date(f)
                 note = (node or {}).get('note', '') if p1['category'] != '日記' else ''
-                iv1['timeline'].append({'date': d, 'tag': iv1.get('label') or '', 'note': note, 'photo': ph})
+                nn = {'date': d, 'tag': iv1.get('label') or '', 'note': note, 'photo': ph}
+                if (node or {}).get('video') or is_video(f): nn['video'] = True
+                iv1['timeline'].append(nn)
             else:
                 iv1.setdefault('mother', []).append(ph)
             self.known[ph] = (p1, iv1, k1); self.n['moved'] += 1
@@ -873,7 +879,7 @@ class Sync:
                     self.n['moved'] += 1
             items = self.kids(f['id'])
             iv = p['individuals'][0] if p['individuals'] else None
-            imgs = [x for x in items if is_img(x)]
+            imgs = [x for x in items if is_media(x)]
             if iv is None:
                 iv = {'label': '', 'name': '', 'cover': '', 'timeline': [], 'id': self.new_individual_id(p['pid'])}
                 p['individuals'].append(iv); self.n['individuals'] += 1
@@ -936,7 +942,7 @@ class Sync:
                 iv['timeline'].sort(key=lambda t: t.get('date', ''))
                 # 個體封面不再自動填:空白 = 預設,網站顯示這個個體最新的照片(自己選過的才存在 cover)
             if not p.get('coverLocked'):              # 植物封面預設 = 最新的照片(在後台「還原預設」也是回到這個)
-                tl = [t for iv in p.get('individuals', []) for t in iv['timeline'] if t.get('photo')]
+                tl = [t for iv in p.get('individuals', []) for t in iv['timeline'] if t.get('photo') and not t.get('video')]   # 影片不當封面
                 newest = max(tl, key=lambda t: t.get('date', '')) ['photo'] if tl else ''
                 if not newest and not p.get('cover'):
                     newest = next((m for iv in p.get('individuals', []) for m in (iv.get('mother') or [])), '')

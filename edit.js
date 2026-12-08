@@ -293,11 +293,11 @@
 
   function coverPicker(plant, done) {
     needKey(plant);
-    function newest(ivs) { var b = null; ivs.forEach(function (x) { (x.timeline || []).forEach(function (t) { if (t.photo && (!b || String(t.date) >= String(b.date))) b = t; }); }); return b ? b.photo : ''; }
+    function newest(ivs) { var b = null; ivs.forEach(function (x) { (x.timeline || []).forEach(function (t) { if (t.photo && !t.video && (!b || String(t.date) >= String(b.date))) b = t; }); }); return b ? b.photo : ''; }
     function html() {
       var pc = plant.coverLocked ? plant.cover : newest(plant.individuals || []);      // 目前實際顯示的植物封面
       return (plant.individuals || []).map(function (iv, i) {
-        var ph = (iv.timeline || []).slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
+        var ph = (iv.timeline || []).filter(function (t) { return !t.video; }).slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });   // 影片不能當封面
         if (!ph.length) return '';
         return '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px"><p class="sfe-sub" style="margin:0">' + esc(labelOf(iv)) + '</p>' +
           (iv.id && iv.cover ? '<button class="sfe-btn" data-reset="indiv" data-iv="' + i + '">個體封面還原預設</button>' : '') + '</div>' +

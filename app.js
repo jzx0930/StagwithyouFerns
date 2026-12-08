@@ -143,7 +143,7 @@
       if (p.category === '日記' || p.wish) return;
       var best = null, bi = -1;
       (p.individuals || []).forEach(function (iv, k) {
-        (iv.timeline || []).forEach(function (t) { if (t.photo && t.date && (!best || t.date > best.date)) { best = t; bi = k; } });
+        (iv.timeline || []).forEach(function (t) { if (t.photo && t.date && !t.video && (!best || t.date > best.date)) { best = t; bi = k; } });
       });
       if (best) out.push({ p: p, i: i, k: bi, t: best });
     });
@@ -162,7 +162,7 @@
   }
   // 成長對比:同一個體最早與最新的照片,左右拖曳比較
   function compareHTML(cur) {
-    var tl = (cur && cur.timeline || []).filter(function (t) { return t.photo && t.date; }).slice().sort(function (a, b) { return a.date.localeCompare(b.date); });
+    var tl = (cur && cur.timeline || []).filter(function (t) { return t.photo && t.date && !t.video; }).slice().sort(function (a, b) { return a.date.localeCompare(b.date); });
     if (tl.length < 2 || tl[0].date === tl[tl.length - 1].date) return '';
     var a = tl[0], b = tl[tl.length - 1], days = dayDiff(a.date, b.date);
     return '<div class="tl-head" data-lay="detail.compareHead"><h2>成長對比</h2><div class="tl-order">' + esc(a.date) + ' → ' + esc(b.date) + ' · 相隔 ' + spanText(days) + '</div></div>' +
@@ -362,7 +362,7 @@
   function newestPhoto(p, iv) {
     var best = null;
     ((iv ? [iv] : (p && p.individuals) || [])).forEach(function (x) {
-      (x.timeline || []).forEach(function (t) { if (t.photo && (!best || String(t.date) >= String(best.date))) best = t; });
+      (x.timeline || []).forEach(function (t) { if (t.photo && !t.video && (!best || String(t.date) >= String(best.date))) best = t; });
     });
     return best ? best.photo : '';
   }
@@ -1224,7 +1224,13 @@
       var num = String(i + 1).padStart(2, '0');
       var tot = String(total).padStart(2, '0');
       var photo;
-      if (e.photo) {
+      if (e.photo && e.video) {                              // 影片:縮圖 + ▶,點了用 Google Drive 播放器播放
+        photo = '<div class="tl-photo tl-video" data-lay="detail.photo" data-act="video" data-id="' + esc(e.photo) + '" title="播放影片">' +
+          '<img src="' + esc(driveImg(e.photo, 1200)) + '" alt="影片" loading="lazy" decoding="async" onload="this.parentNode.classList.add(\'ld\')" onerror="this.style.visibility=\'hidden\';this.parentNode.classList.add(\'ld\',\'noth\')">' +
+          '<span class="vplay" aria-hidden="true">▶</span><span class="vbadge">影片</span>' +
+          '<span class="tag">' + esc(e.tag || '') + '</span>' +
+        '</div>';
+      } else if (e.photo) {
         var url = driveImg(e.photo, 1600);
         var big = driveImg(e.photo, 2600);
         photo = '<div class="tl-photo" data-lay="detail.photo" data-act="zoom" data-url="' + esc(big) + '">' +
@@ -1308,7 +1314,7 @@
       '<div class="metrics" data-lay="detail.metrics">' + metricsHtml + '</div>' +
       (SOC && !diaryMode ? SOC.barHTML(sel) : '') +
       (!diaryMode && cur.id ? '<div class="share-row"><span class="pill-btn share-btn" data-act="share" data-id="' + esc(cur.id) + '" role="button" tabindex="0">↗ 分享這株</span>' +
-        ((cur.timeline || []).filter(function (x) { return x.photo; }).length > 1 ? '<span class="pill-btn share-btn" data-act="slides" role="button" tabindex="0">▶ 幻燈片</span>' : '') + '</div>' : '') +
+        ((cur.timeline || []).filter(function (x) { return x.photo && !x.video; }).length > 1 ? '<span class="pill-btn share-btn" data-act="slides" role="button" tabindex="0">▶ 幻燈片</span>' : '') + '</div>' : '') +
       (AUC && !diaryMode ? AUC.blockHTML(cur.id) : '') +
       shopRow(sel, state.selected, true) +
       (state.admin && !diaryMode ? '<div class="ed-bar ed-center">' + edBtn('ed-note', '✎ 編輯介紹') +
@@ -1467,6 +1473,7 @@
     else if (act === 'lobby' || act === 'lobby-from-detail') { state.species = null; state.diaryDate = null; go('lobby'); }
     else if (act === 'back-grid') { state.diaryDate = null; go('grid'); }
     else if (act === 'reptiles') { go('reptiles'); }
+    else if (act === 'video') { openVideo(t.getAttribute('data-id')); }
     else if (act === 'zoom') {                              // 燈箱:同一區(時間軸 / 母株照片)的照片可以左右換張
       var grp = t.closest('[data-lay="detail.timeline"], .mother-photos, .kb-body') || app;
       var zl = [].slice.call(grp.querySelectorAll('[data-act="zoom"]')).map(function (x) { return x.getAttribute('data-url'); }).filter(Boolean);
@@ -1483,7 +1490,7 @@
     }
     else if (act === 'slides') {                             // 幻燈片:這個個體的照片,最早 → 最新自動輪播
       var sv = curIndiv(), spl = curPlant();
-      var sl = (sv && sv.timeline || []).filter(function (x) { return x.photo; }).slice().sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); })
+      var sl = (sv && sv.timeline || []).filter(function (x) { return x.photo && !x.video; }).slice().sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); })
         .map(function (x) { return { src: driveImg(x.photo, 1600), date: x.date, note: String(x.note || '').replace(/\*+/g, '').trim() }; });
       if (window.SWFUX) window.SWFUX.slideshow(sl, (spl ? dispName(spl) : '') + (sv && (sv.label || sv.name) ? ' ' + indivLabel(sv) : ''));
     }
@@ -1509,6 +1516,21 @@
   // 縮放只作用在這張圖(transform),整個網頁不會被放大,所以版面不會亂掉。開啟時會新增一筆瀏覽紀錄,手機按返回就是關閉。
   var LB = { s: 1, x: 0, y: 0, img: null };
   var lbTouch = (function () { try { return window.matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } })();
+  // 影片:全螢幕用 Google Drive 播放器(網站不存影片檔;Drive 剛上傳的影片要等它處理完才能播)
+  function openVideo(id) {
+    if (!id) return;
+    var box = document.createElement('div'); box.className = 'vbox'; box.setAttribute('role', 'dialog');
+    box.innerHTML = '<div class="vbox-in"><iframe src="https://drive.google.com/file/d/' + encodeURIComponent(id) + '/preview" allow="autoplay; fullscreen" allowfullscreen title="影片"></iframe></div>' +
+      '<div class="lb-close vbox-close" role="button" tabindex="0">✕ 關閉</div>' +
+      '<a class="vbox-open" href="https://drive.google.com/file/d/' + encodeURIComponent(id) + '/view" target="_blank" rel="noopener">在 Google Drive 開啟 ↗</a>';
+    var prevOv = document.body.style.overflow; document.body.style.overflow = 'hidden';
+    function close() { document.removeEventListener('keydown', onKey); document.body.style.overflow = prevOv; if (box.parentNode) box.parentNode.removeChild(box); }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    box.addEventListener('click', function (e) { if (e.target === box || (e.target.closest && e.target.closest('.vbox-close'))) close(); });
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(box);
+    if (window.SWFUX) window.SWFUX.afterRender(box);
+  }
   function openLightbox(url, list) {
     if (!url) return;
     state.lbUrl = url; LB.s = 1; LB.x = 0; LB.y = 0;

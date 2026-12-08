@@ -82,7 +82,9 @@
         if (iv.mother_public) v.motherPublic = true;
         if (ivAcq[iv.id]) v.acquired = ivAcq[iv.id];
         v.timeline = ph.filter(function (x) { return x.kind !== 'mother'; }).map(function (x) {
-          return { date: x.date || '', tag: x.tag || '', note: x.note || '', photo: x.drive_id };
+          var o2 = { date: x.date || '', tag: x.tag || '', note: x.note || '', photo: x.drive_id };
+          if (x.is_video) o2.video = true;                        // 影片
+          return o2;
         });
         return v;
       });
@@ -123,7 +125,7 @@
     var jobs = [
       ['plants', 'select=*&order=key.asc'],          // *:含 extra(爬蟲世界,swf_009 之前沒有也不會出錯)
       ['individuals', 'select=*&order=id.asc'],      // *:含 mother_public(swf_007 之前沒有也不會出錯)
-      ['photos', 'select=drive_id,individual_id,kind,date,tag,note,sort&order=individual_id.asc,sort.asc,drive_id.asc'],
+      ['photos', 'select=*&order=individual_id.asc,sort.asc,drive_id.asc'],     // *:含 is_video(swf_010 之前沒有也不會出錯)
       ['categories', 'select=name,cover,model,fx,sort'],
       ['plant_notes', 'select=plant_key,body'],
       ['sources', 'select=*&order=plant_key.asc,label.asc'],     // 只有管理者讀得到(swf_008 之後訪客拿到 0 筆)
