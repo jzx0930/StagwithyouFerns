@@ -16672,7 +16672,7 @@
       "category": "爬蟲",
       "date": "2026.12.07",
       "note": "",
-      "cover": "1U7oRzOhhUaqd86QvYCh7SNijnibHFy8N",
+      "cover": "1cPUGHqJ1O1eSfGL29g3Xqz2_OPbYmysn",
       "individuals": [
         {
           "label": "",
@@ -16702,6 +16702,19 @@
               "tag": "",
               "note": "",
               "photo": "1cUwOe9FG3Cfq6kGxGE0M2WXMIuKhEABv"
+            },
+            {
+              "date": "2026.12.08",
+              "tag": "",
+              "note": "",
+              "photo": "1cPUGHqJ1O1eSfGL29g3Xqz2_OPbYmysn"
+            },
+            {
+              "date": "2026.12.08",
+              "tag": "",
+              "note": "",
+              "photo": "1wPQ1tz6ey64rcaVWNLvUTMUigrjD5qga",
+              "video": true
             }
           ],
           "id": "RP-004-001"
@@ -16714,15 +16727,53 @@
       "name": "皮皮",
       "latin": "紅腹側頸龜",
       "category": "爬蟲",
-      "date": "",
+      "date": "2026.12.08",
       "note": "",
-      "cover": "",
+      "cover": "1lwemDr_XkpHRNleA9xwBDzodgv2YiVJT",
       "individuals": [
         {
           "label": "",
           "name": "",
           "cover": "",
-          "timeline": [],
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "",
+              "note": "",
+              "photo": "1zVkr--lfZO7HEaddkc6k9_UTPKvFNEfv",
+              "video": true
+            },
+            {
+              "date": "2026.12.08",
+              "tag": "",
+              "note": "",
+              "photo": "1lwemDr_XkpHRNleA9xwBDzodgv2YiVJT"
+            },
+            {
+              "date": "2026.12.08",
+              "tag": "",
+              "note": "",
+              "photo": "1BSAFrp_cv0Jd8ISL1mF7FDTcsadnCwLi"
+            },
+            {
+              "date": "2026.12.08",
+              "tag": "",
+              "note": "",
+              "photo": "1zksbOLbYCCpLKiPjG-1nCtJ5WZRUw_By"
+            },
+            {
+              "date": "2026.12.08",
+              "tag": "",
+              "note": "",
+              "photo": "1jwKgIe6q2e6f5sciIJH-rtRpurO50sBO"
+            },
+            {
+              "date": "2026.12.08",
+              "tag": "",
+              "note": "",
+              "photo": "105w0isJy-ApcyMw46SSztdhDARHCZOsT"
+            }
+          ],
           "id": "RP-005-001"
         }
       ],
