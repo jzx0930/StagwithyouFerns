@@ -320,6 +320,90 @@
       '<p class="mute" style="margin-top:10px">「還沒有照片」每天同步都會重新檢查:補上照片後自動消失;還沒補的話,就算按了已處理或忽略,隔天同步還是會再提醒。</p></div>';
   }
 
+  // ---------- 統計:分類、個體、照片、賣家的圓環百分比圖 ----------
+  var PAL = ['#7fd4a2', '#f1c376', '#8ab4ff', '#ff9a9a', '#c59bff', '#6fd6d6', '#ffb37a', '#b6e36b', '#f28ac9', '#9aa7b8', '#e3d36b', '#4fa3a5',
+             '#d98b5f', '#a3c4f3', '#e07a9e', '#8fbf6a', '#b08ee0', '#5fb3e0', '#e6a8d7', '#c9b28a', '#6c8fd9', '#d4e09b'];
+  function donut(title, items, unit, note) {
+    items = items.filter(function (x) { return x.v > 0; }).sort(function (a, b) { return b.v - a.v; });
+    var total = items.reduce(function (n, x) { return n + x.v; }, 0);
+    if (!total) return '<div class="card st-card"><h2>' + esc(title) + '</h2><p class="mute">還沒有資料。</p></div>';
+    var R = 70, C = 2 * Math.PI * R, off = 0;
+    var arcs = items.map(function (x, i) {
+      var len = x.v / total * C, a = '<circle r="' + R + '" cx="90" cy="90" fill="none" stroke="' + PAL[i % PAL.length] + '" stroke-width="30" stroke-dasharray="' +
+        len.toFixed(2) + ' ' + (C - len).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 90 90)"><title>' +
+        esc(x.k + ' ' + x.v + ' ' + unit + '(' + (x.v / total * 100).toFixed(1) + '%)') + '</title></circle>';
+      off += len; return a;
+    }).join('');
+    var legend = items.map(function (x, i) {
+      return '<div class="st-li"><i style="background:' + PAL[i % PAL.length] + '"></i><span class="st-k">' + esc(x.k) + '</span>' +
+        '<span class="st-v">' + x.v + ' ' + unit + '</span><span class="st-p">' + (x.v / total * 100).toFixed(1) + '%</span></div>';
+    }).join('');
+    return '<div class="card st-card"><h2>' + esc(title) + '</h2><div class="st-body">' +
+      '<svg viewBox="0 0 180 180" class="st-svg" role="img" aria-label="' + esc(title) + '">' + arcs +
+        '<text x="90" y="86" text-anchor="middle" class="st-tot">' + total + '</text><text x="90" y="108" text-anchor="middle" class="st-unit">' + esc(unit) + '</text></svg>' +
+      '<div class="st-legend">' + legend + '</div></div>' + (note ? '<p class="mute" style="margin-top:8px">' + note + '</p>' : '') + '</div>';
+  }
+  // 來源文字 → 賣家名稱:取第一行,拿掉日期、價格、數字,剩下的當賣家(例「某賣家 2026/05/26」→「某賣家」)
+  function sellerOf(txt) {
+    var ln = String(txt || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean)[0] || '';
+    ln = ln.replace(/(20\d\d|\d{2})\s*[\/.\-年]\s*\d{1,2}\s*[\/.\-月]\s*\d{1,2}\s*日?/g, ' ')
+           .replace(/(NT\$|NTD|\$|＄)\s*[\d,]+(\.\d+)?/gi, ' ').replace(/[\d,]+(\.\d+)?\s*(元|塊)/g, ' ')
+           .replace(/(價格|價錢|售價|日期|購買|購入|入手)\s*[:：]?/g, ' ').replace(/\s+/g, ' ').trim()
+           .replace(/^[,，、:：;；\-–—·\s]+|[,，、:：;；\-–—·\s]+$/g, '');
+    return ln || null;
+  }
+  // 鹿角蕨:依原生種分(學名裡的種小名;有 × / x 的雜交種另成一類)
+  var FERN18 = { alcicorne: '圓盾', andinum: '安地斯', bifurcatum: '二叉', coronarium: '皇冠', elephantotis: '象耳', ellisii: '愛麗絲', grande: '巨獸',
+    hillii: '深綠', holttumii: '何其美', quadridichotomum: '四叉', stemaria: '三角', superbum: '巨大', veitchii: '銀鹿', wallichii: '蝴蝶', wandae: '女王',
+    madagascariense: '非洲猴腦', ridleyi: '亞洲猴腦', willinckii: '爪哇' };
+  function fernGroup(latin) {
+    var l = String(latin || '');
+    if (/[×⨯]/.test(l) || /\s[xX]\s/.test(l) || /\bHybrid\b/i.test(l)) return '雜交種';
+    var toks = l.replace(/^Platycerium/i, '').split(/[^A-Za-z]+/);
+    for (var i = 0; i < toks.length; i++) { var w = toks[i].toLowerCase(); if (FERN18[w]) return FERN18[w] + ' ' + w; }
+    return '園藝種(未標原種)';
+  }
+  function statsTab() {
+    var byCat = {}, byInd = {}, byPh = {};
+    st.plants.forEach(function (p) {
+      var c = p.category || '未分類';
+      byCat[c] = (byCat[c] || 0) + 1;
+      byInd[c] = (byInd[c] || 0) + (p.individuals || []).length;
+      byPh[c] = (byPh[c] || 0) + photos(p);
+    });
+    var toItems = function (o) { return Object.keys(o).map(function (k) { return { k: k, v: o[k] }; }); };
+    // 賣家:每一個填了來源的個體算一筆(Drive .txt 的文字優先);同名不分大小寫合併,前 11 名以外併成「其他」
+    var S = window.PLANT_SOURCES || {}, sel = {}, disp = {}, filled = 0, empty = 0;
+    st.plants.forEach(function (p) {
+      var cells = S[p.name] || {};
+      var labs = (p.individuals || []).map(function (iv) { return iv.label || ''; });
+      if (!labs.length) labs = [''];
+      labs.forEach(function (lab) {
+        var c = cells[lab] || (cells[''] && labs.length > 1 ? cells[''] : null) || {};
+        var who = sellerOf(c.driveSource || c.source);
+        if (!who) { empty++; return; }
+        var key = who.toLowerCase(); filled++;
+        sel[key] = (sel[key] || 0) + 1; if (!disp[key]) disp[key] = who;
+      });
+    });
+    var sItems = Object.keys(sel).map(function (k) { return { k: disp[k], v: sel[k] }; }).sort(function (a, b) { return b.v - a.v; });
+    if (sItems.length > 12) { var rest = sItems.slice(11).reduce(function (n, x) { return n + x.v; }, 0); sItems = sItems.slice(0, 11).concat([{ k: '其他(' + (Object.keys(sel).length - 11) + ' 家)', v: rest }]); }
+    var fSp = {}, fInd = {};
+    st.plants.forEach(function (p) {
+      if (p.category !== '鹿角蕨') return;
+      var g = fernGroup(p.latin);
+      fSp[g] = (fSp[g] || 0) + 1; fInd[g] = (fInd[g] || 0) + Math.max(1, (p.individuals || []).length);
+    });
+    return '<div class="st-grid">' +
+      donut('植物種類(依分類)', toItems(byCat), '種') +
+      donut('鹿角蕨:原生種組成(依品種數)', toItems(fSp), '種', '依學名判斷屬於哪個原生種(含它的選拔品種);學名有 × / x 的算雜交種。') +
+      donut('鹿角蕨:原生種組成(依個體數)', toItems(fInd), '株') +
+      donut('個體數(依分類)', toItems(byInd), '株') +
+      donut('照片數(依分類)', toItems(byPh), '張') +
+      donut('🔒 賣家 / 來源', sItems, '株', '依「來源 · 母株」的來源文字第一行算(拿掉日期、價格);' + filled + ' 株有填、' + empty + ' 株還沒填。只有你看得到。') +
+      '</div>';
+  }
+
   function syncTab() {
     var repo = CFG.repo || '';
     var pend = (st.pending || []).filter(function (x) { return x[1]; });
@@ -346,12 +430,12 @@
     var newInq = st.inq.filter(function (x) { return x.status === 'new'; }).length;
     var nCm = st.tab === 'cm' ? 0 : cmNew();
     var nAuc = aucTodo();
-    var tabs = [['plants', '植物'], ['mother', '母株照片'], ['kb', '知識庫'], ['about', '關於頁'], ['auc', '競標' + (nAuc ? '<span class="badge">' + nAuc + '</span>' : '')], ['cm', '留言' + (nCm ? '<span class="badge">' + nCm + '</span>' : '')], ['inq', '詢問單' + (newInq ? '<span class="badge">' + newInq + '</span>' : '')], ['sync', '同步' + (st.inbox.length ? '<span class="badge">' + st.inbox.length + '</span>' : '')]];
+    var tabs = [['plants', '植物'], ['stats', '統計'], ['mother', '母株照片'], ['kb', '知識庫'], ['about', '關於頁'], ['auc', '競標' + (nAuc ? '<span class="badge">' + nAuc + '</span>' : '')], ['cm', '留言' + (nCm ? '<span class="badge">' + nCm + '</span>' : '')], ['inq', '詢問單' + (newInq ? '<span class="badge">' + newInq + '</span>' : '')], ['sync', '同步' + (st.inbox.length ? '<span class="badge">' + st.inbox.length + '</span>' : '')]];
     root.innerHTML = '<header><h1>StagwithyouFerns 後台</h1><span class="sp"></span><span class="mute">' + esc(s.user.email || '') + '</span>' +
       '<a class="btn sm" href="index.html">回網站</a><button class="btn sm" data-a="reload">重新整理</button><button class="btn sm" data-a="out">登出</button></header>' +
       (st.err ? '<p class="err">' + esc(st.err) + '</p>' : '') +
       '<div class="tabs">' + tabs.map(function (t) { return '<div class="tab' + (st.tab === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '">' + t[1] + '</div>'; }).join('') + '</div>' +
-      (st.tab === 'plants' ? plantsTab() : st.tab === 'mother' ? motherTab() : st.tab === 'kb' ? kbTab() : st.tab === 'about' ? aboutTab() : st.tab === 'auc' ? aucTab() : st.tab === 'cm' ? cmTab() : st.tab === 'inq' ? inqTab() : syncTab());
+      (st.tab === 'plants' ? plantsTab() : st.tab === 'stats' ? statsTab() : st.tab === 'mother' ? motherTab() : st.tab === 'kb' ? kbTab() : st.tab === 'about' ? aboutTab() : st.tab === 'auc' ? aucTab() : st.tab === 'cm' ? cmTab() : st.tab === 'inq' ? inqTab() : syncTab());
     // 搜尋框:每打一個字就重畫清單。注音 / 拼音輸入法「選字中」不能重畫(會把正在組字的框整個換掉,打不出中文),
     // 所以組字期間先不動,選好字(compositionend)才更新
     [['q', 'q'], ['qs', 'qs']].forEach(function (k) {

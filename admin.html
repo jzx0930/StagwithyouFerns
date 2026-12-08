@@ -48,6 +48,20 @@
     .btn[disabled]{opacity:.4;cursor:default}
     .m-thumbs{display:flex;gap:6px;margin-top:6px}.m-thumbs img{width:56px;height:56px;object-fit:cover;border-radius:8px;background:#0c1011}
     pre{white-space:pre-wrap;font:12.5px/1.5 ui-monospace,Consolas,monospace;color:var(--mute);margin:6px 0 0}
+    /* 統計圖(圓環百分比) */
+    .st-grid{display:grid;grid-template-columns:1fr;gap:16px}
+    @media (min-width:1000px){.st-grid{grid-template-columns:1fr 1fr}}
+    .st-card{margin-bottom:0}
+    .st-body{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+    .st-svg{width:200px;height:200px;flex-shrink:0}
+    .st-tot{fill:var(--ink);font-size:26px;font-weight:600}
+    .st-unit{fill:var(--mute);font-size:12px}
+    .st-legend{flex:1;min-width:220px;display:grid;gap:4px}
+    .st-li{display:grid;grid-template-columns:12px 1fr auto 56px;gap:8px;align-items:center;font-size:14px}
+    .st-li i{width:12px;height:12px;border-radius:3px}
+    .st-v{color:var(--mute);font-size:13px;text-align:right}
+    .st-p{text-align:right;font-variant-numeric:tabular-nums}
+    @media (max-width:640px){.st-svg{width:160px;height:160px;margin:0 auto}.st-legend{min-width:100%}}
     /* 大螢幕:用滿寬度、字和按鈕放大;很寬時植物 / 母株清單排成兩欄 */
     @media (min-width:1200px){
       body{font-size:16px}
@@ -92,6 +106,6 @@
   <script src="backend.js?v=7"></script>
   <script src="auth.js?v=3"></script>
   <script src="edit.js?v=19"></script>
-  <script src="admin.js?v=21"></script>
+  <script src="admin.js?v=22"></script>
 </body>
 </html>
