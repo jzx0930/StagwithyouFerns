@@ -729,6 +729,23 @@ class Sync:
             elif not any(iv['timeline'] or iv.get('mother') for iv in ivs):
                 self.flag('empty', p['fid'], '%s:植物資料夾裡還沒有照片' % p['name'], plant=p['name'], pid=p.get('pid', ''), drive=p['fid'])
 
+    def remove_gone_plants(self):
+        """整個資料夾在 Drive 已經不見(刪除 / 丟到垃圾桶)、網站上這筆也沒有任何照片 → 移除並退役 ID。
+        有照片的照舊只提醒(remove_deleted 的 missing),交給人決定。這次有資料夾讀不到、或根目錄沒讀到時不動。"""
+        if self.denied: return
+        reach = self.reachable()
+        for p in list(self.d['plants']):
+            if p['category'] == '日記' or not p.get('fid') or p['fid'] in reach: continue
+            if p['category'] == REPTILE and REPTILE_ROOT not in self.tree: continue
+            if p['category'] != REPTILE and DRIVE_ROOT not in self.tree: continue
+            if any(iv['timeline'] or iv.get('mother') for iv in p.get('individuals', [])) or p.get('mother'): continue
+            self.d['plants'].remove(p); self.by_fid.pop(p['fid'], None); self.n['removed'] += 1
+            why = '%s:資料夾已不在 Drive 上(沒有照片),此號不再使用' % p['name']
+            if p.get('pid') and not any(x.get('pid') == p['pid'] for x in self.d['plants']): self.ids.setdefault('retired', {})[p['pid']] = why
+            for iv in p.get('individuals', []):
+                if iv.get('id'): self.ids.setdefault('retired', {})[iv['id']] = why
+            self.log.append('- 移除 %s %s(資料夾已不在 Drive 上,沒有照片)' % (p['name'], p.get('pid', '')))
+
     def remove_empty_ghosts(self):
         """沒有任何照片、Drive 上也已經沒有自己 #NN 夾的編號個體(例:空夾被改名或刪掉)→ 移除並退役。
         只看資料夾完整讀到的植物;有照片的個體不在這裡處理。"""
@@ -829,6 +846,7 @@ class Sync:
         self.do_reptiles()
         self.apply_moves()
         self.remove_deleted()
+        self.remove_gone_plants()
         self.remove_empty_ghosts()
         self.flag_empty()
         # 2026-12-03 前存在 data.json 的來源 · 母株文字(公開)→ 拿掉;文字改由 push_mother_texts 寫進資料庫
