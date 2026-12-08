@@ -21,7 +21,8 @@
   var AUC = window.SWFAuction || null;  // 競標;沒有載入就是 null
   function socialBar() {
     var about = '<span class="social-link about-link" data-act="about" role="button" tabindex="0" aria-label="關於" title="關於">關於</span>';
-    var kb = '<span class="social-link about-link" data-act="knowledge" role="button" tabindex="0" aria-label="知識庫" title="知識庫">知識庫</span>';
+    var kb = '<span class="social-link about-link" data-act="knowledge" role="button" tabindex="0" aria-label="知識庫" title="知識庫">知識庫</span>' +
+      '<span class="social-link about-link" data-act="care" role="button" tabindex="0" aria-label="養護提醒" title="養護提醒">養護</span>';
     var logged = !!(window.SWFAuth && window.SWFAuth.session());
     var acct = (window.SWFEdit && window.SWF && window.SWF.enabled())
       ? '<span class="social-link about-link" data-act="account" role="button" tabindex="0" aria-label="' + (logged ? '帳號' : '登入') + '" title="' + (logged ? '帳號' : '登入 / 註冊') + '">' + (logged ? '帳號' : '登入') + '</span>' : '';
@@ -185,6 +186,67 @@
     box.addEventListener('pointermove', function (ev) { if (down) at(ev); });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (k) { box.addEventListener(k, function () { down = false; }); });
   }
+  // ---- 養護提醒:依生長型 × 月份(台灣氣候)----
+  // 生長型:鹿角蕨、觀葉 = 熱帶附生 / 觀葉;其他看介紹寫的「冬型 / 春秋型」,沒寫就當夏型
+  var CARE = {
+    summer: { zh: '夏型種', sub: '仙人掌、龍舌蘭、棒槌、多數大戟與塊根', icon: '☀', m: {
+      1: ['休眠', '大致斷水或每月少量給水;寒流低於 10°C 移到避風處,棒槌落葉是正常的'], 2: ['休眠', '維持乾燥;月底回暖可以先整理介質、準備換盆'],
+      3: ['甦醒', '氣溫穩定在 15°C 以上後少量給水喚醒;換盆、修根的好時機'], 4: ['生長', '澆透乾透、開始施薄肥;給足日照,株型才緊實'],
+      5: ['生長', '旺盛生長,乾了就澆透;每 2–4 週一次薄肥'], 6: ['生長', '梅雨季避免長時間淋雨積水,加強通風;雨後檢查有沒有爛根'],
+      7: ['生長', '盛夏正午適度遮光(新換盆、剛買的更要);清晨或傍晚澆水;颱風前收進室內或綁牢'], 8: ['生長', '同 7 月;高溫悶熱時寧乾勿濕,注意介殼蟲、紅蜘蛛'],
+      9: ['生長', '生長尾聲,照常澆透;可以施最後一次肥'], 10: ['轉換', '月底開始拉長澆水間隔,停止施肥'],
+      11: ['轉換', '逐步減水準備休眠;落葉的棒槌、塊根開始斷水'], 12: ['休眠', '斷水或極少量給水,放在明亮通風、避寒的地方'] } },
+    winter: { zh: '冬型種', sub: '南非龜甲龍、部分冬型塊根、大戟與多肉', icon: '❄', m: {
+      1: ['生長', '生長期,澆透乾透、施薄肥;寒流低於 5°C 要防凍'], 2: ['生長', '持續生長,給足日照'], 3: ['生長', '生長季後段,照常給水'],
+      4: ['轉換', '天氣變熱後逐步減水,葉子變黃是準備休眠'], 5: ['轉換', '持續減水,藤蔓或葉片枯了就準備斷水'],
+      6: ['休眠', '斷水,移到陰涼通風、避雨的地方'], 7: ['休眠', '維持乾燥,避免塊莖悶熱腐爛'], 8: ['休眠', '同 7 月,不要因為看起來乾就澆水'],
+      9: ['甦醒', '早晚轉涼(低於 28°C)、冒新芽後再開始少量給水'], 10: ['生長', '進入生長季,澆透乾透、開始施薄肥'],
+      11: ['生長', '旺盛生長,全日照'], 12: ['生長', '持續生長;寒流注意保暖'] } },
+    spring: { zh: '春秋型種', sub: '介紹標明春秋型的植物', icon: '🍃', m: {
+      1: ['休眠', '減水防寒'], 2: ['休眠', '減水,回暖可準備換盆'], 3: ['生長', '春季生長期,澆透乾透、施薄肥'], 4: ['生長', '生長旺盛'], 5: ['生長', '月底天熱開始減水'],
+      6: ['休眠', '夏季半休眠,減水、遮陰通風'], 7: ['休眠', '維持偏乾,避免悶熱'], 8: ['休眠', '同 7 月'], 9: ['生長', '轉涼後恢復給水'],
+      10: ['生長', '秋季生長期,澆透乾透、施薄肥'], 11: ['生長', '生長期後段'], 12: ['轉換', '入冬減水'] } },
+    tropic: { zh: '熱帶附生 · 觀葉', sub: '鹿角蕨與觀葉植物', icon: '🌿', m: {
+      1: ['保暖', '低於 15°C 移到室內或避風處,拉長澆水間隔、停肥;寒流低於 10°C 加強保暖'], 2: ['保暖', '同 1 月,月底回暖再慢慢恢復給水'],
+      3: ['甦醒', '回溫後生長恢復;換板、分株、上板的好時機'], 4: ['生長', '開始施薄肥,水苔快乾再澆透'],
+      5: ['生長', '旺盛生長,通風要好;營養葉長新盾時不要一直淋濕'], 6: ['生長', '梅雨季防悶濕爛心,加強通風'],
+      7: ['生長', '午後強光適度遮陰,早晚澆水;颱風前收進室內或固定'], 8: ['生長', '同 7 月;高溫時增加噴霧與通風'],
+      9: ['生長', '持續生長,可施最後幾次薄肥'], 10: ['轉換', '轉涼後拉長澆水間隔'], 11: ['轉換', '停肥,準備過冬'], 12: ['保暖', '同 1 月'] } }
+  };
+  function careType(p) {
+    if (p.category === '鹿角蕨' || p.category === '觀葉') return 'tropic';
+    var n = noteOf(p);
+    return /春秋型/.test(n) ? 'spring' : /冬型/.test(n) ? 'winter' : 'summer';
+  }
+  function renderCare() {
+    var now = new Date().getMonth() + 1, m = state.careMonth || now;
+    var groups = {};
+    (state.data || []).forEach(function (p, i) {
+      if (p.category === '日記' || p.category === REP || p.wish) return;
+      (groups[careType(p)] = groups[careType(p)] || []).push({ p: p, i: i });
+    });
+    var ST = { '生長': 'grow', '休眠': 'rest', '轉換': 'shift', '甦醒': 'wake', '保暖': 'rest' };
+    var order = ['summer', 'tropic', 'winter', 'spring'].filter(function (k) { return groups[k]; });
+    order.sort(function (a, b) { var sa = /轉換|甦醒/.test(CARE[a].m[m][0]) ? 0 : 1, sb = /轉換|甦醒/.test(CARE[b].m[m][0]) ? 0 : 1; return sa - sb; });   // 這個月要換節奏的排前面
+    var cards = order.map(function (k) {
+      var c = CARE[k], mm = c.m[m], list = groups[k], nx = c.m[m % 12 + 1];
+      return '<div class="care-card"><div class="care-top"><span class="care-ic">' + c.icon + '</span><div><div class="care-h">' + esc(c.zh) + '</div><div class="care-sub">' + esc(c.sub) + '</div></div>' +
+          '<span class="care-st st-' + ST[mm[0]] + '">' + esc(mm[0]) + '</span></div>' +
+        '<p class="care-tip">' + esc(mm[1]) + '</p>' +
+        (nx[0] !== mm[0] ? '<p class="care-next">下個月:' + esc(nx[0]) + ' — ' + esc(nx[1]) + '</p>' : '') +
+        '<details class="care-list"><summary>我的植物 · ' + list.length + ' 種</summary><div class="care-chips">' +
+          list.map(function (x) { return '<span class="care-chip" data-act="open" data-i="' + x.i + '">' + esc(dispName(x.p)) + '</span>'; }).join('') + '</div></details></div>';
+    }).join('');
+    var months = '<div class="care-months">' + [1,2,3,4,5,6,7,8,9,10,11,12].map(function (k) {
+      return '<span class="chip-s' + (k === m ? ' on' : '') + (k === now ? ' now' : '') + '" data-act="care-m" data-m="' + k + '" role="button" tabindex="0">' + k + ' 月</span>';
+    }).join('') + '</div>';
+    app.innerHTML = '<div class="wrap narrow care-wrap">' +
+      '<div class="back-row"><span class="pill-btn" data-act="lobby">← 回到分類大廳</span></div>' +
+      headerHTML('Care Calendar · 養護提醒', m + ' 月養護提醒', '依生長型分組(依台灣氣候),點「我的植物」看是哪幾株;生長型取自植物介紹,沒寫的當夏型。', false) +
+      months + '<div class="care-grid">' + cards + '</div></div>';
+    animCards('#app .care-card', 18);
+  }
+
   // 分類牆排序
   var SORTS = [['default', '預設'], ['recent', '最近更新'], ['acq', '入手日'], ['photos', '照片最多'], ['name', '名稱']];
   function sortIndexed(list) {
@@ -1185,7 +1247,8 @@
       '</div>' +
       '<div class="metrics" data-lay="detail.metrics">' + metricsHtml + '</div>' +
       (SOC && !diaryMode ? SOC.barHTML(sel) : '') +
-      (!diaryMode && cur.id ? '<div class="share-row"><span class="pill-btn share-btn" data-act="share" data-id="' + esc(cur.id) + '" role="button" tabindex="0">↗ 分享這株</span></div>' : '') +
+      (!diaryMode && cur.id ? '<div class="share-row"><span class="pill-btn share-btn" data-act="share" data-id="' + esc(cur.id) + '" role="button" tabindex="0">↗ 分享這株</span>' +
+        ((cur.timeline || []).filter(function (x) { return x.photo; }).length > 1 ? '<span class="pill-btn share-btn" data-act="slides" role="button" tabindex="0">▶ 幻燈片</span>' : '') + '</div>' : '') +
       (AUC && !diaryMode ? AUC.blockHTML(cur.id) : '') +
       shopRow(sel, state.selected, true) +
       (state.admin && !diaryMode ? '<div class="ed-bar ed-center">' + edBtn('ed-note', '✎ 編輯介紹') +
@@ -1245,13 +1308,16 @@
     else if (state.view === 'favs') renderFavs();
     else if (state.view === 'auctions') renderAuctions();
     else if (state.view === 'reptiles') renderReptiles();
+    else if (state.view === 'care') renderCare();
     else renderDetail();
     if (window.__fxMode) window.__fxMode(state.view);
     wireInteractions();   // 掛上滑鼠傾斜 / 磁吸(每次重繪後重掛)
     mountModelOrbs();     // 3D 模型 poster 放點陣光球,載入後停掉
     if (state.view === 'detail') runDetailIntro();
     if (state.data && !navRestoring) navSave();          // 目前頁面的狀態(換個體等)寫進這一筆瀏覽紀錄
+    if (window.SWFUX) window.SWFUX.afterRender(app);     // 英文介面:把介面文字換成英文
   }
+  window.__swfRender = function () { render(); };
 
   // 在每個 <model-viewer> 的 poster 插槽放一顆點陣光球,模型載好(load 事件)或逾時就停掉
   function mountModelOrbs() {
@@ -1287,6 +1353,8 @@
       if (hs2) hs2.scrollBy({ left: (+t.getAttribute('data-d') || 1) * hs2.clientWidth * 0.85, behavior: 'smooth' });
       return;
     }
+    if (act === 'care') { go('care'); return; }
+    if (act === 'care-m') { state.careMonth = +t.getAttribute('data-m'); render(); return; }
     if (act === 'about') { go('about'); }
     else if (act === 'knowledge') { go('knowledge'); }
     else if (act === 'favs') { go('favs'); }
@@ -1358,6 +1426,12 @@
       if (navigator.share) navigator.share({ title: stitle, url: surl }).catch(function () {});
       else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(surl).then(copied, function () { window.prompt('複製這個連結:', surl); });
       else window.prompt('複製這個連結:', surl);
+    }
+    else if (act === 'slides') {                             // 幻燈片:這個個體的照片,最早 → 最新自動輪播
+      var sv = curIndiv(), spl = curPlant();
+      var sl = (sv && sv.timeline || []).filter(function (x) { return x.photo; }).slice().sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); })
+        .map(function (x) { return { src: driveImg(x.photo, 1600), date: x.date, note: String(x.note || '').replace(/\*+/g, '').trim() }; });
+      if (window.SWFUX) window.SWFUX.slideshow(sl, (spl ? dispName(spl) : '') + (sv && (sv.label || sv.name) ? ' ' + indivLabel(sv) : ''));
     }
     else if (act === 'copy-id') {
       var idv = t.getAttribute('data-id') || '';
