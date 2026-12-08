@@ -8012,7 +8012,7 @@
       "name": "烏羽玉",
       "latin": "Lophophora williamsii",
       "category": "仙人掌",
-      "date": "2026.05.18",
+      "date": "2026.05.13",
       "note": "",
       "cover": "1bsYNs9zQkRSfJa_pScy44RlWguBwZFXb",
       "individuals": [
@@ -8081,7 +8081,8 @@
               "photo": "1bsYNs9zQkRSfJa_pScy44RlWguBwZFXb"
             }
           ],
-          "id": "CA-008-001"
+          "id": "CA-008-001",
+          "acquired": "2026.05.13"
         }
       ],
       "pid": "CA-008",
@@ -14535,7 +14536,7 @@
       "name": "翠冠玉",
       "latin": "Lophophora diffusa",
       "category": "仙人掌",
-      "date": "2026.05.17",
+      "date": "2026.05.13",
       "note": "",
       "cover": "1hhsjB9oVLW1XdYmIEzoiCQlJQgNqi4Wf",
       "individuals": [
@@ -14618,7 +14619,8 @@
             }
           ],
           "id": "CA-054-002",
-          "folder": "1Zjdjk-dctx8BlACw3uGx0Y4W6LAcstJA"
+          "folder": "1Zjdjk-dctx8BlACw3uGx0Y4W6LAcstJA",
+          "acquired": "2026.05.13"
         }
       ],
       "pid": "CA-054",
