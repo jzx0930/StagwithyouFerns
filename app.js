@@ -116,6 +116,39 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
   // 筆記格式:先轉義,再套用 ***斜體***(學名)、**粗體** 與換行。
+  // ---- 爬蟲世界:和植物共用資料結構(category = '爬蟲';wish = 目標,還沒擁有)----
+  var REP = '爬蟲';
+  function isRep(p) { return !!p && p.category === REP; }
+  function reps() { return (state.data || []).map(function (p, i) { return { p: p, i: i }; }).filter(function (x) { return isRep(x.p); }); }
+  function fmtNum(v) { return (Math.round(v * 10) / 10).toString(); }
+  // 成長曲線(體重 / 背甲長):純 SVG,一張圖一條線
+  function growthChart(list, key, unit, label) {
+    var pts = list.filter(function (m) { return m[key] != null; });
+    if (!pts.length) return '';
+    var W = 640, H = 220, L = 48, R = 18, T = 18, B = 34;
+    var t0 = Date.parse(pts[0].d.replace(/\./g, '-')), t1 = Date.parse(pts[pts.length - 1].d.replace(/\./g, '-'));
+    var vs = pts.map(function (m) { return m[key]; }), lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs);
+    if (hi === lo) { lo = lo * 0.9; hi = hi * 1.1 || 1; }
+    var pad = (hi - lo) * 0.12; lo = Math.max(0, lo - pad); hi += pad;
+    var x = function (d) { var t = Date.parse(d.replace(/\./g, '-')); return t1 > t0 ? L + (t - t0) / (t1 - t0) * (W - L - R) : (L + W - R) / 2; };
+    var y = function (v) { return T + (hi - v) / (hi - lo) * (H - T - B); };
+    var path = pts.map(function (m, k) { return (k ? 'L' : 'M') + x(m.d).toFixed(1) + ' ' + y(m[key]).toFixed(1); }).join(' ');
+    var grid = [0, 0.5, 1].map(function (f) { var v = lo + (hi - lo) * f, yy = y(v).toFixed(1);
+      return '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" class="gc-grid"/><text x="' + (L - 8) + '" y="' + yy + '" class="gc-ax" text-anchor="end" dominant-baseline="middle">' + fmtNum(v) + '</text>'; }).join('');
+    var dots = pts.map(function (m) { return '<circle cx="' + x(m.d).toFixed(1) + '" cy="' + y(m[key]).toFixed(1) + '" r="4" class="gc-dot"><title>' + esc(m.d + ' · ' + fmtNum(m[key]) + ' ' + unit) + '</title></circle>'; }).join('');
+    var ends = '<text x="' + L + '" y="' + (H - 10) + '" class="gc-ax">' + esc(pts[0].d) + '</text>' +
+      (pts.length > 1 ? '<text x="' + (W - R) + '" y="' + (H - 10) + '" class="gc-ax" text-anchor="end">' + esc(pts[pts.length - 1].d) + '</text>' : '');
+    var last = pts[pts.length - 1], first = pts[0], diff = last[key] - first[key];
+    return '<div class="gc-card"><div class="gc-top"><span class="gc-k">' + esc(label) + '</span><span class="gc-v">' + fmtNum(last[key]) + ' <small>' + unit + '</small></span>' +
+      (pts.length > 1 ? '<span class="gc-d">' + (diff >= 0 ? '+' : '') + fmtNum(diff) + ' ' + unit + ' · ' + pts.length + ' 筆</span>' : '') + '</div>' +
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" class="gc-svg" role="img" aria-label="' + esc(label) + '成長曲線">' + grid + '<path d="' + path + '" class="gc-line"/>' + dots + ends + '</svg></div>';
+  }
+  function growthHTML(p) {
+    var ms = (p && p.measures) || [];
+    if (!ms.length) return '';
+    return '<div class="tl-head" data-lay="detail.growthHead"><h2>成長紀錄</h2><div class="tl-order">體重 / 背甲長</div></div>' +
+      '<div class="gc-wrap" data-lay="detail.growth">' + growthChart(ms, 'w', 'g', '體重') + growthChart(ms, 'l', 'cm', '背甲長') + '</div>';
+  }
   function fmtNote(s) {
     var e = esc(s || '');
     e = e.replace(/\*\*\*([^*\n]+)\*\*\*/g, '<em>$1</em>');
@@ -584,8 +617,9 @@
   function renderLobby() {
     var cats = normCats();
     var data = state.data || [];
-    var totalPlants = data.length;
-    var totalPhotos = data.reduce(function (s, p) { return s + photoCount(p); }, 0);
+    var plantsOnly = data.filter(function (p) { return !isRep(p); });
+    var totalPlants = plantsOnly.length;
+    var totalPhotos = plantsOnly.reduce(function (s, p) { return s + photoCount(p); }, 0);
 
     var cards = cats.map(function (c, i) {
       var count = data.filter(function (p) { return catOf(p, cats) === c.zh; }).length;
@@ -618,9 +652,35 @@
         '<input id="sf-search" type="search" placeholder="🔍 搜尋植物(中文 / 學名 / 分類)…" autocomplete="off" aria-label="搜尋植物">' +
         '<div id="sf-results" class="search-results"></div>' +
       '</div>' +
-      '<div class="card-grid" data-lay="lobby.cards">' + cards + '</div></div>';
+      '<div class="card-grid" data-lay="lobby.cards">' + cards + '</div>' + reptileDoor() + '</div>';
     animCards('#app .cat-card', 26);
     wireSearch();
+  }
+
+  // 大廳的「爬蟲世界」入口
+  function reptileDoor() {
+    var all = reps(); if (!all.length) return '';
+    var own = all.filter(function (x) { return !x.p.wish; }), wish = all.length - own.length;
+    var pics = own.concat(all.filter(function (x) { return x.p.wish; })).map(function (x) { return visCover(x.p); }).filter(Boolean).slice(0, 4);
+    return '<div class="rep-door" data-act="reptiles" role="button" tabindex="0" data-lay="lobby.reptiles">' +
+      '<div class="rd-pics">' + (pics.length ? pics.map(function (c) { return '<div class="rd-pic">' + coverImg(c, 500, '') + '</div>'; }).join('') : '<div class="rd-pic rd-empty">🦎</div>') + '</div>' +
+      '<div class="rd-text"><div class="eyebrow">Reptile World · 爬蟲世界</div><div class="rd-title">進入我的爬蟲世界</div>' +
+        '<div class="rd-sub">' + own.length + ' 隻寵物' + (wish ? ' · ' + wish + ' 個目標' : '') + '</div></div>' +
+      '<span class="rd-go">進入 →</span></div>';
+  }
+  function renderReptiles() {
+    var all = reps(), own = all.filter(function (x) { return !x.p.wish; }), wish = all.filter(function (x) { return x.p.wish; });
+    var photos = own.reduce(function (n, x) { return n + photoCount(x.p); }, 0);
+    app.innerHTML = '<div class="wrap reptile-world">' +
+      '<div class="back-row"><span class="pill-btn" data-act="lobby">← 回到分類大廳</span></div>' +
+      headerHTML('Reptile World · 爬蟲世界', '我的爬蟲世界', own.length + ' 隻寵物 · ' + photos + ' 張照片' + (wish.length ? ' · ' + wish.length + ' 個目標' : ''), false) +
+      '<div class="tl-head"><h2>我的爬蟲</h2><div class="tl-order">' + own.length + ' 隻</div></div>' +
+      (own.length ? '<div class="card-grid">' + own.map(function (x) { return plantCardHTML(x.p, x.i); }).join('') + '</div>'
+                  : '<p class="subtitle">還沒有寵物。在 Drive「爬蟲」資料夾建立「名字-品種」的資料夾就會出現。</p>') +
+      (wish.length ? '<div class="tl-head"><h2>目標清單</h2><div class="tl-order">還沒擁有 · ' + wish.length + '</div></div>' +
+        '<div class="card-grid wish-grid">' + wish.map(function (x) { return plantCardHTML(x.p, x.i); }).join('') + '</div>' : '') +
+      '</div>';
+    animCards('#app .plant-card', 20);
   }
 
   // ---- 關於頁(獨立整頁;文案在 about.js,字型延遲載入)----
@@ -654,10 +714,11 @@
   // 一張植物卡(分類牆與「我的收藏」共用);i = 這株在 state.data 的位置
   function plantCardHTML(p, i) {
     var cover = coverImg(visCover(p), 900, p.name);
-    var ph = cover ? '' : '<div class="placeholder"><span>' + (state.admin ? '＋ 封面照片' : '照片準備中') + '</span></div>';
+    var ph = cover ? '' : '<div class="placeholder"><span>' + (p.wish ? '還沒有照片' : state.admin ? '＋ 封面照片' : '照片準備中') + '</span></div>';
     return '<div class="plant-card" data-act="open" data-i="' + i + '">' +
       '<div class="pc-cover">' + ph + cover +
         (p.pid ? '<span class="pc-pid">' + esc(p.pid) + '</span>' : '') +
+        (p.wish ? '<span class="pc-wish">目標</span>' : '') +
         '<span class="pc-count">' + photoCount(p) + ' 張</span>' +
         (AUC && AUC.liveFor(p.key) ? '<span class="pc-auc">競標中</span>' : '') +
         (SOC && SOC.isFav(p.key) ? '<span class="pc-fav" title="已收藏" aria-label="已收藏">♥</span>' : '') + '</div>' +
@@ -665,8 +726,8 @@
         '<div class="pc-name">' + esc(p.name) + '</div>' +
         '<div class="pc-latin">' + esc(p.latin || '') + '</div>' +
         '<div class="rule"></div>' +
-        '<div class="pc-foot"><span class="pc-date">入手 ' + esc(p.date || '') + '</span>' +
-          '<span class="pc-go">看成長 →</span></div>' +
+        '<div class="pc-foot"><span class="pc-date">' + (p.wish ? '還沒擁有' : '入手 ' + esc(p.date || '')) + '</span>' +
+          '<span class="pc-go">' + (p.wish ? '看看 →' : '看成長 →') + '</span></div>' +
         (noteOf(p) ? '<div class="pc-note">— ' + esc(noteOf(p).replace(/\*/g, '').replace(/\s+/g, ' ').trim().slice(0, 48)) + (noteOf(p).length > 48 ? '…' : '') + '</div>' : '') +
         shopRow(p, i, false) +
       '</div></div>';
@@ -874,7 +935,7 @@
         '<img src="' + esc(url) + '" alt="母株" loading="lazy" decoding="async" onerror="this.style.display=\'none\'"></div>';
     }).join('') + '</div>' : '';
     return '<div class="mother-sec" data-lay="detail.mother">' +
-      '<div class="tl-head"><h2>來源 · 母株</h2>' + (state.admin && cur ? edBtn('ed-src', '✎ 編輯') : '') + '</div>' +
+      '<div class="tl-head"><h2>' + (isRep(sel) ? '來源' : '來源 · 母株') + '</h2>' + (state.admin && cur ? edBtn('ed-src', '✎ 編輯') : '') + '</div>' +
       '<div class="mother-body">' + rows +
         (state.admin && hasText ? '<div class="m-private">🔒 來源 · 母株文字只有你登入後看得到</div>' : '') +
         (state.admin && photos.length ? '<div class="ed-bar"><span class="ed-on">' + (pub ? '👁 母株照片:公開中' : '🔒 母株照片:不公開(訪客看不到)') +
@@ -892,6 +953,7 @@
     var cur = indivs[ii] || { label: '', timeline: [] };
 
     var diaryMode = !!state.diaryDate && catOf(sel, normCats()) === '日記';
+    var rep = isRep(sel);
     var entries = [];
     if (diaryMode) {
       // 日記:該日期、跨所有個體的照片
@@ -969,14 +1031,17 @@
       ? '<div class="metric"><div class="k">日期</div><div class="v">' + esc(state.diaryDate) + '</div></div>' +
         '<div class="metric"><div class="k">本篇照片</div><div class="v">' + total + ' 張</div></div>'
       : idMetric +
-        '<div class="metric"><div class="k">入手 / 種植</div><div class="v">' + esc(sel.date || '') + '</div></div>' +
+        (rep && sel.wish ? '<div class="metric"><div class="k">狀態</div><div class="v">目標 · 還沒擁有</div></div>'
+                         : '<div class="metric"><div class="k">' + (rep ? '入手' : '入手 / 種植') + '</div><div class="v">' + esc(sel.date || '') + '</div></div>') +
+        (rep && (sel.measures || []).length ? (function () { var m = sel.measures[sel.measures.length - 1];
+          return '<div class="metric"><div class="k">最新紀錄 · ' + esc(m.d) + '</div><div class="v">' + [m.w != null ? fmtNum(m.w) + ' g' : '', m.l != null ? fmtNum(m.l) + ' cm' : ''].filter(Boolean).join(' · ') + '</div></div>'; })() : '') +
         '<div class="metric"><div class="k">累積照片</div><div class="v">' + photoCount(sel) + ' 張</div></div>' +
         indivMetric;
 
     app.innerHTML = '<div class="wrap narrow">' +
-      '<span class="pill-btn" data-act="' + (diaryMode ? 'back-grid' : 'lobby-from-detail') + '" data-lay="detail.back">' + (diaryMode ? '← 回到日記列表' : '← 回到照片牆') + '</span>' +
+      '<span class="pill-btn" data-act="' + (diaryMode ? 'back-grid' : 'lobby-from-detail') + '" data-lay="detail.back">' + (diaryMode ? '← 回到日記列表' : rep ? '← 回到爬蟲世界' : '← 回到照片牆') + '</span>' +
       '<div style="margin:34px 0 12px;" data-lay="detail.title">' +
-        '<div class="eyebrow">' + (diaryMode ? 'Diary · ' + esc(state.diaryDate) : 'No. ' + no + ' · Growth Log') + '</div>' +
+        '<div class="eyebrow">' + (diaryMode ? 'Diary · ' + esc(state.diaryDate) : rep ? (sel.wish ? 'Wishlist · 目標' : 'Reptile · ' + esc(sel.pid || '') + ' · Growth Log') : 'No. ' + no + ' · Growth Log') + '</div>' +
         '<h1 class="title" id="sf-dtitle">' + esc(sel.name) + '</h1>' +
         '<div class="detail-latin" id="sf-dlatin">' + esc(diaryMode ? (state.diaryDate + ' · ' + weekdayOf(state.diaryDate)) : (sel.latin || '')) + '</div>' +
       '</div>' +
@@ -987,7 +1052,8 @@
       (state.admin && !diaryMode ? '<div class="ed-bar ed-center">' + edBtn('ed-note', '✎ 編輯介紹') +
         (AUC && AUC.on() && cur.id && !(AUC.forIndiv(cur.id) && AUC._phase(AUC.forIndiv(cur.id)) !== 'ended') ? edBtn('ed-auc', '🔨 開始競標這個個體') : '') + '</div>' : '') +
       (noteOf(sel) ? '<div class="plant-intro" data-lay="detail.intro">' + fmtNote(noteOf(sel)) + '</div>'
-        : (state.admin && !diaryMode ? '<div class="plant-intro ed-empty">這株還沒有介紹</div>' : '')) +
+        : (state.admin && !diaryMode ? '<div class="plant-intro ed-empty">' + (rep ? '還沒有介紹' : '這株還沒有介紹') + '</div>' : '')) +
+      (rep ? growthHTML(sel) : '') +
       (function () {
         var m = motherSection(sel, cur);
         if (!picker && !m) return '';
@@ -1002,10 +1068,10 @@
         for (var k = 0; k < entries.length; k++) { if (entries[k].note) { txt = entries[k].note; break; } }
         return txt ? '<div class="plant-intro diary-text" data-lay="detail.diaryText">' + fmtNote(txt) + '</div>' : '';
       })() +
-      '<div class="tl-head" data-lay="detail.timelineHead"><h2>' + (diaryMode ? '當日紀錄' : '成長時間軸') + '</h2><div class="tl-order">' + (diaryMode ? total + ' 張' : '最新 → 最早') + '</div></div>' +
+      '<div class="tl-head" data-lay="detail.timelineHead"><h2>' + (diaryMode ? '當日紀錄' : rep && sel.wish ? '參考照片' : '成長時間軸') + '</h2><div class="tl-order">' + (diaryMode ? total + ' 張' : '最新 → 最早') + '</div></div>' +
       '<div data-lay="detail.timeline">' + rows + '</div>' +
       (SOC && !diaryMode ? SOC.commentsHTML(sel) : '') +
-      '<div class="detail-footer"><span class="pill-btn" data-act="back-grid">↑ 回到照片牆</span></div>' +
+      '<div class="detail-footer"><span class="pill-btn" data-act="back-grid">' + (rep ? '↑ 回到爬蟲世界' : '↑ 回到照片牆') + '</span></div>' +
     '</div>';
     if (SOC && !diaryMode) SOC.mount(sel, { admin: state.admin, id: curId });   // 計瀏覽、填收藏狀態與留言
     if (AUC) { if (!diaryMode) AUC.mount({ indivId: cur.id, admin: state.admin, id: curId }); else AUC.stop(); }
@@ -1031,6 +1097,7 @@
     else if (state.view === 'article') renderArticle();
     else if (state.view === 'favs') renderFavs();
     else if (state.view === 'auctions') renderAuctions();
+    else if (state.view === 'reptiles') renderReptiles();
     else renderDetail();
     if (window.__fxMode) window.__fxMode(state.view);
     wireInteractions();   // 掛上滑鼠傾斜 / 磁吸(每次重繪後重掛)
@@ -1120,8 +1187,10 @@
     else if (act === 'open-diary') { state.selected = i; state.diaryDate = t.getAttribute('data-date') || null; state.indiv = 0; state.indivOpen = false; go('detail'); }
     else if (act === 'indiv') { state.indiv = i; state.indivOpen = false; render(); }
     else if (act === 'indiv-toggle') { state.indivOpen = !state.indivOpen; render(); }
+    else if ((act === 'lobby-from-detail' || act === 'back-grid') && state.view === 'detail' && isRep(curPlant())) { go('reptiles'); }
     else if (act === 'lobby' || act === 'lobby-from-detail') { state.species = null; state.diaryDate = null; go('lobby'); }
     else if (act === 'back-grid') { state.diaryDate = null; go('grid'); }
+    else if (act === 'reptiles') { go('reptiles'); }
     else if (act === 'zoom') { openLightbox(t.getAttribute('data-url')); }
     else if (act === 'copy-id') {
       var idv = t.getAttribute('data-id') || '';

@@ -39,6 +39,7 @@ def plant_key(p):
     return hashlib.sha1((p.get('fid') or p['name']).encode('utf-8')).hexdigest()[:10]
 
 
+EXTRA_KEYS = ('wish', 'acquired', 'measures')   # data.json 植物上、資料庫放在 plants.extra 的欄位(爬蟲世界)
 SHARED_LABEL = '共用母株'
 def shared_mother_id(key): return 'M-' + key   # 植物層共用母株的隱藏個體 ID(不是正式個體編號,不會發給任何個體)
 
@@ -78,6 +79,7 @@ def build():
         T['plants'].append({'key': key, 'pid': pid, 'name': p['name'], 'latin': p.get('latin') or '',
                             'category': p['category'], 'date': p.get('date') or '', 'note': p.get('note') or '',
                             'cover': p.get('cover') or '', 'cover_locked': bool(p.get('coverLocked')),
+                            'extra': {k: p[k] for k in EXTRA_KEYS if p.get(k)},          # 爬蟲:目標 / 入手日 / 體重背甲(swf_009)
                             'is_public': True, 'sort': pi})
         if p.get('fid'):
             T['plant_folders'].append({'plant_key': key, 'fid': p['fid']})
@@ -212,6 +214,10 @@ def main():
     r = requests.get(url + '/rest/v1/individuals?select=mother_public&limit=1', headers=H, timeout=60)
     if r.status_code != 200:
         for row in T['individuals']: row.pop('mother_public', None)
+    r = requests.get(url + '/rest/v1/plants?select=extra&limit=1', headers=H, timeout=60)
+    if r.status_code != 200:                   # 還沒執行 swf_009(爬蟲世界)→ 先不寫 extra
+        print('  (資料庫還沒有 plants.extra 欄位:爬蟲的目標 / 入手日 / 體重背甲先不寫入,請執行 swf_009_reptiles.sql)')
+        for row in T['plants']: row.pop('extra', None)
     private = {}
     for t, pk in PRIVATE.items():           # 私人列(還沒執行 swf_003 時沒有這個欄位 → 當作沒有)
         r = requests.get(url + '/rest/v1/%s?select=%s&admin_only=eq.true&limit=10000' % (t, ','.join(pk)), headers=H, timeout=60)

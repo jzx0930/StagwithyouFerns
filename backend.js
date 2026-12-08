@@ -60,6 +60,10 @@
       var o = { name: p.name, latin: p.latin || '', category: p.category, date: p.date || '', note: p.note || '', cover: p.cover || '' };
       if (!diary && p.pid) o.pid = p.pid;
       if (p.cover_locked) o.coverLocked = true;
+      var ex = p.extra || {};                                       // 爬蟲世界:目標 / 入手日 / 體重背甲(swf_009)
+      if (ex.wish) o.wish = true;
+      if (ex.acquired) o.acquired = ex.acquired;
+      if (ex.measures && ex.measures.length) o.measures = ex.measures;
       o.key = p.key;
       var mine = indByPlant[p.key] || [];
       var shared = mine.filter(function (iv) { return isShared(iv.id); })[0];   // 植物層的共用母株(隱藏個體 M-<代碼>)
@@ -115,7 +119,7 @@
     var timer = setTimeout(function () { if (ctl) ctl.abort(); }, CFG.timeoutMs || 6000);
     var sig = ctl ? ctl.signal : undefined;
     var jobs = [
-      ['plants', 'select=key,pid,name,latin,category,date,note,cover,cover_locked,sort'],
+      ['plants', 'select=*&order=key.asc'],          // *:含 extra(爬蟲世界,swf_009 之前沒有也不會出錯)
       ['individuals', 'select=*&order=id.asc'],      // *:含 mother_public(swf_007 之前沒有也不會出錯)
       ['photos', 'select=drive_id,individual_id,kind,date,tag,note,sort&order=individual_id.asc,sort.asc,drive_id.asc'],
       ['categories', 'select=name,cover,model,fx,sort'],

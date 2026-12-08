@@ -635,3 +635,40 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   .tl-note.ed-empty{padding:10px 12px}
 }
 .m-private{font-size:12px;color:#f1c376;opacity:.85;margin:6px 0 4px}
+
+/* ---- 爬蟲世界 ---- */
+.rep-door { margin-top: 30px; display: flex; align-items: center; gap: 22px; padding: 18px 24px 18px 18px; border-radius: 22px; cursor: pointer;
+  background: linear-gradient(120deg, rgba(227,184,122,0.16), rgba(255,255,255,0.03) 60%); border: 1px solid rgba(227,184,122,0.28);
+  box-shadow: 0 14px 40px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.14); backdrop-filter: blur(16px) saturate(1.2);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s, box-shadow .35s; }
+.rep-door:hover { transform: translateY(-5px); border-color: rgba(227,184,122,0.6); box-shadow: 0 24px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.22); }
+.rd-pics { display: flex; flex-shrink: 0; }
+.rd-pic { width: 84px; height: 84px; border-radius: 18px; overflow: hidden; background: #0c1210; border: 2px solid rgba(6,9,10,0.9); position: relative; }
+.rd-pic + .rd-pic { margin-left: -26px; }
+.rd-pic .cover-img { width: 100%; height: 100%; object-fit: cover; }
+.rd-empty { display: flex; align-items: center; justify-content: center; font-size: 38px; }
+.rd-text { flex: 1; min-width: 0; }
+.rd-title { font-family: var(--serif); font-size: calc(26px * var(--fs-scale)); color: #f6efe3; margin-top: 4px; }
+.rd-sub { font-family: var(--mono); font-size: 12px; color: #d9c29a; margin-top: 4px; letter-spacing: .06em; }
+.rd-go { font-size: 13px; color: #f0cf9c; white-space: nowrap; }
+.pc-wish { position: absolute; bottom: 12px; left: 12px; font-size: 11px; color: #2a1d08; background: #e9c48a; border-radius: 999px; padding: 3px 10px; font-weight: 600; }
+.wish-grid .plant-card { border-style: dashed; border-color: rgba(227,184,122,0.35); }
+.wish-grid .cover-img { filter: saturate(0.75); }
+.reptile-world .pc-latin { font-style: normal; color: #e3c79a; }
+.gc-wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.gc-card { padding: 16px 18px 10px; border-radius: 18px; background: var(--glass); border: 1px solid rgba(255,255,255,0.10); box-shadow: 0 12px 34px rgba(0,0,0,0.35); }
+.gc-top { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.gc-k { font-family: var(--mono); font-size: 11px; letter-spacing: .15em; color: #c2d3ca; }
+.gc-v { font-family: var(--serif); font-size: calc(24px * var(--fs-scale)); color: #eef4ef; }
+.gc-v small { font-size: 13px; color: var(--muted2); }
+.gc-d { font-family: var(--mono); font-size: 11px; color: var(--green); margin-left: auto; }
+.gc-svg { width: 100%; height: auto; display: block; margin-top: 6px; }
+.gc-grid { stroke: rgba(255,255,255,0.08); stroke-width: 1; }
+.gc-ax { fill: var(--muted3); font-family: var(--mono); font-size: 11px; }
+.gc-line { fill: none; stroke: #e3b87a; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.gc-dot { fill: #0b100e; stroke: #f0cf9c; stroke-width: 2; }
+@media (max-width: 640px) {
+  .rep-door { flex-wrap: wrap; gap: 14px; padding: 16px; }
+  .rd-pic { width: 64px; height: 64px; border-radius: 14px; }
+  .rd-go { width: 100%; text-align: right; }
+}

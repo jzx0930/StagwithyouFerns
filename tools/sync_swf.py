@@ -28,6 +28,8 @@ DRY = '--dry-run' in sys.argv or '-n' in sys.argv
 FORCE = '--force' in sys.argv
 
 DRIVE_ROOT = '1B_lSq655LqMXjyR0iCDWXkZPw15udEqH'       # 植物照片
+REPTILE_ROOT = '1b5-8vOAUIFtk-169z_6Kbh1TGAU-a5g9'     # 爬蟲(我的雲端硬碟/爬蟲):「名字-品種」= 已擁有;只有品種 = 目標
+REPTILE = '爬蟲'                                         # data.json 的 category;ID 前綴 RP
 CAT_GENUS = {'鹿角蕨': 'Platycerium', '棒槌': 'Pachypodium', '龍舌蘭': 'Agave'}   # 單屬分類(無屬名夾)
 MIXED = {'仙人掌', '大戟', '塊根', '多肉', '觀葉'}                                  # 有屬名夾的分類
 IGNORE_ROOT = {'素材', '文案', '知識庫素材', 'StagwithyourFerns_Seasonal_TimeSet'}
@@ -96,9 +98,9 @@ class Drive:
         return r.content.decode('utf-8-sig', 'replace').replace('\r\n', '\n').strip()
 
 
-def walk(drive, root):
+def walk(drive, root, root_name='植物照片'):
     """整棵樹走一遍(逐層查)-> tree[folder_id] = [item…](含子資料夾與檔案)"""
-    tree, level, names = {}, [root], {root: '植物照片'}
+    tree, level, names = {}, [root], {root: root_name}
     while level:
         res = drive.children(level)
         tree.update(res)
@@ -107,7 +109,7 @@ def walk(drive, root):
             for f in items:
                 if f['mimeType'] == FOLDER and f['name'].strip() not in IGNORE_ROOT:
                     level.append(f['id']); names[f['id']] = f['name']
-    drive.denied_ids = set(drive.denied)              # 讀不到的資料夾 ID(判斷「照片真的被刪了」時要排除)
+    drive.denied_ids = getattr(drive, 'denied_ids', set()) | {k for k in drive.denied if k in names}   # 讀不到的資料夾 ID(判斷「照片真的被刪了」時要排除)
     drive.denied = {names.get(k, k): v for k, v in drive.denied.items()}
     return tree
 
@@ -169,6 +171,41 @@ def fern_species(latin):
     for w in re.split(r'[^A-Za-z]+', re.sub(r'^Platycerium', '', l, flags=re.I)):
         if w.lower() in SPECIES_18: return w.lower()
     return ''
+
+
+def norm_date(y, m, d):
+    y, m, d = int(y), int(m), int(d)
+    return '%04d.%02d.%02d' % (y, m, d) if 1 <= m <= 12 and 1 <= d <= 31 else ''
+
+DATE_ANY = r'(20\d\d)[./\-年 ](\d{1,2})[./\-月 ](\d{1,2})'
+def parse_measure(text):
+    """一段文字裡的體重 / 背甲長(或體長):'120g'、'0.5kg'、'8.5cm'、'85mm'、'體重 120'、'背甲 8.5' → {'w': 公克, 'l': 公分}"""
+    out, t = {}, text or ''
+    m = re.search(r'(\d+(?:\.\d+)?)\s*(kg|公斤|g|公克|克)(?![a-z])', t, re.I) or re.search(r'體重\s*[:：]?\s*(\d+(?:\.\d+)?)()', t)
+    if m: out['w'] = round(float(m.group(1)) * (1000 if m.group(2).lower() in ('kg', '公斤') else 1), 1)
+    m = re.search(r'(\d+(?:\.\d+)?)\s*(cm|mm|公分|釐米)(?![a-z])', t, re.I) or re.search(r'(?:背甲|甲長|體長|全長)\s*[:：]?\s*(\d+(?:\.\d+)?)()', t)
+    if m: out['l'] = round(float(m.group(1)) / (10 if m.group(2).lower() == 'mm' else 1), 2)
+    return out
+
+def parse_reptile_txt(text):
+    """爬蟲資料夾的 .txt:
+       入手:2026.05.29            → 入手日期(公開)
+       來源:XX 爬蟲店 NT$1200      → 來源(只有管理者看得到,寫進資料庫)
+       2026.12.07 120g 8.5cm      → 一筆體重 / 背甲長紀錄(畫成長曲線)"""
+    info = {'acquired': '', 'source': [], 'measures': []}
+    for ln in (text or '').split('\n'):
+        s_ = ln.strip()
+        if not s_: continue
+        m = re.match(r'^(?:入手|入手日期|入手日|到家)\s*[:：]?\s*' + DATE_ANY, s_)
+        if m: info['acquired'] = norm_date(*m.groups()); continue
+        m = re.match(r'^(?:來源|購買|賣家)\s*[:：]\s*(.*)$', s_)
+        if m: info['source'].append(m.group(1).strip()); continue
+        m = re.match(r'^' + DATE_ANY + r'(.*)$', s_)
+        if m:
+            d, ms = norm_date(*m.groups()[:3]), parse_measure(m.group(4))
+            if d and ms: info['measures'].append(dict(ms, d=d))
+    info['source'] = '\n'.join(info['source'])
+    return info
 
 
 def parse_mother_txt(text):
@@ -598,7 +635,7 @@ class Sync:
     def reachable(self):
         """從「植物照片」根目錄走得到的所有資料夾 ID(只算一次)"""
         if getattr(self, '_reach', None) is None:
-            seen, stack = set(), [DRIVE_ROOT]
+            seen, stack = set(), [DRIVE_ROOT, REPTILE_ROOT]
             while stack:
                 f = stack.pop()
                 if f in seen: continue
@@ -663,7 +700,7 @@ class Sync:
         """每次同步都檢查:還沒有任何照片的個體(空的 #NN 夾)與空的植物夾 → 收件匣提醒。
         放進照片後,下一次同步會自動把這則提醒標成已處理(push_supabase)。"""
         for p in self.d['plants']:
-            if p['category'] == '日記' or not p.get('fid') or not self.readable(p): continue
+            if p['category'] in ('日記', REPTILE) or not p.get('fid') or not self.readable(p): continue
             ivs = p.get('individuals', [])
             empty = [iv for iv in ivs if iv.get('label') and not iv['timeline'] and not iv.get('mother')]
             if empty:
@@ -688,6 +725,77 @@ class Sync:
                     self.ids.setdefault('retired', {})[iv['id']] = '%s %s:空的個體資料夾已不在 Drive 上,此號不再使用' % (p['name'], iv['label'])
                 self.log.append('- 個體 %s %s %s 沒有照片、資料夾也不在了,移除並退役' % (p['name'], iv['label'], iv.get('id', '')))
 
+    # ---- 爬蟲世界(Drive「爬蟲」資料夾,和植物照片分開)
+    def do_reptiles(self):
+        if REPTILE_ROOT not in self.tree: return
+        self.ids.setdefault('codes', {}).setdefault(REPTILE, 'RP')
+        for f in [x for x in self.kids(REPTILE_ROOT) if x['mimeType'] == FOLDER]:
+            title = re.sub(r'\s+', ' ', f['name']).strip()
+            if '-' in title:                                   # 名字-品種 → 已經養的
+                name, species = [x.strip() for x in title.split('-', 1)]
+                wish = False
+            else:                                              # 只有品種 → 目標(還沒擁有)
+                name = species = title; wish = True
+            if not name or not species:
+                self.flag('naming', f['id'], '爬蟲資料夾「%s」看不懂:請用「名字-品種」(已擁有)或只寫品種(目標)' % title, folder=title); continue
+            p = self.by_fid.get(f['id'])
+            if p is None:
+                if any(x['name'] == name for x in self.d['plants']):
+                    self.flag('naming', f['id'], '爬蟲資料夾「%s」的名字「%s」已經有別的在用(植物或爬蟲),沒有建立' % (title, name), folder=title); continue
+                pid = self.new_pid(REPTILE, species)
+                p = {'name': name, 'latin': species, 'category': REPTILE, 'date': '', 'note': '', 'cover': '',
+                     'individuals': [], 'pid': pid, 'fid': f['id']}
+                if wish: p['wish'] = True
+                self.d['plants'].append(p); self.by_fid[f['id']] = p; self.n['plants'] += 1
+                self.log.append('+ 爬蟲%s %s %s %s' % ('目標' if wish else '', name, pid, species))
+            else:
+                if p['name'] != name:
+                    if any(x is not p and x['name'] == name for x in self.d['plants']):
+                        self.flag('rename', f['id'], '%s:資料夾改成「%s」,但「%s」已經有別的在用,網站沒有跟著改' % (p['name'], title, name),
+                                  plant=p['name'], to=name, pid=p.get('pid', ''), drive=f['id'])
+                    else:
+                        self.renames.append((p['name'], name)); self.log.append('~ 改名 %s → %s(%s,ID 不變)' % (p['name'], name, p.get('pid', '')))
+                        p['name'] = name; self.n['renamed'] += 1
+                if (p.get('latin') or '') != species:
+                    self.log.append('~ 品種 %s:%s → %s' % (p['name'], p.get('latin') or '(空白)', species)); p['latin'] = species; self.n['renamed'] += 1
+                if bool(p.get('wish')) != wish:
+                    if wish: p['wish'] = True
+                    else: p.pop('wish', None); self.log.append('🎉 入手 %s(%s)' % (p['name'], species))
+                    self.n['moved'] += 1
+            items = self.kids(f['id'])
+            iv = p['individuals'][0] if p['individuals'] else None
+            imgs = [x for x in items if is_img(x)]
+            if iv is None:
+                iv = {'label': '', 'name': '', 'cover': '', 'timeline': [], 'id': self.new_individual_id(p['pid'])}
+                p['individuals'].append(iv); self.n['individuals'] += 1
+            self.add_timeline(p, iv, imgs)
+            # .txt:入手日期、來源(私人)、體重 / 背甲長;照片檔名裡的「120g」「8.5cm」也算一筆
+            info = {'acquired': '', 'source': '', 'measures': []}
+            for t in [x for x in items if is_txt(x)]:
+                one = parse_reptile_txt(self.read_text(t['id']))
+                info['acquired'] = one['acquired'] or info['acquired']
+                info['source'] = '\n'.join(x for x in (info['source'], one['source']) if x)
+                info['measures'] += one['measures']
+            for x in imgs:
+                ms = parse_measure(re.sub(r'\.[A-Za-z0-9]+$', '', re.sub(DATE_ANY, ' ', x['name'])))
+                if ms: info['measures'].append(dict(ms, d=photo_date(x)))
+            if info['source']: self.mother_texts[(plant_key(p), '')] = {'source': info['source'], 'mother': ''}
+            by = {}
+            for m in info['measures']:
+                if m.get('d'): by.setdefault(m['d'], {}).update({k: v for k, v in m.items() if k != 'd'})
+            meas = [dict(v, d=k) for k, v in sorted(by.items())]
+            if meas != (p.get('measures') or []):
+                if meas: p['measures'] = meas
+                else: p.pop('measures', None)
+                self.n['notes'] += 1; self.log.append('~ 成長紀錄 %s:%d 筆' % (p['name'], len(meas)))
+            if (info['acquired'] or '') != (p.get('acquired') or ''):
+                if info['acquired']: p['acquired'] = info['acquired']
+                else: p.pop('acquired', None)
+                self.n['notes'] += 1
+            for sub in [x for x in items if x['mimeType'] == FOLDER]:
+                if self.kids(sub['id']):
+                    self.flag('folder', sub['id'], '%s:爬蟲資料夾裡的子資料夾「%s」不會顯示,照片請直接放在「%s」裡' % (p['name'], sub['name'], title), plant=p['name'])
+
     def run(self):
         cats = {re.sub(r'[A-Za-z]+$', '', c['name']) for c in self.d.get('categories', [])}
         for f in [x for x in self.kids(DRIVE_ROOT) if x['mimeType'] == FOLDER]:
@@ -697,6 +805,7 @@ class Sync:
             elif title == '介質': self.do_media(f)
             elif zh in cats: self.do_category(zh, f)
             else: self.flag('folder', f['id'], '植物照片 根目錄有不認得的資料夾「%s」' % title)
+        self.do_reptiles()
         self.apply_moves()
         self.remove_deleted()
         self.remove_empty_ghosts()
@@ -720,7 +829,11 @@ class Sync:
                     elif iv.get('mother'): iv['cover'] = iv['mother'][0]
             if not p.get('cover') and not p.get('coverLocked'):
                 p['cover'] = next((iv['cover'] for iv in p.get('individuals', []) if iv.get('cover')), '')
-            if not p.get('date'):
+            if p.get('category') == REPTILE:                 # 爬蟲:入手日期 = .txt 寫的;沒寫就用最早的照片;目標(還沒擁有)沒有入手日
+                ds = [t['date'] for iv in p.get('individuals', []) for t in iv['timeline'] if t.get('date')]
+                want = '' if p.get('wish') else (p.get('acquired') or (min(ds) if ds else ''))
+                if p.get('date') != want: p['date'] = want
+            elif not p.get('date'):
                 ds = [t['date'] for iv in p.get('individuals', []) for t in iv['timeline'] if t.get('date')]
                 p['date'] = min(ds) if ds else ''
         self.validate()
@@ -863,6 +976,12 @@ def main():
     kb = open(kj, encoding='utf-8').read()
     drive = Drive(key)
     tree = walk(drive, DRIVE_ROOT)
+    try:
+        rt = walk(drive, REPTILE_ROOT, '爬蟲')               # 爬蟲世界(讀不到就略過,不影響植物)
+        if REPTILE_ROOT in rt and '爬蟲' not in drive.denied: tree.update(rt)
+        else: print('(讀不到「爬蟲」資料夾:請把它的分享設定改成「知道連結的任何人」可檢視)')
+    except Exception as e:
+        print('(讀取「爬蟲」資料夾失敗,這次略過:%s)' % e)
     files = sum(len(v) for v in tree.values())
     print('Drive:%d 個資料夾、%d 個項目(API 呼叫 %d 次)' % (len(tree), files, drive.calls))
     if drive.denied:
