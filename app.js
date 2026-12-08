@@ -37,6 +37,7 @@
   }
 
   var state = {
+    tlMode: (function () { try { return localStorage.getItem('swf_tlmode') === 'h' ? 'h' : 'v'; } catch (e) { return 'v'; } })(),
     admin: false, logged: false,
     view: 'lobby',
     tab: 0,
@@ -1090,6 +1091,7 @@
     }
     var total = entries.length;
 
+    var hItems = [];                                         // 橫式時間軸用(最早 → 最新)
     var rows = entries.map(function (e, i) {
       var parts = String(e.date || '').split('.');
       var y = parts[0] || '', md = (parts[1] || '') + '.' + (parts[2] || '');
@@ -1106,10 +1108,7 @@
       } else {
         photo = '<div class="tl-empty" data-lay="detail.photo"><span>尚未加入照片</span><span class="tag">' + esc(e.tag || '') + '</span></div>';
       }
-      return '<div class="tl-row">' +
-        '<div class="tl-when"><div class="y">' + esc(y) + '</div><div class="md">' + esc(md) + '</div></div>' +
-        '<div class="tl-axis"><div class="line"></div><div class="dot"></div></div>' +
-        '<div class="tl-main"><div class="tl-card">' +
+      var inner = 
           (state.admin && !diaryMode && e.photo ? '<div class="ed-bar ed-cardbar">' +
             ((sel.coverLocked ? sel.cover : newestPhoto(sel)) === e.photo
               ? '<span class="ed-on">★ 植物封面' + (sel.coverLocked ? '' : '(預設)') + '</span>' + (sel.coverLocked ? edBtn('ed-cover', '還原預設', ' data-photo="" data-scope="plant"') : '')
@@ -1121,10 +1120,19 @@
           (!diaryMode && e.photo && state.admin
             ? (e.note ? '<div class="tl-note">' + fmtNote(e.note) + '<div class="ed-bar ed-notebar">' + edBtn('ed-pnote', '✎ 編輯說明', ' data-photo="' + esc(e.photo) + '"') + '</div></div>'
                       : '<div class="tl-note ed-empty">' + edBtn('ed-pnote', '＋ 寫照片說明', ' data-photo="' + esc(e.photo) + '"') + '</div>')
-            : (e.note && !diaryMode ? '<div class="tl-note">' + fmtNote(e.note) + '</div>' : '')) +
+            : (e.note && !diaryMode ? '<div class="tl-note">' + fmtNote(e.note) + '</div>' : ''));
+      hItems.unshift('<div class="tlh-item"><div class="tlh-when"><span class="y">' + esc(y) + '</span><span class="md">' + esc(md) + '</span></div>' +
+        '<div class="tlh-dot"></div><div class="tl-card">' + inner + '</div></div>');
+      return '<div class="tl-row">' +
+        '<div class="tl-when"><div class="y">' + esc(y) + '</div><div class="md">' + esc(md) + '</div></div>' +
+        '<div class="tl-axis"><div class="line"></div><div class="dot"></div></div>' +
+        '<div class="tl-main"><div class="tl-card">' + inner +
         '</div></div>' +
       '</div>';
     }).join('');
+    var horiz = state.tlMode === 'h' && !diaryMode && total > 0;
+    if (horiz) rows = '<div class="tlh-wrap"><span class="tlh-nav prev" data-act="tlh-nav" data-d="-1" role="button" aria-label="往前">‹</span>' +
+      '<div class="tlh">' + hItems.join('') + '</div><span class="tlh-nav next" data-act="tlh-nav" data-d="1" role="button" aria-label="往後">›</span></div>';
     if (!total) rows = '<p class="subtitle" style="margin-left:108px;">這個個體的照片還在準備中,之後會補上。</p>';
 
     var showIndiv = !diaryMode && (indivs.length > 1 || (indivs.length === 1 && (!!cur.label || !!cur.name)));
@@ -1200,12 +1208,18 @@
         return txt ? '<div class="plant-intro diary-text" data-lay="detail.diaryText">' + fmtNote(txt) + '</div>' : '';
       })() +
       (!diaryMode ? compareHTML(cur) : '') +
-      '<div class="tl-head" data-lay="detail.timelineHead"><h2>' + (diaryMode ? '當日紀錄' : rep && sel.wish ? '參考照片' : '成長時間軸') + '</h2><div class="tl-order">' + (diaryMode ? total + ' 張' : '最新 → 最早') + '</div></div>' +
+      '<div class="tl-head" data-lay="detail.timelineHead"><h2>' + (diaryMode ? '當日紀錄' : rep && sel.wish ? '參考照片' : '成長時間軸') + '</h2>' +
+        '<div class="tl-tools"><span class="tl-order">' + (diaryMode ? total + ' 張' : horiz ? '最早 → 最新' : '最新 → 最早') + '</span>' +
+        (!diaryMode && total > 1 ? '<span class="tl-modes" role="group" aria-label="時間軸呈現方式">' +
+          '<span class="tl-mode' + (horiz ? '' : ' on') + '" data-act="tl-mode" data-m="v" role="button" tabindex="0" title="直式">⇅ 直式</span>' +
+          '<span class="tl-mode' + (horiz ? ' on' : '') + '" data-act="tl-mode" data-m="h" role="button" tabindex="0" title="橫式">⇆ 橫式</span></span>' : '') +
+        '</div></div>' +
       '<div data-lay="detail.timeline">' + rows + '</div>' +
       (SOC && !diaryMode ? SOC.commentsHTML(sel) : '') +
       '<div class="detail-footer"><span class="pill-btn" data-act="back-grid">' + (rep ? '↑ 回到爬蟲世界' : '↑ 回到照片牆') + '</span></div>' +
     '</div>';
     wireCompare();
+    if (horiz) { var hs = app.querySelector('.tlh'); if (hs) hs.scrollLeft = hs.scrollWidth; }   // 橫式:一進來先看到最新的
     if (SOC && !diaryMode) SOC.mount(sel, { admin: state.admin, id: curId });   // 計瀏覽、填收藏狀態與留言
     if (AUC) { if (!diaryMode) AUC.mount({ indivId: cur.id, admin: state.admin, id: curId }); else AUC.stop(); }
   }
@@ -1263,6 +1277,16 @@
     var act = t.getAttribute('data-act');
     var i = parseInt(t.getAttribute('data-i'), 10);
     if (act === 'grid-sort') { state.gridSort = t.getAttribute('data-k'); render(); return; }
+    if (act === 'tl-mode') {                                 // 時間軸 直式 / 橫式(記在這台裝置上)
+      state.tlMode = t.getAttribute('data-m') === 'h' ? 'h' : 'v';
+      try { localStorage.setItem('swf_tlmode', state.tlMode); } catch (e) {}
+      var y0 = window.scrollY; render(); window.scrollTo(0, y0); return;
+    }
+    if (act === 'tlh-nav') {
+      var hs2 = app.querySelector('.tlh');
+      if (hs2) hs2.scrollBy({ left: (+t.getAttribute('data-d') || 1) * hs2.clientWidth * 0.85, behavior: 'smooth' });
+      return;
+    }
     if (act === 'about') { go('about'); }
     else if (act === 'knowledge') { go('knowledge'); }
     else if (act === 'favs') { go('favs'); }
