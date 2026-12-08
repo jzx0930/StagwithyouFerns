@@ -6,7 +6,7 @@
 
 ## 檔案一覽
 
-- `index.html` 骨架;各 css/js 用 `?v=N` 快取破壞(**改哪支就把它的 N +1**,目前 `styles.css?v=103`、`app.js?v=116`,其餘見 SKILL §10)。
+- `index.html` 骨架;各 css/js 用 `?v=N` 快取破壞(**改哪支就把它的 N +1**,目前 `styles.css?v=104`、`app.js?v=117`,其餘見 SKILL §10)。
 - `app.js` 主程式(IIFE、免框架):大廳 / 分類牆(鹿角蕨 18 原種圖鑑、日記一日一卡)/ 詳情(個體下拉 + 來源·母株 + 時間軸)/ 關於 / 知識庫 / 搜尋(含 ID)/ `?id=` 深連結。
 - `styles.css` 全部樣式。
 - `data.json` 內容主檔(由 Drive「開始更新」產生)。
@@ -18,6 +18,7 @@
 - 競標:`auction.js`(以**個體**為單位;植物頁的競標區塊、競標列表頁、站內通知)+ `edit.js` 的開標視窗 + 後台「競標」分頁。**出價只能經過資料庫函式 `swf.place_bid()`**(金額、時間、直購、結標前 5 分鐘自動延長都在資料庫判斷);訪客只讀 view `auctions_public` / `bids_public`(不含帳號 ID 與 Email);出價者 Email 只有管理者用 `swf.auction_bidders()` 讀得到。網站不收款。
 - **爬蟲世界**:Drive「我的雲端硬碟/爬蟲」(和植物照片分開)每個資料夾一筆:`名字-品種` = 已擁有、只有品種 = 目標(`wish`);照片直接放資料夾;`.txt` 寫 `入手:日期`、`來源:…`(私人)、`日期 120g 8.5cm`(成長曲線)。data.json 用 plants、`category: '爬蟲'`、ID `RP-`;資料庫 `plants.extra`(swf_009)。大廳有入口,`view = 'reptiles'`。細節見 SKILL。
 - `ux.js`:左下角 EN/中(介面文字翻譯字典 `EN`,內容不翻)、詳情頁幻燈片 `SWFUX.slideshow`;新介面文字要補英文(淺色主題、橫式時間軸依使用者要求已移除)。成長時間軸捲動有 3D 效果(app.js `tl3d`)。養護提醒頁 `view='care'`(app.js `CARE` 表)。
+- `sw.js` 離線快取(有 `?v=` 的 js/css 快取優先 → **改檔一定要 +1 版號**;改快取規則把 sw.js 的 VERSION +1)。`tools/backup_private.bat` 備份只存在資料庫的私人資料到使用者自己的雲端硬碟(`install_backup_schedule.bat` 每週自動)。
 - `staghorn-fern.js`、`orb.js`、`intro.js`、`layout.js`、`config/`、`shop/`、`models/<屬名>/<屬名>.glb`。
 - `貼文文案/` 社群貼文:**寫文案一律存成這裡的 .txt**(圖也放同夾),語氣與結構照 `_品牌語氣範本.txt`(夜色沉靜、emoji 只收尾一個、`中文 · 學名｜產地`、簽名「…慢慢長。🌙 — StagwithyouFerns」)。不推上庫。
 - `tools/` 使用者電腦上跑的 PowerShell/bat(大量改名、日記整理、母株夾、模型壓縮等)。

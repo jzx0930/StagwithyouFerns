@@ -8,11 +8,14 @@
   var app = document.getElementById('app');
   if (!app) return;
   try { if (sessionStorage.getItem('sf_intro_seen')) return; } catch (e) {}
+  // 從分享連結 / 深連結(?id=…)進來:直接看那一株,不跑開場
+  try { if (new URLSearchParams(location.search).get('id')) return; } catch (e) {}
   // 尊重「減少動態」:設定開啟時直接跳過開場飛越,避免動暈(無障礙)。
   try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
   // config.ini:開場飛越開關與參數
   var _SC = window.SITE_CONFIG || {}, _SCI = _SC.intro || {}, _SCS = _SC.site || {}, _SCB = _SC.background || {};
   if (_SCI.show === false) return;
+  if (window.__loadMV) window.__loadMV();          // 開場要用 3D 模型
   window.__introActive = true;   // 通知 app.js 的背景粒子:開場期間先暫停(看不到,省效能給飛越)
 
   var SCENES = [

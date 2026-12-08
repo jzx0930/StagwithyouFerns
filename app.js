@@ -762,25 +762,58 @@
   }
   // 引號正規化:彎引號 ‘ ’ 與直引號 ' 視為相同(資料夾/學名用彎引號,使用者搜尋可能打直的)
   function normQuotes(s) { return String(s == null ? '' : s).replace(/[‘’ʼ]/g, "'").replace(/[“”]/g, '"'); }
+  // 搜尋:先找完全符合的;找不到再容錯(中文打錯 / 少打一個字、學名拼錯一兩個字母、簡體字也找得到)
+  var S2T = { '奥': '奧', '龙': '龍', '兰': '蘭', '银': '銀', '叶': '葉', '树': '樹', '宝': '寶', '凤': '鳳', '锦': '錦', '龟': '龜', '丝': '絲', '带': '帶', '缀': '綴',
+    '华': '華', '绿': '綠', '黄': '黃', '红': '紅', '蓝': '藍', '万': '萬', '狮': '獅', '头': '頭', '鲸': '鯨', '飞': '飛', '翁': '翁', '灵': '靈', '鸟': '鳥',
+    '鳞': '鱗', '猫': '貓', '岩': '岩', '雾': '霧', '云': '雲', '凤': '鳳', '桃': '桃', '圣': '聖', '帝': '帝', '冠': '冠', '剑': '劍', '东': '東', '亚': '亞',
+    '马': '馬', '达': '達', '罗': '羅', '尔': '爾', '兽': '獸', '虫': '蟲', '仙': '仙', '人': '人', '掌': '掌', '块': '塊', '肉': '肉', '观': '觀', '杰': '傑',
+    '圆': '圓', '爱': '愛', '丽': '麗', '雪': '雪', '晶': '晶', '纹': '紋', '斗': '鬥', '戟': '戟', '麟': '麟', '鹰': '鷹', '恋': '戀', '梦': '夢', '贝': '貝', '龟甲': '龜甲' };
+  function s2t(q) { return String(q).replace(/[\u4e00-\u9fff]/g, function (c) { return S2T[c] || c; }); }
+  function lev(a, b, max) {                                  // 編輯距離(超過 max 就提早放棄)
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var prev = [], cur, i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur = [i]; var best = i;
+      for (j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (cur[j] < best) best = cur[j]; }
+      if (best > max) return max + 1;
+      prev = cur;
+    }
+    return prev[b.length];
+  }
   function searchMatches(q) {
-    q = normQuotes(q || '').trim().toLowerCase();
+    q = s2t(normQuotes(q || '').trim().toLowerCase());
     if (!q) return [];
-    var data = state.data || [], out = [];
+    var data = state.data || [], out = [], cjk = /[\u3400-\u9fff]/.test(q);
+    var qz = q.replace(/\s+/g, ''), toks = q.split(/[^a-z0-9]+/).filter(function (x) { return x.length >= 4; });
     for (var i = 0; i < data.length; i++) {
       var p = data[i];
-      var ivs = normIndiv(p), ivHit = -1, idHit = '';
-      // 個體 ID(PL-015-008)命中 → 直接開到該個體
-      for (var k = 0; k < ivs.length; k++) {
-        var iid = String(ivs[k].id || '').toLowerCase();
-        if (iid && iid.indexOf(q) >= 0) { ivHit = k; idHit = ivs[k].id; break; }
+      var ivs = normIndiv(p), ivHit = -1, idHit = '', score = 0;
+      for (var k = 0; k < ivs.length; k++) {                  // 個體 ID(PL-015-008)或個體暱稱命中 → 直接開到該個體
+        var iid = String(ivs[k].id || '').toLowerCase(), inm = String(ivs[k].name || '').toLowerCase();
+        if ((iid && iid.indexOf(q) >= 0) || (inm && inm.indexOf(q) >= 0)) { ivHit = k; idHit = ivs[k].id; score = 95; break; }
       }
-      var hay = normQuotes((p.name || '') + ' ' + (p.latin || '') + ' ' + (p.category || '') + ' ' + (p.pid || '')).toLowerCase();
-      if (ivHit >= 0 || hay.indexOf(q) >= 0) {
-        out.push({ i: i, p: p, iv: ivHit, id: idHit || p.pid || '' });
-        if (out.length >= 16) break;
+      var name = dispName(p).toLowerCase();
+      var hay = normQuotes(name + ' ' + (p.latin || '') + ' ' + (p.category || '') + ' ' + (p.pid || '')).toLowerCase();
+      if (hay.indexOf(q) >= 0) { var ns = name.indexOf(q) === 0 ? 100 : 90; if (ns > score) { score = ns; ivHit = -1; idHit = ''; } }   // 名稱本身符合比個體暱稱優先
+      if (!score && cjk && qz.length >= 2) {                  // 中文:照順序對到的字 ≥ 字數 − 1(少打 / 打錯一個字)
+        var pos = 0, hit = 0;
+        for (var c = 0; c < qz.length; c++) { var at = name.indexOf(qz[c], pos); if (at >= 0) { hit++; pos = at + 1; } }
+        if (hit >= qz.length - 1 && hit >= 2) score = 40 + hit - Math.abs(name.length - qz.length) * 0.5;
+        else if (qz.length === 2 && hit === 1 && name[0] === qz[0]) score = 35;      // 兩個字打錯一個:第一個字對就算
       }
+      if (!score && toks.length) {                            // 學名:拼錯 1~2 個字母也找得到
+        var words = normQuotes(p.latin || '').toLowerCase().split(/[^a-z]+/).filter(function (w) { return w.length >= 3; });
+        var okAll = toks.every(function (tk) {
+          var max = tk.length >= 7 ? 2 : 1;
+          return words.some(function (w) { return lev(tk, w, max) <= max || (w.length > tk.length && lev(tk, w.slice(0, tk.length), max) <= max); });
+        });
+        if (okAll) score = 30;
+      }
+      if (score) out.push({ i: i, p: p, iv: ivHit, id: idHit || p.pid || '', sc: score - name.length * 0.01 });   // 同分時名字短的(最接近的)在前
     }
-    return out;
+    out.sort(function (a, b) { return b.sc - a.sc; });
+    return out.slice(0, 16);
   }
   function renderSearchResults(q) {
     var box = document.getElementById('sf-results');
@@ -1195,7 +1228,7 @@
         var url = driveImg(e.photo, 1600);
         var big = driveImg(e.photo, 2600);
         photo = '<div class="tl-photo" data-lay="detail.photo" data-act="zoom" data-url="' + esc(big) + '">' +
-          '<img src="' + esc(url) + '" alt="' + esc(e.tag || '') + '" onerror="this.style.display=\'none\'">' +
+          '<img src="' + esc(url) + '" alt="' + esc(e.tag || '') + '" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async" onload="this.parentNode.classList.add(\'ld\')" onerror="this.style.display=\'none\'">' +
           '<span class="tag">' + esc(e.tag || '') + '</span>' +
         '</div>';
       } else {
@@ -1335,9 +1368,13 @@
     else renderDetail();
     if (window.__fxMode) window.__fxMode(state.view);
     wireInteractions();   // 掛上滑鼠傾斜 / 磁吸(每次重繪後重掛)
+    if (window.__loadMV && app.querySelector('model-viewer')) window.__loadMV();   // 有 3D 模型的頁面才載 model-viewer
     mountModelOrbs();     // 3D 模型 poster 放點陣光球,載入後停掉
     if (state.view === 'detail') runDetailIntro();
     if (state.data && !navRestoring) navSave();          // 目前頁面的狀態(換個體等)寫進這一筆瀏覽紀錄
+    [].forEach.call(app.querySelectorAll('[data-act]:not([tabindex]):not(a):not(button):not(input)'), function (el) {   // 讓卡片、按鈕都能用 Tab 選到
+      el.setAttribute('tabindex', '0'); if (!el.getAttribute('role')) el.setAttribute('role', 'button');
+    });
     if (window.SWFUX) window.SWFUX.afterRender(app);     // 英文介面:把介面文字換成英文
   }
   window.__swfRender = function () { render(); };
@@ -1430,7 +1467,11 @@
     else if (act === 'lobby' || act === 'lobby-from-detail') { state.species = null; state.diaryDate = null; go('lobby'); }
     else if (act === 'back-grid') { state.diaryDate = null; go('grid'); }
     else if (act === 'reptiles') { go('reptiles'); }
-    else if (act === 'zoom') { openLightbox(t.getAttribute('data-url')); }
+    else if (act === 'zoom') {                              // 燈箱:同一區(時間軸 / 母株照片)的照片可以左右換張
+      var grp = t.closest('[data-lay="detail.timeline"], .mother-photos, .kb-body') || app;
+      var zl = [].slice.call(grp.querySelectorAll('[data-act="zoom"]')).map(function (x) { return x.getAttribute('data-url'); }).filter(Boolean);
+      openLightbox(t.getAttribute('data-url'), zl);
+    }
     else if (act === 'share') {                              // 分享:用 p/<個體 ID>.html(LINE / FB / IG 會顯示這株的照片與介紹)
       var sid = t.getAttribute('data-id') || '', sp = curPlant();
       var surl = location.origin + location.pathname.replace(/[^\/]*$/, '') + 'p/' + encodeURIComponent(sid) + '.html';
@@ -1468,18 +1509,31 @@
   // 縮放只作用在這張圖(transform),整個網頁不會被放大,所以版面不會亂掉。開啟時會新增一筆瀏覽紀錄,手機按返回就是關閉。
   var LB = { s: 1, x: 0, y: 0, img: null };
   var lbTouch = (function () { try { return window.matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } })();
-  function openLightbox(url) {
+  function openLightbox(url, list) {
     if (!url) return;
     state.lbUrl = url; LB.s = 1; LB.x = 0; LB.y = 0;
+    LB.list = (list && list.length > 1) ? list : null; LB.idx = LB.list ? Math.max(0, LB.list.indexOf(url)) : 0;
     lightbox.hidden = false;
     lightbox.classList.remove('zoomed');
     lightbox.innerHTML =
       '<img class="lb-img" src="' + esc(url) + '" alt="" draggable="false">' +
       '<div class="lb-close" data-lb="close">✕ 關閉</div>' +
-      '<div class="lb-label">' + (lbTouch ? '兩指縮放 · 點兩下放大' : '點圖片放大 · 滾輪縮放 · 拖曳移動') + '</div>';
+      (LB.list ? '<div class="lb-nav prev" data-lb="prev" role="button" aria-label="上一張">‹</div><div class="lb-nav next" data-lb="next" role="button" aria-label="下一張">›</div>' +
+        '<div class="lb-count">' + (LB.idx + 1) + ' / ' + LB.list.length + '</div>' : '') +
+      '<div class="lb-label">' + (lbTouch ? (LB.list ? '左右滑換張 · ' : '') + '兩指縮放 · 點兩下放大' : (LB.list ? '← → 換張 · ' : '') + '點圖片放大 · 滾輪縮放 · 拖曳移動') + '</div>';
     LB.img = lightbox.querySelector('.lb-img');
     document.documentElement.classList.add('lb-open');
     if (window.history && history.pushState) { try { history.pushState({ sf: navSnap(), lb: true }, '', location.href); } catch (e) {} }
+  }
+  // 燈箱換張(d = 1 下一張、-1 上一張);預載再下一張
+  function lbGo(d) {
+    if (!LB.list || !LB.img) return;
+    LB.idx = (LB.idx + d + LB.list.length) % LB.list.length;
+    var u = LB.list[LB.idx];
+    state.lbUrl = u; LB.s = 1; LB.x = 0; LB.y = 0; lbApply(false);
+    LB.img.src = u;
+    var cnt = lightbox.querySelector('.lb-count'); if (cnt) cnt.textContent = (LB.idx + 1) + ' / ' + LB.list.length;
+    var nx = new Image(); nx.src = LB.list[(LB.idx + d + LB.list.length) % LB.list.length];
   }
   // fromPop = 由「返回」觸發(紀錄已經退回去了);其他方式關閉時順便退掉燈箱那一筆紀錄
   function closeLightbox(fromPop) {
@@ -1536,6 +1590,7 @@
       lbApply(false);
     } else if (t.length === 1 && tg.mode === 'pan') {
       var dx = t[0].clientX - tg.sx, dy = t[0].clientY - tg.sy;
+      tg.dx = dx; tg.dy = dy;
       if (Math.abs(dx) + Math.abs(dy) > 8) tg.moved = true;
       if (LB.s > 1) { LB.x = tg.x + dx; LB.y = tg.y + dy; lbApply(false); }
     }
@@ -1545,6 +1600,7 @@
     if (!LB.img || !tg) return;
     if (ev.touches.length) { if (ev.touches.length === 1) tg = { mode: 'pan', sx: ev.touches[0].clientX, sy: ev.touches[0].clientY, x: LB.x, y: LB.y, moved: true }; return; }
     var g = tg; tg = null;
+    if (g.mode === 'pan' && g.moved && LB.s <= 1.001 && LB.list && Math.abs(g.dx || 0) > 50 && Math.abs(g.dx) > Math.abs(g.dy || 0) * 1.3) { lbGo(g.dx < 0 ? 1 : -1); return; }   // 沒放大時左右滑 = 換張
     if (g.mode !== 'pan' || g.moved) return;
     var now = Date.now(), cx = g.sx, cy = g.sy;
     if (now - lastTap < 300) {                            // 點兩下:放大 / 還原
@@ -1582,6 +1638,8 @@
   lightbox.addEventListener('click', function (ev) {
     if (lbTouch && !(ev.target.closest && ev.target.closest('[data-lb]'))) return;   // 觸控由上面的 touch 事件處理
     if (md && md.moved) return;                            // 剛剛是拖曳,不算點擊
+    var nb = ev.target.closest && ev.target.closest('[data-lb="prev"], [data-lb="next"]');
+    if (nb) { ev.stopPropagation(); lbGo(nb.getAttribute('data-lb') === 'next' ? 1 : -1); return; }
     if (ev.target === LB.img) {
       ev.stopPropagation();
       if (LB.s > 1) { LB.s = 1; LB.x = 0; LB.y = 0; lbApply(true); } else lbZoomAt(2.5, ev.clientX, ev.clientY, true);
@@ -1589,7 +1647,19 @@
     }
     closeLightbox();
   });
-  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && state.lbUrl) closeLightbox(); });
+  document.addEventListener('keydown', function (ev) {
+    if (!state.lbUrl) return;
+    if (ev.key === 'Escape') closeLightbox();
+    else if (ev.key === 'ArrowRight') lbGo(1);
+    else if (ev.key === 'ArrowLeft') lbGo(-1);
+  });
+  // 鍵盤操作:用 Tab 選到卡片 / 按鈕後,按 Enter 或空白鍵 = 點一下
+  app.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter' && ev.key !== ' ') return;
+    var t = ev.target;
+    if (!t || !t.getAttribute || !t.hasAttribute('data-act') || /^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(t.tagName)) return;
+    ev.preventDefault(); t.click();
+  });
 
   // ---- 3D 互動粒子背景(純 Canvas,滑鼠視差) ----
   function init3D() {
