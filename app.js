@@ -127,6 +127,76 @@
     var ds = (iv.timeline || []).map(function (t) { return t.date; }).filter(Boolean).sort();
     return ds[0] || (p && p.date) || '';
   }
+  // ---- 新功能:大廳「最近更新」、詳情頁「成長對比」、分類牆排序 ----
+  function dayDiff(a, b) {
+    var pa = String(a).split('.'), pb = String(b).split('.');
+    return Math.round((new Date(+pb[0], +pb[1] - 1, +pb[2]) - new Date(+pa[0], +pa[1] - 1, +pa[2])) / 864e5);
+  }
+  function spanText(days) {
+    return days >= 365 ? (days / 365.25).toFixed(1) + ' 年' : days >= 30 ? Math.round(days / 30.44) + ' 個月' : days + ' 天';
+  }
+  // 最近更新:每株取最新的一張時間軸照片,依日期排,前 14 株(日記、目標清單不算)
+  function recentItems(n) {
+    var out = [];
+    (state.data || []).forEach(function (p, i) {
+      if (p.category === '日記' || p.wish) return;
+      var best = null, bi = -1;
+      (p.individuals || []).forEach(function (iv, k) {
+        (iv.timeline || []).forEach(function (t) { if (t.photo && t.date && (!best || t.date > best.date)) { best = t; bi = k; } });
+      });
+      if (best) out.push({ p: p, i: i, k: bi, t: best });
+    });
+    return out.sort(function (a, b) { return b.t.date.localeCompare(a.t.date); }).slice(0, n || 14);
+  }
+  function recentStrip() {
+    var list = recentItems(14); if (!list.length) return '';
+    var today = new Date(), td = today.getFullYear() + '.' + String(today.getMonth() + 1).padStart(2, '0') + '.' + String(today.getDate()).padStart(2, '0');
+    return '<div class="recent" data-lay="lobby.recent"><div class="tl-head"><h2>最近更新</h2><div class="tl-order">最新 → 較早</div></div>' +
+      '<div class="rc-row">' + list.map(function (x) {
+        var fresh = dayDiff(x.t.date, td) <= 7;
+        return '<div class="rc-card" data-act="search-open" data-i="' + x.i + '" data-iv="' + x.k + '" role="button" tabindex="0">' +
+          '<div class="rc-ph">' + coverImg(x.t.photo, 360, dispName(x.p)) + (fresh ? '<span class="rc-new">NEW</span>' : '') + '</div>' +
+          '<div class="rc-nm">' + esc(dispName(x.p)) + '</div><div class="rc-d">' + esc(x.t.date) + '</div></div>';
+      }).join('') + '</div></div>';
+  }
+  // 成長對比:同一個體最早與最新的照片,左右拖曳比較
+  function compareHTML(cur) {
+    var tl = (cur && cur.timeline || []).filter(function (t) { return t.photo && t.date; }).slice().sort(function (a, b) { return a.date.localeCompare(b.date); });
+    if (tl.length < 2 || tl[0].date === tl[tl.length - 1].date) return '';
+    var a = tl[0], b = tl[tl.length - 1], days = dayDiff(a.date, b.date);
+    return '<div class="tl-head" data-lay="detail.compareHead"><h2>成長對比</h2><div class="tl-order">' + esc(a.date) + ' → ' + esc(b.date) + ' · 相隔 ' + spanText(days) + '</div></div>' +
+      '<div class="cmp" style="--x:50%" data-lay="detail.compare">' +
+        '<img class="cmp-a" src="' + esc(driveImg(a.photo, 1200)) + '" alt="' + esc(a.date) + '" draggable="false">' +
+        '<div class="cmp-b"><img src="' + esc(driveImg(b.photo, 1200)) + '" alt="' + esc(b.date) + '" draggable="false"></div>' +
+        '<div class="cmp-line"><span class="cmp-knob">⇆</span></div>' +
+        '<span class="cmp-tag cmp-tl">' + esc(a.date) + '</span><span class="cmp-tag cmp-tr">' + esc(b.date) + '</span>' +
+      '</div>' +
+      '<input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="左右拖曳比較最早和最新的照片">';
+  }
+  function wireCompare() {
+    var box = app.querySelector('.cmp'), rg = app.querySelector('.cmp-range');
+    if (!box || !rg) return;
+    var set = function (v) { v = Math.max(0, Math.min(100, v)); box.style.setProperty('--x', v + '%'); rg.value = v; };
+    rg.addEventListener('input', function () { set(+rg.value); });
+    var down = false;
+    var at = function (ev) { var r = box.getBoundingClientRect(); set((ev.clientX - r.left) / r.width * 100); };
+    box.addEventListener('pointerdown', function (ev) { down = true; at(ev); if (box.setPointerCapture) try { box.setPointerCapture(ev.pointerId); } catch (e) {} });
+    box.addEventListener('pointermove', function (ev) { if (down) at(ev); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (k) { box.addEventListener(k, function () { down = false; }); });
+  }
+  // 分類牆排序
+  var SORTS = [['default', '預設'], ['recent', '最近更新'], ['acq', '入手日'], ['photos', '照片最多'], ['name', '名稱']];
+  function sortIndexed(list) {
+    var k = state.gridSort || 'default';
+    if (k === 'default') return list;
+    var newest = function (p) { var d = ''; (p.individuals || []).forEach(function (iv) { (iv.timeline || []).forEach(function (t) { if (t.date > d) d = t.date; }); }); return d; };
+    var key = { recent: function (x) { return newest(x.p); }, acq: function (x) { return x.p.date || ''; }, photos: function (x) { return photoCount(x.p); } }[k];
+    return list.slice().sort(function (a, b) {
+      if (k === 'name') return dispName(a.p).localeCompare(dispName(b.p), 'zh-Hant');
+      var va = key(a), vb = key(b);
+      return (va < vb ? 1 : va > vb ? -1 : 0);
+    });
+  }
   // 距今多久:「1.2 年」(滿 1 年以上用年,未滿 1 年用月、未滿 1 個月用天)
   function agoHTML(d) {
     var m = String(d || '').match(/^(\d{4})\.(\d{2})\.(\d{2})$/); if (!m) return '';
@@ -703,7 +773,7 @@
         '<input id="sf-search" type="search" placeholder="🔍 搜尋植物(中文 / 學名 / 分類)…" autocomplete="off" aria-label="搜尋植物">' +
         '<div id="sf-results" class="search-results"></div>' +
       '</div>' +
-      '<div class="card-grid" data-lay="lobby.cards">' + cards + '</div>' + reptileDoor() + '</div>';
+      '<div class="card-grid" data-lay="lobby.cards">' + cards + '</div>' + reptileDoor() + recentStrip() + '</div>';
     animCards('#app .cat-card', 26);
     wireSearch();
   }
@@ -882,6 +952,10 @@
 
     var isDiary = activeCat === '日記';
     var diary = isDiary ? diaryEntriesOf(indexed) : [];
+    if (!isDiary) indexed = sortIndexed(indexed);
+    var sortBar = isDiary ? '' : '<div class="sort-bar" data-lay="grid.sort"><span class="sort-k">排序</span>' + SORTS.map(function (s) {
+      return '<span class="chip-s' + ((state.gridSort || 'default') === s[0] ? ' on' : '') + '" data-act="grid-sort" data-k="' + s[0] + '" role="button" tabindex="0">' + s[1] + '</span>';
+    }).join('') + '</div>';
 
     var cards = isDiary ? diary.map(function (e) {
       var cover = coverImg(e.photos[0], 900, e.date);
@@ -931,6 +1005,7 @@
         '</div>' +
         statsBlock +
       '</div>' +
+      sortBar +
       '<div class="card-grid" data-lay="grid.cards">' + cards + '</div>' + empty +
       '</div>';
     animCards('#app .plant-card', 20);
@@ -1124,11 +1199,13 @@
         for (var k = 0; k < entries.length; k++) { if (entries[k].note) { txt = entries[k].note; break; } }
         return txt ? '<div class="plant-intro diary-text" data-lay="detail.diaryText">' + fmtNote(txt) + '</div>' : '';
       })() +
+      (!diaryMode ? compareHTML(cur) : '') +
       '<div class="tl-head" data-lay="detail.timelineHead"><h2>' + (diaryMode ? '當日紀錄' : rep && sel.wish ? '參考照片' : '成長時間軸') + '</h2><div class="tl-order">' + (diaryMode ? total + ' 張' : '最新 → 最早') + '</div></div>' +
       '<div data-lay="detail.timeline">' + rows + '</div>' +
       (SOC && !diaryMode ? SOC.commentsHTML(sel) : '') +
       '<div class="detail-footer"><span class="pill-btn" data-act="back-grid">' + (rep ? '↑ 回到爬蟲世界' : '↑ 回到照片牆') + '</span></div>' +
     '</div>';
+    wireCompare();
     if (SOC && !diaryMode) SOC.mount(sel, { admin: state.admin, id: curId });   // 計瀏覽、填收藏狀態與留言
     if (AUC) { if (!diaryMode) AUC.mount({ indivId: cur.id, admin: state.admin, id: curId }); else AUC.stop(); }
   }
@@ -1185,6 +1262,7 @@
     if (!t) return;
     var act = t.getAttribute('data-act');
     var i = parseInt(t.getAttribute('data-i'), 10);
+    if (act === 'grid-sort') { state.gridSort = t.getAttribute('data-k'); render(); return; }
     if (act === 'about') { go('about'); }
     else if (act === 'knowledge') { go('knowledge'); }
     else if (act === 'favs') { go('favs'); }
