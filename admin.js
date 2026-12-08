@@ -6,7 +6,7 @@
   'use strict';
   var A = window.SWFAuth, E = window.SWFEdit, CFG = window.SWF_BACKEND || {};
   var root = document.getElementById('root');
-  var st = { tab: 'plants', q: '', qs: '', only: 'all', plants: [], inbox: [], runs: [], pending: null, err: '', inq: [], inqOnly: 'new', busy: false, cm: [], cmOnly: 'all', views: {}, auc: [], aucOk: true, mOnly: 'all', mOk: true };
+  var st = { tab: 'plants', q: '', qs: '', inKind: 'all', only: 'all', plants: [], inbox: [], runs: [], pending: null, err: '', inq: [], inqOnly: 'new', busy: false, cm: [], cmOnly: 'all', views: {}, auc: [], aucOk: true, mOnly: 'all', mOk: true };
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
   function when(iso) { if (!iso) return ''; var d = new Date(iso); return d.getFullYear() + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + ('0' + d.getDate()).slice(-2) + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
@@ -30,7 +30,7 @@
       return Promise.all([E.loadPrivate(), E.loadMothers(st.plants), E.loadSources(st.plants)]);      // 私人知識庫、不公開的母株照片(只有管理者讀得到)
     }).then(function () {
       return Promise.all([
-        A.api('GET', 'sync_inbox?select=id,created_at,kind,title,status,payload&status=eq.open&order=created_at.desc&limit=200'),
+        A.api('GET', 'sync_inbox?select=id,created_at,kind,title,status,payload&status=eq.open&order=created_at.desc&limit=1000'),
         A.api('GET', 'sync_runs?select=id,started_at,finished_at,status,summary&order=id.desc&limit=8'),
         Promise.all(['plant_notes', 'sources', 'plants', 'individuals', 'articles', 'about'].map(function (t) {
           return A.api('GET', t + '?select=web_edited&web_edited=eq.true&limit=1000').then(function (r) { return [t, (r || []).length]; }, function () { return [t, null]; });
@@ -276,6 +276,34 @@
     if (site) return { href: site, drive: needDrive ? drive : '' };   // 有對應的植物:開網站頁面
     return drive ? { href: drive } : null;                            // 還沒建立成植物(命名不合規、不認得的資料夾…):只能開 Drive
   }
+  // 收件匣:依種類分頁(還沒有照片 / 新植物 / 命名不合規…),可以一次把這一類全部標成已處理
+  function inboxCard() {
+    var cnt = {}; st.inbox.forEach(function (x) { cnt[x.kind] = (cnt[x.kind] || 0) + 1; });
+    var kinds = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; });
+    if (st.inKind !== 'all' && !cnt[st.inKind]) st.inKind = 'all';
+    var list = st.inKind === 'all' ? st.inbox : st.inbox.filter(function (x) { return x.kind === st.inKind; });
+    var dis = st.busy ? ' disabled' : '';
+    return '<div class="card"><h2>收件匣 <span class="mute">' + st.inbox.length + ' 項待確認</span></h2>' +
+      (st.inbox.length ? '<div class="tools">' +
+        '<span class="chip' + (st.inKind === 'all' ? ' on' : '') + '" data-ik="all">全部 ' + st.inbox.length + '</span>' +
+        kinds.map(function (k) { return '<span class="chip' + (st.inKind === k ? ' on' : '') + '" data-ik="' + esc(k) + '">' + esc(KIND[k] || k) + ' ' + cnt[k] + '</span>'; }).join('') + '</div>' : '') +
+      (st.inKind !== 'all' && list.length ? '<div class="tools"><button class="btn sm" data-a="inbox-bulk" data-s="applied"' + dis + '>這 ' + list.length + ' 項全部標成已處理</button>' +
+        '<button class="btn sm" data-a="inbox-bulk" data-s="ignored"' + dis + '>全部忽略</button>' +
+        (st.inKind === 'empty' ? '<span class="mute">(還沒補照片的,隔天同步還是會再提醒)</span>' : '') + '</div>' : '') +
+      (list.length ? list.map(function (x) {
+        return '<div class="row"><div class="nm"><span class="badge">' + esc(KIND[x.kind] || x.kind) + '</span> ' + esc(x.title) + '<small>' + when(x.created_at) + '</small></div>' +
+          '<button class="btn sm" data-a="inbox" data-id="' + x.id + '" data-s="applied">已處理</button>' +
+          '<button class="btn sm" data-a="inbox" data-id="' + x.id + '" data-s="ignored">忽略</button>' +
+          (function () {
+            var g = inboxTarget(x);
+            if (!g) return '';
+            return (g.drive ? '<a class="btn sm" target="_blank" rel="noopener" href="' + esc(g.drive) + '">開 Drive</a>' : '') +
+              '<a class="btn sm pri" target="_blank" rel="noopener" href="' + esc(g.href) + '">前往處理</a>';
+          })() + '</div>';
+      }).join('') : '<p class="mute">沒有待確認的事項。</p>') +
+      '<p class="mute" style="margin-top:10px">「還沒有照片」每天同步都會重新檢查:補上照片後自動消失;還沒補的話,就算按了已處理或忽略,隔天同步還是會再提醒。</p></div>';
+  }
+
   function syncTab() {
     var repo = CFG.repo || '';
     var pend = (st.pending || []).filter(function (x) { return x[1]; });
@@ -287,18 +315,7 @@
       '<p class="mute" style="margin-top:12px">尚未寫回檔案的網頁修改:' + (st.pending === null ? '—'
         : (st.pending || []).some(function (x) { return x[1] === null; }) ? '<span class="bad">資料庫還沒升級,請先在 Supabase 執行 swf_002_web_edit.sql,否則無法儲存。</span>'
         : pend.length ? pend.map(function (x) { return zh[x[0]] + ' ' + x[1] + ' 筆'; }).join('、') : '沒有') + '</p></div>' +
-      '<div class="card"><h2>收件匣 <span class="mute">' + st.inbox.length + ' 項待確認</span></h2>' + (st.inbox.length ? st.inbox.map(function (x) {
-        return '<div class="row"><div class="nm"><span class="badge">' + esc(KIND[x.kind] || x.kind) + '</span> ' + esc(x.title) + '<small>' + when(x.created_at) + '</small></div>' +
-          '<button class="btn sm" data-a="inbox" data-id="' + x.id + '" data-s="applied">已處理</button>' +
-          '<button class="btn sm" data-a="inbox" data-id="' + x.id + '" data-s="ignored">忽略</button>' +
-          (function () {
-            var g = inboxTarget(x);
-            if (!g) return '';
-            return (g.drive ? '<a class="btn sm" target="_blank" rel="noopener" href="' + esc(g.drive) + '">開 Drive</a>' : '') +
-              '<a class="btn sm pri" target="_blank" rel="noopener" href="' + esc(g.href) + '">前往處理</a>';
-          })() + '</div>';
-      }).join('') : '<p class="mute">沒有待確認的事項。</p>') +
-      '<p class="mute" style="margin-top:10px">「還沒有照片」每天同步都會重新檢查:補上照片後自動消失;還沒補的話,就算按了已處理或忽略,隔天同步還是會再提醒。</p></div>' +
+      inboxCard() +
       '<div class="card"><h2>最近的同步紀錄</h2>' + (st.runs.length ? st.runs.map(function (r) {
         var s = r.summary || {}, parts = [];
         [['photos', '照片'], ['mother', '母株照'], ['diary', '日記'], ['individuals', '新個體'], ['plants', '新植物'], ['moved', '搬移'], ['renamed', '改名'], ['removed', '移除個體'], ['deleted', '刪除照片'], ['notes', '文字'], ['media', '介質圖']]
@@ -335,8 +352,9 @@
   function artById(id) { var K = window.SF_KNOWLEDGE || []; for (var i = 0; i < K.length; i++) if (K[i].id === id) return K[i]; return null; }
 
   root.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-a],[data-tab],[data-only],[data-inq],[data-cm],[data-m]'); if (!t) return;
+    var t = e.target.closest('[data-a],[data-tab],[data-only],[data-inq],[data-cm],[data-m],[data-ik]'); if (!t) return;
     if (t.getAttribute('data-m')) { st.mOnly = t.getAttribute('data-m'); return view(); }
+    if (t.getAttribute('data-ik')) { st.inKind = t.getAttribute('data-ik'); return view(); }
     if (t.getAttribute('data-cm')) { st.cmOnly = t.getAttribute('data-cm'); return view(); }
     if (t.getAttribute('data-inq')) { st.inqOnly = t.getAttribute('data-inq'); return view(); }
     if (t.getAttribute('data-tab')) { st.tab = t.getAttribute('data-tab'); return view(); }
@@ -416,6 +434,19 @@
       A.api('PATCH', 'sync_inbox?id=eq.' + t.getAttribute('data-id'), { status: t.getAttribute('data-s'), resolved_at: new Date().toISOString() }, 'return=representation')
         .then(function () { st.inbox = st.inbox.filter(function (x) { return String(x.id) !== t.getAttribute('data-id'); }); view(); },
               function (er) { st.err = er.message; view(); });
+    }
+    else if (a === 'inbox-bulk') {                       // 這一類全部標成已處理 / 忽略(每批 100 筆)
+      var ids = st.inbox.filter(function (x) { return x.kind === st.inKind; }).map(function (x) { return x.id; });
+      if (!ids.length || st.busy) return;
+      var stt = t.getAttribute('data-s'), chunks = [];
+      for (var ci = 0; ci < ids.length; ci += 100) chunks.push(ids.slice(ci, ci + 100));
+      st.busy = true; st.err = ''; view();
+      Promise.all(chunks.map(function (c) {
+        return A.api('PATCH', 'sync_inbox?id=in.(' + c.join(',') + ')', { status: stt, resolved_at: new Date().toISOString() }, 'return=representation');
+      })).then(function (res) {
+        var done = {}; res.forEach(function (r) { (r || []).forEach(function (x) { done[x.id] = 1; }); });
+        st.inbox = st.inbox.filter(function (x) { return !done[x.id]; }); st.busy = false; st.inKind = 'all'; view();
+      }, function (er) { st.busy = false; st.err = '沒有更新:' + er.message; view(); });
     }
     else if (a === 'reload') boot();
     else if (a === 'out') A.signOut().then(function () { loginView(''); });
