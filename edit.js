@@ -128,11 +128,12 @@
     });
   }
 
-  function sources(plant, indiv, done) {
+  // startLabel:從後台收件匣打開時,先停在缺資料的那個個體(例 '#02')
+  function sources(plant, indiv, done, startLabel) {
     needKey(plant);
     var ivs = (plant.individuals || []).length ? (window.SWF && window.SWF.sortIndivs ? window.SWF.sortIndivs([{ individuals: plant.individuals.slice() }])[0].individuals : plant.individuals) : [{ label: '' }];   // 還沒有個體(空資料夾)也能先填,存在「無編號」這一格
     if (indiv && ivs.indexOf(indiv) < 0) ivs = [indiv];          // 從植物頁開(指定個體)時只編這一個
-    var cur = indiv || ivs[0];
+    var cur = indiv || ivs.filter(function (iv) { return startLabel && (iv.label || '') === startLabel; })[0] || ivs[0];
     function cell(iv) { return (window.PLANT_SOURCES && window.PLANT_SOURCES[plant.name] && window.PLANT_SOURCES[plant.name][iv.label || '']) || {}; }
     function val(iv) { var s = cell(iv); return { source: s.source || '', mother: s.mother || '' }; }
     // 多個個體一起填:切換個體時先把目前這格的內容暫存(drafts),最後按一次「儲存」全部一起存

@@ -309,9 +309,11 @@
         (st.inKind === 'empty' ? '<span class="mute">(還沒補照片的,隔天同步還是會再提醒)</span>' : '') + '</div>' : '') +
       (list.length ? list.map(function (x) {
         return '<div class="row"><div class="nm"><span class="badge">' + esc(KIND[x.kind] || x.kind) + '</span> ' + esc(x.title) + '<small>' + when(x.created_at) + '</small></div>' +
+          (x.kind === 'no_date' || x.kind === 'no_source' ? '<button class="btn sm pri" data-a="inbox-src" data-id="' + x.id + '">✎ 填來源 · 入手日</button>' : '') +
           '<button class="btn sm" data-a="inbox" data-id="' + x.id + '" data-s="applied">已處理</button>' +
           '<button class="btn sm" data-a="inbox" data-id="' + x.id + '" data-s="ignored">忽略</button>' +
           (function () {
+            if (x.kind === 'no_date' || x.kind === 'no_source') return '';     // 直接在這裡填,不用跳到網站
             var g = inboxTarget(x);
             if (!g) return '';
             return (g.drive ? '<a class="btn sm" target="_blank" rel="noopener" href="' + esc(g.drive) + '">開 Drive</a>' : '') +
@@ -571,6 +573,14 @@
       A.api('PATCH', 'sync_inbox?id=eq.' + t.getAttribute('data-id'), { status: t.getAttribute('data-s'), resolved_at: new Date().toISOString() }, 'return=representation')
         .then(function () { st.inbox = st.inbox.filter(function (x) { return String(x.id) !== t.getAttribute('data-id'); }); view(); },
               function (er) { st.err = er.message; view(); });
+    }
+    else if (a === 'inbox-src') {                         // 收件匣「沒有入手時間 / 沒有來源資訊」→ 直接打開來源 · 母株編輯視窗
+      var it = st.inbox.filter(function (x) { return String(x.id) === t.getAttribute('data-id'); })[0];
+      var pl = it && it.payload || {}, cand = st.plants.filter(function (p) { return p.name === pl.plant; });
+      if (!cand.length && pl.pid) cand = st.plants.filter(function (p) { return p.pid === pl.pid; });
+      if (cand.length !== 1) { st.err = '找不到「' + (pl.plant || '') + '」這株(可能改名了),請到「植物」分頁搜尋後編輯。'; return view(); }
+      var first = (String(it.title).match(/#\d+(?:-\d+)?/) || [''])[0];
+      try { E.sources(cand[0], null, view, first); } catch (er) { st.err = er.message; view(); }
     }
     else if (a === 'inbox-bulk') {                       // 這一類全部標成已處理 / 忽略(每批 100 筆)
       var ids = st.inbox.filter(function (x) { return x.kind === st.inKind; }).map(function (x) { return x.id; });
