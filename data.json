@@ -8019,7 +8019,7 @@
       "category": "仙人掌",
       "date": "2026.05.13",
       "note": "",
-      "cover": "1bsYNs9zQkRSfJa_pScy44RlWguBwZFXb",
+      "cover": "17RowRBPKNxGLbBbQ7IbNNeHa25TgRZev",
       "individuals": [
         {
           "label": "",
@@ -8084,6 +8084,12 @@
               "tag": "",
               "note": "",
               "photo": "1bsYNs9zQkRSfJa_pScy44RlWguBwZFXb"
+            },
+            {
+              "date": "2026.12.08",
+              "tag": "",
+              "note": "",
+              "photo": "17RowRBPKNxGLbBbQ7IbNNeHa25TgRZev"
             }
           ],
           "id": "CA-008-001",
@@ -8157,7 +8163,7 @@
       "category": "仙人掌",
       "date": "2026.03.17",
       "note": "",
-      "cover": "10eFEzJPwlDj2L5x6eyg3Vcx1duS94i2q",
+      "cover": "1NiwsmQWiAHiCnH2wboisMWDBXbgNJRzZ",
       "individuals": [
         {
           "label": "#01",
@@ -8252,6 +8258,12 @@
               "tag": "#01",
               "note": "直徑89.6mm",
               "photo": "18xMNEveUUp0W9tfGvUfRy8LNRxpPzXUf"
+            },
+            {
+              "date": "2026.12.08",
+              "tag": "#01",
+              "note": "",
+              "photo": "1NiwsmQWiAHiCnH2wboisMWDBXbgNJRzZ"
             }
           ],
           "id": "CA-009-001",
@@ -8261,7 +8273,14 @@
         {
           "label": "#02-1",
           "cover": "1u1Z4qJa_QjE68FJAoFo3J2T0fmzTVXEm",
-          "timeline": [],
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#02-1",
+              "note": "",
+              "photo": "1xbX1oa0msrF_rVuAJlOvUq7YmiDl71Sr"
+            }
+          ],
           "id": "CA-009-002",
           "mother": [
             "1u1Z4qJa_QjE68FJAoFo3J2T0fmzTVXEm",
@@ -8274,7 +8293,14 @@
           "label": "#02-2",
           "name": "",
           "cover": "",
-          "timeline": [],
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#02-2",
+              "note": "",
+              "photo": "1TxbZUn2V7nvvkZO-S7lYSinZC4xqRUOG"
+            }
+          ],
           "id": "CA-009-015",
           "folder": "1MVLeUuBJg8aI80moIlfEM8golS6oh65K",
           "acquired": "2026.05.25"
@@ -8283,7 +8309,14 @@
           "label": "#02-3",
           "name": "",
           "cover": "",
-          "timeline": [],
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#02-3",
+              "note": "",
+              "photo": "1gZu5R6ulpMCBeBOVaC85bZpLaBqfyr8e"
+            }
+          ],
           "id": "CA-009-016",
           "folder": "1m2CVdnbMY7-4ZY4VVxuM19Gy3k4s3p_p",
           "acquired": "2026.05.25"
@@ -8292,7 +8325,14 @@
           "label": "#02-4",
           "name": "",
           "cover": "",
-          "timeline": [],
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#02-4",
+              "note": "",
+              "photo": "1Z8NhSUo37gs6PVJuTnzXnFHGSr8IT1To"
+            }
+          ],
           "id": "CA-009-017",
           "folder": "1hG983JxjCfnB9b_ejUcd3R_7gfK1Q3wY",
           "acquired": "2026.05.25"
@@ -8310,7 +8350,14 @@
           "label": "#02-6",
           "name": "",
           "cover": "",
-          "timeline": [],
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#02-6",
+              "note": "",
+              "photo": "1zUU3Vgn9aEeKRXOnxRRIzKO8hj3UjulG"
+            }
+          ],
           "id": "CA-009-019",
           "folder": "1VD9SSND7-Gv3MzmxMaa3pvS6DRBvQ9p_",
           "acquired": "2026.05.25"
@@ -8319,7 +8366,14 @@
           "label": "#02-7",
           "name": "",
           "cover": "",
-          "timeline": [],
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#02-7",
+              "note": "",
+              "photo": "1T1uThpsn8IRqV__ukfmtbPVPFkqfED91"
+            }
+          ],
           "id": "CA-009-020",
           "folder": "1iRWVZIGZnAhAROS2ZF32-a5ihIK_pQ7v",
           "acquired": "2026.05.25"
@@ -8328,7 +8382,14 @@
           "label": "#02-8",
           "name": "",
           "cover": "",
-          "timeline": [],
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#02-8",
+              "note": "",
+              "photo": "1rlL8fIvDLYinfVc3LgQRTFtcq1JeMOHP"
+            }
+          ],
           "id": "CA-009-021",
           "folder": "1_GcleGSHvzI3dXNrK5P7IDkKRQRP06Xv",
           "acquired": "2026.05.25"
@@ -8337,7 +8398,14 @@
           "label": "#02-9",
           "name": "",
           "cover": "",
-          "timeline": [],
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#02-9",
+              "note": "",
+              "photo": "1Xc9C7sHPuMsKEOMsPJagFIfgZLWe5jts"
+            }
+          ],
           "id": "CA-009-022",
           "folder": "1mvRGN8bkvsNYyVEqbMBV1DGwENsfGOfY",
           "acquired": "2026.05.25"
@@ -8346,7 +8414,14 @@
           "label": "#02-10",
           "name": "",
           "cover": "",
-          "timeline": [],
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#02-10",
+              "note": "",
+              "photo": "1avbtjD34z3mZtpjTmnMiLnO02h6nXhja"
+            }
+          ],
           "id": "CA-009-013",
           "folder": "1Z4Txm9aj8I5sMfMelU9p94SWfzNwcB0D",
           "acquired": "2026.05.25"
@@ -8355,7 +8430,14 @@
           "label": "#02-11",
           "name": "",
           "cover": "",
-          "timeline": [],
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#02-11",
+              "note": "",
+              "photo": "1vgoUlS9BXOlosU4kIZ6bURlrZvKS7YbG"
+            }
+          ],
           "id": "CA-009-014",
           "folder": "1j2aG5W8dKc7X9f6f8-9Wez1ERNQytTvP",
           "acquired": "2026.05.25"
@@ -8399,6 +8481,12 @@
               "tag": "#03-1",
               "note": "",
               "photo": "18Veeg7U_kRRkDlGJx9oJIzIeABVGRzPJ"
+            },
+            {
+              "date": "2026.12.08",
+              "tag": "#03-1",
+              "note": "",
+              "photo": "17gjPtsiT38104Ig1YZ0EhDZzKcfEIkyP"
             }
           ],
           "id": "CA-009-003",
@@ -8414,7 +8502,14 @@
           "label": "#03-2",
           "name": "",
           "cover": "",
-          "timeline": [],
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#03-2",
+              "note": "",
+              "photo": "1X3qH-aIgQOc3vfBFlaY1ge-O2X20Ie28"
+            }
+          ],
           "id": "CA-009-008",
           "folder": "1KLmFj2RFoLbDrPkTRKPCi56njUIJlsLs",
           "acquired": "2026.03.17"
@@ -8423,7 +8518,14 @@
           "label": "#03-3",
           "name": "",
           "cover": "",
-          "timeline": [],
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#03-3",
+              "note": "",
+              "photo": "1Vuc9CDiH0QQVu6qsDGUTF-K0HdrF-4Kf"
+            }
+          ],
           "id": "CA-009-009",
           "folder": "179ioKqfn5wh1_2L7AVNYKNslZtJ51lA6",
           "acquired": "2026.03.17"
@@ -8432,7 +8534,14 @@
           "label": "#03-4",
           "name": "",
           "cover": "",
-          "timeline": [],
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#03-4",
+              "note": "",
+              "photo": "13RZXMovbjBhLF7Pwbr861IlEsEEhUkNl"
+            }
+          ],
           "id": "CA-009-010",
           "folder": "1pt23btOYxy5rbeitm8hIaFlGRxc-_jlJ",
           "acquired": "2026.03.17"
@@ -8441,7 +8550,14 @@
           "label": "#03-5",
           "name": "",
           "cover": "",
-          "timeline": [],
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#03-5",
+              "note": "",
+              "photo": "1qF9tmw45L32qEtDr3SA3RBivSqVyQ7Cz"
+            }
+          ],
           "id": "CA-009-011",
           "folder": "1rOlVHTdoAKBeBFI9JeZN7VXuQVF1TW_7",
           "acquired": "2026.03.17"
@@ -8450,7 +8566,14 @@
           "label": "#03-6",
           "name": "",
           "cover": "",
-          "timeline": [],
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#03-6",
+              "note": "",
+              "photo": "1lYpbkc8oQ1I5Mkd7AFN4Ztvg6cwhQiHu"
+            }
+          ],
           "id": "CA-009-012",
           "folder": "1SfCw4n5BMr224qqtuQEltnkmyT9gGj0F",
           "acquired": "2026.03.17"
@@ -8489,6 +8612,12 @@
               "tag": "#04",
               "note": "",
               "photo": "1b6DH6q8s0XO8-sfPNC8jxsjJ2g6ZgSiz"
+            },
+            {
+              "date": "2026.12.08",
+              "tag": "#04",
+              "note": "",
+              "photo": "1z0rgT8ISxbrv8h1gLvR77vRQ7OEBD40a"
             }
           ],
           "id": "CA-009-004",
@@ -8499,22 +8628,80 @@
           "label": "#05",
           "name": "綴化還原多頭銀冠玉",
           "cover": "",
-          "timeline": [],
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#05",
+              "note": "",
+              "photo": "1zNDZbqCyWcsSm_0Mk-OoJKoXMyO9HZ_B"
+            }
+          ],
           "id": "CA-009-007",
           "folder": "1yEWcR16i92XtIHKx2xOUeZ6AJCkZ4s9u",
           "acquired": "2026.11.16"
         },
         {
-          "label": "#06",
+          "label": "#06-1",
           "name": "",
           "cover": "1Q2F2hhA8sggBMJGqoERrRji6vZ7q586v",
-          "timeline": [],
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#06-1",
+              "note": "",
+              "photo": "1V3IqmKfVUHFG8L19Mvbv3EyDVYJQQRT5"
+            }
+          ],
           "id": "CA-009-005",
           "mother": [
             "1Q2F2hhA8sggBMJGqoERrRji6vZ7q586v"
           ],
-          "folder": "1GBI1D5eHe1m8Mo4ztNAPrniV_2oHFpBP",
-          "acquired": "2026.08.31"
+          "folder": "1GBI1D5eHe1m8Mo4ztNAPrniV_2oHFpBP"
+        },
+        {
+          "label": "#06-2",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#06-2",
+              "note": "",
+              "photo": "1lvJ7idy6hNlfQ1D4zGhVwmrJWnAZAEnV"
+            }
+          ],
+          "id": "CA-009-023",
+          "folder": "1iWWrXwyGg4binELu_UEi86KHThqZxYGY"
+        },
+        {
+          "label": "#06-3",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#06-3",
+              "note": "",
+              "photo": "1qrgRxcj4mFViFJ9ed_qEa3a2Vk4MJyxJ"
+            }
+          ],
+          "id": "CA-009-024",
+          "folder": "10U-96m7JS_Eon2mFGDruXG_zn5WoTAYm"
+        },
+        {
+          "label": "#06-4",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#06-4",
+              "note": "",
+              "photo": "1r-I9Fo6NO_1XQWiXO_okE6SRC5aSaboK"
+            }
+          ],
+          "id": "CA-009-025",
+          "folder": "12q-5DKhKbYQwL1qZsQ-Nj7Bo7oorVUib"
         },
         {
           "label": "#07",
@@ -8522,15 +8709,255 @@
           "cover": "10eFEzJPwlDj2L5x6eyg3Vcx1duS94i2q",
           "timeline": [
             {
-              "date": "2026.12.03",
+              "date": "2026.09.07",
               "tag": "#07",
               "note": "",
               "photo": "10eFEzJPwlDj2L5x6eyg3Vcx1duS94i2q"
+            },
+            {
+              "date": "2026.12.08",
+              "tag": "#07",
+              "note": "",
+              "photo": "1EYB8j3UwlCUvv8DI7KNq6FT-Z8y4go7I"
             }
           ],
           "id": "CA-009-006",
           "folder": "1aKGUOoAN3mvIdcCNXmDVqsrslgpxneRi",
           "acquired": "2026.09.07"
+        },
+        {
+          "label": "#08-1",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#08-1",
+              "note": "",
+              "photo": "1XEfJSDW-HKi4rsk32yOdcbORVfFtQ_l9"
+            }
+          ],
+          "id": "CA-009-026",
+          "folder": "1ccDt1qAB9QGu1u9UTXuIe_mSyRlJa6n9"
+        },
+        {
+          "label": "#08-2",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#08-2",
+              "note": "",
+              "photo": "1DRqQULScVpAJ4Q9AK3ORo64v8IO3MJG0"
+            }
+          ],
+          "id": "CA-009-032",
+          "folder": "1sHdZ5bcREhDl2iQolWFoiAbvOBewga6j"
+        },
+        {
+          "label": "#08-3",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#08-3",
+              "note": "",
+              "photo": "1R4pKXK6ZgfZ_BuwmHsm0HlVRkcNI3MWB"
+            }
+          ],
+          "id": "CA-009-033",
+          "folder": "1H_foLEVE6qXtrWDnFeE2SOkKhQb5fBFR"
+        },
+        {
+          "label": "#08-4",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#08-4",
+              "note": "",
+              "photo": "16Y3W0Uek1EqRYrpfZdpQKODrvVHQiH9R"
+            }
+          ],
+          "id": "CA-009-034",
+          "folder": "1to6ZyHnoHnmVPyCzODVXyakREwB6wOy-"
+        },
+        {
+          "label": "#08-5",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#08-5",
+              "note": "",
+              "photo": "1SG1nwfVD4XfPhBHC2p6evoXZuTZhIeGr"
+            }
+          ],
+          "id": "CA-009-035",
+          "folder": "1e6BggnADrLMv9VIhLorwFQdnyK0rb2q8"
+        },
+        {
+          "label": "#08-6",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#08-6",
+              "note": "",
+              "photo": "1ATY6f_3CwU-qc2Y2wKmzfMncMHTnfUiD"
+            }
+          ],
+          "id": "CA-009-036",
+          "folder": "1zvhw6MAgn_LBFWit-vqFGRm93GafChRf"
+        },
+        {
+          "label": "#08-7",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#08-7",
+              "note": "",
+              "photo": "1lrNJ7qokvKhY9IzAyVZicKOOr81nYjqb"
+            }
+          ],
+          "id": "CA-009-037",
+          "folder": "1YXsUEtjDFY9R-x_TAvkQR2neS58aUpUQ"
+        },
+        {
+          "label": "#08-8",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#08-8",
+              "note": "",
+              "photo": "1iMBchj3tFv0L0zwD2F1ixeXzVq7ckao4"
+            }
+          ],
+          "id": "CA-009-038",
+          "folder": "1QAnuXX9ffLUXYRAJvFE_5MBNinu8VKJx"
+        },
+        {
+          "label": "#08-9",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#08-9",
+              "note": "",
+              "photo": "1aihwM8IBldAOybFvz-cKwvVZR62mChY5"
+            }
+          ],
+          "id": "CA-009-039",
+          "folder": "1XLokSvHh85T2HGY1zyKWqxkPqHUGzxdo"
+        },
+        {
+          "label": "#08-10",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.06",
+              "tag": "#08-10",
+              "note": "",
+              "photo": "1Uq6e2YC8pRmaTxEW8xF2SS6nbBAKG5TP"
+            },
+            {
+              "date": "2026.12.06",
+              "tag": "#08-10",
+              "note": "",
+              "photo": "15hAZAx-MiZcH7A_tjWyZKt8UUkxE9DPl"
+            },
+            {
+              "date": "2026.12.06",
+              "tag": "#08-10",
+              "note": "",
+              "photo": "1Prf_5p1tRxuaEsTDNBX0Z9UTxxJI9wqX"
+            },
+            {
+              "date": "2026.12.06",
+              "tag": "#08-10",
+              "note": "",
+              "photo": "1q2JWfz7ku3jNQzrZE88UiXPHqeKZU_cJ"
+            },
+            {
+              "date": "2026.12.08",
+              "tag": "#08-10",
+              "note": "",
+              "photo": "1cl3UJxRUYV1hk8vycncg87J2TidqDcUe"
+            }
+          ],
+          "id": "CA-009-027",
+          "folder": "1ByAsz1IpaqHw0KeZhUYl-yXGnYfHRXEE"
+        },
+        {
+          "label": "#08-11",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#08-11",
+              "note": "",
+              "photo": "1WaP66LQdwQNt3gGQ-BfKVJsFq860RksJ"
+            }
+          ],
+          "id": "CA-009-028",
+          "folder": "1hlVdXw2LpDe2ytV2kxd-ugHWHlD6QJp7"
+        },
+        {
+          "label": "#08-12",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#08-12",
+              "note": "",
+              "photo": "1wy3P5P6F7nhcPCyuZw7txNsalca2cz4v"
+            }
+          ],
+          "id": "CA-009-029",
+          "folder": "1_M3pf4pkaDdCVjm6ZCHZyJ8WBnZp_Jkh"
+        },
+        {
+          "label": "#08-13",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#08-13",
+              "note": "",
+              "photo": "1hLnjkR6qpkGlhxSp3PWWwtSCyH5divb0"
+            }
+          ],
+          "id": "CA-009-030",
+          "folder": "1uKuR95VbjJNblhdnNIlZoYb76-klNm6o"
+        },
+        {
+          "label": "#08-14",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#08-14",
+              "note": "",
+              "photo": "1WqxZglNBuv1WO7s2UJNZ7WKfFZgfzWXt"
+            }
+          ],
+          "id": "CA-009-031",
+          "folder": "1-fs9izHXPKJbpkjnUgz7S9YpP0rHBPHV"
         }
       ],
       "pid": "CA-009",
@@ -12960,7 +13387,7 @@
       "category": "仙人掌",
       "date": "2026.10.11",
       "note": "",
-      "cover": "19gH7zwIt-xnAsLv8aI0u467PG8idiFQH",
+      "cover": "1U5eSiuPPVwCayfrlhaQn8JP0Rk2noJhb",
       "individuals": [
         {
           "label": "#01",
@@ -12972,6 +13399,12 @@
               "tag": "#01",
               "note": "",
               "photo": "19gH7zwIt-xnAsLv8aI0u467PG8idiFQH"
+            },
+            {
+              "date": "2026.12.08",
+              "tag": "#01",
+              "note": "",
+              "photo": "1U5eSiuPPVwCayfrlhaQn8JP0Rk2noJhb"
             }
           ],
           "id": "CA-039-001",
@@ -12988,6 +13421,12 @@
               "tag": "#02",
               "note": "",
               "photo": "1Q24LofWUqSnUWuovTYgAbVCnhh7An4C3"
+            },
+            {
+              "date": "2026.12.08",
+              "tag": "#02",
+              "note": "",
+              "photo": "1BFZilYSx2hnuVRdQYieRf4GCDqrDfIGn"
             }
           ],
           "id": "CA-039-002",
@@ -13004,6 +13443,12 @@
               "tag": "#03",
               "note": "",
               "photo": "1liJCIOrxxmvziRbfUyOXrRsroB8YRmIB"
+            },
+            {
+              "date": "2026.12.08",
+              "tag": "#03",
+              "note": "",
+              "photo": "128CoNZhpFddO-4ZHYx13wVDRfzTiw5Nn"
             }
           ],
           "id": "CA-039-003",
@@ -14543,7 +14988,7 @@
       "category": "仙人掌",
       "date": "2026.05.13",
       "note": "",
-      "cover": "1hhsjB9oVLW1XdYmIEzoiCQlJQgNqi4Wf",
+      "cover": "1iEwNejn4raRe7-Ct817sC3J4_LKtpJCP",
       "individuals": [
         {
           "label": "#01",
@@ -14564,6 +15009,12 @@
               "tag": "#01",
               "note": "",
               "photo": "1C35HIByPblH_cGzHGgveeq6Sn86wNut9"
+            },
+            {
+              "date": "2026.12.08",
+              "tag": "#01",
+              "note": "",
+              "photo": "1iEwNejn4raRe7-Ct817sC3J4_LKtpJCP"
             }
           ],
           "id": "CA-054-001",
@@ -14621,6 +15072,12 @@
               "tag": "#02",
               "note": "",
               "photo": "1VTrSEEsMYi0KgLo53jynMq_OJYQdJd_e"
+            },
+            {
+              "date": "2026.12.08",
+              "tag": "#02",
+              "note": "",
+              "photo": "16n81nS-k4aaMbPjfMQ_e8Fr5qvOVrHxc"
             }
           ],
           "id": "CA-054-002",
@@ -14646,10 +15103,26 @@
       "name": "五星花籠(紅龍花籠)",
       "latin": "Aztekium valdezii",
       "category": "仙人掌",
-      "date": "",
+      "date": "2026.10.13",
       "note": "",
-      "cover": "",
-      "individuals": [],
+      "cover": "1ZWp2MJkz5NlsMEnwnakyIQnUfvhgFyT5",
+      "individuals": [
+        {
+          "label": "",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "",
+              "note": "",
+              "photo": "1ZWp2MJkz5NlsMEnwnakyIQnUfvhgFyT5"
+            }
+          ],
+          "id": "CA-055-001",
+          "acquired": "2026.10.13"
+        }
+      ],
       "pid": "CA-055",
       "fid": "1kHEpSaejkf_w--aBg0U4tM5Sf7g39x65"
     },
@@ -14681,13 +15154,20 @@
       "category": "仙人掌",
       "date": "2026.11.18",
       "note": "",
-      "cover": "",
+      "cover": "1R9hAhYAGzlASbh9dcJuEtMUqwvBK5cC3",
       "individuals": [
         {
           "label": "#01",
           "name": "",
           "cover": "",
-          "timeline": [],
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#01",
+              "note": "",
+              "photo": "1R9hAhYAGzlASbh9dcJuEtMUqwvBK5cC3"
+            }
+          ],
           "id": "CA-056-001",
           "folder": "18BNA5cQvJ2WBfO1AunQARX1PQ8FsLZl5",
           "acquired": "2026.11.18"
@@ -14696,7 +15176,14 @@
           "label": "#02",
           "name": "",
           "cover": "",
-          "timeline": [],
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "#02",
+              "note": "",
+              "photo": "1rRMWvcX1sTEOSgNY8nnISEX6EEjMzIxy"
+            }
+          ],
           "id": "CA-056-002",
           "folder": "1c5Q2LH4N4sxr1EcfdrHql_N23BD2dJRT",
           "acquired": "2026.11.18"
@@ -14709,10 +15196,26 @@
       "name": "辛頓花籠",
       "latin": "Aztekium hintonii",
       "category": "仙人掌",
-      "date": "",
+      "date": "2026.11.15",
       "note": "",
-      "cover": "",
-      "individuals": [],
+      "cover": "19v1KE6ywciY7BPVsOQFOD4sdLv6PA0YR",
+      "individuals": [
+        {
+          "label": "",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "",
+              "note": "",
+              "photo": "19v1KE6ywciY7BPVsOQFOD4sdLv6PA0YR"
+            }
+          ],
+          "id": "CA-057-001",
+          "acquired": "2026.11.15"
+        }
+      ],
       "pid": "CA-057",
       "fid": "1Dzjy2sv3fnN-9sq2vh1o3_7K82QOi9KA"
     },
@@ -16675,15 +17178,28 @@
       "name": "球球",
       "latin": "班龜",
       "category": "爬蟲",
-      "date": "2026.12.07",
+      "date": "2026.05.23",
       "note": "",
-      "cover": "1cPUGHqJ1O1eSfGL29g3Xqz2_OPbYmysn",
+      "cover": "1U7oRzOhhUaqd86QvYCh7SNijnibHFy8N",
       "individuals": [
         {
           "label": "",
           "name": "",
           "cover": "1U7oRzOhhUaqd86QvYCh7SNijnibHFy8N",
           "timeline": [
+            {
+              "date": "2026.05.23",
+              "tag": "",
+              "note": "",
+              "photo": "1cPUGHqJ1O1eSfGL29g3Xqz2_OPbYmysn"
+            },
+            {
+              "date": "2026.07.10",
+              "tag": "",
+              "note": "",
+              "photo": "1wPQ1tz6ey64rcaVWNLvUTMUigrjD5qga",
+              "video": true
+            },
             {
               "date": "2026.12.07",
               "tag": "",
@@ -16707,19 +17223,6 @@
               "tag": "",
               "note": "",
               "photo": "1cUwOe9FG3Cfq6kGxGE0M2WXMIuKhEABv"
-            },
-            {
-              "date": "2026.12.08",
-              "tag": "",
-              "note": "",
-              "photo": "1cPUGHqJ1O1eSfGL29g3Xqz2_OPbYmysn"
-            },
-            {
-              "date": "2026.12.08",
-              "tag": "",
-              "note": "",
-              "photo": "1wPQ1tz6ey64rcaVWNLvUTMUigrjD5qga",
-              "video": true
             }
           ],
           "id": "RP-004-001"
@@ -16732,9 +17235,9 @@
       "name": "皮皮",
       "latin": "紅腹側頸龜",
       "category": "爬蟲",
-      "date": "2026.12.08",
+      "date": "2026.05.23",
       "note": "",
-      "cover": "1lwemDr_XkpHRNleA9xwBDzodgv2YiVJT",
+      "cover": "1BSAFrp_cv0Jd8ISL1mF7FDTcsadnCwLi",
       "individuals": [
         {
           "label": "",
@@ -16742,14 +17245,14 @@
           "cover": "",
           "timeline": [
             {
-              "date": "2026.12.08",
+              "date": "2026.05.23",
               "tag": "",
               "note": "",
               "photo": "1zVkr--lfZO7HEaddkc6k9_UTPKvFNEfv",
               "video": true
             },
             {
-              "date": "2026.12.08",
+              "date": "2026.07.31",
               "tag": "",
               "note": "",
               "photo": "1lwemDr_XkpHRNleA9xwBDzodgv2YiVJT"
