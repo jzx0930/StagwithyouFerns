@@ -282,7 +282,7 @@
       "name": "愛麗絲",
       "latin": "Platycerium ellisii",
       "category": "鹿角蕨",
-      "date": "2026.01.21",
+      "date": "2025.10.05",
       "note": "",
       "cover": "1JeFhSBVL8RLKEZZcV3LsWpiBEY5q4SYz",
       "individuals": [
@@ -327,7 +327,8 @@
               "photo": "1JeFhSBVL8RLKEZZcV3LsWpiBEY5q4SYz"
             }
           ],
-          "id": "PL-006-001"
+          "id": "PL-006-001",
+          "acquired": "2025.10.05"
         }
       ],
       "pid": "PL-006",
@@ -5369,7 +5370,7 @@
       "name": "美猴王",
       "latin": "Platycerium ridleyi ‘Monkey King’",
       "category": "鹿角蕨",
-      "date": "2026.04.13",
+      "date": "2025.10.05",
       "note": "",
       "cover": "1tHmy8RCgqjkoRQ0ROTgO3wDfmY8r18Io",
       "individuals": [
@@ -5420,7 +5421,8 @@
               "photo": "1tHmy8RCgqjkoRQ0ROTgO3wDfmY8r18Io"
             }
           ],
-          "id": "PL-012-005"
+          "id": "PL-012-005",
+          "acquired": "2025.10.05"
         }
       ],
       "pid": "PL-012",
@@ -5430,7 +5432,7 @@
       "name": "亞猴",
       "latin": "Platycerium ridleyi",
       "category": "鹿角蕨",
-      "date": "2025.10.19",
+      "date": "2025.10.05",
       "note": "",
       "cover": "1djsUyVoQf0F6KV0bfckk_BZAC8s9yWri",
       "individuals": [
@@ -5541,7 +5543,8 @@
               "photo": "1djsUyVoQf0F6KV0bfckk_BZAC8s9yWri"
             }
           ],
-          "id": "PL-012-004"
+          "id": "PL-012-004",
+          "acquired": "2025.10.05"
         }
       ],
       "pid": "PL-012",
@@ -5686,6 +5689,18 @@
               "tag": "",
               "note": "",
               "photo": "1-RypNIyCg4-IIJtwIEl63XE1QRJO4sGI"
+            },
+            {
+              "date": "2025.05.13",
+              "tag": "",
+              "note": "",
+              "photo": "1HrokojVVHYiDNCRI3JWBXt6jCTQcETlx"
+            },
+            {
+              "date": "2025.06.04",
+              "tag": "",
+              "note": "",
+              "photo": "1L5nHw2Eg2pqXVtUBZzKjO0w8RAb-hQsM"
             },
             {
               "date": "2026.03.06",
@@ -8742,7 +8757,8 @@
             }
           ],
           "id": "CA-009-026",
-          "folder": "1ccDt1qAB9QGu1u9UTXuIe_mSyRlJa6n9"
+          "folder": "1ccDt1qAB9QGu1u9UTXuIe_mSyRlJa6n9",
+          "acquired": "2026.11.30"
         },
         {
           "label": "#08-2",
@@ -8757,7 +8773,8 @@
             }
           ],
           "id": "CA-009-032",
-          "folder": "1sHdZ5bcREhDl2iQolWFoiAbvOBewga6j"
+          "folder": "1sHdZ5bcREhDl2iQolWFoiAbvOBewga6j",
+          "acquired": "2026.11.30"
         },
         {
           "label": "#08-3",
@@ -8772,7 +8789,8 @@
             }
           ],
           "id": "CA-009-033",
-          "folder": "1H_foLEVE6qXtrWDnFeE2SOkKhQb5fBFR"
+          "folder": "1H_foLEVE6qXtrWDnFeE2SOkKhQb5fBFR",
+          "acquired": "2026.11.30"
         },
         {
           "label": "#08-4",
@@ -8787,7 +8805,8 @@
             }
           ],
           "id": "CA-009-034",
-          "folder": "1to6ZyHnoHnmVPyCzODVXyakREwB6wOy-"
+          "folder": "1to6ZyHnoHnmVPyCzODVXyakREwB6wOy-",
+          "acquired": "2026.11.30"
         },
         {
           "label": "#08-5",
@@ -8802,7 +8821,8 @@
             }
           ],
           "id": "CA-009-035",
-          "folder": "1e6BggnADrLMv9VIhLorwFQdnyK0rb2q8"
+          "folder": "1e6BggnADrLMv9VIhLorwFQdnyK0rb2q8",
+          "acquired": "2026.11.30"
         },
         {
           "label": "#08-6",
@@ -8817,7 +8837,8 @@
             }
           ],
           "id": "CA-009-036",
-          "folder": "1zvhw6MAgn_LBFWit-vqFGRm93GafChRf"
+          "folder": "1zvhw6MAgn_LBFWit-vqFGRm93GafChRf",
+          "acquired": "2026.11.30"
         },
         {
           "label": "#08-7",
@@ -8832,7 +8853,8 @@
             }
           ],
           "id": "CA-009-037",
-          "folder": "1YXsUEtjDFY9R-x_TAvkQR2neS58aUpUQ"
+          "folder": "1YXsUEtjDFY9R-x_TAvkQR2neS58aUpUQ",
+          "acquired": "2026.11.30"
         },
         {
           "label": "#08-8",
@@ -8847,7 +8869,8 @@
             }
           ],
           "id": "CA-009-038",
-          "folder": "1QAnuXX9ffLUXYRAJvFE_5MBNinu8VKJx"
+          "folder": "1QAnuXX9ffLUXYRAJvFE_5MBNinu8VKJx",
+          "acquired": "2026.11.30"
         },
         {
           "label": "#08-9",
@@ -8862,7 +8885,8 @@
             }
           ],
           "id": "CA-009-039",
-          "folder": "1XLokSvHh85T2HGY1zyKWqxkPqHUGzxdo"
+          "folder": "1XLokSvHh85T2HGY1zyKWqxkPqHUGzxdo",
+          "acquired": "2026.11.30"
         },
         {
           "label": "#08-10",
@@ -8901,7 +8925,8 @@
             }
           ],
           "id": "CA-009-027",
-          "folder": "1ByAsz1IpaqHw0KeZhUYl-yXGnYfHRXEE"
+          "folder": "1ByAsz1IpaqHw0KeZhUYl-yXGnYfHRXEE",
+          "acquired": "2026.11.30"
         },
         {
           "label": "#08-11",
@@ -8916,7 +8941,8 @@
             }
           ],
           "id": "CA-009-028",
-          "folder": "1hlVdXw2LpDe2ytV2kxd-ugHWHlD6QJp7"
+          "folder": "1hlVdXw2LpDe2ytV2kxd-ugHWHlD6QJp7",
+          "acquired": "2026.11.30"
         },
         {
           "label": "#08-12",
@@ -8931,7 +8957,8 @@
             }
           ],
           "id": "CA-009-029",
-          "folder": "1_M3pf4pkaDdCVjm6ZCHZyJ8WBnZp_Jkh"
+          "folder": "1_M3pf4pkaDdCVjm6ZCHZyJ8WBnZp_Jkh",
+          "acquired": "2026.11.30"
         },
         {
           "label": "#08-13",
@@ -8946,7 +8973,8 @@
             }
           ],
           "id": "CA-009-030",
-          "folder": "1uKuR95VbjJNblhdnNIlZoYb76-klNm6o"
+          "folder": "1uKuR95VbjJNblhdnNIlZoYb76-klNm6o",
+          "acquired": "2026.11.30"
         },
         {
           "label": "#08-14",
@@ -8961,7 +8989,8 @@
             }
           ],
           "id": "CA-009-031",
-          "folder": "1-fs9izHXPKJbpkjnUgz7S9YpP0rHBPHV"
+          "folder": "1-fs9izHXPKJbpkjnUgz7S9YpP0rHBPHV",
+          "acquired": "2026.11.30"
         }
       ],
       "pid": "CA-009",
@@ -12357,7 +12386,7 @@
       "name": "青蘋果火鶴",
       "latin": "Anthurium villenaorum",
       "category": "觀葉",
-      "date": "2026.08.27",
+      "date": "2025.10.05",
       "note": "",
       "cover": "1W3OJdgCbgq85JLWdEtCDSXh9OvqDwJfJ",
       "individuals": [
@@ -12378,7 +12407,8 @@
               "photo": "1W3OJdgCbgq85JLWdEtCDSXh9OvqDwJfJ"
             }
           ],
-          "id": "FO-004-001"
+          "id": "FO-004-001",
+          "acquired": "2025.10.05"
         }
       ],
       "pid": "FO-004",
@@ -12388,7 +12418,7 @@
       "name": "黑葉觀音蓮",
       "latin": "Alocasia × amazonica",
       "category": "觀葉",
-      "date": "2026.05.09",
+      "date": "2025.10.05",
       "note": "",
       "cover": "1rdnKRLDaThKvcOkB0pACAWeU5c46r-wu",
       "individuals": [
@@ -12415,7 +12445,8 @@
               "photo": "1rdnKRLDaThKvcOkB0pACAWeU5c46r-wu"
             }
           ],
-          "id": "FO-005-001"
+          "id": "FO-005-001",
+          "acquired": "2025.10.05"
         }
       ],
       "pid": "FO-005",
@@ -12425,7 +12456,7 @@
       "name": "絨葉斑葉觀音蓮",
       "latin": "Alocasia micholitziana ‘Frydek’",
       "category": "觀葉",
-      "date": "2026.05.09",
+      "date": "2025.10.05",
       "note": "",
       "cover": "1ZUeN34cLcBl2XMYjt32GLJ9wMJlgY5oz",
       "individuals": [
@@ -12464,7 +12495,8 @@
               "photo": "1ZUeN34cLcBl2XMYjt32GLJ9wMJlgY5oz"
             }
           ],
-          "id": "FO-006-001"
+          "id": "FO-006-001",
+          "acquired": "2025.10.05"
         }
       ],
       "pid": "FO-006",
@@ -15022,7 +15054,8 @@
             }
           ],
           "id": "CA-054-001",
-          "folder": "1KxQrQCY3lQiiWGg-fsDAe5BnVGU-9Jjy"
+          "folder": "1KxQrQCY3lQiiWGg-fsDAe5BnVGU-9Jjy",
+          "acquired": "2026.11.18"
         },
         {
           "label": "#02",
@@ -17383,7 +17416,7 @@
       "name": "完美牙齒",
       "latin": "Dionaea muscipula ‘Perfect Teeth’",
       "category": "食蟲植物",
-      "date": "2026.12.08",
+      "date": "2026.11.08",
       "note": "",
       "cover": "1Kp47FlEpK-1qxvHEiJmuIqRhiACU5U9S",
       "individuals": [
@@ -17399,7 +17432,8 @@
               "photo": "1Kp47FlEpK-1qxvHEiJmuIqRhiACU5U9S"
             }
           ],
-          "id": "CR-001-001"
+          "id": "CR-001-001",
+          "acquired": "2026.11.08"
         }
       ],
       "pid": "CR-001",
@@ -17409,7 +17443,7 @@
       "name": "巢型毛氈苔",
       "latin": "Drosera nidiformis",
       "category": "食蟲植物",
-      "date": "2026.12.08",
+      "date": "2026.11.08",
       "note": "",
       "cover": "16EJdqoz5KSodseTz1pSVdMsS51vwBWhQ",
       "individuals": [
@@ -17425,7 +17459,8 @@
               "photo": "16EJdqoz5KSodseTz1pSVdMsS51vwBWhQ"
             }
           ],
-          "id": "CR-002-001"
+          "id": "CR-002-001",
+          "acquired": "2026.11.08"
         }
       ],
       "pid": "CR-002",
