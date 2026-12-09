@@ -804,3 +804,8 @@ body:has(#sf-adminbar) .prefs { bottom: 56px; }
   .diary-door { flex-wrap: wrap; }
   .diary-door .dd-switch { order: 3; }
 }
+
+/* 3D 模型作者標註(CC 姓名標示)*/
+.mv-credit { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-family: var(--mono); font-size: 10px; letter-spacing: .03em; color: rgba(232,239,233,0.5); pointer-events: auto; z-index: 2; }
+.mv-credit a { color: rgba(191,232,201,0.75); text-decoration: none; }
+.mv-credit a:hover { color: #eafff0; text-decoration: underline; }

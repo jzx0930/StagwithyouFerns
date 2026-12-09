@@ -44,7 +44,7 @@
     {
       "name": "食蟲植物Carnivorous",
       "cover": "",
-      "model": false
+      "model": true
     },
     {
       "name": "日記diary",

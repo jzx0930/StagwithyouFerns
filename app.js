@@ -7,6 +7,15 @@
   // 要改用 jsDelivr:設成 'https://cdn.jsdelivr.net/gh/jzx0930/StagwithyouFerns@main/'
   // 注意:jsDelivr @main 會快取最久 7 天,還在改模型時先別開,免得看到舊檔。
   var MODEL_CDN = '';
+  // 別人做的 3D 模型(CC 姓名標示授權):分類頁上方的模型下面標註作者與授權
+  var MODEL_CREDITS = {
+    Carnivorous: { by: 'fatimasattar', title: 'carnivorous plant', url: 'https://sketchfab.com/3d-models/carnivorous-plant-6851168e291d493fb61746245875a5f1', lic: 'CC BY 4.0', licUrl: 'https://creativecommons.org/licenses/by/4.0/' }
+  };
+  function modelCredit(latin) {
+    var c = MODEL_CREDITS[latin]; if (!c) return '';
+    return '<div class="mv-credit">3D 模型:<a href="' + c.url + '" target="_blank" rel="noopener">' + c.title + '</a> by ' + c.by +
+      '(<a href="' + c.licUrl + '" target="_blank" rel="noopener">' + c.lic + '</a>)</div>';
+  }
 
   // 社群連結(大廳底部)。要改網址/增減平台改這裡即可。
   var SOCIAL = [
@@ -1134,7 +1143,7 @@
     var totalPhotos = indexed.reduce(function (s, x) { return s + photoCount(x.p); }, 0);
     var cat = cats[tabIdx];
     var hero = cat.model ?
-      '<div class="cat-hero"><model-viewer src="' + esc(cat.model) + '" poster="' + esc(cat.model.replace(/\.glb$/i, '-poster.webp')) + '" camera-controls auto-rotate autoplay auto-rotate-delay="0" rotation-per-second="24deg" disable-zoom interaction-prompt="none" exposure="1.05" shadow-intensity="0.9" environment-image="neutral" touch-action="pan-y" alt="' + esc(activeCat) + ' 3D"><div slot="poster" class="mv-orb"></div></model-viewer></div>' : '';
+      '<div class="cat-hero"><model-viewer src="' + esc(cat.model) + '" poster="' + esc(cat.model.replace(/\.glb$/i, '-poster.webp')) + '" camera-controls auto-rotate autoplay auto-rotate-delay="0" rotation-per-second="24deg" disable-zoom interaction-prompt="none" exposure="1.05" shadow-intensity="0.9" environment-image="neutral" touch-action="pan-y" alt="' + esc(activeCat) + ' 3D"><div slot="poster" class="mv-orb"></div></model-viewer>' + modelCredit(cat.latin) + '</div>' : '';
     var empty = indexed.length ? '' :
       '<p class="subtitle" style="margin-top:8px;">這個分類還沒有植物。</p>';
 

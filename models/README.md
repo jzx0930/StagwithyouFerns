@@ -13,6 +13,7 @@
 | `Platycerium/` | 鹿角蕨 |
 | `Succulent/` | 多肉 |
 | `diary/` | 日記 |
+| `Carnivorous/` | 食蟲植物(Sketchfab「carnivorous plant」by fatimasattar,CC BY 4.0,網站分類頁有標註作者)|
 
 每個資料夾裡:
 - `<屬名>.glb` — 網站載入的 3D 模型(已壓縮,約 0.6~2MB)。
