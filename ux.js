@@ -19,8 +19,9 @@
   // ---------------- 語言 ----------------
   var lang = LS.get('swf_lang') === 'en' ? 'en' : 'zh';
   var CAT = { '鹿角蕨': 'Staghorn Ferns', '棒槌': 'Pachypodium', '仙人掌': 'Cacti', '龍舌蘭': 'Agaves', '塊根': 'Caudex', '多肉': 'Succulents',
-    '大戟': 'Euphorbias', '觀葉': 'Foliage', '日記': 'Diary', '爬蟲': 'Reptiles' };
+    '大戟': 'Euphorbias', '觀葉': 'Foliage', '食蟲植物': 'Carnivorous Plants', '日記': 'Diary', '爬蟲': 'Reptiles' };
   var EN = {
+    '我的植物日記': 'My plant diary', '🌐 公開': '🌐 Public', '🔒 私人': '🔒 Private', '食蟲植物': 'Carnivorous plants', '捕蠅草、毛氈苔、豬籠草等': 'Venus flytraps, sundews, pitcher plants…',
     '影片': 'Video', '在 Google Drive 開啟 ↗': 'Open in Google Drive ↗',
     '關於': 'About', '知識庫': 'Knowledge', '登入': 'Sign in', '帳號': 'Account', '收藏': 'Favorites', '競標': 'Auctions', '養護': 'Care',
     '登入 / 註冊': 'Sign in / Sign up', '後台': 'Admin',
@@ -64,6 +65,7 @@
   var RULES = [
     [/^(\d+) 張$/, '$1 photos'], [/^(\d+) 種$/, '$1 species'], [/^(\d+) 株$/, '$1 plants'], [/^(\d+) 隻$/, '$1'], [/^(\d+) 篇$/, '$1 articles'],
     [/^共 (\d+) 株$/, '$1 individuals'], [/^入手 (\d{4}\.\d{2}\.\d{2})$/, 'Acquired $1'], [/^(\d+(?:\.\d+)?) 年$/, '$1 yrs'], [/^(\d+) 個月$/, '$1 mo'], [/^(\d+) 天$/, '$1 days'],
+    [/^(\d+) 篇日記( · 只有你看得到)?$/, function (m, a, b) { return a + ' diary entries' + (b ? ' · only you can see this' : ''); }],
     [/^(\d+) 次瀏覽$/, '$1 views'], [/^還沒擁有 · (\d+)$/, 'not owned · $1'], [/^(\d+) 隻寵物(?: · (\d+) 個目標)?$/, function (m, a, b) { return a + ' pets' + (b ? ' · ' + b + ' goals' : ''); }],
     [/^(\d+) 隻寵物 · (\d+) 張照片(?: · (\d+) 個目標)?$/, function (m, a, b, c) { return a + ' pets · ' + b + ' photos' + (c ? ' · ' + c + ' goals' : ''); }],
     [/^(\d{4}\.\d{2}\.\d{2}) → (\d{4}\.\d{2}\.\d{2}) · 相隔 (.+)$/, function (m, a, b, c) { return a + ' → ' + b + ' · ' + tr(c) + ' apart'; }],

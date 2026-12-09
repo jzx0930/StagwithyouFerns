@@ -6,10 +6,10 @@
 
 ## 檔案一覽
 
-- `index.html` 骨架(`<head>` 的 `google-site-verification` meta 是 Google Search Console 驗證用,**不要刪**);各 css/js 用 `?v=N` 快取破壞(**改哪支就把它的 N +1**,目前 `styles.css?v=105`、`app.js?v=118`,其餘見 SKILL §10)。
+- `index.html` 骨架(`<head>` 的 `google-site-verification` meta 是 Google Search Console 驗證用,**不要刪**);各 css/js 用 `?v=N` 快取破壞(**改哪支就把它的 N +1**,目前 `styles.css?v=106`、`app.js?v=119`,其餘見 SKILL §10)。
 - `app.js` 主程式(IIFE、免框架):大廳 / 分類牆(鹿角蕨 18 原種圖鑑、日記一日一卡)/ 詳情(個體下拉 + 來源·母株 + 時間軸)/ 關於 / 知識庫 / 搜尋(含 ID)/ `?id=` 深連結。
 - `styles.css` 全部樣式。
-- `data.json` 內容主檔(由 Drive「開始更新」產生)。
+- `data.json` 內容主檔(由 Drive「開始更新」產生)。**日記不在 data.json**(2026-12-09 起只存在資料庫,每日同步直接讀寫;公開 / 私人由大廳日記入口的開關決定,`swf.settings.diary_public`,swf_011);**絕不再把日記內容寫進任何會推上庫的檔案**。
 - `plant-notes.js`、`knowledge.js` 是「需要才載」:版本號寫在 index.html 的 `window.SWF_LAZY`(改這兩個檔就改那裡的 v)。分享頁 `p/<個體 ID>.html` + `sitemap.xml` 由 `tools/build_share_pages.py` 產生(每日同步自動跑)。
 - 手寫內容檔(Drive 同步不覆蓋):`plant-notes.js`(每株介紹)、`about.js`(關於頁)、`knowledge.js`(知識庫)。**來源 · 母株的文字只有管理者看得到**:只存在資料庫 `swf.sources`(網站填的 `source/mother` + Drive 母株夾 .txt 由同步寫入的 `drive_source/drive_mother`),`sources.js` 已清空、data.json 不再有 `motherInfo`;**絕不再把來源文字寫進任何會推上庫的檔案**。
 - 知識庫內文插圖:body 寫 `'!img kb-img/檔名.jpg?v=N|圖說'`,圖檔放 `kb-img/`(要推上庫)。第三方內容改寫不照抄、使用者不要文字出處。Mingo Plants(`@mingo_plants`)是使用者自己的帳號,其影片截圖可去浮水印。
@@ -43,7 +43,7 @@
 ## Drive 資料夾結構(2026-11 起)
 
 `植物照片/分類(中文-屬或科)/[屬名夾]/植物(中文-屬縮寫 種小名 ‘品種’ (標記))/#NN-暱稱/母株/`(個體夾可用子編號 `#03-1`、`#03-2`,各自是獨立個體,子編號後可直接接暱稱 `#07-1錦`;改編號或互換編號(#01 ↔ #03)時個體跟著資料夾走,ID、照片、說明、來源 · 母株文字都不變(data.json 個體的 `folder` = 個體夾 Drive ID);空的 `#NN` 夾也會建立個體並發號,網站先顯示,照片之後再補;Drive 刪掉的照片同步後網站也移除;個體夾 / 日記 / 爬蟲夾也可放**影片**,檔名日期同照片,時間軸節點標 `video: true`,網站用 Drive 播放器播、不當封面,資料庫 `photos.is_video`)
-- 混屬分類(仙人掌/大戟/塊根/多肉/觀葉)多一層**屬名夾**(純拉丁);鹿角蕨/棒槌/龍舌蘭無屬名夾。
+- 混屬分類(仙人掌/大戟/塊根/多肉/觀葉/食蟲植物)多一層**屬名夾**(純拉丁);鹿角蕨/棒槌/龍舌蘭無屬名夾。
 - `母株/` 夾:照片 → `mother`(放在植物夾、和 `#NN` 並排的 = **共用母株**,個體自己沒有母株夾時顯示它;個體夾裡的母株夾優先;子編號 `#03-2`~ 沒有母株照時用同組 `#03-1` 的),`.txt` → 資料庫 `swf.sources.drive_*`(私人,不進 data.json)(每株 / 每個個體的母株夾可用 `tools/make_mother_folders.bat` 一次建好);**母株照片預設不公開**,個體的 `motherPublic`(資料庫 `individuals.mother_public`)為 true 才給訪客看,在後台「母株照片」分頁切換;`日記-diary/YYYY.MM.DD/`:照片 + `.txt`(當日文字)。
 - Drive 連接器 `update_file` 可直接改名/搬移;**對應植物一律用資料夾 ID(data.json `fid`)**,勿只靠名稱解析(會重複建株)。
 - `植物照片/` 根目錄:`知識庫素材/` = 知識庫素材(同步時比對 knowledge.js 並回報);`介質/` = 知識庫「介質介紹」的照片(每種介質一個子夾,夾名=該篇 `short`;取子夾最新一張圖 ID 填進對應 `media-*` 的 `img`,子夾 ID 見 SKILL);`素材/`、`文案/`、`StagwithyourFerns_Seasonal_TimeSet/` 一律忽略。

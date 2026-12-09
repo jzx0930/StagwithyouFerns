@@ -18,6 +18,9 @@
      .auctionBidders(row)                  出價名單(含 Email,只有管理者讀得到)
      .loadPrivate()                        Promise<boolean> 讀「只有管理者看得到」的私人分類與文章,併進知識庫(有變動回傳 true)
      .mergePrivate() / .clearPrivate()     重新併入(資料重讀後)/ 移除(登出後)私人內容
+     .loadDiary(plants)                    Promise<boolean> 管理者:從資料庫讀日記(私人時訪客讀不到)併進 plants;window.SWF_DIARY_PUBLIC = 目前設定
+     .dropDiary(plants)                    登出後:日記是私人的就從 plants 拿掉
+     .setDiaryPublic(on)                   Promise 日記 公開 / 私人(swf.settings diary_public)
    私人文章(admin_only = true)只存在資料庫,不會寫進 knowledge.js,訪客讀不到(資料庫 RLS 把關)。
    每次儲存都會把該列標成 web_edited = true:匯入不會蓋掉它,每日排程會把它寫回 GitHub 的檔案。
    plant 物件要有 key(由 backend.js 從資料庫讀出來時帶上)。
@@ -593,6 +596,38 @@
     });
   }
 
+  // ---------- 日記(只存在資料庫;私人時只有管理者讀得到)----------
+  function diaryIdx(plants) { for (var i = 0; i < (plants || []).length; i++) if (plants[i].category === '日記') return i; return -1; }
+  function loadDiary(plants) {
+    if (!A || !A.session() || !plants || !window.SWF || !window.SWF._assemble) return Promise.resolve(false);
+    return Promise.all([
+      A.api('GET', 'plants?select=*&key=eq.diary'),
+      A.api('GET', 'individuals?select=*&plant_key=eq.diary'),
+      A.api('GET', 'photos?select=*&individual_id=eq.DIARY-000&order=sort.asc,drive_id.asc&limit=10000'),
+      A.api('GET', 'settings?select=key,value&key=eq.diary_public').then(null, function () { return null; })
+    ]).then(function (r) {
+      var was = window.SWF_DIARY_PUBLIC;
+      window.SWF_DIARY_PUBLIC = (r[3] && r[3][0]) ? r[3][0].value === true : (r[3] ? false : true);   // 還沒執行 swf_011 → 當作公開
+      if (!r[0] || !r[0].length) return was !== window.SWF_DIARY_PUBLIC;
+      var dp = window.SWF._assemble({ plants: r[0], individuals: r[1] || [], photos: r[2] || [], categories: [] }).plants[0];
+      var i = diaryIdx(plants), old = i >= 0 ? JSON.stringify(plants[i]) : '';
+      if (i >= 0) plants[i] = dp; else plants.push(dp);
+      return old !== JSON.stringify(dp) || was !== window.SWF_DIARY_PUBLIC;
+    }, function () { return false; });
+  }
+  function dropDiary(plants) {
+    if (window.SWF_DIARY_PUBLIC === true) return false;
+    var i = diaryIdx(plants); if (i < 0) return false;
+    plants.splice(i, 1); return true;
+  }
+  function setDiaryPublic(on) {
+    return A.api('POST', 'settings', { key: 'diary_public', value: !!on, updated_at: new Date().toISOString() }, 'resolution=merge-duplicates,return=representation')
+      .then(function () { window.SWF_DIARY_PUBLIC = !!on; return !!on; }, function (e) {
+        if (/settings/.test((e && e.message) || '')) throw new Error('資料庫還沒升級,請先在 Supabase 執行 swf_011_diary_private.sql。');
+        throw e;
+      });
+  }
+
   function ready() { return (A && window.SWF && window.SWF.enabled()) ? A.isAdmin() : Promise.resolve(false); }
   // 包一層:同步丟出的錯誤(例如離線備援)改用視窗顯示
   function safe(fn) { return function () { try { return fn.apply(null, arguments); } catch (e) { modal({ title: '無法編輯', hint: e.message }); } }; }
@@ -600,6 +635,7 @@
   window.SWFEdit = { ready: ready, modal: modal, login: login, account: account, note: safe(note), sources: safe(sources), setCover: setCover,
     coverPicker: safe(coverPicker), photoNote: safe(photoNote), loadMothers: loadMothers, loadSources: loadSources, setMotherPublic: setMotherPublic, article: safe(article), removeArticle: safe(removeArticle),
     loadPrivate: loadPrivate, mergePrivate: mergePrivate, clearPrivate: clearPrivate,
+    loadDiary: loadDiary, dropDiary: dropDiary, setDiaryPublic: setDiaryPublic,
     about: safe(about), moveArticle: moveArticle,
     auction: safe(auction), cancelAuction: safe(cancelAuction), auctionBidders: auctionBidders };
 })();

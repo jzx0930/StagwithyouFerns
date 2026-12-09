@@ -243,10 +243,18 @@
       3: ['甦醒', '回溫後生長恢復;換板、分株、上板的好時機'], 4: ['生長', '開始施薄肥,水苔快乾再澆透'],
       5: ['生長', '旺盛生長,通風要好;營養葉長新盾時不要一直淋濕'], 6: ['生長', '梅雨季防悶濕爛心,加強通風'],
       7: ['生長', '午後強光適度遮陰,早晚澆水;颱風前收進室內或固定'], 8: ['生長', '同 7 月;高溫時增加噴霧與通風'],
-      9: ['生長', '持續生長,可施最後幾次薄肥'], 10: ['轉換', '轉涼後拉長澆水間隔'], 11: ['轉換', '停肥,準備過冬'], 12: ['保暖', '同 1 月'] } }
+      9: ['生長', '持續生長,可施最後幾次薄肥'], 10: ['轉換', '轉涼後拉長澆水間隔'], 11: ['轉換', '停肥,準備過冬'], 12: ['保暖', '同 1 月'] } },
+    carniv: { zh: '食蟲植物', sub: '捕蠅草、毛氈苔、豬籠草等', icon: '🪰', m: {
+      1: ['休眠', '捕蠅草需要冬眠:介質保持微濕、放在戶外冷涼明亮處,不要搬進溫暖室內;毛氈苔低於 5°C 防凍'], 2: ['休眠', '同 1 月;月底剪掉枯黑的舊葉'],
+      3: ['甦醒', '回暖冒新葉;換盆(純水苔,或泥炭土 + 珍珠石)的好時機'], 4: ['生長', '全日照、盆底留淺淺的腰水;只用純水、雨水或 RO 水,不施一般肥料'],
+      5: ['生長', '旺盛生長;捕蠅草不留種的話,花莖抽出就剪掉,把體力留給捕蟲葉'], 6: ['生長', '梅雨季加強通風,避免長時間悶熱積水'],
+      7: ['生長', '盛夏腰水勤換、別讓水溫過熱,午後稍微遮陰'], 8: ['生長', '同 7 月;不要餵肉或人類食物,牠們會自己抓蟲'],
+      9: ['生長', '持續生長,日照越足顏色越漂亮'], 10: ['轉換', '日照變短、生長變慢'],
+      11: ['轉換', '捕蠅草準備休眠,葉子變短變矮是正常的;腰水調低'], 12: ['休眠', '同 1 月'] } }
   };
   function careType(p) {
     if (p.category === '鹿角蕨' || p.category === '觀葉') return 'tropic';
+    if (p.category === '食蟲植物') return 'carniv';
     var n = noteOf(p);
     return /春秋型/.test(n) ? 'spring' : /冬型/.test(n) ? 'winter' : 'summer';
   }
@@ -258,7 +266,7 @@
       (groups[careType(p)] = groups[careType(p)] || []).push({ p: p, i: i });
     });
     var ST = { '生長': 'grow', '休眠': 'rest', '轉換': 'shift', '甦醒': 'wake', '保暖': 'rest' };
-    var order = ['summer', 'tropic', 'winter', 'spring'].filter(function (k) { return groups[k]; });
+    var order = ['summer', 'tropic', 'carniv', 'winter', 'spring'].filter(function (k) { return groups[k]; });
     order.sort(function (a, b) { var sa = /轉換|甦醒/.test(CARE[a].m[m][0]) ? 0 : 1, sb = /轉換|甦醒/.test(CARE[b].m[m][0]) ? 0 : 1; return sa - sb; });   // 這個月要換節奏的排前面
     var cards = order.map(function (k) {
       var c = CARE[k], mm = c.m[m], list = groups[k], nx = c.m[m % 12 + 1];
@@ -870,7 +878,9 @@
     var totalPlants = plantsOnly.length;
     var totalPhotos = plantsOnly.reduce(function (s, p) { return s + photoCount(p); }, 0);
 
+    var diaryI = -1;
     var cards = cats.map(function (c, i) {
+      if (c.zh === '日記') { diaryI = i; return ''; }       // 日記不在分類格裡:下方的小入口(私人時只有管理者看得到)
       var count = data.filter(function (p) { return catOf(p, cats) === c.zh; }).length;
       var useModel = !!c.model;
       var useFern = !useModel && ((c.fx === 'staghorn-fern') || (c.zh === '鹿角蕨'));
@@ -901,9 +911,27 @@
         '<input id="sf-search" type="search" placeholder="🔍 搜尋植物(中文 / 學名 / 分類)…" autocomplete="off" aria-label="搜尋植物">' +
         '<div id="sf-results" class="search-results"></div>' +
       '</div>' +
-      '<div class="card-grid" data-lay="lobby.cards">' + cards + '</div>' + reptileDoor() + recentStrip() + '</div>';
+      '<div class="card-grid" data-lay="lobby.cards">' + cards + '</div>' + reptileDoor() + diaryDoor(diaryI) + recentStrip() + '</div>';
     animCards('#app .cat-card', 26);
     wireSearch();
+  }
+
+  // 大廳的「日記」入口:有讀到日記才出現(私人時只有登入的管理者讀得到);管理者可以在這裡切換公開 / 私人
+  function diaryDoor(ci) {
+    var dp = (state.data || []).filter(function (p) { return p.category === '日記'; })[0];
+    if (!dp || ci < 0) return '';
+    var tl = normIndiv(dp)[0].timeline || [];
+    var days = {}; tl.forEach(function (t) { if (t.date) days[t.date] = 1; });
+    var pics = tl.filter(function (t) { return t.photo && !t.video; }).sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); })
+      .map(function (t) { return t.photo; }).slice(0, 4);
+    var pub = window.SWF_DIARY_PUBLIC !== false;
+    var sw = state.admin ? '<span class="dd-switch' + (pub ? ' on' : '') + '" data-act="diary-pub" role="switch" aria-checked="' + pub + '" tabindex="0" title="切換日記公開 / 私人">' +
+      '<span class="dd-knob"></span><span class="dd-lab">' + (pub ? '🌐 公開' : '🔒 私人') + '</span></span>' : '';
+    return '<div class="rep-door diary-door" data-act="enter" data-i="' + ci + '" role="button" tabindex="0" data-lay="lobby.diary">' +
+      '<div class="rd-pics">' + (pics.length ? pics.map(function (c) { return '<div class="rd-pic">' + coverImg(c, 500, '') + '</div>'; }).join('') : '<div class="rd-pic rd-empty">📔</div>') + '</div>' +
+      '<div class="rd-text"><div class="eyebrow">Diary · 日記</div><div class="rd-title">我的植物日記</div>' +
+        '<div class="rd-sub">' + Object.keys(days).length + ' 篇日記' + (state.admin && !pub ? ' · 只有你看得到' : '') + '</div></div>' +
+      sw + '<span class="rd-go">進入 →</span></div>';
   }
 
   // 大廳的「爬蟲世界」入口
@@ -1020,6 +1048,7 @@
 
     var tabs = cats.map(function (c, i) {
       var n = data.filter(function (p) { return catOf(p, cats) === c.zh; }).length;
+      if (c.zh === '日記' && !n && i !== tabIdx) return '';           // 日記是私人的(訪客讀不到)→ 不顯示這個分頁
       return '<div class="tab' + (i === tabIdx ? ' active' : '') + '" data-act="tab" data-i="' + i + '">' +
         esc(c.zh) + '<span class="c">' + n + '</span></div>';
     }).join('');
@@ -1474,6 +1503,12 @@
     else if (act === 'back-grid') { state.diaryDate = null; go('grid'); }
     else if (act === 'reptiles') { go('reptiles'); }
     else if (act === 'video') { openVideo(t.getAttribute('data-id')); }
+    else if (act === 'diary-pub') {
+      if (!state.admin || !window.SWFEdit) return;
+      var turnOn = window.SWF_DIARY_PUBLIC === false;
+      t.classList.add('busy');
+      window.SWFEdit.setDiaryPublic(turnOn).then(function () { render(); }, function (err) { t.classList.remove('busy'); window.SWFEdit.modal({ title: '無法切換', hint: err.message }); });
+    }
     else if (act === 'zoom') {                              // 燈箱:同一區(時間軸 / 母株照片)的照片可以左右換張
       var grp = t.closest('[data-lay="detail.timeline"], .mother-photos, .kb-body') || app;
       var zl = [].slice.call(grp.querySelectorAll('[data-act="zoom"]')).map(function (x) { return x.getAttribute('data-url'); }).filter(Boolean);
@@ -1830,8 +1865,8 @@
       // 私人知識庫:管理者才去讀;登出或不是管理者就移除
       var E = window.SWFEdit;
       var priv = ok ? E.loadPrivate() : Promise.resolve(E.clearPrivate());
-      var moms = (ok && state.data) ? Promise.all([E.loadMothers(state.data), E.loadSources(state.data)]).then(function (r) { return r[0] || r[1]; })
-                                    : Promise.resolve(!ok && Object.keys(window.PLANT_SOURCES || {}).length ? (window.PLANT_SOURCES = {}, true) : false);   // 管理者補讀不公開的母株照片與來源文字;登出就清掉
+      var moms = (ok && state.data) ? Promise.all([E.loadMothers(state.data), E.loadSources(state.data), E.loadDiary(state.data)]).then(function (r) { return r[0] || r[1] || r[2]; })
+                                    : Promise.resolve((!ok && state.data && E.dropDiary(state.data)) | (!ok && Object.keys(window.PLANT_SOURCES || {}).length ? (window.PLANT_SOURCES = {}, true) : false));   // 管理者補讀不公開的母株照片、來源文字、私人日記;登出就清掉
       return Promise.all([priv, moms]).then(function (r) { return r[0] || r[1]; }).then(function (privChanged) {
         return (SOC ? SOC.sync() : Promise.resolve(false)).then(function (favChanged) {      // 登入者自己的收藏
           return (AUC ? AUC.load() : Promise.resolve(false)).then(function (aucChanged) {     // 競標(沒有任何競標時不會多畫一次)

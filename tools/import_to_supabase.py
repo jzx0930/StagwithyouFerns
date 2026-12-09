@@ -72,6 +72,7 @@ def build():
     name2pid, seen_photo = {}, {}
     for pi, p in enumerate(d['plants']):
         diary = p.get('category') == '日記'
+        if diary: continue      # 日記 2026-12-09 起只存在資料庫(每日同步直接寫入,私人 / 公開由網站開關決定);這裡不寫也不刪
         pid = '' if diary else (p.get('pid') or '')
         key = plant_key(p)
         if not diary and not pid: warn.append('植物沒有 pid:' + p['name'])
@@ -268,6 +269,12 @@ def main():
                 if len(page) < 1000: break
                 off += 1000
             keep = edited.get(t, set()) | private.get(t, set())
+            # 日記只存在資料庫:對齊時一律保留
+            if t in ('plants', 'plant_folders'): keep = keep | {(DIARY_KEY,)}
+            elif t == 'individuals': keep = keep | {(DIARY_IID,)}
+            elif t == 'photos':
+                r = requests.get(url + '/rest/v1/photos?select=drive_id&individual_id=eq.%s&limit=10000' % DIARY_IID, headers=H, timeout=60)
+                r.raise_for_status(); keep = keep | {(x['drive_id'],) for x in r.json()}
             gone = [g for g in stale_keys(existing, T[t], pk) if tuple(g[k] for k in pk) not in keep]
             if not gone: continue
             if len(gone) > max(5, len(existing) * 0.2) and not FORCE:

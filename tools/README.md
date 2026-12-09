@@ -5,8 +5,8 @@
 ## 自動跑的(GitHub Actions)
 | 檔案 | 用途 |
 |---|---|
-| `sync_swf.py` | 每日同步主程式:讀 Google Drive「植物照片」「爬蟲」→ 更新 `data.json`(新植物 / 新個體發 ID、新照片與影片、刪掉的照片、改名、搬移、共用母株、子編號、入手日、封面…),寫母株 .txt 到資料庫、在後台收件匣發提醒。 |
-| `import_to_supabase.py` | 把 data.json 與內容檔(介紹、知識庫、關於頁)對齊進資料庫;網頁改過還沒寫回的不覆蓋。也可在本機用 `import_to_supabase.bat` 跑。 |
+| `sync_swf.py` | 每日同步主程式:讀 Google Drive「植物照片」「爬蟲」→ 更新 `data.json`(新植物 / 新個體發 ID、新照片與影片、刪掉的照片、改名、搬移、共用母株、子編號、入手日、封面…),寫母株 .txt 到資料庫、在後台收件匣發提醒。日記不寫進 data.json,直接讀寫資料庫(私人內容)。 |
+| `import_to_supabase.py` | 把 data.json 與內容檔(介紹、知識庫、關於頁)對齊進資料庫;網頁改過還沒寫回的不覆蓋;日記只在資料庫,這裡不寫也不刪。也可在本機用 `import_to_supabase.bat` 跑。 |
 | `export_from_supabase.py` | 把網頁 / 後台改過的內容(介紹、知識庫、關於頁、封面、照片說明、母株公開設定)寫回檔案。 |
 | `export_content.js` | 把 JS 內容檔轉成 JSON(給匯入程式用)。 |
 | `build_share_pages.py` | 產生 `p/` 分享頁與 `sitemap.xml`。 |

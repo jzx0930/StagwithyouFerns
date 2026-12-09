@@ -31,7 +31,7 @@ DRIVE_ROOT = '1B_lSq655LqMXjyR0iCDWXkZPw15udEqH'       # 植物照片
 REPTILE_ROOT = '1b5-8vOAUIFtk-169z_6Kbh1TGAU-a5g9'     # 爬蟲(我的雲端硬碟/爬蟲):「名字-品種」= 已擁有;只有品種 = 目標
 REPTILE = '爬蟲'                                         # data.json 的 category;ID 前綴 RP
 CAT_GENUS = {'鹿角蕨': 'Platycerium', '棒槌': 'Pachypodium', '龍舌蘭': 'Agave'}   # 單屬分類(無屬名夾)
-MIXED = {'仙人掌', '大戟', '塊根', '多肉', '觀葉'}                                  # 有屬名夾的分類
+MIXED = {'仙人掌', '大戟', '塊根', '多肉', '觀葉', '食蟲植物'}                                  # 有屬名夾的分類
 IGNORE_ROOT = {'素材', '文案', '知識庫素材', 'StagwithyourFerns_Seasonal_TimeSet'}
 SPECIES_18 = ['alcicorne', 'andinum', 'bifurcatum', 'coronarium', 'elephantotis', 'ellisii', 'grande', 'hillii',
               'holttumii', 'quadridichotomum', 'stemaria', 'superbum', 'veitchii', 'wallichii', 'wandae',
@@ -846,6 +846,7 @@ class Sync:
     def do_reptiles(self):
         if REPTILE_ROOT not in self.tree: return
         self.ids.setdefault('codes', {}).setdefault(REPTILE, 'RP')
+        self.ids['codes'].setdefault('食蟲植物', 'CR')
         for f in [x for x in self.kids(REPTILE_ROOT) if x['mimeType'] == FOLDER]:
             title = re.sub(r'\s+', ' ', f['name']).strip()
             if '-' in title:                                   # 名字-品種 → 已經養的
@@ -1073,6 +1074,101 @@ def fetch_sources():
         print('(讀資料庫的來源文字失敗,入手日期這次只看 Drive .txt:%s)' % e); return None
 
 
+# ---- 日記:2026-12-09 起只存在資料庫(私人 / 公開由網站上的開關決定),不寫進公開的 data.json ----
+DIARY_KEY, DIARY_IID = 'diary', 'DIARY-000'
+
+
+def diary_from_rows(plant, folder, indiv, photos):
+    """資料庫的日記列 → data.json 形狀的日記植物(同步程式在記憶體裡照舊處理)"""
+    tl = []
+    for x in sorted(photos, key=lambda x: (x.get('sort') or 0, x.get('drive_id') or '')):
+        if x.get('kind') == 'mother': continue
+        t = {'date': x.get('date') or '', 'tag': x.get('tag') or '', 'note': x.get('note') or '', 'photo': x['drive_id']}
+        if x.get('is_video'): t['video'] = True
+        tl.append(t)
+    dp = {'name': plant.get('name') or '日記', 'latin': '', 'category': '日記', 'date': plant.get('date') or '',
+          'note': plant.get('note') or '', 'cover': plant.get('cover') or ''}
+    if plant.get('cover_locked'): dp['coverLocked'] = True
+    if folder: dp['fid'] = folder
+    dp['individuals'] = [{'label': (indiv or {}).get('label') or '', 'cover': (indiv or {}).get('cover') or '', 'timeline': tl}]
+    return dp
+
+
+def diary_rows(dp):
+    """日記植物 → 資料庫列(plants / plant_folders / individuals / photos)"""
+    iv = (dp.get('individuals') or [{}])[0]
+    rows = {'plants': [{'key': DIARY_KEY, 'pid': '', 'name': dp.get('name') or '日記', 'latin': '', 'category': '日記',
+                        'date': dp.get('date') or '', 'note': dp.get('note') or '', 'cover': dp.get('cover') or '',
+                        'cover_locked': bool(dp.get('coverLocked')), 'is_public': True, 'sort': 9999}],
+            'plant_folders': [{'plant_key': DIARY_KEY, 'fid': dp['fid']}] if dp.get('fid') else [],
+            'individuals': [{'id': DIARY_IID, 'plant_key': DIARY_KEY, 'label': iv.get('label') or '', 'name': '',
+                             'cover': iv.get('cover') or '', 'mother_info': None, 'is_public': True, 'sort': 0}],
+            'photos': []}
+    seen = set()
+    for k, t in enumerate(iv.get('timeline') or []):
+        if not t.get('photo') or t['photo'] in seen: continue
+        seen.add(t['photo'])
+        rows['photos'].append({'drive_id': t['photo'], 'individual_id': DIARY_IID, 'kind': 'timeline', 'date': t.get('date') or '',
+                               'tag': t.get('tag') or '', 'note': t.get('note') or '', 'sort': k, 'trashed': False,
+                               'is_video': bool(t.get('video'))})
+    return rows
+
+
+def split_diary(data):
+    """把日記從 data(會寫進公開 data.json 的內容)拿出來;回傳日記植物(沒有就 None)"""
+    ds = [p for p in data['plants'] if p.get('category') == '日記']
+    data['plants'] = [p for p in data['plants'] if p.get('category') != '日記']
+    return ds[0] if ds else None
+
+
+def fetch_diary():
+    """從資料庫讀日記(服務金鑰,私人也讀得到)。讀不到回 None(這次就不處理日記,不會遺失)"""
+    url, key = os.environ.get('SUPABASE_URL'), os.environ.get('SUPABASE_SERVICE_KEY')
+    if not url or not key: return None
+    try:
+        import requests
+        H = {'apikey': key, 'Authorization': 'Bearer ' + key, 'Accept-Profile': 'swf'}
+        b = url.rstrip('/') + '/rest/v1/'
+        pl = requests.get(b + 'plants?select=*&key=eq.' + DIARY_KEY, headers=H, timeout=60)
+        if pl.status_code != 200 or not pl.json(): return None
+        fo = requests.get(b + 'plant_folders?select=fid&plant_key=eq.' + DIARY_KEY, headers=H, timeout=60)
+        iv = requests.get(b + 'individuals?select=*&id=eq.' + DIARY_IID, headers=H, timeout=60)
+        ph = requests.get(b + 'photos?select=*&individual_id=eq.%s&limit=10000' % DIARY_IID, headers=H, timeout=60)
+        if ph.status_code != 200: return None
+        fid = (fo.json() or [{}])[0].get('fid') if fo.status_code == 200 and fo.json() else ''
+        return diary_from_rows(pl.json()[0], fid, (iv.json() or [None])[0] if iv.status_code == 200 else None, ph.json())
+    except Exception as e:
+        print('(讀資料庫的日記失敗,這次不處理日記:%s)' % e); return None
+
+
+def push_diary(dp):
+    """日記寫進資料庫(upsert),並刪掉資料庫裡 Drive 已經沒有的日記照片。回傳是否成功"""
+    url, key = os.environ.get('SUPABASE_URL'), os.environ.get('SUPABASE_SERVICE_KEY')
+    if not url or not key or DRY or not dp: return False
+    try:
+        import requests
+        H = {'apikey': key, 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json',
+             'Content-Profile': 'swf', 'Accept-Profile': 'swf', 'Prefer': 'resolution=merge-duplicates,return=minimal'}
+        b = url.rstrip('/') + '/rest/v1/'
+        rows = diary_rows(dp)
+        for t in ('plants', 'plant_folders', 'individuals', 'photos'):
+            for i in range(0, len(rows[t]), 500):
+                r = requests.post(b + t, headers=H, timeout=60, data=json.dumps(rows[t][i:i + 500], ensure_ascii=False).encode('utf-8'))
+                if r.status_code >= 300:
+                    print('(日記寫入資料庫失敗 %s:%s %s)' % (t, r.status_code, r.text[:300])); return False
+        have = requests.get(b + 'photos?select=drive_id&individual_id=eq.%s&limit=10000' % DIARY_IID, headers=H, timeout=60)
+        keep = {x['drive_id'] for x in rows['photos']}
+        gone = [x['drive_id'] for x in (have.json() if have.status_code == 200 else []) if x['drive_id'] not in keep]
+        if len(gone) > 60 and not FORCE:
+            print('(日記要刪 %d 張照片,太多先不刪;確認無誤請用 --force)' % len(gone)); gone = []
+        for g in gone:
+            requests.delete(b + 'photos?drive_id=eq.' + requests.utils.quote(g, safe=''), headers=H, timeout=60)
+        print('日記:已寫入資料庫(%d 張%s)' % (len(rows['photos']), ',刪除 %d 張' % len(gone) if gone else ''))
+        return True
+    except Exception as e:
+        print('(日記寫入資料庫失敗:%s)' % e); return False
+
+
 def push_label_moves(sync):
     """個體改編號 / 互換編號 → swf.sources(來源 · 母株文字,以 植物+編號 為鍵)跟著搬。
     先全部搬到暫時的編號,再搬到新編號,互換(#01 ↔ #03)也不會撞在一起。"""
@@ -1133,6 +1229,10 @@ def main():
     dj, kj = os.path.join(ROOT, 'data.json'), os.path.join(ROOT, 'knowledge.js')
     raw = open(dj, encoding='utf-8').read()
     data = json.loads(raw)
+    if not any(p.get('category') == '日記' for p in data['plants']):    # 日記只存在資料庫 → 讀回來照舊處理
+        dd = fetch_diary()
+        if dd: data['plants'].append(dd)
+        else: print('(這次沒有讀到資料庫的日記,略過日記)')
     kb = open(kj, encoding='utf-8').read()
     drive = Drive(key)
     tree = walk(drive, DRIVE_ROOT)
@@ -1169,10 +1269,12 @@ def main():
             if s.log: f.write('<details><summary>變動明細</summary>\n\n' + '\n'.join('- ' + l for l in s.log[:300]) + '\n\n</details>\n\n')
             if s.inbox: f.write('**待確認**\n\n' + '\n'.join('- ' + i['title'] for i in s.inbox) + '\n')
     if DRY: print('(預演,未寫檔)'); return
+    dp = split_diary(s.d)                       # 日記不寫進公開的 data.json,改寫進資料庫
+    if dp: push_diary(dp)                       # 每次都對齊一次(私人 / 公開只影響誰讀得到,不影響這裡)
+    new = json.dumps(s.d, ensure_ascii=False, indent=2)
+    if new != raw.rstrip('\n'):
+        open(dj, 'w', encoding='utf-8').write(new)
     if s.changed():
-        new = json.dumps(s.d, ensure_ascii=False, indent=2)
-        if new != raw.rstrip('\n'):
-            open(dj, 'w', encoding='utf-8').write(new)
         push_label_moves(s)                     # 個體改編號 → 資料庫裡的來源 · 母株文字跟著搬
         if s.kb != kb: open(kj, 'w', encoding='utf-8').write(s.kb)
         if s.renames:                           # 植物改名 → plant-notes.js 的介紹跟著換 key(不然介紹會對不到)

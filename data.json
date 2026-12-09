@@ -42,8 +42,13 @@
       "model": true
     },
     {
+      "name": "食蟲植物Carnivorous",
+      "cover": "",
+      "model": false
+    },
+    {
       "name": "日記diary",
-      "cover": "1-Q5XjB2StaXy0qCnWeIRtv52mnHjjeTV",
+      "cover": "",
       "model": true
     }
   ],
@@ -16879,7 +16884,8 @@
       "觀葉": "FO",
       "棒槌": "PA",
       "龍舌蘭": "AG",
-      "爬蟲": "RP"
+      "爬蟲": "RP",
+      "食蟲植物": "CR"
     },
     "counters": {
       "PL": 72,
