@@ -117,6 +117,17 @@
     return '';
   }
 
+  // 鹿角蕨標籤:學名(資料夾名)裡有出現這個種小名就算,交種也算(例 elephantotis → 象耳、象爪、三角象…)
+  // 拼法稍有差異也算:資料夾寫成 madagascariens(少一個字母)一樣歸到 madagascariense
+  function fernTagHit(p, epi) {
+    var toks = String((p && p.latin) || '').toLowerCase().split(/[^a-z]+/);
+    for (var i = 0; i < toks.length; i++) {
+      var w = toks[i];
+      if (w === epi || (w.length >= epi.length - 2 && w.length >= 6 && epi.indexOf(w) === 0) || (w.length > epi.length && w.indexOf(epi) === 0)) return true;   // 少打 1–2 個字母也算;madagascar(產地)不算
+    }
+    return false;
+  }
+
   var app = document.getElementById('app');
   var lightbox = document.getElementById('lightbox');
 
@@ -510,7 +521,7 @@
   function navSnap() {
     var p = (state.data || [])[state.selected];
     return { view: state.view, tab: state.tab, selected: state.selected, pid: (p && (p.pid || p.name)) || '', indiv: state.indiv,
-             diaryDate: state.diaryDate || null, species: state.species || null, article: state.article || null, kbGroup: state.kbGroup || null,
+             diaryDate: state.diaryDate || null, species: state.species || null, fernTag: state.fernTag || null, article: state.article || null, kbGroup: state.kbGroup || null,
              y: window.scrollY || 0 };
   }
   function navUrl() {
@@ -546,7 +557,7 @@
       if (i < 0) { i = 0; if (sn.view === 'detail') sn.view = 'lobby'; }
     }
     state.view = sn.view; state.tab = sn.tab || 0; state.selected = i || 0; state.indiv = sn.indiv || 0;
-    state.diaryDate = sn.diaryDate; state.species = sn.species; state.article = sn.article; state.kbGroup = sn.kbGroup;
+    state.diaryDate = sn.diaryDate; state.species = sn.species; state.fernTag = sn.fernTag || null; state.article = sn.article; state.kbGroup = sn.kbGroup;
     state.indivOpen = false;
     navRestoring = true; render(); navRestoring = false;
     var y = sn.y || 0; setTimeout(function () { window.scrollTo(0, y); }, 60);
@@ -1080,7 +1091,7 @@
     }
 
     // 18 原種收藏圖鑑(僅鹿角蕨);點某種 → 篩選下方植物牆
-    var pokedex = '';
+    var pokedex = '', fernTags = '';
     if (activeCat === '鹿角蕨') {
       var bySp = {};
       indexed.forEach(function (x) {
@@ -1112,8 +1123,22 @@
           '<div class="pk-prog">已收藏 ' + ownedCnt + ' / 18</div></div>' +
         (state.species ? '<div class="pk-allbar"><span class="pk-clear" data-act="fern-sp" data-sp="">顯示全部 ✕</span></div>' : '') +
         '<div class="pk-grid">' + cells + '</div></div>';
+      // 標籤列:每個原生種一顆(只列有植物的),數字 = 資料夾學名裡有這個種小名的株數(交種也算)
+      var tagged = SPECIES_18.map(function (s) {
+        return { s: s, n: indexed.filter(function (x) { return fernTagHit(x.p, s.epi); }).length };
+      }).filter(function (o) { return o.n; });
+      if (state.fernTag && !tagged.some(function (o) { return o.s.epi === state.fernTag; })) state.fernTag = null;
+      fernTags = '<div class="fern-tags" data-lay="grid.tags"><span class="sort-k">標籤</span>' +
+        '<span class="chip-s' + (state.fernTag ? '' : ' on') + '" data-act="fern-tag" data-t="" role="button" tabindex="0">全部</span>' +
+        tagged.map(function (o) {
+          return '<span class="chip-s ft' + (state.fernTag === o.s.epi ? ' on' : '') + '" data-act="fern-tag" data-t="' + o.s.epi + '" role="button" tabindex="0" title="' + esc(o.s.zh) + '">' +
+            o.s.epi + '<span class="ft-zh">' + esc(o.s.zh) + '</span><span class="ft-n">' + o.n + '</span></span>';
+        }).join('') + '</div>';
       if (state.species) {
         indexed = indexed.filter(function (x) { return fernSpeciesOf(x.p.latin) === state.species; });
+      }
+      if (state.fernTag) {
+        indexed = indexed.filter(function (x) { return fernTagHit(x.p, state.fernTag); });
       }
     }
 
@@ -1172,7 +1197,7 @@
         '</div>' +
         statsBlock +
       '</div>' +
-      sortBar +
+      fernTags + sortBar +
       '<div class="card-grid" data-lay="grid.cards">' + cards + '</div>' + empty +
       '</div>';
     animCards('#app .plant-card', 20);
@@ -1492,16 +1517,27 @@
     }
     else if (act === 'article') { state.article = t.getAttribute('data-id'); go('article'); }
     else if (act === 'search-open') { var ivq = parseInt(t.getAttribute('data-iv'), 10); openFromSearch(i, isNaN(ivq) ? -1 : ivq); }
-    else if (act === 'enter') { state.tab = i; state.species = null; state.diaryDate = null; go('grid'); }
-    else if (act === 'tab') { state.tab = i; state.species = null; state.diaryDate = null; render(); }
+    else if (act === 'enter') { state.tab = i; state.species = null; state.fernTag = null; state.diaryDate = null; go('grid'); }
+    else if (act === 'tab') { state.tab = i; state.species = null; state.fernTag = null; state.diaryDate = null; render(); }
     else if (act === 'pk-toggle') { state.pokedexOpen = !state.pokedexOpen; if (!state.pokedexOpen) state.species = null; render(); }
     else if (act === 'fern-sp') {
       var sp = t.getAttribute('data-sp') || '';
       state.species = (sp && state.species !== sp) ? sp : null;
+      if (state.species) state.fernTag = null;
       render();
       requestAnimationFrame(function () {
         var el = document.querySelector('#app .grid-bottom') || document.querySelector('#app .card-grid');
         if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+    else if (act === 'fern-tag') {
+      var tg = t.getAttribute('data-t') || '';
+      state.fernTag = (tg && state.fernTag !== tg) ? tg : null;
+      if (state.fernTag) state.species = null;                  // 標籤和圖鑑的篩選二選一
+      render();
+      requestAnimationFrame(function () {
+        var el = document.querySelector('#app .fern-tags');
+        if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
     }
     else if (act === 'open') { state.selected = i; state.diaryDate = null; state.indiv = firstIndivIndex(normIndiv((state.data || [])[i])); state.indivOpen = false; go('detail'); }

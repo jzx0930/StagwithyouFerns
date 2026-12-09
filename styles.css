@@ -809,3 +809,15 @@ body:has(#sf-adminbar) .prefs { bottom: 56px; }
 .mv-credit { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-family: var(--mono); font-size: 10px; letter-spacing: .03em; color: rgba(232,239,233,0.5); pointer-events: auto; z-index: 2; }
 .mv-credit a { color: rgba(191,232,201,0.75); text-decoration: none; }
 .mv-credit a:hover { color: #eafff0; text-decoration: underline; }
+
+/* 鹿角蕨標籤(學名裡有這個種小名就算,交種也算)*/
+.fern-tags { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 10px; }
+.fern-tags .ft { font-style: italic; }
+.fern-tags .ft-zh { font-style: normal; margin-left: 5px; font-size: 11px; opacity: .7; }
+.fern-tags .ft-n { font-style: normal; margin-left: 6px; font-family: var(--mono); font-size: 10.5px; padding: 0 6px; border-radius: 999px; background: rgba(255,255,255,.10); }
+.fern-tags .chip-s.on .ft-n { background: rgba(11,20,16,.18); }
+@media (max-width: 640px) {
+  .fern-tags { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .fern-tags::-webkit-scrollbar { display: none; }
+  .fern-tags .chip-s, .fern-tags .sort-k { flex: 0 0 auto; }
+}

@@ -31,7 +31,7 @@
     '點任一株,進入牠的成長時間軸。': 'Tap a plant to see its growth timeline.', '點任一篇,看當天的紀錄。': 'Tap an entry to see that day.',
     '這個分類還沒有植物。': 'No plants in this category yet.', '18 原種圖鑑': '18 Species Collection', '顯示全部 ✕': 'Show all ✕',
     '未收藏': 'Not yet', '看成長 →': 'See growth →', '看日記 →': 'Read →', '看看 →': 'Look →', '照片準備中': 'Photos coming soon', '還沒有照片': 'No photos yet',
-    '排序': 'Sort', '預設': 'Default', '最近更新': 'Recently updated', '入手日': 'Acquired', '照片最多': 'Most photos', '名稱': 'Name',
+    '標籤': 'Tags', '全部': 'All', '排序': 'Sort', '預設': 'Default', '最近更新': 'Recently updated', '入手日': 'Acquired', '照片最多': 'Most photos', '名稱': 'Name',
     '最新 → 最早': 'Newest → oldest', '最早 → 最新': 'Oldest → newest', '最新 → 較早': 'Newest first',
     '成長時間軸': 'Growth timeline', '成長對比': 'Then & now', '成長紀錄': 'Growth records', '體重 / 背甲長': 'Weight / shell length',
     '體重': 'Weight', '背甲長': 'Shell length', '當日紀錄': 'That day', '參考照片': 'Reference photos',
