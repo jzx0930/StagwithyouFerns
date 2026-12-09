@@ -789,7 +789,7 @@ class Sync:
             if p['category'] == '日記' or not p.get('fid'): continue
             if p['category'] == REPTILE:
                 if not p.get('wish') and not p.get('acquired'):
-                    self.flag('no_date', p['fid'], '%s:還沒有入手時間(在「爬蟲」資料夾的 .txt 寫「入手:日期」)' % p['name'], plant=p['name'], pid=p.get('pid', ''), drive=p['fid'])
+                    self.flag('no_date', p['fid'], '%s:還沒有入手時間(在「來源 · 母株」寫上日期,例:店家 2026/12/07;或在「爬蟲」資料夾的 .txt 寫「入手:日期」)' % p['name'], plant=p['name'], pid=p.get('pid', ''), drive=p['fid'])
                 continue
             ivs = p.get('individuals', [])
             def has_text(iv):                                # 自己、同組子編號、植物層共用那格,任何一格有來源 · 母株文字
@@ -910,6 +910,10 @@ class Sync:
                 if meas: p['measures'] = meas
                 else: p.pop('measures', None)
                 self.n['notes'] += 1; self.log.append('~ 成長紀錄 %s:%d 筆' % (p['name'], len(meas)))
+            # 入手日期:.txt 的「入手:」> 來源文字裡寫的日期(Drive .txt 的「來源:」或網站上填的來源 · 母株)
+            acq = info['acquired'] or next((d for d in (text_date(t) for t in self.cell_texts(p, '')) if d), '')
+            if not acq and self.db_sources is None: acq = p.get('acquired') or ''    # 資料庫沒讀到:網站上填的不知道,保留原本的
+            info['acquired'] = acq
             if (info['acquired'] or '') != (p.get('acquired') or ''):
                 if info['acquired']: p['acquired'] = info['acquired']
                 else: p.pop('acquired', None)
