@@ -148,15 +148,21 @@ def labsort(l):
     return (int(m.group(1)), int(m.group(2) or 0)) if m else (-1, 0)
 
 
-def photo_date(f):
-    """檔名 -> EXIF -> 上傳時間(台灣時區),回 YYYY.MM.DD"""
-    n = f['name']
+def name_date(n):
+    """只看檔名裡寫的日期(2026.5.23 / 2026年12月7日 / 20260523),沒有回 ''"""
     for pat in (r'(20\d\d)年(\d{1,2})月(\d{1,2})日', r'(20\d\d)[:\-._ ](\d{1,2})[:\-._ ](\d{1,2})(?!\d)',
                 r'(?<!\d)(20\d\d)(\d\d)(\d\d)(?!\d)'):
         m = re.search(pat, n)
         if m:
             y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
             if 1 <= mo <= 12 and 1 <= d <= 31: return '%04d.%02d.%02d' % (y, mo, d)
+    return ''
+
+
+def photo_date(f):
+    """檔名 -> EXIF -> 上傳時間(台灣時區),回 YYYY.MM.DD"""
+    nd = name_date(f['name'])
+    if nd: return nd
     t = (f.get('imageMediaMetadata') or {}).get('time') or ''
     m = re.match(r'(20\d\d)[:\-](\d\d)[:\-](\d\d)', t)
     if m: return '%s.%s.%s' % m.groups()
@@ -266,7 +272,7 @@ class Sync:
         self.denied = set(denied or ())       # 這次讀不到的資料夾 ID
         self.kb = knowledge_src
         self.inbox, self.log, self.n = [], [], {'photos': 0, 'mother': 0, 'diary': 0, 'individuals': 0, 'plants': 0,
-                                                'notes': 0, 'media': 0, 'moved': 0, 'removed': 0, 'deleted': 0, 'renamed': 0}
+                                                'notes': 0, 'media': 0, 'moved': 0, 'removed': 0, 'deleted': 0, 'renamed': 0, 'redated': 0}
         self.ids = data['_ids']
         self.by_fid = {p['fid']: p for p in data['plants'] if p.get('fid')}
         self.known = {}
@@ -922,6 +928,7 @@ class Sync:
             else: self.flag('folder', f['id'], '植物照片 根目錄有不認得的資料夾「%s」' % title)
         self.do_reptiles()
         self.apply_moves()
+        self.redate()
         self.remove_deleted()
         self.remove_gone_plants()
         self.remove_empty_ghosts()
@@ -973,10 +980,25 @@ class Sync:
         assert len(fids) == len(set(fids)), 'fid 重複'
         json.loads(json.dumps(self.d, ensure_ascii=False))
 
+    def redate(self):
+        """已經在網站上的照片 / 影片,之後在 Drive 改了檔名日期 → 時間軸日期跟著改(日記用日期夾,不在此列)"""
+        todo = []
+        for ph, (p, iv, kind, f) in list(self.seen.items()):
+            if kind != 'timeline' or p is None or iv is None or p.get('category') == '日記': continue
+            nd = name_date(f.get('name') or '')
+            if not nd: continue
+            for t in iv['timeline']:
+                if t.get('photo') == ph and t.get('date') != nd: todo.append((p, iv, t, nd, f))
+        if len(todo) > 80 and not FORCE:      # 一次要改太多張(可能是誤操作)→ 這次先不改,收件匣提醒
+            self.flag('redate', 'many', '有 %d 張照片的檔名日期和網站上的日期不同,數量太多先不自動改;確認無誤請用 --force 同步' % len(todo))
+            return
+        for p, iv, t, nd, f in todo:
+            self.log.append('~ 改日期 %s %s %s → %s(%s)' % (p['name'], iv.get('label') or '', t.get('date') or '?', nd, f.get('name')))
+            t['date'] = nd; self.n['redated'] += 1
     def changed(self): return sum(self.n.values()) > 0 or getattr(self, 'reordered', False) or self.meta
     def summary(self):
         zh = {'photos': '時間軸照片', 'mother': '母株照', 'diary': '日記照片', 'individuals': '新個體', 'plants': '新植物',
-              'notes': '文字更新', 'media': '介質照片', 'moved': '搬移/改分類', 'removed': '移除個體', 'deleted': '刪除照片', 'renamed': '改名'}
+              'notes': '文字更新', 'media': '介質照片', 'moved': '搬移/改分類', 'removed': '移除個體', 'deleted': '刪除照片', 'renamed': '改名', 'redated': '照片改日期'}
         s = '、'.join('%s %d' % (zh[k], v) for k, v in self.n.items() if v) or '沒有變動'
         return s + ';待確認 %d 項' % len(self.inbox)
 
@@ -1096,7 +1118,7 @@ def push_supabase(sync, status, err=''):
             requests.post(base + 'sync_inbox', headers=H, timeout=30, data=json.dumps(new, ensure_ascii=False).encode('utf-8'))
         if status == 'ok':                     # 每次同步都會重新檢查的提醒(還沒有照片、命名不合規、不認得的資料夾、改名衝突…):這次沒再出現 = 已經解決 → 自動標成已處理
             now_keys = {i['payload']['key'] for i in sync.inbox}
-            r = requests.get(base + 'sync_inbox?select=id,payload&status=eq.open&kind=in.(empty,mother_place,naming,folder,rename,missing,denied,loose,no_date,no_source)&limit=1000', headers=H, timeout=30)
+            r = requests.get(base + 'sync_inbox?select=id,payload&status=eq.open&kind=in.(empty,mother_place,naming,folder,rename,missing,denied,loose,no_date,no_source,redate)&limit=1000', headers=H, timeout=30)
             done = [x['id'] for x in (r.json() if r.ok else []) if (x.get('payload') or {}).get('key') not in now_keys]
             for i in range(0, len(done), 100):
                 requests.patch(base + 'sync_inbox?id=in.(%s)' % ','.join(str(x) for x in done[i:i + 100]), headers=H, timeout=30,
