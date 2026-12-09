@@ -8656,7 +8656,8 @@
           "mother": [
             "1Q2F2hhA8sggBMJGqoERrRji6vZ7q586v"
           ],
-          "folder": "1GBI1D5eHe1m8Mo4ztNAPrniV_2oHFpBP"
+          "folder": "1GBI1D5eHe1m8Mo4ztNAPrniV_2oHFpBP",
+          "acquired": "2026.08.31"
         },
         {
           "label": "#06-2",
@@ -8671,7 +8672,8 @@
             }
           ],
           "id": "CA-009-023",
-          "folder": "1iWWrXwyGg4binELu_UEi86KHThqZxYGY"
+          "folder": "1iWWrXwyGg4binELu_UEi86KHThqZxYGY",
+          "acquired": "2026.08.31"
         },
         {
           "label": "#06-3",
@@ -8686,7 +8688,8 @@
             }
           ],
           "id": "CA-009-024",
-          "folder": "10U-96m7JS_Eon2mFGDruXG_zn5WoTAYm"
+          "folder": "10U-96m7JS_Eon2mFGDruXG_zn5WoTAYm",
+          "acquired": "2026.08.31"
         },
         {
           "label": "#06-4",
@@ -8701,7 +8704,8 @@
             }
           ],
           "id": "CA-009-025",
-          "folder": "12q-5DKhKbYQwL1qZsQ-Nj7Bo7oorVUib"
+          "folder": "12q-5DKhKbYQwL1qZsQ-Nj7Bo7oorVUib",
+          "acquired": "2026.08.31"
         },
         {
           "label": "#07",
@@ -17252,6 +17256,13 @@
               "video": true
             },
             {
+              "date": "2026.07.10",
+              "tag": "",
+              "note": "",
+              "photo": "1JiCngcbtiCk7DI0YKa7fFNjFqgoD8z3y",
+              "video": true
+            },
+            {
               "date": "2026.07.31",
               "tag": "",
               "note": "",
@@ -17280,13 +17291,6 @@
               "tag": "",
               "note": "",
               "photo": "105w0isJy-ApcyMw46SSztdhDARHCZOsT"
-            },
-            {
-              "date": "2026.12.08",
-              "tag": "",
-              "note": "",
-              "photo": "1JiCngcbtiCk7DI0YKa7fFNjFqgoD8z3y",
-              "video": true
             }
           ],
           "id": "RP-005-001"
@@ -17374,6 +17378,58 @@
       "individuals": [],
       "pid": "CA-079",
       "fid": "1bo7umu_h1YRG9ObOJsxZ-zF3kSwZ-lJq"
+    },
+    {
+      "name": "完美牙齒",
+      "latin": "Dionaea muscipula ‘Perfect Teeth’",
+      "category": "食蟲植物",
+      "date": "2026.12.08",
+      "note": "",
+      "cover": "1Kp47FlEpK-1qxvHEiJmuIqRhiACU5U9S",
+      "individuals": [
+        {
+          "label": "",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "",
+              "note": "",
+              "photo": "1Kp47FlEpK-1qxvHEiJmuIqRhiACU5U9S"
+            }
+          ],
+          "id": "CR-001-001"
+        }
+      ],
+      "pid": "CR-001",
+      "fid": "1KrDJjyQSjgq6f6o5gyBrDpSHatur7UNH"
+    },
+    {
+      "name": "巢型毛氈苔",
+      "latin": "Drosera nidiformis",
+      "category": "食蟲植物",
+      "date": "2026.12.08",
+      "note": "",
+      "cover": "16EJdqoz5KSodseTz1pSVdMsS51vwBWhQ",
+      "individuals": [
+        {
+          "label": "",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.08",
+              "tag": "",
+              "note": "",
+              "photo": "16EJdqoz5KSodseTz1pSVdMsS51vwBWhQ"
+            }
+          ],
+          "id": "CR-002-001"
+        }
+      ],
+      "pid": "CR-002",
+      "fid": "1g8tN285FQ9PyGrbotrZ0u-wofaP5Ttkv"
     }
   ],
   "_ids": {
@@ -17399,7 +17455,8 @@
       "FO": 17,
       "PA": 30,
       "AG": 33,
-      "RP": 6
+      "RP": 6,
+      "CR": 2
     },
     "speciesSlots": {
       "alcicorne": "PL-001",
