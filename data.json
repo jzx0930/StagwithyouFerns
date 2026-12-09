@@ -1699,7 +1699,7 @@
     },
     {
       "name": "非非達爾文",
-      "latin": "Platycerium ‘Darwin’ (P. madagascariens x P. aicicone(Africa))",
+      "latin": "Platycerium ‘Darwin’ (P. madagascariense x P. alcicorne(Africa))",
       "category": "鹿角蕨",
       "date": "2025.12.07",
       "note": "",
@@ -5918,24 +5918,34 @@
       "cover": "1bwMHcaEJAkbqzmkxX8FI7xDL9CZcWN1w",
       "individuals": [
         {
-          "label": "",
+          "label": "#01",
+          "name": "",
+          "cover": "",
+          "timeline": [],
+          "id": "PL-008-007",
+          "folder": "16cBD2es2QLZ4GiP1foWFeGwfqvGyw17e",
+          "acquired": "2025.12.09"
+        },
+        {
+          "label": "#02",
           "cover": "1vLy50IXL3ykkqUDF2xh9Hqs8E2YZ3f10",
           "timeline": [
             {
               "date": "2026.08.02",
-              "tag": "",
+              "tag": "#02",
               "note": "",
               "photo": "1vLy50IXL3ykkqUDF2xh9Hqs8E2YZ3f10"
             },
             {
               "date": "2026.10.14",
-              "tag": "",
+              "tag": "#02",
               "note": "",
               "photo": "1bwMHcaEJAkbqzmkxX8FI7xDL9CZcWN1w"
             }
           ],
           "id": "PL-008-006",
-          "acquired": "2025.12.09"
+          "acquired": "2025.12.09",
+          "folder": "18CKOBYF-9Wfo4-V68bOi40Zh0yL5MFKp"
         }
       ],
       "pid": "PL-008",
@@ -17469,6 +17479,17 @@
       ],
       "pid": "CR-002",
       "fid": "1g8tN285FQ9PyGrbotrZ0u-wofaP5Ttkv"
+    },
+    {
+      "name": "安地斯 x 象耳",
+      "latin": "Platycerium andinum x P. elephantotis",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PL-073",
+      "fid": "1puu3RE_SsqfkK_wtSOXeDGNvdA4UQekG"
     }
   ],
   "_ids": {
@@ -17486,7 +17507,7 @@
       "食蟲植物": "CR"
     },
     "counters": {
-      "PL": 72,
+      "PL": 73,
       "CA": 79,
       "EU": 35,
       "CX": 29,
@@ -17525,7 +17546,7 @@
       "PL-005": 2,
       "PL-006": 1,
       "PL-007": 1,
-      "PL-008": 6,
+      "PL-008": 7,
       "PL-009": 1,
       "PL-010": 3,
       "PL-011": 1,
