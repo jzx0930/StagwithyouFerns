@@ -492,7 +492,8 @@
         } else { state.data = []; }
         if (window.SWFEdit && window.SWFEdit.mergePrivate) window.SWFEdit.mergePrivate();   // 資料重讀後把私人知識庫併回來(管理者才有)
         if (state.admin && window.SWFEdit && window.SWFEdit.loadMothers) {                   // 資料重讀後補回不公開的母株照片(管理者才有)
-          Promise.all([window.SWFEdit.loadMothers(state.data), window.SWFEdit.loadSources(state.data)]).then(function (r) { if (r[0] || r[1]) render(); });
+          Promise.all([window.SWFEdit.loadMothers(state.data), window.SWFEdit.loadSources(state.data), window.SWFEdit.loadDiary(state.data)])   // 私人日記:訪客讀不到,管理者補讀
+            .then(function (r) { if (r[0] || r[1] || r[2]) render(); });
         }
         if (openFromUrlId()) {   // ?id=… 深連結:跳過開場、直接開該株/個體
           var sk = document.getElementById('sf-skip'); if (sk) sk.click();
