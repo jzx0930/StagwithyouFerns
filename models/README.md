@@ -24,4 +24,4 @@
 2. 壓縮到 **2MB 以下**最好(最多 15MB):可把原始檔放到 `models/<屬名>/未壓縮/<屬名>.glb` 再跑 `tools/optimize_models.bat`(需要 Node.js),會輸出到 `models/<屬名>/<屬名>.glb`。
 3. data.json 該分類 `"model": true`,Push。
 
-> `.glb` 用 Git LFS 存放;原始大檔(`未壓縮/`)不要上 GitHub(已在 .gitignore)。2026-12-09 整理時,未壓縮原始檔與 png 封面已依使用者同意刪除(原始檔除了 diary,都還能從 Git 歷史找回)。
+> `.glb` 用 Git LFS 存放;原始大檔(`未壓縮/`)不要上 GitHub(已在 .gitignore)。2026-12-09 整理時,未壓縮原始檔與 png 封面已依使用者同意刪除。2026-12-10 清理 Git 歷史時,舊版與未壓縮的 .glb 也從歷史移除(GitHub 推送一次超過約 25MB 會斷線);原始檔只剩使用者電腦上的備份 `Docs/backup_before_history_rewrite_2026-12-10.bundle`(用 `git clone` 該檔即可取回)。
