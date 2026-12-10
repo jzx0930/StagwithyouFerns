@@ -24,13 +24,15 @@
   'use strict';
   if (customElements.get('staghorn-fern')) return;
 
-  var THREE_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+  var THREE_SRC = 'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js';   // r128,鎖定版本
+  var THREE_SRI = 'sha256-knS7zsjZYWhibHMrXTHHdaqM+36qBZm+wMF1kIosHOI=';               // 完整性檢查:檔案被竄改就不執行
   var _threePromise = null;
   function loadThree() {
     if (window.THREE) return Promise.resolve(window.THREE);
     if (_threePromise) return _threePromise;
     _threePromise = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
+      s.crossOrigin = 'anonymous'; s.integrity = THREE_SRI;
       s.src = THREE_SRC;
       s.onload = function () { resolve(window.THREE); };
       s.onerror = function () { reject(new Error('Failed to load Three.js')); };
