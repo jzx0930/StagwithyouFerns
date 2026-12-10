@@ -5923,7 +5923,8 @@
           "cover": "",
           "timeline": [],
           "id": "PL-008-007",
-          "folder": "16cBD2es2QLZ4GiP1foWFeGwfqvGyw17e"
+          "folder": "16cBD2es2QLZ4GiP1foWFeGwfqvGyw17e",
+          "acquired": "2026.12.09"
         },
         {
           "label": "#02",
@@ -16588,8 +16589,8 @@
       "fid": "1S0YkbRAYRXcSijhaU_sPQEs11sJwYRLb"
     },
     {
-      "name": "馬圓象",
-      "latin": "Platycerium alcicorne ⨯ P. elephantotis",
+      "name": "金魚",
+      "latin": "Platycerium alcicorne (Madagascar) ⨯ P. elephantotis",
       "category": "鹿角蕨",
       "date": "",
       "note": "",
@@ -17489,6 +17490,94 @@
       "individuals": [],
       "pid": "PL-073",
       "fid": "1puu3RE_SsqfkK_wtSOXeDGNvdA4UQekG"
+    },
+    {
+      "name": "二叉象",
+      "latin": "Platycerium bifurcatum x P. elephantotis",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PL-074",
+      "fid": "1g1cBspg0fuQlOp-iso00BT9Fxo11Lwk2"
+    },
+    {
+      "name": "何象",
+      "latin": "Platycerium holttumii x P. elephantotis",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PL-075",
+      "fid": "1hPgXAstDJzCjAkziRi0tLLLaO0tpDMeq"
+    },
+    {
+      "name": "小矮人",
+      "latin": "Platycerium madagascariense x P. quadridichotomum",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PL-076",
+      "fid": "1-dOzkFjmjxmXIVStjzTFjOLfBC9GysG1"
+    },
+    {
+      "name": "巨象",
+      "latin": "Platycerium elephantotis x P. grande",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PL-077",
+      "fid": "1jqYUHahgZHAbfDl6U3rhtcdEXQtvo4SB"
+    },
+    {
+      "name": "愛象",
+      "latin": "Platycerium ellisii × P. elephantotis",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PL-078",
+      "fid": "1gbOgnOkEiqnSaGKWGm_hcQ69ZlH5yoQt"
+    },
+    {
+      "name": "愛麗絲 x 何其美",
+      "latin": "Platycerium ellisii × P. holttumii",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PL-079",
+      "fid": "1-_9bH0jL0htTSWP9l1IbxnnQ8r5dHVYB"
+    },
+    {
+      "name": "象女",
+      "latin": "Platycerium elephantotis x P. wandae",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PL-080",
+      "fid": "1SO7OcCN-N5qWHK51_EbLHz-Ju3um5vcB"
+    },
+    {
+      "name": "非象",
+      "latin": "Platycerium alcicorne (Africa) x P. elephantotis",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PL-081",
+      "fid": "1Fc-hCa2d6-c9Q-5_ATCdxteZzVY9zC2h"
     }
   ],
   "_ids": {
@@ -17506,7 +17595,7 @@
       "食蟲植物": "CR"
     },
     "counters": {
-      "PL": 73,
+      "PL": 81,
       "CA": 79,
       "EU": 35,
       "CX": 29,
