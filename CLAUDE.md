@@ -38,7 +38,7 @@
 - `category` 只填中文;`latin` 存**全屬名**、種小名小寫、品種名彎引號 `‘ ’`;`date` 一律 `YYYY.MM.DD`。
 - 個體 ID `分類碼-植物序號-個體序號`(各 3 碼),發出後永不更改/重用;併株後的舊號記在 `_ids.retired`(規則見 SKILL §10b)。
 - `fid` = 該株的 Drive 資料夾 ID(每株都有,網站不用),同步時靠它對應植物。
-- 照片須 Drive「知道連結的任何人/檢視者」;`driveImg()` → `lh3.googleusercontent.com/d/<ID>=w<寬>`。
+- 照片須 Drive「知道連結的任何人/檢視者」(服務帳號模式由同步程式逐張設定;資料夾與 .txt 保持私人,見 SKILL §10);`driveImg()` → `lh3.googleusercontent.com/d/<ID>=w<寬>`。
 
 ## Drive 資料夾結構(2026-11 起)
 

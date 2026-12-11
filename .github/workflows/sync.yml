@@ -1,6 +1,6 @@
 # 1) 把網頁/後台改過的內容寫回檔案 2) 讀 Google Drive「植物照片」更新 data.json(與介質照片)
 # 3) commit 4) 對齊 Supabase。
-# 需要 repo Secrets:GOOGLE_API_KEY、SUPABASE_URL、SUPABASE_SERVICE_KEY
+# 需要 repo Secrets:GOOGLE_SA_JSON(服務帳號金鑰,資料夾可不公開;沒設就用 GOOGLE_API_KEY,資料夾必須公開)、SUPABASE_URL、SUPABASE_SERVICE_KEY
 # 手動執行:Actions -> Drive sync -> Run workflow(預設直接同步;勾「只預演」則只列出會變動什麼,不改任何東西)
 name: Drive sync
 
@@ -13,6 +13,10 @@ on:
         default: false
       force:
         description: '略過「一次變動過多」的安全中止'
+        type: boolean
+        default: false
+      publish_all:
+        description: '每張照片都重設一次「知道連結的人可檢視」(改成私人資料夾前跑一次)'
         type: boolean
         default: false
   # 每日排程:台灣時間 03:10(排程執行時 dry_run 為空 = 實際同步)
@@ -38,7 +42,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - run: pip install requests
+      - run: pip install requests google-auth
 
       - name: Export web edits to files
         if: ${{ !inputs.dry_run }}
@@ -51,10 +55,11 @@ jobs:
       - name: Sync from Drive
         env:
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           PYTHONIOENCODING: utf-8
-        run: python tools/sync_swf.py ${{ inputs.dry_run && '--dry-run' || '' }} ${{ inputs.force && '--force' || '' }}
+        run: python tools/sync_swf.py ${{ inputs.dry_run && '--dry-run' || '' }} ${{ inputs.force && '--force' || '' }} ${{ inputs.publish_all && '--publish-all' || '' }}
 
       - name: Build share pages (p/*.html + sitemap.xml)
         if: ${{ !inputs.dry_run }}

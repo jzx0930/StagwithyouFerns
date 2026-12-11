@@ -17,7 +17,12 @@ StagwithyouFerns 每日自動同步:Google Drive(公開資料夾)-> data.json
   python tools/sync_swf.py            讀 Drive、更新 data.json(與 knowledge.js 的介質圖)
   python tools/sync_swf.py --dry-run  只報告,不寫檔
   python tools/sync_swf.py --force    略過「一次變動過多」的安全中止
-環境變數:GOOGLE_API_KEY(必要)、SUPABASE_URL / SUPABASE_SERVICE_KEY(選用,寫收件匣與紀錄)
+  python tools/sync_swf.py --publish-all  每張照片 / 影片都檢查一次「知道連結的人可檢視」(改成私人資料夾前跑一次)
+環境變數:GOOGLE_SA_JSON(服務帳號金鑰 JSON,建議)或 GOOGLE_API_KEY(舊方式,資料夾必須公開)、
+          SUPABASE_URL / SUPABASE_SERVICE_KEY(選用,寫收件匣與紀錄)
+服務帳號模式(2026-12-10 起):「植物照片」「爬蟲」資料夾不公開,只分享給服務帳號(編輯者);
+  照片 / 影片由同步程式逐張設成「知道連結的人可檢視」(網站才顯示得出來),資料夾與 .txt 保持私人,
+  別人就算知道資料夾 ID 也打不開,日記文字、來源文字都看不到。
 """
 import hashlib, json, os, re, sys, time
 from datetime import datetime, timedelta, timezone
@@ -26,6 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DRY = '--dry-run' in sys.argv or '-n' in sys.argv
 FORCE = '--force' in sys.argv
+PUBLISH_ALL = '--publish-all' in sys.argv
 
 DRIVE_ROOT = '1B_lSq655LqMXjyR0iCDWXkZPw15udEqH'       # 植物照片
 REPTILE_ROOT = '1b5-8vOAUIFtk-169z_6Kbh1TGAU-a5g9'     # 爬蟲(我的雲端硬碟/爬蟲):「名字-品種」= 已擁有;只有品種 = 目標
@@ -43,21 +49,68 @@ CJK = re.compile(r'[一-鿿]')
 
 # ---------------------------------------------------------------- Drive 讀取層
 class Drive:
-    """用 API 金鑰讀「知道連結的任何人可檢視」的資料夾。"""
-    def __init__(self, key):
-        import requests
+    """讀 Drive:服務帳號(sa_json,資料夾可以不公開)或 API 金鑰(key,資料夾必須「知道連結的任何人可檢視」)。"""
+    def __init__(self, key=None, sa_json=None):
+        import requests, threading
         self.s = requests.Session(); self.key = key; self.calls = 0
-        self.basic = False; self.denied = {}
+        self.basic = False; self.denied = {}; self.creds = None; self._lock = threading.Lock()
+        if sa_json:
+            from google.oauth2 import service_account
+            info = json.loads(sa_json)
+            self.creds = service_account.Credentials.from_service_account_info(info, scopes=['https://www.googleapis.com/auth/drive'])
+            self.email = info.get('client_email', '')
 
-    def _get(self, url, params):
+    def _auth(self):
+        """服務帳號:回傳 Authorization 標頭(token 過期自動換);API 金鑰:回傳 None"""
+        if not self.creds: return None
+        with self._lock:
+            if not self.creds.valid:
+                from google.auth.transport.requests import Request
+                self.creds.refresh(Request())
+            return {'Authorization': 'Bearer ' + self.creds.token}
+
+    def _req(self, method, url, params=None, body=None):
+        params = dict(params or {})
+        h = self._auth()
+        if not h: params['key'] = self.key
         for i in range(5):
-            r = self.s.get(url, params=dict(params, key=self.key), timeout=60); self.calls += 1
+            r = self.s.request(method, url, params=params, json=body, headers=h or {}, timeout=60); self.calls += 1
             if r.status_code in (429, 500, 502, 503) or (r.status_code == 403 and 'ateLimit' in r.text):
                 time.sleep(2 ** i); continue
             if r.status_code >= 300:
                 raise RuntimeError('Drive API %s:%s' % (r.status_code, r.text[:300]))
             return r
         raise RuntimeError('Drive API 重試多次仍失敗')
+
+    def publish_media(self, force=False):
+        """服務帳號模式:每張照片 / 影片都要「知道連結的人可檢視」(網站用圖片連結顯示);資料夾與文字檔不動(保持私人)。
+        force=False:只補還沒有的;force=True:每張都設一次(第一次改成私人資料夾前用)。回傳 (檢查張數, 新設張數)"""
+        if not self.creds: return 0, 0
+        from concurrent.futures import ThreadPoolExecutor
+        q = "(mimeType contains 'image/' or mimeType contains 'video/') and trashed = false"
+        todo, seen, tok = [], 0, None
+        while True:
+            p = {'q': q, 'pageSize': 1000, 'fields': 'nextPageToken,files(id,permissionIds)'}
+            if tok: p['pageToken'] = tok
+            j = self._req('GET', 'https://www.googleapis.com/drive/v3/files', p).json()
+            for f in j.get('files', []):
+                seen += 1
+                if force or 'anyoneWithLink' not in (f.get('permissionIds') or []): todo.append(f['id'])
+            tok = j.get('nextPageToken')
+            if not tok: break
+        def one(fid):
+            try:
+                self._req('POST', 'https://www.googleapis.com/drive/v3/files/%s/permissions' % fid,
+                          {'fields': 'id'}, {'type': 'anyone', 'role': 'reader', 'allowFileDiscovery': False})
+                return 1
+            except RuntimeError as e:
+                print('  (照片 %s 設定公開連結失敗:%s)' % (fid, str(e)[:160])); return 0
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            done = sum(ex.map(one, todo))
+        return seen, done
+
+    def _get(self, url, params):
+        return self._req('GET', url, params)
 
     FULL = 'nextPageToken,files(id,name,mimeType,parents,createdTime,size,trashed,imageMediaMetadata(time))'
     BASIC = 'nextPageToken,files(id,name,mimeType,parents,createdTime,size,trashed)'
@@ -1228,8 +1281,8 @@ def push_supabase(sync, status, err=''):
 
 
 def main():
-    key = os.environ.get('GOOGLE_API_KEY')
-    if not key: print('缺少環境變數 GOOGLE_API_KEY'); sys.exit(1)
+    key, sa = os.environ.get('GOOGLE_API_KEY'), os.environ.get('GOOGLE_SA_JSON')
+    if not key and not sa: print('缺少環境變數 GOOGLE_SA_JSON(服務帳號)或 GOOGLE_API_KEY'); sys.exit(1)
     dj, kj = os.path.join(ROOT, 'data.json'), os.path.join(ROOT, 'knowledge.js')
     raw = open(dj, encoding='utf-8').read()
     data = json.loads(raw)
@@ -1238,12 +1291,13 @@ def main():
         if dd: data['plants'].append(dd)
         else: print('(這次沒有讀到資料庫的日記,略過日記)')
     kb = open(kj, encoding='utf-8').read()
-    drive = Drive(key)
+    drive = Drive(key, sa)
+    print('Drive 讀取方式:' + ('服務帳號 ' + drive.email if drive.creds else 'API 金鑰(資料夾必須公開)'))
     tree = walk(drive, DRIVE_ROOT)
     try:
         rt = walk(drive, REPTILE_ROOT, '爬蟲')               # 爬蟲世界(讀不到就略過,不影響植物)
         if REPTILE_ROOT in rt and '爬蟲' not in drive.denied: tree.update(rt)
-        else: print('(讀不到「爬蟲」資料夾:請把它的分享設定改成「知道連結的任何人」可檢視)')
+        else: print('(讀不到「爬蟲」資料夾:' + ('請把它分享給服務帳號 %s(編輯者))' % drive.email if drive.creds else '請把它的分享設定改成「知道連結的任何人」可檢視)'))
     except Exception as e:
         print('(讀取「爬蟲」資料夾失敗,這次略過:%s)' % e)
     files = sum(len(v) for v in tree.values())
@@ -1252,7 +1306,8 @@ def main():
         print('讀不到的資料夾(%d 個):' % len(drive.denied))
         for k, v in list(drive.denied.items())[:20]: print('  - %s:%s' % (k, v.replace('\n', ' ')[:160]))
         if '植物照片' in drive.denied:
-            print('連根資料夾都讀不到:請確認 Drive 的「植物照片」分享設定是「知道連結的任何人」可檢視,且 API 金鑰允許 Google Drive API。'); sys.exit(1)
+            print('連根資料夾都讀不到:' + ('請確認「植物照片」「爬蟲」資料夾已分享給服務帳號 %s(編輯者)。' % drive.email if drive.creds else
+                  '請確認 Drive 的「植物照片」分享設定是「知道連結的任何人」可檢視,且 API 金鑰允許 Google Drive API。')); sys.exit(1)
     if len(tree) < 50 or files < 500:
         print('讀到的內容異常地少(可能是金鑰或分享權限問題),為安全起見不做任何變更。'); sys.exit(1)
     try:
@@ -1273,6 +1328,12 @@ def main():
             if s.log: f.write('<details><summary>變動明細</summary>\n\n' + '\n'.join('- ' + l for l in s.log[:300]) + '\n\n</details>\n\n')
             if s.inbox: f.write('**待確認**\n\n' + '\n'.join('- ' + i['title'] for i in s.inbox) + '\n')
     if DRY: print('(預演,未寫檔)'); return
+    if drive.creds:                             # 服務帳號模式:照片 / 影片逐張設「知道連結的人可檢視」,資料夾與文字檔保持私人
+        try:
+            seen, done = drive.publish_media(force=PUBLISH_ALL)
+            print('照片公開連結:檢查 %d 張,新設 %d 張%s' % (seen, done, '(全部重設)' if PUBLISH_ALL else ''))
+        except Exception as e:
+            print('(設定照片公開連結失敗,下次同步再補:%s)' % e)
     dp = split_diary(s.d)                       # 日記不寫進公開的 data.json,改寫進資料庫
     if dp: push_diary(dp)                       # 每次都對齊一次(私人 / 公開只影響誰讀得到,不影響這裡)
     new = json.dumps(s.d, ensure_ascii=False, indent=2)
