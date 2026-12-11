@@ -109,6 +109,31 @@ class Drive:
             done = sum(ex.map(one, todo))
         return seen, done
 
+    def restrict_private(self, roots):
+        """服務帳號模式:資料夾與非照片檔(.txt 等)拿掉「知道連結的任何人」→ 別人拿到資料夾 ID 也打不開,文字檔讀不到。
+        先處理兩個根資料夾(底下繼承的公開連結會一起消失),再把子資料夾 / 檔案上自己另外設的公開連結拿掉。回傳拿掉的數量"""
+        if not self.creds: return 0
+        n = 0
+        def drop(fid):
+            try:
+                self._req('DELETE', 'https://www.googleapis.com/drive/v3/files/%s/permissions/anyoneWithLink' % fid); return 1
+            except RuntimeError as e:
+                if ' 404' in str(e)[:16]: return 0                      # 本來就沒有
+                print('  (資料夾 / 檔案 %s 拿掉公開連結失敗:%s)' % (fid, str(e)[:160])); return 0
+        for r in roots: n += drop(r)
+        if n: time.sleep(20)                                            # 等 Drive 把繼承的公開連結收回
+        q = "not (mimeType contains 'image/' or mimeType contains 'video/') and trashed = false"
+        tok, todo = None, []
+        while True:
+            p = {'q': q, 'pageSize': 1000, 'fields': 'nextPageToken,files(id,permissionIds)'}
+            if tok: p['pageToken'] = tok
+            j = self._req('GET', 'https://www.googleapis.com/drive/v3/files', p).json()
+            todo += [f['id'] for f in j.get('files', []) if 'anyoneWithLink' in (f.get('permissionIds') or []) and f['id'] not in roots]
+            tok = j.get('nextPageToken')
+            if not tok: break
+        for fid in todo: n += drop(fid)
+        return n
+
     def _get(self, url, params):
         return self._req('GET', url, params)
 
@@ -1328,7 +1353,12 @@ def main():
             if s.log: f.write('<details><summary>變動明細</summary>\n\n' + '\n'.join('- ' + l for l in s.log[:300]) + '\n\n</details>\n\n')
             if s.inbox: f.write('**待確認**\n\n' + '\n'.join('- ' + i['title'] for i in s.inbox) + '\n')
     if DRY: print('(預演,未寫檔)'); return
-    if drive.creds:                             # 服務帳號模式:照片 / 影片逐張設「知道連結的人可檢視」,資料夾與文字檔保持私人
+    if drive.creds:                             # 服務帳號模式:資料夾與文字檔收回公開連結;照片 / 影片逐張設「知道連結的人可檢視」
+        try:
+            k = drive.restrict_private([DRIVE_ROOT, REPTILE_ROOT])
+            if k: print('收回公開連結:%d 個資料夾 / 文字檔(現在只有照片本身能用連結看)' % k)
+        except Exception as e:
+            print('(收回資料夾公開連結失敗,下次同步再試:%s)' % e)
         try:
             seen, done = drive.publish_media(force=PUBLISH_ALL)
             print('照片公開連結:檢查 %d 張,新設 %d 張%s' % (seen, done, '(全部重設)' if PUBLISH_ALL else ''))
