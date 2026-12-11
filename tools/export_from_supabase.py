@@ -19,7 +19,7 @@ StagwithyouFerns:把「網頁上改過的內容」寫回 repo 的檔案(資料�
   python tools/export_from_supabase.py --defer-clear m.json   寫檔但先不清旗標,把清單存到 m.json
   python tools/export_from_supabase.py --clear m.json         檔案確定推上 GitHub 後,再依清單清旗標
 (分兩步是為了安全:萬一 push 失敗,旗標還在,網頁上的修改不會被下一次匯入蓋掉。)
-環境變數:SUPABASE_URL / SUPABASE_SERVICE_KEY(本機沒有時沿用 ..\\plantdex\\tools\\sync_config.json)
+環境變數:SUPABASE_URL / SUPABASE_SERVICE_KEY(本機沒有時讀 Docs\\private\\sync_config.json)
 """
 import hashlib, json, os, re, sys
 
@@ -169,7 +169,8 @@ def apply_covers(data, plant_rows, indiv_rows):
 # ---------------------------------------------------------------- 主流程
 def get_key():
     k, url = os.environ.get('SUPABASE_SERVICE_KEY'), os.environ.get('SUPABASE_URL')
-    cfg = os.path.join(os.path.dirname(ROOT), 'plantdex', 'tools', 'sync_config.json')
+    cfg = os.path.join(ROOT, 'Docs', 'private', 'sync_config.json')          # 金鑰設定檔(本機、不上庫);舊位置 ..\\plantdex\\tools 也還認得
+    if not os.path.exists(cfg): cfg = os.path.join(os.path.dirname(ROOT), 'plantdex', 'tools', 'sync_config.json')
     if (not k or not url) and os.path.exists(cfg):
         j = json.load(open(cfg, encoding='utf-8'))
         k = k or j.get('SERVICE_ROLE_KEY'); url = url or j.get('SUPABASE_URL')

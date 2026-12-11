@@ -30,7 +30,7 @@
   // ---------- 登入 ----------
   function loginView(msg) {
     root.innerHTML = '<div class="login card"><h2>StagwithyouFerns 後台</h2>' +
-      '<p class="mute">用 Google 帳號登入(與 PlantDex 共用帳號)。</p>' +
+      '<p class="mute">用 Google 帳號登入。</p>' +
       '<button class="btn pri" id="gg" style="width:100%">用 Google 登入</button>' +
       '<div class="err" id="lerr">' + esc(msg || '') + '</div>' +
       '<a class="btn" href="index.html">回網站</a></div>';

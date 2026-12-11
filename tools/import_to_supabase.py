@@ -9,7 +9,7 @@ Supabase 的 swf schema(與 PlantDex 同一個專案、不同 schema)。
   1. Supabase SQL Editor 已執行 Docs/migrations/swf_001_schema.sql
   2. Settings -> API -> Exposed schemas 已加入 swf
   3. service_role 金鑰:環境變數 SUPABASE_SERVICE_KEY,
-     或沿用 ..\\plantdex\\tools\\sync_config.json 的 SERVICE_ROLE_KEY(自動讀)
+     或 Docs\\private\\sync_config.json 的 SERVICE_ROLE_KEY(自動讀;只在本機,不上庫)
 
 用法:
   python tools/import_to_supabase.py            實際匯入
@@ -184,13 +184,14 @@ ORDER = ['categories', 'plants', 'plant_folders', 'individuals', 'photos', 'id_s
 def get_key():
     k = os.environ.get('SUPABASE_SERVICE_KEY')
     url = os.environ.get('SUPABASE_URL')
-    cfg = os.path.join(os.path.dirname(ROOT), 'plantdex', 'tools', 'sync_config.json')
+    cfg = os.path.join(ROOT, 'Docs', 'private', 'sync_config.json')          # 金鑰設定檔(本機、不上庫);舊位置 ..\\plantdex\\tools 也還認得
+    if not os.path.exists(cfg): cfg = os.path.join(os.path.dirname(ROOT), 'plantdex', 'tools', 'sync_config.json')
     if (not k or not url) and os.path.exists(cfg):
         j = json.load(open(cfg, encoding='utf-8'))
         k = k or j.get('SERVICE_ROLE_KEY'); url = url or j.get('SUPABASE_URL')
     if not k or not url:
         print('找不到金鑰:請設定環境變數 SUPABASE_URL / SUPABASE_SERVICE_KEY,'
-              '或確認 ..\\plantdex\\tools\\sync_config.json 存在。'); sys.exit(1)
+              '或把 sync_config.json 放在 Docs\\private\\。'); sys.exit(1)
     return url.rstrip('/'), k
 
 

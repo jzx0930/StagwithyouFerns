@@ -3,13 +3,14 @@
 #   * 這些資料不在 GitHub 上(來源文字也絕不放上去),資料庫出問題時就靠這份備份
 #   * 存到:我的雲端硬碟\SWF私人備份\swf_backup_年月日_時分.json(這個資料夾預設只有你看得到;不要放進「植物照片」,那個是公開的)
 #   * 只保留最近 20 份
-#   * 金鑰讀你電腦上的 ..\plantdex\tools\sync_config.json(SERVICE_ROLE_KEY、SUPABASE_URL),不會印出來、不會上傳
+#   * 金鑰讀你電腦上的 Docs\private\sync_config.json(SERVICE_ROLE_KEY、SUPABASE_URL),不會印出來、不會上傳(舊位置 ..\plantdex\tools 也還認得)
 # 由 Claude 產生。加 -Quiet 參數時不等按 Enter(給每週自動排程用)。
 param([switch]$Quiet)
 $ErrorActionPreference = 'Stop'
 function Done($msg) { Write-Host $msg; if (-not $Quiet) { Read-Host '按 Enter 關閉' | Out-Null }; exit }
 
-$cfg = Join-Path $PSScriptRoot '..\..\plantdex\tools\sync_config.json'
+$cfg = Join-Path $PSScriptRoot '..\Docs\private\sync_config.json'
+if (-not (Test-Path -LiteralPath $cfg)) { $cfg = Join-Path $PSScriptRoot '..\..\plantdex\tools\sync_config.json' }
 if (-not (Test-Path -LiteralPath $cfg)) { Done ("找不到金鑰設定檔:{0}" -f $cfg) }
 $j = Get-Content -LiteralPath $cfg -Raw -Encoding UTF8 | ConvertFrom-Json
 $key = $j.SERVICE_ROLE_KEY; $url = ($j.SUPABASE_URL).TrimEnd('/')
