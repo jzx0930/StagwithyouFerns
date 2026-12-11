@@ -9,7 +9,7 @@
    * 資料庫(supabase)、表單送出等一律不快取
    改快取規則時把 VERSION +1,舊快取會自動清掉。
    =================================================================== */
-var VERSION = 'swf-v2';
+var VERSION = 'swf-v3';
 var STATIC = VERSION + '-static', PAGES = VERSION + '-pages', CDN = VERSION + '-cdn';
 
 self.addEventListener('install', function (e) {

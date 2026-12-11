@@ -6,6 +6,8 @@
 
 ## 檔案一覽
 
+> 2026-12-11 起目錄:網站程式在 `js/`、樣式在 `css/`、文字內容(plant-notes / knowledge / about / sources)在 `content/`;根目錄只剩 index.html、admin.html、data.json、sw.js、sitemap.xml、site.webmanifest 與說明檔。下面提到的 app.js 等檔名都在這些資料夾裡。
+
 - `index.html` 骨架(`<head>` 的 `google-site-verification` meta 是 Google Search Console 驗證用,**不要刪**);各 css/js 用 `?v=N` 快取破壞(**改哪支就把它的 N +1**,目前 `styles.css?v=108`、`app.js?v=122`,其餘見 SKILL §10)。
 - `app.js` 主程式(IIFE、免框架):大廳 / 分類牆(鹿角蕨 18 原種圖鑑、日記一日一卡)/ 詳情(個體下拉 + 來源·母株 + 時間軸)/ 關於 / 知識庫 / 搜尋(含 ID)/ `?id=` 深連結。
 - `styles.css` 全部樣式。

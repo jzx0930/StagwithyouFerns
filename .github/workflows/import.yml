@@ -7,10 +7,10 @@ on:
     branches: [main]
     paths:
       - data.json
-      - plant-notes.js
-      - knowledge.js
-      - sources.js
-      - about.js
+      - content/plant-notes.js
+      - content/knowledge.js
+      - content/sources.js
+      - content/about.js
       - tools/import_to_supabase.py
       - tools/export_content.js
       - .github/workflows/import.yml

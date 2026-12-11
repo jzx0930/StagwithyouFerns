@@ -1308,7 +1308,7 @@ def push_supabase(sync, status, err=''):
 def main():
     key, sa = os.environ.get('GOOGLE_API_KEY'), os.environ.get('GOOGLE_SA_JSON')
     if not key and not sa: print('缺少環境變數 GOOGLE_SA_JSON(服務帳號)或 GOOGLE_API_KEY'); sys.exit(1)
-    dj, kj = os.path.join(ROOT, 'data.json'), os.path.join(ROOT, 'knowledge.js')
+    dj, kj = os.path.join(ROOT, 'data.json'), os.path.join(ROOT, 'content', 'knowledge.js')
     raw = open(dj, encoding='utf-8').read()
     data = json.loads(raw)
     if not any(p.get('category') == '日記' for p in data['plants']):    # 日記只存在資料庫 → 讀回來照舊處理
@@ -1373,7 +1373,7 @@ def main():
         push_label_moves(s)                     # 個體改編號 → 資料庫裡的來源 · 母株文字跟著搬
         if s.kb != kb: open(kj, 'w', encoding='utf-8').write(s.kb)
         if s.renames:                           # 植物改名 → plant-notes.js 的介紹跟著換 key(不然介紹會對不到)
-            nj = os.path.join(ROOT, 'plant-notes.js')
+            nj = os.path.join(ROOT, 'content', 'plant-notes.js')
             src = open(nj, encoding='utf-8', newline='').read(); out = rename_note_keys(src, s.renames)
             if out != src: open(nj, 'w', encoding='utf-8', newline='').write(out)
     push_supabase(s, 'ok')

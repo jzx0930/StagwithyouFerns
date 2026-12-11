@@ -228,7 +228,7 @@ def main():
     notes = get('plant_notes?select=plant_key,body&web_edited=eq.true')
     if notes:
         m = {name_of[n['plant_key']]: n['body'] for n in notes if n['plant_key'] in name_of}
-        write('plant-notes.js', apply_notes(read('plant-notes.js'), m))
+        write('content/plant-notes.js', apply_notes(read('content/plant-notes.js'), m))
         clear('plant_notes', notes); done.append('植物介紹 %d 則' % len(m))
 
     pl = get('plants?select=key,cover,cover_locked&web_edited=eq.true')
@@ -258,7 +258,7 @@ def main():
         shown = [a for a in arts if a.get('is_public') and not a.get('admin_only') and a['cat'] in cats]
         if len(shown) < 5:
             print('知識庫文章數異常地少(%d),為安全起見不重產 knowledge.js。' % len(shown)); sys.exit(1)
-        write('knowledge.js', build_knowledge(read('knowledge.js'), shown, cats))
+        write('content/knowledge.js', build_knowledge(read('content/knowledge.js'), shown, cats))
         hidden = [a['id'] for a in ae if not a.get('is_public')]
         clear('articles', [dict(a, _hidden=not a.get('is_public')) for a in ae])
         done.append('知識庫(整檔重產,%d 篇%s)' % (len(shown), (',移除 %d 篇' % len(hidden)) if hidden else ''))
@@ -269,7 +269,7 @@ def main():
         if not any(l.strip() for l in lines):
             print('關於頁內容是空的,為安全起見不寫回 about.js。')
         else:
-            write('about.js', build_about(read('about.js'), lines, ab[0].get('font') or ''))
+            write('content/about.js', build_about(read('content/about.js'), lines, ab[0].get('font') or ''))
             clear('about', ab); done.append('關於頁')
 
     if DEFER and not DRY:

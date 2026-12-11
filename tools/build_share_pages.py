@@ -21,7 +21,7 @@ FALLBACK_IMG = 'https://lh3.googleusercontent.com/d/1fgb-BT8G4-nd_HuItDWEFv0w51f
 
 def load_notes():
     try:
-        out = subprocess.run(['node', '-e', "global.window={};require('./plant-notes.js');process.stdout.write(JSON.stringify(window.PLANT_NOTES||{}))"],
+        out = subprocess.run(['node', '-e', "global.window={};require('./content/plant-notes.js');process.stdout.write(JSON.stringify(window.PLANT_NOTES||{}))"],
                              cwd=ROOT, capture_output=True, check=True).stdout
         return json.loads(out.decode('utf-8'))
     except Exception as e:
