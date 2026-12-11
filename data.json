@@ -17503,17 +17503,6 @@
       "fid": "1g1cBspg0fuQlOp-iso00BT9Fxo11Lwk2"
     },
     {
-      "name": "何象",
-      "latin": "Platycerium holttumii x P. elephantotis",
-      "category": "鹿角蕨",
-      "date": "",
-      "note": "",
-      "cover": "",
-      "individuals": [],
-      "pid": "PL-075",
-      "fid": "1hPgXAstDJzCjAkziRi0tLLLaO0tpDMeq"
-    },
-    {
       "name": "小矮人",
       "latin": "Platycerium madagascariense x P. quadridichotomum",
       "category": "鹿角蕨",
@@ -17661,7 +17650,8 @@
       "RP-001": "北部鑽文龜:資料夾已不在 Drive 上(沒有照片),此號不再使用",
       "RP-001-001": "北部鑽文龜:資料夾已不在 Drive 上(沒有照片),此號不再使用",
       "PL-058": "Snow White:資料夾已不在 Drive 上(沒有照片),此號不再使用",
-      "PL-058-001": "Snow White:資料夾已不在 Drive 上(沒有照片),此號不再使用"
+      "PL-058-001": "Snow White:資料夾已不在 Drive 上(沒有照片),此號不再使用",
+      "PL-075": "何象:資料夾已不在 Drive 上(沒有照片),此號不再使用"
     }
   }
 }
