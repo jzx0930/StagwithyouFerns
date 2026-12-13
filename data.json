@@ -113,7 +113,7 @@
       "category": "鹿角蕨",
       "date": "2024.10.26",
       "note": "",
-      "cover": "1pflrJ4REyDSDmM7ShPZZ1KtCgBaf4gsZ",
+      "cover": "1fFTGfnsF_YJIp8iIqBlRcMDzye5-L1Ft",
       "individuals": [
         {
           "label": "#01",
@@ -142,6 +142,12 @@
               "tag": "#01",
               "note": "",
               "photo": "1pflrJ4REyDSDmM7ShPZZ1KtCgBaf4gsZ"
+            },
+            {
+              "date": "2026.12.12",
+              "tag": "#01",
+              "note": "",
+              "photo": "1fFTGfnsF_YJIp8iIqBlRcMDzye5-L1Ft"
             }
           ],
           "id": "PL-018-021",
@@ -1559,6 +1565,12 @@
               "tag": "",
               "note": "",
               "photo": "190FeWEmiNXB5mUW8f3loEin30WLYRDtn"
+            },
+            {
+              "date": "2026.12.12",
+              "tag": "",
+              "note": "",
+              "photo": "1tBJt7EzE5dKgzGp36nXBOPUJNWsecPGi"
             }
           ],
           "id": "PL-013-001",
@@ -8033,7 +8045,14 @@
           "label": "#02",
           "name": "",
           "cover": "",
-          "timeline": [],
+          "timeline": [
+            {
+              "date": "2026.11.28",
+              "tag": "#02",
+              "note": "",
+              "photo": "1i--LOjTByzb8qjvNkjtss3ufakaGd9j0"
+            }
+          ],
           "id": "CA-025-002",
           "folder": "172M4ueYiB4cdJfQi_vul8uT8iI-OTimE",
           "acquired": "2026.12.08"
@@ -14763,7 +14782,7 @@
       "category": "大戟",
       "date": "2026.06.14",
       "note": "",
-      "cover": "1hih_cX2qd5TaQLudAzF5_crks1v9KBhs",
+      "cover": "18RB_RV8mew_RSm7ddsH0XX1pkaybd4wp",
       "individuals": [
         {
           "label": "#01",
@@ -14775,6 +14794,12 @@
               "tag": "#01",
               "note": "",
               "photo": "1hih_cX2qd5TaQLudAzF5_crks1v9KBhs"
+            },
+            {
+              "date": "2026.12.12",
+              "tag": "#01",
+              "note": "",
+              "photo": "18RB_RV8mew_RSm7ddsH0XX1pkaybd4wp"
             }
           ],
           "id": "EU-031-001",
@@ -14791,6 +14816,12 @@
               "tag": "#02",
               "note": "",
               "photo": "1aHQ2WePSjtdjpwi_5Dm3x9TACYrrTE8_"
+            },
+            {
+              "date": "2026.12.12",
+              "tag": "#02",
+              "note": "",
+              "photo": "1ySS-GHImTII8JqoYMbvBwaWpkWi1zm3D"
             }
           ],
           "id": "EU-031-002",
@@ -14801,7 +14832,14 @@
           "label": "#03",
           "name": "",
           "cover": "",
-          "timeline": [],
+          "timeline": [
+            {
+              "date": "2026.12.12",
+              "tag": "#03",
+              "note": "",
+              "photo": "1B4aaTQXJ9qajlFJUHcYqrD0odp2wPhkd"
+            }
+          ],
           "id": "EU-031-003",
           "folder": "1lzWoxPN75R9JqOn7na9wwq73a_9bi3yC",
           "acquired": "2026.07.09"
@@ -15010,20 +15048,13 @@
       "category": "大戟",
       "date": "2026.06.14",
       "note": "",
-      "cover": "1eZHXRr84rAxXzf6dNlT9P6uxw__tq4Ij",
+      "cover": "",
       "individuals": [
         {
           "label": "",
           "name": "",
-          "cover": "1eZHXRr84rAxXzf6dNlT9P6uxw__tq4Ij",
-          "timeline": [
-            {
-              "date": "2026.11.01",
-              "tag": "",
-              "note": "",
-              "photo": "1eZHXRr84rAxXzf6dNlT9P6uxw__tq4Ij"
-            }
-          ],
+          "cover": "",
+          "timeline": [],
           "id": "EU-032-001",
           "acquired": "2026.06.14"
         }
@@ -17152,10 +17183,26 @@
       "name": "圓葉琉桑",
       "latin": "Dorstenia foetida",
       "category": "塊根",
-      "date": "",
+      "date": "2026.03.06",
       "note": "",
-      "cover": "",
-      "individuals": [],
+      "cover": "1-xGsoejh1LM0FxlHj_sIdjCkEVH63GW-",
+      "individuals": [
+        {
+          "label": "",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.12",
+              "tag": "",
+              "note": "",
+              "photo": "1-xGsoejh1LM0FxlHj_sIdjCkEVH63GW-"
+            }
+          ],
+          "id": "CX-029-001",
+          "acquired": "2026.03.06"
+        }
+      ],
       "pid": "CX-029",
       "fid": "158eIe0NLzRWBc2P26LUAMK02HtXxNb6M"
     },
