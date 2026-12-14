@@ -1637,6 +1637,24 @@ def make_thumb(drive, f, size=480):
         return None
 
 
+# 設計圖資料夾裡的檔名整理(使用者 2026-12-14 要求;Claude 的 Drive 連接器改不了使用者上傳的檔案,所以交給同步用服務帳號改名)。
+# 已經是這個名字就不動;之後使用者自己改名,只要名字和這裡不同就會被改回 → 整理完成後可以把這些清掉
+DESIGN_RENAMES = {
+    '1rcdnKs9C61C2RkJ24PKbQZeWS_fJ3f5Z': '桃園溫室',                          # 溫室架構圖/桃園 → 桃園溫室
+    '1Pp2dUJZbwD_6YcwQLUM2zB0y6j-ynr58': '桃園溫室-1-骨架設計圖.png',
+    '1O99knxxJJnBzJgHBqO3PxviYKOhXuqSv': '桃園溫室-1-骨架設計圖.pdf',
+    '1H8CpA9KzeQGS7IMg_Dc_JSDqa3wQJoD1': '桃園溫室-2-圍網門燈設計圖.png',
+    '1Dw2VDlXmjudyrHDtJZaaPrHfoCJw06St': '桃園溫室-2-圍網門燈設計圖.pdf',
+    '1g62zsF6ykCAC-uy7y_ixcZ33Miix9xct': '桃園溫室-2-圍網門燈設計圖.svg',
+    '1omS9eDbPv2BmgPRSAfphAQo4f4Tu9Mzt': '桃園植物架-五層架設計圖.png',
+    '1WJRGYMXri84Ewfx_HwjgzmeaEAUJk5In': '桃園植物架-五層架設計圖.pdf',
+    '16oveKj5nQsyYIbw-UDgepRkctzb67Gwy': '桃園植物架-五層架設計圖.svg',
+    '1oveilGjn9cJpjyETeooERF84tLmL76Bv': '苗栗植物架-四層架7座設計圖.png',
+    '1ZYv9xdUq76KGtPvI--Nvf5f4Y13477aa': '苗栗植物架-四層架7座設計圖.pdf',
+    '1-rzj6AlgzKJKYHNIaQwRFXpbt03YOR9l': '苗栗植物架-四層架7座設計圖.svg',
+}
+
+
 def sync_greenhouse(drive):
     """設計圖:讀 Drive「設計圖」(原名「溫室」)整個資料夾 → 確保全部私人(連照片也不公開)→ 清單寫進 swf.greenhouse_files(只有管理者讀得到)"""
     if not drive.creds: return
@@ -1644,6 +1662,12 @@ def sync_greenhouse(drive):
         items = drive.list_tree(GREENHOUSE_ROOT)
     except RuntimeError as e:
         print('(讀不到「設計圖」資料夾,略過:請確認已分享給服務帳號 %s)' % drive.email); return
+    todo = [(f, DESIGN_RENAMES[f['id']]) for _, f in items if f['id'] in DESIGN_RENAMES and f['name'] != DESIGN_RENAMES[f['id']]]
+    if todo and not DRY:                                 # 檔名整理(見 DESIGN_RENAMES)
+        for f, new in todo:
+            try: drive.set_meta(f['id'], name=new); print('設計圖改名:%s → %s' % (f['name'], new))
+            except Exception as e: print('(設計圖改名失敗 %s:%s)' % (f['name'], str(e)[:120]))
+        items = drive.list_tree(GREENHOUSE_ROOT)         # 資料夾改名後路徑也要重讀
     pub = [f['id'] for _, f in items if 'anyoneWithLink' in (f.get('permissionIds') or [])]
     if not DRY:
         k = drive.unpublish(pub + [GREENHOUSE_ROOT])
