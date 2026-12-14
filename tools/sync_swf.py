@@ -40,7 +40,8 @@ BACKUP_ROOT = '11RuCyRWNzwJFv48fGF2nbKSTPKr1VD7y'      # SWF私人備份/同步�
 REPTILE = '爬蟲'                                         # data.json 的 category;ID 前綴 RP
 CAT_GENUS = {'鹿角蕨': 'Platycerium', '棒槌': 'Pachypodium', '龍舌蘭': 'Agave'}   # 單屬分類(無屬名夾)
 MIXED = {'仙人掌', '大戟', '塊根', '多肉', '觀葉', '食蟲植物'}                                  # 有屬名夾的分類
-IGNORE_ROOT = {'素材', '文案', '知識庫素材', 'StagwithyourFerns_Seasonal_TimeSet'}
+IGNORE_ROOT = {'素材', '文案', '知識庫素材', 'StagwithyourFerns_Seasonal_TimeSet', '網站圖片', '設計圖'}
+IGNORE_IDS = {'1plnqDq3O0lHjEaphs1vKZsr8Q8NVb1Zk'}   # 植物照片/網站圖片(使用者 2026-12-14 改名為「設計圖」):網站背景素材,不同步、不公開;用 ID 判斷,之後再改名也一樣略過
 SPECIES_18 = ['alcicorne', 'andinum', 'bifurcatum', 'coronarium', 'elephantotis', 'ellisii', 'grande', 'hillii',
               'holttumii', 'quadridichotomum', 'stemaria', 'superbum', 'veitchii', 'wallichii', 'wandae',
               'madagascariense', 'ridleyi', 'willinckii']
@@ -237,7 +238,7 @@ def walk(drive, root, root_name='植物照片'):
         level = []
         for items in res.values():
             for f in items:
-                if f['mimeType'] == FOLDER and f['name'].strip() not in IGNORE_ROOT:
+                if f['mimeType'] == FOLDER and f['name'].strip() not in IGNORE_ROOT and f['id'] not in IGNORE_IDS:
                     level.append(f['id']); names[f['id']] = f['name']
     drive.denied_ids = getattr(drive, 'denied_ids', set()) | {k for k in drive.denied if k in names}   # 讀不到的資料夾 ID(判斷「照片真的被刪了」時要排除)
     drive.denied = {names.get(k, k): v for k, v in drive.denied.items()}
@@ -1091,7 +1092,7 @@ class Sync:
         cats = {re.sub(r'[A-Za-z]+$', '', c['name']) for c in self.d.get('categories', [])}
         for f in [x for x in self.kids(DRIVE_ROOT) if x['mimeType'] == FOLDER]:
             title = f['name'].strip(); zh = title.split('-', 1)[0].strip()
-            if title in IGNORE_ROOT: continue
+            if title in IGNORE_ROOT or f['id'] in IGNORE_IDS: continue
             if zh == '日記': self.do_diary(f)
             elif title == '介質': self.do_media(f)
             elif zh in cats: self.do_category(zh, f)
@@ -1556,8 +1557,9 @@ def greenhouse_rows(items, read_text=None):
     for path, f in items:
         if f['mimeType'] == FOLDER: continue
         body = None
-        if read_text and is_txt(f):
-            try: body = read_text(f['id'])[:20000]
+        is_html = f.get('mimeType') == 'text/html' or re.search(r'\.html?$', f['name'], re.I)
+        if read_text and (is_txt(f) or (is_html and int(f.get('size') or 0) < 3e6)):   # .txt 內容直接顯示;.html 在後台用檢視器打開
+            try: body = read_text(f['id'])[:20000 if not is_html else 3000000]
             except Exception as e: body = '(讀不到內容:%s)' % str(e)[:100]
         rows.append({'drive_id': f['id'], 'name': f['name'], 'mime': f.get('mimeType'), 'section': path.split('/')[0] if path else '',
                      'path': path, 'size': int(f['size']) if f.get('size') else None, 'modified': f.get('modifiedTime'), 'body': body})

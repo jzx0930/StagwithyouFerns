@@ -215,7 +215,11 @@
     return head + chips + order.map(function (path) {
       return '<div class="card"><h2>' + esc(path ? path.replace(/\//g, ' / ') : '(最上層)') + '</h2><div class="gh-grid">' + groups[path].map(function (f) {
         var url = 'https://drive.google.com/file/d/' + encodeURIComponent(f.drive_id) + '/view';
-        var isTxt = f.body != null && f.body !== '';
+        var isHtml = /html/.test(f.mime || '') || /\.html?$/i.test(f.name || '');
+        var isTxt = !isHtml && f.body != null && f.body !== '';
+        if (isHtml && f.body) return '<div class="gh-item"><a class="gh-thumb gh-open" data-a="gh-html" data-id="' + esc(f.drive_id) + '" href="#"><span class="gh-ic">🌐</span><span class="gh-hint">點這裡在後台打開</span></a>' +
+          '<a class="gh-name" data-a="gh-html" data-id="' + esc(f.drive_id) + '" href="#">' + esc(f.name) + '</a>' +
+          '<small class="mute">' + (f.modified ? when(f.modified) : '') + ' · 網頁說明(在這裡直接看)</small></div>';
         var pic = /^(image\/|application\/pdf|video\/)|google-apps\.(drawing|presentation|document|spreadsheet)/.test(f.mime || '');
         return '<div class="gh-item' + (isTxt ? ' txt' : '') + '">' +
           (isTxt ? '<pre class="gh-body">' + esc(f.body) + '</pre>'
@@ -534,6 +538,20 @@
 
   root.addEventListener('click', function (e) {
     var t = e.target.closest('[data-a],[data-tab],[data-only],[data-inq],[data-cm],[data-m],[data-ik],[data-gh]'); if (!t) return;
+    if (t.getAttribute('data-a') === 'gh-html') {          // 設計圖裡的 .html:在後台的檢視器打開(內容來自資料庫,只有管理者讀得到)
+      e.preventDefault();
+      var hf = st.gh.filter(function (x) { return x.drive_id === t.getAttribute('data-id'); })[0];
+      if (hf && hf.body) {
+        var ov = document.createElement('div'); ov.className = 'gh-view';
+        ov.innerHTML = '<div class="gh-bar"><b>' + esc(hf.name) + '</b><span class="sp"></span><button class="btn sm" data-x="1">關閉(Esc)</button></div>';
+        var fr = document.createElement('iframe'); fr.setAttribute('sandbox', 'allow-scripts'); fr.srcdoc = hf.body; ov.appendChild(fr);
+        var close = function () { ov.remove(); document.removeEventListener('keydown', onk); };
+        var onk = function (ev) { if (ev.key === 'Escape') close(); };
+        ov.querySelector('[data-x]').onclick = close; document.addEventListener('keydown', onk);
+        document.body.appendChild(ov);
+      }
+      return;
+    }
     if (t.getAttribute('data-gh')) { var g = t.getAttribute('data-gh'); st.ghSec = g === '*' ? null : g === '~' ? '' : g; return view(); }
     if (t.getAttribute('data-m')) { st.mOnly = t.getAttribute('data-m'); return view(); }
     if (t.getAttribute('data-ik')) { st.inKind = t.getAttribute('data-ik'); return view(); }
