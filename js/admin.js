@@ -319,7 +319,7 @@
 
   var KIND = { new_plant: '缺介紹', rename: '改名', missing: '照片不見', duplicate: '重複上傳', loose: '散落照片', diary_loose: '日記散照',
                naming: '命名不合規', folder: '不認得的資料夾', media: '介質', denied: '讀不到', mother_place: '母株位置', empty: '還沒有照片',
-               no_date: '沒有入手時間', no_source: '沒有來源資訊', redate: '照片日期', no_time: '沒有拍攝時間' };
+               no_date: '沒有入手時間', no_source: '沒有來源資訊', src_date: '來源 · 入手時間', redate: '照片日期', no_time: '沒有拍攝時間' };
   // 收件匣「前往處理」:跟某一株有關的 → 開網站上那一株的頁面(在網頁上直接編輯);另外附「開 Drive」給要在 Drive 補照片 / 搬資料夾的情況。
   // 回傳 { href: 網站頁面或 Drive, drive: 另附的 Drive 連結 }
   function isDriveId(v) { return /^[A-Za-z0-9_-]{20,}$/.test(v || ''); }
@@ -351,11 +351,11 @@
         (st.inKind === 'empty' ? '<span class="mute">(還沒補照片的,隔天同步還是會再提醒)</span>' : '') + '</div>' : '') +
       (list.length ? list.map(function (x) {
         return '<div class="row"><div class="nm"><span class="badge">' + esc(KIND[x.kind] || x.kind) + '</span> ' + esc(x.title) + '<small>' + when(x.created_at) + '</small></div>' +
-          (x.kind === 'no_date' || x.kind === 'no_source' ? '<button class="btn sm pri" data-a="inbox-src" data-id="' + x.id + '">✎ 填來源 · 入手日</button>' : '') +
+          (x.kind === 'no_date' || x.kind === 'no_source' || x.kind === 'src_date' ? '<button class="btn sm pri" data-a="inbox-src" data-id="' + x.id + '">✎ 填來源 · 入手日</button>' : '') +
           '<button class="btn sm" data-a="inbox" data-id="' + x.id + '" data-s="applied">已處理</button>' +
           '<button class="btn sm" data-a="inbox" data-id="' + x.id + '" data-s="ignored">忽略</button>' +
           (function () {
-            if (x.kind === 'no_date' || x.kind === 'no_source') return '';     // 直接在這裡填,不用跳到網站
+            if (x.kind === 'no_date' || x.kind === 'no_source' || x.kind === 'src_date') return '';     // 直接在這裡填,不用跳到網站
             var g = inboxTarget(x);
             if (!g) return '';
             return (g.drive ? '<a class="btn sm" target="_blank" rel="noopener" href="' + esc(g.drive) + '">開 Drive</a>' : '') +

@@ -950,13 +950,14 @@ class Sync:
                 self.meta = True
 
     def flag_no_date(self):
-        """收件匣「沒有入手時間」:來源 · 母株沒寫日期的個體(網站先用最早的照片日期);寫上日期後下次同步自動消失"""
+        """收件匣「來源 · 入手時間」(2026-12-14 起兩項合成一則):還沒有來源文字、或來源沒寫日期的個體(網站先用最早的照片日期);
+        補上後下次同步自動消失。舊的 no_date / no_source 提醒不再產生,會自動標成已處理"""
         if self.db_sources is None: return                  # 資料庫沒讀到時不判斷(不知道網站上填了什麼)
         for p in self.d['plants']:
             if p['category'] == '日記' or not p.get('fid'): continue
             if p['category'] == REPTILE:
                 if not p.get('wish') and not p.get('acquired'):
-                    self.flag('no_date', p['fid'], '%s:還沒有入手時間(在「來源 · 母株」寫上日期,例:店家 2026/12/07;或在「爬蟲」資料夾的 .txt 寫「入手:日期」)' % p['name'], plant=p['name'], pid=p.get('pid', ''), drive=p['fid'])
+                    self.flag('src_date', p['fid'], '%s:還沒有來源 · 入手時間(在「來源 · 母株」寫店家與日期,例:店家 2026/12/07;或在「爬蟲」資料夾的 .txt 寫「入手:日期」)' % p['name'], plant=p['name'], pid=p.get('pid', ''), drive=p['fid'])
                 continue
             ivs = p.get('individuals', [])
             def has_text(iv):                                # 自己、同組子編號、植物層共用那格,任何一格有來源 · 母株文字
@@ -965,18 +966,15 @@ class Sync:
                 m = re.match(r'^(#\d+)-\d+$', labkey(lab) or '')
                 return bool(m) and any(self.cell_texts(p, x.get('label') or '') for x in ivs
                                        if x is not iv and re.match(r'^%s-\d+$' % re.escape(m.group(1)), labkey(x.get('label')) or ''))
-            nos = [iv.get('label') or '' for iv in ivs if not has_text(iv)]
-            if nos:
-                w = '、'.join(sorted((l for l in nos if l), key=labsort)) if any(nos) else ''
-                self.flag('no_source', '%s:%s' % (p['fid'], ','.join(sorted(nos))),
-                          '%s:%s還沒有來源資訊(在「來源 · 母株」填跟誰買、在哪買、日期)' % (p['name'], (w + ' ') if w else ''),
-                          plant=p['name'], pid=p.get('pid', ''), drive=p['fid'])
-            miss = [iv for iv in ivs if not iv.get('acquired')]
-            if not miss: continue
-            labs = [iv.get('label') or '' for iv in miss]
-            what = '、'.join(sorted((l for l in labs if l), key=labsort)) if any(labs) else ''
-            self.flag('no_date', '%s:%s' % (p['fid'], ','.join(sorted(labs))),
-                      '%s:%s還沒有入手時間(在「來源 · 母株」寫上日期,例:賣家 2026/05/30)' % (p['name'], (what + ' ') if what else ''),
+            nos = [iv.get('label') or '' for iv in ivs if not has_text(iv)]                       # 完全沒有來源文字
+            nod = [iv.get('label') or '' for iv in ivs if has_text(iv) and not iv.get('acquired')]  # 有來源但沒寫日期
+            if not nos and not nod: continue
+            def labs_txt(ls): return '、'.join(sorted((l for l in ls if l), key=labsort))
+            parts = []
+            if nos: parts.append(('%s 還沒有來源 · 入手時間' % labs_txt(nos)) if any(nos) else '還沒有來源 · 入手時間')
+            if nod: parts.append(('%s 的來源沒寫日期' % labs_txt(nod)) if any(nod) else '來源沒寫日期')
+            self.flag('src_date', '%s:%s' % (p['fid'], ','.join(sorted(nos + nod))),
+                      '%s:%s(在「來源 · 母株」寫跟誰買、在哪買、日期,例:賣家 2026/05/30)' % (p['name'], ';'.join(parts)),
                       plant=p['name'], pid=p.get('pid', ''), drive=p['fid'])
 
     def remove_gone_plants(self):
@@ -1729,7 +1727,7 @@ def push_supabase(sync, status, err=''):
             requests.post(base + 'sync_inbox', headers=H, timeout=30, data=json.dumps(new, ensure_ascii=False).encode('utf-8'))
         if status == 'ok':                     # 每次同步都會重新檢查的提醒(還沒有照片、命名不合規、不認得的資料夾、改名衝突…):這次沒再出現 = 已經解決 → 自動標成已處理
             now_keys = {i['payload']['key'] for i in sync.inbox}
-            r = requests.get(base + 'sync_inbox?select=id,payload&status=eq.open&kind=in.(empty,mother_place,naming,folder,rename,missing,denied,loose,no_date,no_source,redate,no_time)&limit=1000', headers=H, timeout=30)
+            r = requests.get(base + 'sync_inbox?select=id,payload&status=eq.open&kind=in.(empty,mother_place,naming,folder,rename,missing,denied,loose,no_date,no_source,src_date,redate,no_time)&limit=1000', headers=H, timeout=30)
             done = [x['id'] for x in (r.json() if r.ok else []) if (x.get('payload') or {}).get('key') not in now_keys]
             for i in range(0, len(done), 100):
                 requests.patch(base + 'sync_inbox?id=in.(%s)' % ','.join(str(x) for x in done[i:i + 100]), headers=H, timeout=30,
