@@ -18029,15 +18029,34 @@
       "name": "藍教頭",
       "latin": "北部鑽紋龜（藍皮）",
       "category": "爬蟲",
-      "date": "",
+      "date": "2026.12.10",
       "note": "",
-      "cover": "",
+      "cover": "1iMcDOpR7uug5NDW321tlPUIeLQ3ldEnT",
       "individuals": [
         {
           "label": "",
           "name": "",
           "cover": "",
-          "timeline": [],
+          "timeline": [
+            {
+              "date": "2026.12.10",
+              "tag": "",
+              "note": "",
+              "photo": "1iMcDOpR7uug5NDW321tlPUIeLQ3ldEnT"
+            },
+            {
+              "date": "2026.12.10",
+              "tag": "",
+              "note": "",
+              "photo": "1Y9TMEMFYrXo0A5wzIvDjqMkQYt2zBj0b"
+            },
+            {
+              "date": "2026.12.10",
+              "tag": "",
+              "note": "",
+              "photo": "1j-ant2NnGY-dqTlNBlc1gmNnu4K_ZG6S"
+            }
+          ],
           "id": "RP-002-001"
         }
       ],
