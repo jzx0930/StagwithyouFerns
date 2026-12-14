@@ -141,10 +141,11 @@ class Drive:
         for fid in todo: n += drop(fid)
         return n
 
-    def set_meta(self, fid, description=None, props=None):
-        """改檔案 / 資料夾的「說明」(description)與 appProperties(只有同步程式看得到的標記)"""
+    def set_meta(self, fid, description=None, props=None, name=None):
+        """改檔案 / 資料夾的「說明」(description)、appProperties(只有同步程式看得到的標記)、檔名"""
         b = {}
         if description is not None: b['description'] = description
+        if name: b['name'] = name
         if props: b['appProperties'] = props
         self._req('PATCH', 'https://www.googleapis.com/drive/v3/files/' + fid, {'fields': 'id'}, b)
 
@@ -288,13 +289,39 @@ def name_date(n):
     return ''
 
 
+def exif_time(f):
+    """照片裡記錄的拍攝時間(Drive 讀出的 EXIF)-> (年, 月, 日, 時, 分, 秒) 字串;沒有回 None"""
+    t = (f.get('imageMediaMetadata') or {}).get('time') or ''
+    m = re.match(r'(20\d\d)[:\-](\d\d)[:\-](\d\d)(?:[ T](\d\d):(\d\d):(\d\d))?', t)
+    if not m or not (1 <= int(m.group(2)) <= 12 and 1 <= int(m.group(3)) <= 31): return None
+    return tuple(x or '00' for x in m.groups())
+
+
+def exif_date(f):
+    t = exif_time(f)
+    return '%s.%s.%s' % t[:3] if t else ''
+
+
+MEASURE_TOKEN = re.compile(r'\d+(?:\.\d+)?\s*(?:kg|公斤|g|公克|克|cm|mm|公分|釐米)(?![a-z])', re.I)
+
+
+def exif_name(f):
+    """用拍攝時間當檔名:2026年11月2日 20 34 11.jpeg(和 iPhone 匯出的一樣);檔名裡的體重 / 背甲長(120g 8.5cm)保留"""
+    t = exif_time(f)
+    if not t: return ''
+    stem = '%d年%d月%d日 %s %s %s' % (int(t[0]), int(t[1]), int(t[2]), t[3], t[4], t[5])
+    base, dot, ext = (f.get('name') or '').rpartition('.')
+    if not dot: base, ext = f.get('name') or '', ''
+    meas = MEASURE_TOKEN.findall(re.sub(DATE_ANY, ' ', base))
+    return stem + ''.join(' ' + m.replace(' ', '') for m in meas) + ('.' + ext if ext else '')
+
+
 def photo_date(f):
-    """檔名 -> EXIF -> 上傳時間(台灣時區),回 YYYY.MM.DD"""
+    """拍攝時間(EXIF)-> 檔名日期 -> 上傳時間(台灣時區),回 YYYY.MM.DD"""
+    ed = exif_date(f)
+    if ed: return ed
     nd = name_date(f['name'])
     if nd: return nd
-    t = (f.get('imageMediaMetadata') or {}).get('time') or ''
-    m = re.match(r'(20\d\d)[:\-](\d\d)[:\-](\d\d)', t)
-    if m: return '%s.%s.%s' % m.groups()
     try:
         dt = datetime.fromisoformat(f['createdTime'].replace('Z', '+00:00')).astimezone(TPE)
         return dt.strftime('%Y.%m.%d')
@@ -1112,6 +1139,7 @@ class Sync:
                 ds = [t['date'] for iv in p.get('individuals', []) for t in iv['timeline'] if t.get('date')]
                 p['date'] = min(ds) if ds else ''
         self.flag_no_date()
+        self.flag_no_time()
         self.validate()
         return self
 
@@ -1126,20 +1154,31 @@ class Sync:
         json.loads(json.dumps(self.d, ensure_ascii=False))
 
     def redate(self):
-        """已經在網站上的照片 / 影片,之後在 Drive 改了檔名日期 → 時間軸日期跟著改(日記用日期夾,不在此列)"""
+        """已經在網站上的照片 / 影片:日期以拍攝時間(EXIF)為準,沒有就看檔名日期;和網站上不同 → 時間軸日期跟著改(日記用日期夾,不在此列)"""
         todo = []
         for ph, (p, iv, kind, f) in list(self.seen.items()):
             if kind != 'timeline' or p is None or iv is None or p.get('category') == '日記': continue
-            nd = name_date(f.get('name') or '')
+            nd = exif_date(f) or name_date(f.get('name') or '')
             if not nd: continue
             for t in iv['timeline']:
                 if t.get('photo') == ph and t.get('date') != nd: todo.append((p, iv, t, nd, f))
         if len(todo) > 80 and not FORCE:      # 一次要改太多張(可能是誤操作)→ 這次先不改,收件匣提醒
-            self.flag('redate', 'many', '有 %d 張照片的檔名日期和網站上的日期不同,數量太多先不自動改;確認無誤請用 --force 同步' % len(todo))
+            self.flag('redate', 'many', '有 %d 張照片的拍攝時間 / 檔名日期和網站上的日期不同,數量太多先不自動改;確認無誤請用 --force 同步' % len(todo))
             return
         for p, iv, t, nd, f in todo:
             self.log.append('~ 改日期 %s %s %s → %s(%s)' % (p['name'], iv.get('label') or '', t.get('date') or '?', nd, f.get('name')))
             t['date'] = nd; self.n['redated'] += 1
+    def flag_no_time(self):
+        """收件匣「沒有拍攝時間」:時間軸的照片 / 影片沒有拍攝時間(EXIF),檔名也沒有日期 → 網站暫用上傳日期。
+        把檔名改成日期(例 2026.11.02.jpg)後,下次同步自動消失"""
+        for ph, (p, iv, kind, f) in list(self.seen.items()):
+            if kind != 'timeline' or p is None or iv is None or p.get('category') == '日記': continue
+            if exif_date(f) or name_date(f.get('name') or ''): continue
+            lab = ' ' + iv['label'] if iv.get('label') else ''
+            self.flag('no_time', ph, '%s%s:「%s」沒有拍攝時間,檔名也沒有日期(網站暫用上傳日期 %s)→ 把檔名改成拍攝日期,例 2026.11.02.jpg'
+                      % (p['name'], lab, f.get('name') or '', photo_date(f)), plant=p['name'], pid=p.get('pid', ''), photo=ph,
+                      drive=(f.get('parents') or [''])[0])
+
     def changed(self): return sum(self.n.values()) > 0 or getattr(self, 'reordered', False) or self.meta
     def summary(self):
         zh = {'photos': '時間軸照片', 'mother': '母株照', 'diary': '日記照片', 'individuals': '新個體', 'plants': '新植物',
@@ -1470,6 +1509,31 @@ def writeback_notes(sync, drive, tree, limit=800):
     sync.n['notes'] += took
 
 
+def rename_by_exif(sync, drive, tree, limit=1500):
+    """有拍攝時間的照片 → 雲端硬碟裡的檔名改成拍攝時間(2026年11月2日 20 34 11.jpeg);同資料夾撞名加 (2)。
+    已經是這個名字(或後面多了 (1) 之類)的不動;影片沒有拍攝時間,不改"""
+    if DRY or not drive.creds: return
+    names = {pid: {x['name'] for x in items} for pid, items in tree.items()}
+    done = fail = 0
+    for ph, (p, iv, kind, f) in list(sync.seen.items()):
+        if p is None or kind not in ('timeline', 'mother') or not is_img(f): continue
+        new = exif_name(f)
+        if not new: continue
+        stem = new.rpartition('.')[0] or new
+        if (f.get('name') or '').startswith(stem): continue
+        sib = names.setdefault((f.get('parents') or [''])[0], set())
+        cand, k = new, 2
+        while cand in sib:
+            cand = '%s (%d)%s' % (stem, k, new[len(stem):]); k += 1
+        if done >= limit: break
+        try:
+            drive.set_meta(ph, name=cand); sib.add(cand); done += 1
+            sync.log.append('✎ Drive 改檔名 %s → %s' % (f.get('name'), cand))
+        except Exception as e:
+            fail += 1; print('(照片 %s 改檔名失敗:%s)' % (f.get('name'), str(e)[:160]))
+    if done or fail: print('照片改成拍攝時間檔名:%d 張%s' % (done, ',失敗 %d 張' % fail if fail else ''))
+
+
 def writeback_diary(sync, drive):
     """日記文字寫回 Drive(.txt 或日期資料夾的說明);成功的日期清掉「網站改過」的標記"""
     if DRY or not drive.creds: return
@@ -1665,7 +1729,7 @@ def push_supabase(sync, status, err=''):
             requests.post(base + 'sync_inbox', headers=H, timeout=30, data=json.dumps(new, ensure_ascii=False).encode('utf-8'))
         if status == 'ok':                     # 每次同步都會重新檢查的提醒(還沒有照片、命名不合規、不認得的資料夾、改名衝突…):這次沒再出現 = 已經解決 → 自動標成已處理
             now_keys = {i['payload']['key'] for i in sync.inbox}
-            r = requests.get(base + 'sync_inbox?select=id,payload&status=eq.open&kind=in.(empty,mother_place,naming,folder,rename,missing,denied,loose,no_date,no_source,redate)&limit=1000', headers=H, timeout=30)
+            r = requests.get(base + 'sync_inbox?select=id,payload&status=eq.open&kind=in.(empty,mother_place,naming,folder,rename,missing,denied,loose,no_date,no_source,redate,no_time)&limit=1000', headers=H, timeout=30)
             done = [x['id'] for x in (r.json() if r.ok else []) if (x.get('payload') or {}).get('key') not in now_keys]
             for i in range(0, len(done), 100):
                 requests.patch(base + 'sync_inbox?id=in.(%s)' % ','.join(str(x) for x in done[i:i + 100]), headers=H, timeout=30,
@@ -1738,7 +1802,8 @@ def main():
         except Exception as e:
             print('(設定照片公開連結失敗,下次同步再補:%s)' % e)
         sync_greenhouse(drive)                  # 設計圖資料夾(只進後台)
-        for fn, args in ((writeback_notes, (s, drive, tree)), (writeback_diary, (s, drive)), (writeback_sources, (s, drive, tree))):
+        for fn, args in ((writeback_notes, (s, drive, tree)), (writeback_diary, (s, drive)), (writeback_sources, (s, drive, tree)),
+                         (rename_by_exif, (s, drive, tree))):
             try: fn(*args)                      # 網站上改的照片說明 / 日記文字 / 來源 · 母株 → 寫回 Drive
             except Exception as e: print('(%s 失敗,下次同步再試:%s)' % (fn.__name__, e))
     dp = split_diary(s.d)                       # 日記不寫進公開的 data.json,改寫進資料庫
