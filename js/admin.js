@@ -6,7 +6,7 @@
   'use strict';
   var A = window.SWFAuth, E = window.SWFEdit, CFG = window.SWF_BACKEND || {};
   var root = document.getElementById('root');
-  var st = { tab: 'plants', q: '', qs: '', inKind: 'all', only: 'all', plants: [], inbox: [], runs: [], pending: null, err: '', inq: [], inqOnly: 'new', busy: false, cm: [], cmOnly: 'all', views: {}, auc: [], aucOk: true, mOnly: 'all', mOk: true };
+  var st = { tab: 'plants', q: '', qs: '', inKind: 'all', only: 'all', plants: [], inbox: [], runs: [], pending: null, err: '', inq: [], inqOnly: 'new', busy: false, cm: [], cmOnly: 'all', views: {}, auc: [], aucOk: true, mOnly: 'all', mOk: true, gh: [], ghOk: true, ghSec: null };
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
   function when(iso) { if (!iso) return ''; var d = new Date(iso); return d.getFullYear() + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + ('0' + d.getDate()).slice(-2) + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
@@ -54,7 +54,8 @@
         A.api('GET', 'comments_public?select=id,display_name&order=created_at.desc&limit=300').then(null, function () { return []; }),
         A.api('GET', 'views?select=plant_key,count&limit=5000').then(null, function () { return []; }),
         loadAuctions(),
-        A.api('GET', 'individuals?select=mother_public&limit=1').then(function () { return true; }, function () { return false; })
+        A.api('GET', 'individuals?select=mother_public&limit=1').then(function () { return true; }, function () { return false; }),
+        A.api('GET', 'greenhouse_files?select=*&order=path.asc,name.asc&limit=3000').then(null, function () { return null; })
       ]);
     }).then(function (r) {
       st.inbox = r[0] || []; st.runs = r[1] || []; st.pending = r[2]; st.inq = r[3] || [];
@@ -63,6 +64,7 @@
       st.cm = (r[4] || []).map(function (c) { c.display_name = names[c.id] || ''; return c; });
       st.views = {}; (r[6] || []).forEach(function (v) { st.views[v.plant_key] = v.count; });
       st.mOk = r[8] !== false;
+      st.ghOk = r[9] !== null; st.gh = r[9] || [];
     });
   }
 
@@ -185,6 +187,45 @@
     if (st.busy) return;
     st.busy = true; st.err = ''; view();
     E.setMotherPublic(ivs, on).then(function () { st.busy = false; view(); }, function (er) { st.busy = false; st.err = '沒有更新:' + er.message; view(); });
+  }
+
+  // 溫室:Drive「溫室」資料夾(私人)的電路圖、架構圖…;只有管理者讀得到 swf.greenhouse_files
+  var GH_FOLDER = 'https://drive.google.com/drive/folders/1UniZjr_rvex6pg1sfqpjwR2TdAo41JTf';
+  function ghIcon(m, n) {
+    m = m || ''; n = (n || '').toLowerCase();
+    return m.indexOf('image/') === 0 ? '🖼' : m === 'application/pdf' ? '📄' : m.indexOf('video/') === 0 ? '🎞' : m.indexOf('text/') === 0 || /\.txt$/.test(n) ? '📝'
+      : /spreadsheet|excel|\.xlsx?$|\.csv$/.test(m + n) ? '📊' : /document|word|\.docx?$/.test(m + n) ? '📃' : /drawing|presentation/.test(m) ? '📐' : '📦';
+  }
+  function ghTab() {
+    var head = '<div class="card"><h2>溫室資料</h2><p class="mute">電路圖、溫室架構圖等檔案放在雲端硬碟「我的雲端硬碟 / 溫室」(私人資料夾,只有你和同步機器人看得到),' +
+      '可以照用途開子資料夾(例:電路圖、溫室架構圖),子資料夾名稱就是這裡的分類。每天同步後出現在這裡;點檔案會在 Google 雲端硬碟開啟(可放大看細節)。' +
+      '縮圖要這個瀏覽器有登入擁有這些檔案的 Google 帳號才看得到。.txt 的內容會直接顯示。</p>' +
+      '<a class="btn sm pri" target="_blank" rel="noopener" href="' + GH_FOLDER + '">開啟雲端硬碟「溫室」資料夾</a></div>';
+    if (!st.ghOk) return head + '<div class="card"><p class="bad">資料庫還沒升級。請到 Supabase → SQL Editor 執行 <b>Docs/migrations/swf_014_greenhouse.sql</b>,再回來按「重新整理」。</p></div>';
+    if (!st.gh.length) return head + '<div class="card"><p class="mute">還沒有檔案。把檔案放進雲端硬碟的「溫室」資料夾,等下次同步(或到「同步」分頁手動執行)就會出現。</p></div>';
+    var secs = []; st.gh.forEach(function (f) { if (secs.indexOf(f.section) < 0) secs.push(f.section); });
+    secs.sort(function (a, b) { return !a ? -1 : !b ? 1 : a.localeCompare(b, 'zh-Hant'); });
+    var cur = st.ghSec !== null && secs.indexOf(st.ghSec) >= 0 ? st.ghSec : null;
+    var list = st.gh.filter(function (f) { return cur === null || f.section === cur; });
+    var groups = {}, order = [];
+    list.forEach(function (f) { if (!groups[f.path]) { groups[f.path] = []; order.push(f.path); } groups[f.path].push(f); });
+    order.sort(function (a, b) { return !a ? -1 : !b ? 1 : a.localeCompare(b, 'zh-Hant'); });
+    var chips = '<div class="tools"><span class="chip' + (cur === null ? ' on' : '') + '" data-gh="*">全部 ' + st.gh.length + '</span>' + secs.map(function (x) {
+      var n = st.gh.filter(function (f) { return f.section === x; }).length;
+      return '<span class="chip' + (cur === x ? ' on' : '') + '" data-gh="' + esc(x || '~') + '">' + esc(x || '(最上層)') + ' ' + n + '</span>'; }).join('') + '</div>';
+    return head + chips + order.map(function (path) {
+      return '<div class="card"><h2>' + esc(path ? path.replace(/\//g, ' / ') : '(最上層)') + '</h2><div class="gh-grid">' + groups[path].map(function (f) {
+        var url = 'https://drive.google.com/file/d/' + encodeURIComponent(f.drive_id) + '/view';
+        var isTxt = f.body != null && f.body !== '';
+        var pic = /^(image\/|application\/pdf|video\/)|google-apps\.(drawing|presentation|document|spreadsheet)/.test(f.mime || '');
+        return '<div class="gh-item' + (isTxt ? ' txt' : '') + '">' +
+          (isTxt ? '<pre class="gh-body">' + esc(f.body) + '</pre>'
+            : '<a class="gh-thumb" target="_blank" rel="noopener" href="' + url + '"><span class="gh-ic">' + ghIcon(f.mime, f.name) + '</span>' +
+              (pic ? '<img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(f.drive_id) + '&sz=w480" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</a>') +
+          '<a class="gh-name" target="_blank" rel="noopener" href="' + url + '">' + esc(f.name) + '</a>' +
+          '<small class="mute">' + (f.modified ? when(f.modified) : '') + (f.size ? ' · ' + (f.size > 1048576 ? (f.size / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(f.size / 1024)) + ' KB') : '') + '</small></div>';
+      }).join('') + '</div></div>';
+    }).join('');
   }
 
   // 競標
@@ -469,12 +510,12 @@
     var newInq = st.inq.filter(function (x) { return x.status === 'new'; }).length;
     var nCm = st.tab === 'cm' ? 0 : cmNew();
     var nAuc = aucTodo();
-    var tabs = [['plants', '植物'], ['stats', '統計'], ['mother', '母株照片'], ['kb', '知識庫'], ['about', '關於頁'], ['auc', '競標' + (nAuc ? '<span class="badge">' + nAuc + '</span>' : '')], ['cm', '留言' + (nCm ? '<span class="badge">' + nCm + '</span>' : '')], ['inq', '詢問單' + (newInq ? '<span class="badge">' + newInq + '</span>' : '')], ['sync', '同步' + (st.inbox.length ? '<span class="badge">' + st.inbox.length + '</span>' : '')]];
+    var tabs = [['plants', '植物'], ['stats', '統計'], ['mother', '母株照片'], ['kb', '知識庫'], ['about', '關於頁'], ['auc', '競標' + (nAuc ? '<span class="badge">' + nAuc + '</span>' : '')], ['cm', '留言' + (nCm ? '<span class="badge">' + nCm + '</span>' : '')], ['inq', '詢問單' + (newInq ? '<span class="badge">' + newInq + '</span>' : '')], ['gh', '溫室'], ['sync', '同步' + (st.inbox.length ? '<span class="badge">' + st.inbox.length + '</span>' : '')]];
     root.innerHTML = '<header><h1>StagwithyouFerns 後台</h1><span class="sp"></span><span class="mute">' + esc(s.user.email || '') + '</span>' +
       '<a class="btn sm" href="index.html">回網站</a><button class="btn sm" data-a="reload">重新整理</button><button class="btn sm" data-a="out">登出</button></header>' +
       (st.err ? '<p class="err">' + esc(st.err) + '</p>' : '') +
       '<div class="tabs">' + tabs.map(function (t) { return '<div class="tab' + (st.tab === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '">' + t[1] + '</div>'; }).join('') + '</div>' +
-      (st.tab === 'plants' ? plantsTab() : st.tab === 'stats' ? statsTab() : st.tab === 'mother' ? motherTab() : st.tab === 'kb' ? kbTab() : st.tab === 'about' ? aboutTab() : st.tab === 'auc' ? aucTab() : st.tab === 'cm' ? cmTab() : st.tab === 'inq' ? inqTab() : syncTab());
+      (st.tab === 'plants' ? plantsTab() : st.tab === 'stats' ? statsTab() : st.tab === 'mother' ? motherTab() : st.tab === 'kb' ? kbTab() : st.tab === 'about' ? aboutTab() : st.tab === 'auc' ? aucTab() : st.tab === 'cm' ? cmTab() : st.tab === 'inq' ? inqTab() : st.tab === 'gh' ? ghTab() : syncTab());
     // 搜尋框:每打一個字就重畫清單。注音 / 拼音輸入法「選字中」不能重畫(會把正在組字的框整個換掉,打不出中文),
     // 所以組字期間先不動,選好字(compositionend)才更新
     [['q', 'q'], ['qs', 'qs']].forEach(function (k) {
@@ -491,7 +532,8 @@
   function artById(id) { var K = window.SF_KNOWLEDGE || []; for (var i = 0; i < K.length; i++) if (K[i].id === id) return K[i]; return null; }
 
   root.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-a],[data-tab],[data-only],[data-inq],[data-cm],[data-m],[data-ik]'); if (!t) return;
+    var t = e.target.closest('[data-a],[data-tab],[data-only],[data-inq],[data-cm],[data-m],[data-ik],[data-gh]'); if (!t) return;
+    if (t.getAttribute('data-gh')) { var g = t.getAttribute('data-gh'); st.ghSec = g === '*' ? null : g === '~' ? '' : g; return view(); }
     if (t.getAttribute('data-m')) { st.mOnly = t.getAttribute('data-m'); return view(); }
     if (t.getAttribute('data-ik')) { st.inKind = t.getAttribute('data-ik'); return view(); }
     if (t.getAttribute('data-cm')) { st.cmOnly = t.getAttribute('data-cm'); return view(); }

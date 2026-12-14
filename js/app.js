@@ -1476,7 +1476,8 @@
         if (!diaryMode) return '';
         var txt = '';
         for (var k = 0; k < entries.length; k++) { if (entries[k].note) { txt = entries[k].note; break; } }
-        return txt ? '<div class="plant-intro diary-text" data-lay="detail.diaryText">' + fmtNote(txt) + '</div>' : '';
+        var eb = state.admin && entries.length ? '<div class="ed-bar ed-center">' + edBtn('ed-dnote', txt ? '✎ 編輯日記' : '＋ 寫日記') + '</div>' : '';
+        return (txt ? '<div class="plant-intro diary-text" data-lay="detail.diaryText">' + fmtNote(txt) + '</div>' : '') + eb;
       })() +
       (!diaryMode ? compareHTML(cur) : '') +
       '<div class="tl-head" data-lay="detail.timelineHead"><h2>' + (diaryMode ? '當日紀錄' : rep && sel.wish ? '參考照片' : '成長時間軸') + '</h2>' +
@@ -1582,6 +1583,10 @@
       window.SWFEdit.photoNote(ent, render);
     }
     else if (act === 'ed-src') { window.SWFEdit.sources(curPlant(), curIndiv(), render); }
+    else if (act === 'ed-dnote') {
+      var dents = []; normIndiv(curPlant()).forEach(function (iv) { (iv.timeline || []).forEach(function (x) { if (x.date === state.diaryDate) dents.push(x); }); });
+      window.SWFEdit.diaryNote(state.diaryDate, dents, render);
+    }
     else if (act === 'ed-cover') {
       t.textContent = '儲存中…';
       window.SWFEdit.setCover(curPlant(), curIndiv(), t.getAttribute('data-photo'), t.getAttribute('data-scope'), render)

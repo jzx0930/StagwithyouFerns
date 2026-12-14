@@ -35,6 +35,7 @@ PUBLISH_ALL = '--publish-all' in sys.argv
 
 DRIVE_ROOT = '1B_lSq655LqMXjyR0iCDWXkZPw15udEqH'       # 植物照片
 REPTILE_ROOT = '1b5-8vOAUIFtk-169z_6Kbh1TGAU-a5g9'     # 爬蟲(我的雲端硬碟/爬蟲):「名字-品種」= 已擁有;只有品種 = 目標
+GREENHOUSE_ROOT = '1UniZjr_rvex6pg1sfqpjwR2TdAo41JTf'  # 溫室(我的雲端硬碟/溫室):電路圖、架構圖…只進後台,照片絕不公開
 REPTILE = '爬蟲'                                         # data.json 的 category;ID 前綴 RP
 CAT_GENUS = {'鹿角蕨': 'Platycerium', '棒槌': 'Pachypodium', '龍舌蘭': 'Agave'}   # 單屬分類(無屬名夾)
 MIXED = {'仙人掌', '大戟', '塊根', '多肉', '觀葉', '食蟲植物'}                                  # 有屬名夾的分類
@@ -69,12 +70,15 @@ class Drive:
                 self.creds.refresh(Request())
             return {'Authorization': 'Bearer ' + self.creds.token}
 
-    def _req(self, method, url, params=None, body=None):
+    def _req(self, method, url, params=None, body=None, raw=None, ctype=None):
         params = dict(params or {})
         h = self._auth()
         if not h: params['key'] = self.key
+        hd = dict(h or {}, **({'Content-Type': ctype} if ctype else {}))
         for i in range(5):
-            r = self.s.request(method, url, params=params, json=body, headers=h or {}, timeout=60); self.calls += 1
+            if raw is not None: r = self.s.request(method, url, params=params, data=raw, headers=hd, timeout=60)
+            else: r = self.s.request(method, url, params=params, json=body, headers=hd, timeout=60)
+            self.calls += 1
             if r.status_code in (429, 500, 502, 503) or (r.status_code == 403 and 'ateLimit' in r.text):
                 time.sleep(2 ** i); continue
             if r.status_code >= 300:
@@ -82,8 +86,9 @@ class Drive:
             return r
         raise RuntimeError('Drive API 重試多次仍失敗')
 
-    def publish_media(self, force=False):
+    def publish_media(self, force=False, only=None):
         """服務帳號模式:每張照片 / 影片都要「知道連結的人可檢視」(網站用圖片連結顯示);資料夾與文字檔不動(保持私人)。
+        only = 允許公開的檔案 ID(「植物照片」「爬蟲」底下的照片 / 影片);其他分享給服務帳號的資料夾(例如「溫室」)的照片絕不公開。
         force=False:只補還沒有的;force=True:每張都設一次(第一次改成私人資料夾前用)。回傳 (檢查張數, 新設張數)"""
         if not self.creds: return 0, 0
         from concurrent.futures import ThreadPoolExecutor
@@ -94,6 +99,7 @@ class Drive:
             if tok: p['pageToken'] = tok
             j = self._req('GET', 'https://www.googleapis.com/drive/v3/files', p).json()
             for f in j.get('files', []):
+                if only is not None and f['id'] not in only: continue
                 seen += 1
                 if force or 'anyoneWithLink' not in (f.get('permissionIds') or []): todo.append(f['id'])
             tok = j.get('nextPageToken')
@@ -134,11 +140,53 @@ class Drive:
         for fid in todo: n += drop(fid)
         return n
 
+    def set_meta(self, fid, description=None, props=None):
+        """改檔案 / 資料夾的「說明」(description)與 appProperties(只有同步程式看得到的標記)"""
+        b = {}
+        if description is not None: b['description'] = description
+        if props: b['appProperties'] = props
+        self._req('PATCH', 'https://www.googleapis.com/drive/v3/files/' + fid, {'fields': 'id'}, b)
+
+    def write_text(self, fid, text):
+        """覆寫一個已經存在的 .txt 內容(檔案仍是你的;服務帳號不能新建檔案,只能改既有的)。Drive 會保留舊版本可還原"""
+        self._req('PATCH', 'https://www.googleapis.com/upload/drive/v3/files/' + fid, {'uploadType': 'media', 'fields': 'id'},
+                  raw=(text.rstrip('\n') + '\n').replace('\n', '\r\n').encode('utf-8'), ctype='text/plain; charset=utf-8')
+
+    def unpublish(self, ids):
+        """拿掉這些檔案的「知道連結的任何人」(溫室的照片 / PDF 用);本來就沒有的不算。回傳拿掉的數量"""
+        n = 0
+        for fid in ids:
+            try:
+                self._req('DELETE', 'https://www.googleapis.com/drive/v3/files/%s/permissions/anyoneWithLink' % fid); n += 1
+            except RuntimeError as e:
+                if ' 404' not in str(e)[:16]: print('  (溫室檔案 %s 拿掉公開連結失敗:%s)' % (fid, str(e)[:160]))
+        return n
+
+    def list_tree(self, root):
+        """整個資料夾樹(含修改時間、是否公開)-> [(資料夾路徑, item)…];讀不到就丟 RuntimeError"""
+        out, level = [], [(root, '')]
+        while level:
+            nxt = []
+            for fid, path in level:
+                tok = None
+                while True:
+                    p = {'q': "'%s' in parents and trashed = false" % fid, 'pageSize': 1000,
+                         'fields': 'nextPageToken,files(id,name,mimeType,size,modifiedTime,permissionIds)'}
+                    if tok: p['pageToken'] = tok
+                    j = self._req('GET', 'https://www.googleapis.com/drive/v3/files', p).json()
+                    for f in j.get('files', []):
+                        if f['mimeType'] == FOLDER: nxt.append((f['id'], (path + '/' if path else '') + f['name'].strip()))
+                        out.append((path, f))
+                    tok = j.get('nextPageToken')
+                    if not tok: break
+            level = nxt
+        return out
+
     def _get(self, url, params):
         return self._req('GET', url, params)
 
-    FULL = 'nextPageToken,files(id,name,mimeType,parents,createdTime,size,trashed,imageMediaMetadata(time))'
-    BASIC = 'nextPageToken,files(id,name,mimeType,parents,createdTime,size,trashed)'
+    FULL = 'nextPageToken,files(id,name,mimeType,parents,createdTime,size,trashed,description,appProperties,imageMediaMetadata(time))'
+    BASIC = 'nextPageToken,files(id,name,mimeType,parents,createdTime,size,trashed,description,appProperties)'
 
     def _list_one(self, parent):
         """列一個資料夾的子項。用 API 金鑰時不能把多個資料夾用 or 串在一起查(會 403),所以一夾一查。"""
@@ -366,6 +414,7 @@ class Sync:
         self.meta = False       # 只有資料夾 ID 之類的資訊變了,也要寫檔
         self.renames = []       # [(舊名, 新名)]:Drive 植物資料夾改名 → 網站跟著改(main 會一起改 plant-notes.js 的 key)
         self.ivfolder = {}      # (plant fid, 個體編號) -> Drive 上 #NN 資料夾的 ID(收件匣「前往處理」用)
+        self.diary_writes, self.diary_ok = [], set()   # 日記文字要寫回 Drive 的 [((txt|desc, id), 文字, 日期)];不用寫的網站修改日期
         self.mother_texts = {}  # (plant key, 個體 label) -> {'source','mother'}:Drive 母株夾 .txt 的文字(只寫進資料庫,不進公開的 data.json)
 
     def kids(self, fid): return self.tree.get(fid, [])
@@ -665,8 +714,18 @@ class Sync:
             if not re.match(r'^20\d\d\.\d\d\.\d\d$', date): continue
             sub_items = self.kids(sub['id'])
             txts = [x for x in sub_items if is_txt(x)]
-            note = self.read_text(txts[0]['id']) if txts else None
+            desc = (sub.get('description') or '').replace('\r\n', '\n').strip()
+            note = self.read_text(txts[0]['id']) if txts else (desc or None)       # 沒有 .txt → 日期資料夾的「說明」
             old = next((t['note'] for t in iv['timeline'] if t['date'] == date and t.get('note')), '')
+            target = ('txt', txts[0]['id']) if txts else ('desc', sub['id'])
+            we = [t for t in iv['timeline'] if t['date'] == date and t.get('_we')]
+            if we:                                         # 網站上改過這天的日記 → 以網站為準,同步時寫回 Drive
+                web = we[0].get('note') or ''
+                if (note or '') != web: self.diary_writes.append((target, web, date))
+                else: self.diary_ok.add(date)
+                note = web
+            elif note is None and old:                     # 只存在資料庫的日記文字(例:從 PlantDex 搬來的)→ 寫進日期資料夾的「說明」
+                self.diary_writes.append((target, old, date))
             for f in [x for x in sub_items if is_media(x)]:
                 self.seen[f['id']] = (dp, iv, 'timeline', f)
                 if f['id'] in self.known:
@@ -1167,6 +1226,7 @@ def diary_from_rows(plant, folder, indiv, photos):
         if x.get('kind') == 'mother': continue
         t = {'date': x.get('date') or '', 'tag': x.get('tag') or '', 'note': x.get('note') or '', 'photo': x['drive_id']}
         if x.get('is_video'): t['video'] = True
+        if x.get('web_edited'): t['_we'] = True            # 網站上改過的日記文字(寫回 Drive 成功後清掉)
         tl.append(t)
     dp = {'name': plant.get('name') or '日記', 'latin': '', 'category': '日記', 'date': plant.get('date') or '',
           'note': plant.get('note') or '', 'cover': plant.get('cover') or ''}
@@ -1192,7 +1252,7 @@ def diary_rows(dp):
         seen.add(t['photo'])
         rows['photos'].append({'drive_id': t['photo'], 'individual_id': DIARY_IID, 'kind': 'timeline', 'date': t.get('date') or '',
                                'tag': t.get('tag') or '', 'note': t.get('note') or '', 'sort': k, 'trashed': False,
-                               'is_video': bool(t.get('video'))})
+                               'is_video': bool(t.get('video')), 'web_edited': bool(t.get('_we'))})
     return rows
 
 
@@ -1249,6 +1309,229 @@ def push_diary(dp):
         return True
     except Exception as e:
         print('(日記寫入資料庫失敗:%s)' % e); return False
+
+
+# ---- 網站上改的東西寫回 Drive(2026-12-14):來源 · 母株、照片說明、日記文字 ----
+# 服務帳號不能在你的雲端硬碟「新建」檔案(Google 的限制),只能改既有的檔案與資料夾:
+#   * 來源 · 母株:有 .txt(母株夾 / 爬蟲夾)→ 改寫那份 .txt;沒有 → 寫進資料夾的「說明」(母株夾,沒有母株夾就寫個體 / 植物資料夾)
+#   * 照片說明:寫進那張照片的「說明」;你在 Drive 改照片說明,下次同步也會帶回網站
+#   * 日記文字:有 .txt → 改寫;沒有 → 寫進日期資料夾的「說明」
+MOTHER_MARK = re.compile(r'^\s*(來源|母株)\s*[:：]', re.M)
+
+
+def wb_hash(t): return hashlib.sha1((t or '').encode('utf-8')).hexdigest()[:16]
+
+
+def compose_mother(src, mot):
+    return '來源:%s\n母株:%s' % ((src or '').strip(), (mot or '').strip())
+
+
+def merge_desc(old, block):
+    """資料夾說明:原本就是同步寫的(有「來源:」「母株:」)或空的 → 整段換掉;原本是你寫的其他文字 → 保留,接在後面"""
+    old = (old or '').replace('\r\n', '\n').strip()
+    if not old or MOTHER_MARK.search(old):
+        keep = old[:MOTHER_MARK.search(old).start()].rstrip() if old and MOTHER_MARK.search(old) else ''
+        return (keep + '\n\n' if keep else '') + block
+    return old + '\n\n' + block
+
+
+def reptile_txt_with_source(txt, src):
+    """爬蟲 .txt:把「來源:」那幾行換成新的(其他行 = 入手日、體重紀錄不動);原本沒有就加在最後"""
+    src = ' / '.join(x.strip() for x in (src or '').split('\n') if x.strip())
+    lines = (txt or '').replace('\r\n', '\n').split('\n')
+    out, done = [], False
+    for ln in lines:
+        if re.match(r'^\s*(?:來源|購買|賣家)\s*[:：]', ln):
+            if not done and src: out.append('來源:' + src)
+            done = True; continue
+        out.append(ln)
+    while out and not out[-1].strip(): out.pop()
+    if not done and src: out.append('來源:' + src)
+    return '\n'.join(out)
+
+
+def mother_targets(p, tree, meta):
+    """這株每一格(個體編號)的來源 · 母株文字放在 Drive 的哪裡 -> {label: ('txt'|'desc', 檔案或資料夾 ID, 目前的說明)}"""
+    out = {}
+    if p.get('category') == REPTILE:
+        items = tree.get(p.get('fid'), [])
+        txts = [x['id'] for x in items if is_txt(x)]
+        out[''] = ('txts', txts, '') if txts else ('desc', p['fid'], (meta.get(p['fid']) or {}).get('description') or '')
+        return out
+    cells = [('', p.get('fid'))] + [(iv.get('label') or '', iv.get('folder')) for iv in p.get('individuals', []) if iv.get('label') and iv.get('folder')]
+    for lab, fid in cells:
+        if not fid: continue
+        mf = next((x for x in tree.get(fid, []) if x['mimeType'] == FOLDER and x['name'].strip() == '母株'), None)
+        if mf:
+            txts = [x for x in tree.get(mf['id'], []) if is_txt(x)]
+            out[lab] = ('txt', txts[0]['id'], '') if txts else ('desc', mf['id'], mf.get('description') or '')
+        else:
+            out[lab] = ('desc', fid, (meta.get(fid) or {}).get('description') or '')
+    return out
+
+
+def desc_mother_texts(data, tree):
+    """資料夾「說明」裡的來源 · 母株文字(同步寫回的,或你自己在 Drive 寫的)-> {(plant key, label): {'source','mother'}}。
+    .txt 一律優先(.txt 的文字在同步過程中讀,會蓋過這裡)"""
+    meta = {f['id']: f for v in tree.values() for f in v}
+    out = {}
+    for p in data.get('plants', []):
+        if p.get('category') == '日記' or not p.get('fid'): continue
+        for lab, (kind, fid, desc) in mother_targets(p, tree, meta).items():
+            if kind == 'desc' and MOTHER_MARK.search(desc or ''):
+                one = parse_mother_txt(desc[MOTHER_MARK.search(desc).start():].replace('\r\n', '\n'))
+                if p.get('category') == REPTILE: one = {'source': one['source'], 'mother': ''}
+                if one['source'] or one['mother']: out[(plant_key(p), lab)] = one
+    return out
+
+
+def writeback_sources(sync, drive, tree):
+    """網站上填 / 改的來源 · 母株文字 → 寫回 Drive;成功後資料庫的 web_edited 清掉、drive_source / drive_mother 跟著更新"""
+    url, key = os.environ.get('SUPABASE_URL'), os.environ.get('SUPABASE_SERVICE_KEY')
+    if not url or not key or DRY or not drive.creds: return
+    import requests
+    H = {'apikey': key, 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json',
+         'Content-Profile': 'swf', 'Accept-Profile': 'swf', 'Prefer': 'return=minimal'}
+    base = url.rstrip('/') + '/rest/v1/sources'
+    r = requests.get(base + '?select=*&limit=10000', headers=H, timeout=60)
+    if r.status_code != 200: print('(讀來源 · 母株文字失敗,這次不寫回 Drive)'); return
+    meta = {f['id']: f for v in tree.values() for f in v}
+    plants = {plant_key(p): p for p in sync.d['plants'] if p.get('category') != '日記' and p.get('fid')}
+    n, fail = 0, 0
+    for row in r.json():
+        pk, lab = row['plant_key'], row.get('label') or ''
+        p = plants.get(pk)
+        if not p: continue
+        web = ((row.get('source') or '').strip(), (row.get('mother') or '').strip())
+        mt = sync.mother_texts.get((pk, lab))
+        drv = ((mt or {}).get('source') or '', (mt or {}).get('mother') or '') if mt else ((row.get('drive_source') or '').strip(), (row.get('drive_mother') or '').strip())
+        if row.get('web_edited'): final = web
+        elif not any(drv) and any(web): final = web          # 只填在網站上、Drive 還沒有的 → 補寫進 Drive
+        else: continue
+        if p.get('category') == REPTILE: final = (final[0], '')
+        tg = mother_targets(p, tree, meta).get(lab)
+        if not tg: continue
+        try:
+            if final != drv:
+                kind, fid, desc = tg
+                if kind == 'txts':                      # 爬蟲:改有「來源:」那份 .txt(都沒有就改第一份),其他行不動
+                    texts = [(i, drive.read_text(i)) for i in fid]
+                    i, old = next((x for x in texts if re.search(r'^\s*(?:來源|購買|賣家)\s*[:：]', x[1], re.M)), texts[0])
+                    drive.write_text(i, reptile_txt_with_source(old, final[0]))
+                elif kind == 'txt':
+                    drive.write_text(fid, compose_mother(*final))
+                else:
+                    block = '來源:' + final[0] if p.get('category') == REPTILE else compose_mother(*final)
+                    drive.set_meta(fid, description=merge_desc(desc, block) if any(final) else
+                                   (desc[:MOTHER_MARK.search(desc).start()].rstrip() if MOTHER_MARK.search(desc or '') else desc))
+                n += 1
+                sync.log.append('→ Drive 來源 · 母株 %s %s' % (p['name'], lab))
+            sync.mother_texts[(pk, lab)] = {'source': final[0], 'mother': final[1]}
+            if row.get('web_edited'):
+                q = 'plant_key=eq.%s&label=eq.%s' % (requests.utils.quote(pk, safe=''), requests.utils.quote(lab, safe=''))
+                requests.patch(base + '?' + q, headers=H, timeout=60, data=json.dumps({'web_edited': False}).encode('utf-8'))
+        except Exception as e:
+            fail += 1; print('(來源 · 母株 %s %s 寫回 Drive 失敗,下次再試:%s)' % (p['name'], lab, str(e)[:160]))
+    if n or fail: print('來源 · 母株文字寫回 Drive:%d 筆%s' % (n, ',失敗 %d 筆' % fail if fail else ''))
+
+
+def writeback_notes(sync, drive, tree, limit=800):
+    """照片說明 ↔ 照片在 Drive 的「說明」(三方比對:appProperties 記著上次同步寫的內容)
+       * 網站改了 → 寫進 Drive;Drive 改了(網站沒改)→ 帶回網站;兩邊都改了 → 以網站為準"""
+    if DRY or not drive.creds: return
+    meta = {f['id']: f for v in tree.values() for f in v if is_media(f)}
+    wrote = took = fail = 0
+    for p in sync.d['plants']:
+        if p.get('category') == '日記': continue          # 日記的文字是一整天的,另外處理
+        for iv in p.get('individuals', []):
+            for t in iv.get('timeline', []):
+                f = meta.get(t.get('photo'))
+                if not f: continue
+                N = (t.get('note') or '').replace('\r\n', '\n').strip()
+                D = (f.get('description') or '').replace('\r\n', '\n').strip()
+                H = (f.get('appProperties') or {}).get('swfNote')
+                if N == D: continue
+                d_ours, n_same = H is not None and H == wb_hash(D), H is not None and H == wb_hash(N)
+                try:
+                    if D and not d_ours and (not N or n_same):      # 你在 Drive 寫 / 改了照片說明 → 帶回網站
+                        t['note'] = D; took += 1
+                        drive.set_meta(f['id'], props={'swfNote': wb_hash(D)})
+                        sync.log.append('← Drive 照片說明 %s %s' % (p['name'], iv.get('label') or ''))
+                    else:
+                        if wrote >= limit: continue
+                        drive.set_meta(f['id'], description=N, props={'swfNote': wb_hash(N)}); wrote += 1
+                except Exception as e:
+                    fail += 1; print('(照片 %s 說明寫回 Drive 失敗:%s)' % (f['id'], str(e)[:160]))
+    if wrote or took or fail:
+        print('照片說明:寫進 Drive %d 張、從 Drive 帶回 %d 張%s' % (wrote, took, ',失敗 %d 張' % fail if fail else ''))
+    sync.n['notes'] += took
+
+
+def writeback_diary(sync, drive):
+    """日記文字寫回 Drive(.txt 或日期資料夾的說明);成功的日期清掉「網站改過」的標記"""
+    if DRY or not drive.creds: return
+    dp = next((p for p in sync.d['plants'] if p.get('category') == '日記'), None)
+    if not dp: return
+    ok, fail = set(sync.diary_ok), 0
+    for (kind, fid), text, date in sync.diary_writes:
+        try:
+            if kind == 'txt': drive.write_text(fid, text)
+            else: drive.set_meta(fid, description=text)
+            ok.add(date); sync.log.append('→ Drive 日記文字 %s' % date)
+        except Exception as e:
+            fail += 1; print('(日記 %s 寫回 Drive 失敗,下次再試:%s)' % (date, str(e)[:160]))
+    for t in dp['individuals'][0]['timeline']:
+        if t.get('_we') and t['date'] in ok: t.pop('_we', None)
+    if sync.diary_writes: print('日記文字寫回 Drive:%d 天%s' % (len(sync.diary_writes) - fail, ',失敗 %d 天' % fail if fail else ''))
+
+
+def greenhouse_rows(items, read_text=None):
+    """溫室資料夾的檔案 -> swf.greenhouse_files 的列(資料夾本身不列;.txt 連內容,最多 20000 字)"""
+    rows = []
+    for path, f in items:
+        if f['mimeType'] == FOLDER: continue
+        body = None
+        if read_text and is_txt(f):
+            try: body = read_text(f['id'])[:20000]
+            except Exception as e: body = '(讀不到內容:%s)' % str(e)[:100]
+        rows.append({'drive_id': f['id'], 'name': f['name'], 'mime': f.get('mimeType'), 'section': path.split('/')[0] if path else '',
+                     'path': path, 'size': int(f['size']) if f.get('size') else None, 'modified': f.get('modifiedTime'), 'body': body})
+    return rows
+
+
+def sync_greenhouse(drive):
+    """溫室:讀 Drive「溫室」整個資料夾 → 確保全部私人(連照片也不公開)→ 清單寫進 swf.greenhouse_files(只有管理者讀得到)"""
+    if not drive.creds: return
+    try:
+        items = drive.list_tree(GREENHOUSE_ROOT)
+    except RuntimeError as e:
+        print('(讀不到「溫室」資料夾,略過:請確認已分享給服務帳號 %s)' % drive.email); return
+    pub = [f['id'] for _, f in items if 'anyoneWithLink' in (f.get('permissionIds') or [])]
+    if not DRY:
+        k = drive.unpublish(pub + [GREENHOUSE_ROOT])
+        if k: print('溫室:收回 %d 個公開連結' % k)
+    rows = greenhouse_rows(items, drive.read_text)
+    print('溫室:%d 個檔案' % len(rows))
+    url, key = os.environ.get('SUPABASE_URL'), os.environ.get('SUPABASE_SERVICE_KEY')
+    if not url or not key or DRY: return
+    try:
+        import requests
+        H = {'apikey': key, 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json',
+             'Content-Profile': 'swf', 'Accept-Profile': 'swf', 'Prefer': 'resolution=merge-duplicates,return=minimal'}
+        b = url.rstrip('/') + '/rest/v1/greenhouse_files'
+        now = datetime.now(timezone.utc).isoformat()
+        for r in rows: r['synced_at'] = now
+        if rows:
+            r = requests.post(b, headers=H, timeout=60, data=json.dumps(rows, ensure_ascii=False).encode('utf-8'))
+            if r.status_code >= 300:
+                print('(溫室寫入資料庫失敗:%s %s;還沒執行 swf_014_greenhouse.sql?)' % (r.status_code, r.text[:200])); return
+        have = requests.get(b + '?select=drive_id&limit=10000', headers=H, timeout=60)
+        keep = {x['drive_id'] for x in rows}
+        for x in (have.json() if have.status_code == 200 else []):
+            if x['drive_id'] not in keep:
+                requests.delete(b + '?drive_id=eq.' + requests.utils.quote(x['drive_id'], safe=''), headers=H, timeout=60)
+    except Exception as e:
+        print('(溫室寫入資料庫失敗,不影響同步:%s)' % e)
 
 
 def push_label_moves(sync):
@@ -1336,7 +1619,9 @@ def main():
     if len(tree) < 50 or files < 500:
         print('讀到的內容異常地少(可能是金鑰或分享權限問題),為安全起見不做任何變更。'); sys.exit(1)
     try:
-        s = Sync(data, tree, drive.read_text, kb, denied=getattr(drive, 'denied_ids', set()), sources=fetch_sources()).run()
+        sy = Sync(data, tree, drive.read_text, kb, denied=getattr(drive, 'denied_ids', set()), sources=fetch_sources())
+        sy.mother_texts.update(desc_mother_texts(data, tree))     # 資料夾「說明」裡的來源 · 母株文字(.txt 會再蓋過)
+        s = sy.run()
     except Exception as e:
         push_supabase(None, 'error', str(e)); raise
     print('結果:' + s.summary())
@@ -1360,10 +1645,15 @@ def main():
         except Exception as e:
             print('(收回資料夾公開連結失敗,下次同步再試:%s)' % e)
         try:
-            seen, done = drive.publish_media(force=PUBLISH_ALL)
+            site_media = {f['id'] for v in tree.values() for f in v if is_media(f)}
+            seen, done = drive.publish_media(force=PUBLISH_ALL, only=site_media)
             print('照片公開連結:檢查 %d 張,新設 %d 張%s' % (seen, done, '(全部重設)' if PUBLISH_ALL else ''))
         except Exception as e:
             print('(設定照片公開連結失敗,下次同步再補:%s)' % e)
+        sync_greenhouse(drive)                  # 溫室資料(只進後台)
+        for fn, args in ((writeback_notes, (s, drive, tree)), (writeback_diary, (s, drive)), (writeback_sources, (s, drive, tree))):
+            try: fn(*args)                      # 網站上改的照片說明 / 日記文字 / 來源 · 母株 → 寫回 Drive
+            except Exception as e: print('(%s 失敗,下次同步再試:%s)' % (fn.__name__, e))
     dp = split_diary(s.d)                       # 日記不寫進公開的 data.json,改寫進資料庫
     if dp: push_diary(dp)                       # 每次都對齊一次(私人 / 公開只影響誰讀得到,不影響這裡)
     new = json.dumps(s.d, ensure_ascii=False, indent=2)

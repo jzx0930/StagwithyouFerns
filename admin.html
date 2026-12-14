@@ -119,14 +119,22 @@
       .row .btn.sm{padding:7px 12px;font-size:13.5px}
       .chip{padding:5px 12px}
     }
+    .gh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+    .gh-item{display:flex;flex-direction:column;gap:4px;min-width:0}
+    .gh-thumb{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:rgba(255,255,255,.03)}
+    .gh-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+    .gh-ic{font-size:34px;opacity:.7}
+    .gh-name{font-size:14px;word-break:break-all}
+    .gh-item.txt{grid-column:1/-1}
+    .gh-body{white-space:pre-wrap;word-break:break-word;margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:13px/1.6 inherit;max-height:420px;overflow:auto}
   </style>
 </head>
 <body>
   <div class="wrap" id="root"><p class="mute">載入中…</p></div>
   <script src="config/supabase.js?v=3"></script>
-  <script src="js/backend.js?v=9"></script>
+  <script src="js/backend.js?v=10"></script>
   <script src="js/auth.js?v=3"></script>
-  <script src="js/edit.js?v=23"></script>
-  <script src="js/admin.js?v=27"></script>
+  <script src="js/edit.js?v=24"></script>
+  <script src="js/admin.js?v=28"></script>
 </body>
 </html>

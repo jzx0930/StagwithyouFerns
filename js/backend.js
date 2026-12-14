@@ -102,7 +102,8 @@
     var notes = {}; (t.plant_notes || []).forEach(function (n) { if (nameOf[n.plant_key]) notes[nameOf[n.plant_key]] = n.body; });
     var sources = {}; (t.sources || []).forEach(function (s) {
       var nm = nameOf[s.plant_key]; if (!nm) return;
-      (sources[nm] = sources[nm] || {})[s.label || ''] = { source: s.source || '', mother: s.mother || '', driveSource: s.drive_source || '', driveMother: s.drive_mother || '' };
+      (sources[nm] = sources[nm] || {})[s.label || ''] = { source: s.source || '', mother: s.mother || '',   // 網站改過、還沒同步寫回 Drive → 先顯示網站的
+        driveSource: s.web_edited ? s.source || '' : s.drive_source || '', driveMother: s.web_edited ? s.mother || '' : s.drive_mother || '' };
     });
     var articles = (t.articles || []).slice().sort(bySort).map(function (a) {
       var o = { id: a.id, cat: a.cat, group: a.grp || '', title: a.title, lead: a.lead || '', body: a.body || [] };

@@ -138,7 +138,7 @@
     if (indiv && ivs.indexOf(indiv) < 0) ivs = [indiv];          // 從植物頁開(指定個體)時只編這一個
     var cur = indiv || ivs.filter(function (iv) { return startLabel && (iv.label || '') === startLabel; })[0] || ivs[0];
     function cell(iv) { return (window.PLANT_SOURCES && window.PLANT_SOURCES[plant.name] && window.PLANT_SOURCES[plant.name][iv.label || '']) || {}; }
-    function val(iv) { var s = cell(iv); return { source: s.source || '', mother: s.mother || '' }; }
+    function val(iv) { var s = cell(iv); return { source: s.driveSource || s.source || '', mother: s.driveMother || s.mother || '' }; }   // 顯示目前生效的文字(Drive 的優先),改了就整段換掉
     // 多個個體一起填:切換個體時先把目前這格的內容暫存(drafts),最後按一次「儲存」全部一起存
     var drafts = {}, M = null;
     function box() { return M && M.el; }
@@ -176,8 +176,7 @@
     M = modal({
       keepOpen: true,   // 儲存後不關視窗,方便接著改
       title: '來源 · 母株:' + plant.name + (indiv ? ' ' + (indiv.label || '') : ''),
-      hint: '🔒 這些文字只有你登入後看得到,訪客看不到。\n如果這個個體在 Drive 的「母株」資料夾放了 .txt,會優先顯示那份文字' +
-        ((cell(cur).driveSource || cell(cur).driveMother) ? '(這個個體目前就有:' + [cell(cur).driveSource, cell(cur).driveMother].filter(Boolean).join(' / ').slice(0, 60) + ')。' : '。'),
+      hint: '🔒 這些文字只有你登入後看得到,訪客看不到。\n存檔後,下次同步會一起寫回雲端硬碟:有「母株」資料夾的 .txt 就改寫那份 .txt,沒有就寫進資料夾的「說明」(爬蟲寫進資料夾裡的 .txt「來源:」那行)。',
       fields: fields,
       beforeClose: function () { stash(); return !nDirty() || window.confirm('還有 ' + nDirty() + ' 個個體改了沒有儲存,確定要關閉嗎?'); },
       onSave: function () {
@@ -185,12 +184,12 @@
         var idx = Object.keys(drafts);
         if (!idx.length) return Promise.resolve();
         // 只存在資料庫(只有管理者讀得到),不寫回任何公開檔案;改過的個體一次送出
-        var rows = idx.map(function (i) { return { plant_key: plant.key, label: ivs[+i].label || '', source: drafts[i].source.trim(), mother: drafts[i].mother.trim() }; });
+        var rows = idx.map(function (i) { return { plant_key: plant.key, label: ivs[+i].label || '', source: drafts[i].source.trim(), mother: drafts[i].mother.trim(), web_edited: true }; });
         return A.api('POST', 'sources?on_conflict=plant_key,label', rows, UPSERT).then(mustHit).then(function () {
           var S = window.PLANT_SOURCES = window.PLANT_SOURCES || {};
           rows.forEach(function (row, k) {
             var o = (S[plant.name] = S[plant.name] || {})[row.label] = Object.assign({}, cell(ivs[+idx[k]]));
-            o.source = row.source; o.mother = row.mother;
+            o.source = row.source; o.mother = row.mother; o.driveSource = row.source; o.driveMother = row.mother;   // 同步寫回 Drive 前先顯示新的
           });
           drafts = {}; mark();
           var x = val(cur), b = box();                             // 存的時候前後空白會被拿掉,畫面跟著更新
@@ -213,7 +212,8 @@
       var S = {};
       (rows || []).forEach(function (r) {
         var nm = name[r.plant_key]; if (!nm) return;
-        (S[nm] = S[nm] || {})[r.label || ''] = { source: r.source || '', mother: r.mother || '', driveSource: r.drive_source || '', driveMother: r.drive_mother || '' };
+        (S[nm] = S[nm] || {})[r.label || ''] = { source: r.source || '', mother: r.mother || '',   // 網站改過、還沒同步寫回 Drive → 先顯示網站的
+          driveSource: r.web_edited ? r.source || '' : r.drive_source || '', driveMother: r.web_edited ? r.mother || '' : r.drive_mother || '' };
       });
       var changed = JSON.stringify(S) !== JSON.stringify(window.PLANT_SOURCES || {});
       window.PLANT_SOURCES = S;
@@ -275,6 +275,24 @@
         }, function (e) {
           if (/web_edited/.test((e && e.message) || '')) throw new Error('資料庫還沒升級,請先在 Supabase 執行 swf_006_photo_notes.sql。');
           throw e;
+        });
+      }
+    });
+  }
+
+  // 日記:某一天的文字(那天每張照片的 note 都是這段文字);存在資料庫並標 web_edited,同步時寫回 Drive 的 .txt / 日期資料夾說明
+  function diaryNote(date, entries, done) {
+    if (!date || !entries || !entries.length) throw new Error('這一天沒有照片,沒辦法存日記文字。');
+    var cur = ''; entries.forEach(function (e) { if (!cur && e.note) cur = e.note; });
+    modal({
+      title: '日記:' + date, hint: '🔒 日記設成私人時只有你看得到。存檔後,下次同步會寫回雲端硬碟:那天的資料夾有 .txt 就改寫它,沒有就寫進日期資料夾的「說明」。',
+      fields: [{ key: 'note', label: '這一天的日記', type: 'area', rows: 10, value: cur }],
+      onSave: function (v) {
+        var note = v.note.replace(/\r/g, '').replace(/\s+$/, '').replace(/^\s*\n/, '');
+        if (note.length > 5000) throw new Error('日記太長了(最多 5000 字)。');
+        return A.api('PATCH', 'photos?individual_id=eq.DIARY-000&date=eq.' + enc(date), { note: note, web_edited: true }, 'return=representation').then(mustHit).then(function () {
+          entries.forEach(function (e) { e.note = note; });
+          if (done) done();
         });
       }
     });
@@ -633,7 +651,7 @@
   function safe(fn) { return function () { try { return fn.apply(null, arguments); } catch (e) { modal({ title: '無法編輯', hint: e.message }); } }; }
 
   window.SWFEdit = { ready: ready, modal: modal, login: login, account: account, note: safe(note), sources: safe(sources), setCover: setCover,
-    coverPicker: safe(coverPicker), photoNote: safe(photoNote), loadMothers: loadMothers, loadSources: loadSources, setMotherPublic: setMotherPublic, article: safe(article), removeArticle: safe(removeArticle),
+    coverPicker: safe(coverPicker), photoNote: safe(photoNote), diaryNote: safe(diaryNote), loadMothers: loadMothers, loadSources: loadSources, setMotherPublic: setMotherPublic, article: safe(article), removeArticle: safe(removeArticle),
     loadPrivate: loadPrivate, mergePrivate: mergePrivate, clearPrivate: clearPrivate,
     loadDiary: loadDiary, dropDiary: dropDiary, setDiaryPublic: setDiaryPublic,
     about: safe(about), moveArticle: moveArticle,

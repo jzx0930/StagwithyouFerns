@@ -235,7 +235,7 @@ def main():
     pl = get('plants?select=key,cover,cover_locked&web_edited=eq.true')
     iv = get('individuals?select=*&web_edited=eq.true')      # * :含 mother_public(swf_007 之前沒有這個欄位也讀得到)
     # 照片說明:photos 的 web_edited 欄位是 swf_006 才加的,還沒執行時當作沒有
-    r = requests.get(base + 'photos?select=drive_id,note&web_edited=eq.true&limit=10000', headers=H, timeout=60)
+    r = requests.get(base + 'photos?select=drive_id,note&web_edited=eq.true&individual_id=neq.DIARY-000&limit=10000', headers=H, timeout=60)   # 日記的「網站改過」標記留給同步(寫回 Drive 後才清)
     ph = r.json() if r.status_code == 200 else []
     if pl or iv or ph:
         raw = read('data.json'); data = json.loads(raw)
