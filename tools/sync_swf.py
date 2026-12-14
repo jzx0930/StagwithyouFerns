@@ -36,6 +36,7 @@ PUBLISH_ALL = '--publish-all' in sys.argv
 DRIVE_ROOT = '1B_lSq655LqMXjyR0iCDWXkZPw15udEqH'       # 植物照片
 REPTILE_ROOT = '1b5-8vOAUIFtk-169z_6Kbh1TGAU-a5g9'     # 爬蟲(我的雲端硬碟/爬蟲):「名字-品種」= 已擁有;只有品種 = 目標
 GREENHOUSE_ROOT = '1UniZjr_rvex6pg1sfqpjwR2TdAo41JTf'  # 設計圖(我的雲端硬碟/設計圖,原名「溫室」):溫室電路圖、架構圖、網站架構…只進後台,照片絕不公開
+BACKUP_ROOT = '11RuCyRWNzwJFv48fGF2nbKSTPKr1VD7y'      # SWF私人備份/同步備份:7 個檔案(同步備份-1-週一.json … -7-週日.json),每次同步覆寫當天那份
 REPTILE = '爬蟲'                                         # data.json 的 category;ID 前綴 RP
 CAT_GENUS = {'鹿角蕨': 'Platycerium', '棒槌': 'Pachypodium', '龍舌蘭': 'Agave'}   # 單屬分類(無屬名夾)
 MIXED = {'仙人掌', '大戟', '塊根', '多肉', '觀葉', '食蟲植物'}                                  # 有屬名夾的分類
@@ -149,8 +150,10 @@ class Drive:
 
     def write_text(self, fid, text):
         """覆寫一個已經存在的 .txt 內容(檔案仍是你的;服務帳號不能新建檔案,只能改既有的)。Drive 會保留舊版本可還原"""
-        self._req('PATCH', 'https://www.googleapis.com/upload/drive/v3/files/' + fid, {'uploadType': 'media', 'fields': 'id'},
-                  raw=(text.rstrip('\n') + '\n').replace('\n', '\r\n').encode('utf-8'), ctype='text/plain; charset=utf-8')
+        self.write_raw(fid, (text.rstrip('\n') + '\n').replace('\n', '\r\n').encode('utf-8'), 'text/plain; charset=utf-8')
+
+    def write_raw(self, fid, data, ctype):
+        self._req('PATCH', 'https://www.googleapis.com/upload/drive/v3/files/' + fid, {'uploadType': 'media', 'fields': 'id'}, raw=data, ctype=ctype)
 
     def unpublish(self, ids):
         """拿掉這些檔案的「知道連結的任何人」(設計圖資料夾的照片 / PDF 用);本來就沒有的不算。回傳拿掉的數量"""
@@ -1499,6 +1502,47 @@ def greenhouse_rows(items, read_text=None):
     return rows
 
 
+BACKUP_TABLES = [            # 和 tools/backup_private.ps1 相同:只存在資料庫的私人資料
+    ('sources', 'select=*'), ('articles', 'select=*&admin_only=eq.true'), ('article_cats', 'select=*&admin_only=eq.true'),
+    ('comments', 'select=*'), ('inquiries', 'select=*'), ('auctions', 'select=*'), ('bids', 'select=*'), ('favorites', 'select=*'),
+    ('views', 'select=*'), ('photos', 'select=*&individual_id=eq.DIARY-000'), ('settings', 'select=*')]
+WEEK_ZH = '一二三四五六日'
+
+
+def backup_private(drive):
+    """每次同步(手動或自動)開始前,把資料庫的私人資料存一份到雲端硬碟「SWF私人備份/同步備份」。
+    服務帳號不能新建檔案 → 7 個檔案輪流覆寫(依星期幾);舊版本 Drive 會保留(檔案資訊 → 版本,約 30 天)。
+    只在 log 印筆數,內容不印。失敗不影響同步"""
+    url, key = os.environ.get('SUPABASE_URL'), os.environ.get('SUPABASE_SERVICE_KEY')
+    if not url or not key or DRY or not drive.creds: return
+    try:
+        import requests
+        H = {'apikey': key, 'Authorization': 'Bearer ' + key, 'Accept-Profile': 'swf'}
+        b = url.rstrip('/') + '/rest/v1/'
+        now = datetime.now(TPE)
+        out = {'backup_at': now.strftime('%Y-%m-%d %H:%M:%S'), 'by': 'sync_swf.py(%s)' % ('手動' if os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch' else '自動'),
+               'tables': {}}
+        counts = []
+        for t, q in BACKUP_TABLES:
+            rows, off = [], 0
+            while True:
+                r = requests.get(b + '%s?%s&limit=1000&offset=%d' % (t, q, off), headers=H, timeout=60)
+                if r.status_code != 200: rows = None; break
+                page = r.json(); rows += page
+                if len(page) < 1000: break
+                off += 1000
+            if rows is None: counts.append('%s 讀取失敗' % t); continue
+            out['tables'][t] = rows; counts.append('%s %d' % (t, len(rows)))
+        if not out['tables']: print('(私人備份:資料庫全部讀不到,這次沒有寫)'); return
+        slot = '同步備份-%d-週%s' % (now.isoweekday(), WEEK_ZH[now.isoweekday() - 1])
+        files = [f for f in drive._list_one(BACKUP_ROOT) if f['name'].startswith(slot)]
+        if not files: print('(私人備份:「同步備份」資料夾裡找不到 %s.json,這次沒有寫)' % slot); return
+        drive.write_raw(files[0]['id'], json.dumps(out, ensure_ascii=False, indent=1).encode('utf-8'), 'application/json; charset=utf-8')
+        print('私人備份:已寫入 SWF私人備份/同步備份/%s(%s)' % (files[0]['name'], '、'.join(counts)))
+    except Exception as e:
+        print('(私人備份失敗,不影響同步:%s)' % str(e)[:200])
+
+
 def make_thumb(drive, f, size=480):
     """設計圖檔案的小縮圖(data:image/jpeg;base64,…,存進資料庫;檔案本身保持私人,後台不用登入 Google 也看得到)。
     先用 Drive 的縮圖連結(PDF、HEIC 也有),不行再下載圖片自己縮。做不出來回 None"""
@@ -1643,6 +1687,7 @@ def main():
     kb = open(kj, encoding='utf-8').read()
     drive = Drive(key, sa)
     print('Drive 讀取方式:' + ('服務帳號 ' + drive.email if drive.creds else 'API 金鑰(資料夾必須公開)'))
+    backup_private(drive)                       # 每次同步前先把資料庫的私人資料備份到雲端硬碟(SWF私人備份/同步備份)
     tree = walk(drive, DRIVE_ROOT)
     try:
         rt = walk(drive, REPTILE_ROOT, '爬蟲')               # 爬蟲世界(讀不到就略過,不影響植物)
