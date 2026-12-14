@@ -544,7 +544,9 @@
       if (hf && hf.body) {
         var ov = document.createElement('div'); ov.className = 'gh-view';
         ov.innerHTML = '<div class="gh-bar"><b>' + esc(hf.name) + '</b><span class="sp"></span><button class="btn sm" data-x="1">關閉(Esc)</button></div>';
-        var fr = document.createElement('iframe'); fr.setAttribute('sandbox', 'allow-scripts'); fr.srcdoc = hf.body; ov.appendChild(fr);
+        var fr = document.createElement('iframe'); fr.setAttribute('sandbox', 'allow-scripts'); // 檢視器裡的 #段落 連結:直接捲動(不然會被當成 admin.html#… 而跳到登入頁)
+        var fix = '<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^=\'#\']");if(!a)return;e.preventDefault();var el=document.getElementById(a.getAttribute("href").slice(1));if(el)el.scrollIntoView({behavior:"smooth",block:"start"});},true);<\/script>';
+        fr.srcdoc = /<\/body>/i.test(hf.body) ? hf.body.replace(/<\/body>/i, fix + '</body>') : hf.body + fix; ov.appendChild(fr);
         var close = function () { ov.remove(); document.removeEventListener('keydown', onk); };
         var onk = function (ev) { if (ev.key === 'Escape') close(); };
         ov.querySelector('[data-x]').onclick = close; document.addEventListener('keydown', onk);
