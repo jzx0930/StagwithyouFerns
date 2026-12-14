@@ -4639,7 +4639,7 @@
             {
               "date": "2025.08.28",
               "tag": "#02",
-              "note": "",
+              "note": "Screenshot",
               "photo": "1piGVzkb5yzsIxap-HPlki8FuuWDMxFTL"
             },
             {
@@ -13302,7 +13302,7 @@
             {
               "date": "2026.10.14",
               "tag": "#01",
-              "note": "",
+              "note": "Screenshot",
               "photo": "1_fx9M53Pq4AOd0cWtDNmCr8k-hLcdtHx"
             },
             {
@@ -13330,7 +13330,7 @@
             {
               "date": "2026.10.14",
               "tag": "#02",
-              "note": "",
+              "note": "Screenshot",
               "photo": "1zFUyWfAoUw-MEaAW4TCwNAm4nV_Ud2Xh"
             }
           ],
@@ -14419,7 +14419,7 @@
             {
               "date": "2025.10.11",
               "tag": "",
-              "note": "",
+              "note": "Screenshot",
               "photo": "1Dp5cagk317t-ZxHqdHOy_vyRjlXl5lQn"
             },
             {
@@ -14665,7 +14665,7 @@
             {
               "date": "2025.08.28",
               "tag": "",
-              "note": "",
+              "note": "Screenshot",
               "photo": "1_0lQNmt4p-qvQWiZ7YztIv3HgsjQbCBT"
             },
             {
@@ -18453,9 +18453,9 @@
       "name": "麝狼",
       "latin": "麝香龜",
       "category": "爬蟲",
-      "date": "2026.12.13",
+      "date": "2026.12.11",
       "note": "",
-      "cover": "11Vk2dFAGL7SydaLA9p7MrMbhEdl4y0G_",
+      "cover": "17NmGwZmv3-zh4HV6TV_RZM_VoXqYxKCV",
       "individuals": [
         {
           "label": "",
@@ -18463,16 +18463,35 @@
           "cover": "",
           "timeline": [
             {
-              "date": "2026.12.13",
+              "date": "2026.12.11",
               "tag": "",
               "note": "",
               "photo": "11Vk2dFAGL7SydaLA9p7MrMbhEdl4y0G_"
             },
             {
-              "date": "2026.12.13",
+              "date": "2026.12.11",
               "tag": "",
               "note": "",
               "photo": "1emR5dnQ1q4xOjBkgLPeao8P2oGru9K4O"
+            },
+            {
+              "date": "2026.12.13",
+              "tag": "",
+              "note": "",
+              "photo": "17NmGwZmv3-zh4HV6TV_RZM_VoXqYxKCV"
+            },
+            {
+              "date": "2026.12.13",
+              "tag": "",
+              "note": "",
+              "photo": "1WbiFHfKOlgSsnAehHuEoHftyw2fe_Jre"
+            },
+            {
+              "date": "2026.12.14",
+              "tag": "",
+              "note": "",
+              "photo": "19KKGYbl8bL4Gr8_bhG4NHJETGG9w-2jT",
+              "video": true
             }
           ],
           "id": "RP-007-001"
