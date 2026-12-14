@@ -1455,7 +1455,7 @@
       '</div>' +
       '<div class="metrics" data-lay="detail.metrics">' + metricsHtml + '</div>' +
       (SOC && !diaryMode ? SOC.barHTML(sel) : '') +
-      (!diaryMode && cur.id ? '<div class="share-row"><span class="pill-btn share-btn" data-act="share" data-id="' + esc(cur.id) + '" role="button" tabindex="0">↗ 分享這株</span>' +
+      (!diaryMode && cur.id ? '<div class="share-row"><span class="pill-btn share-btn" data-act="share" data-id="' + esc(cur.id) + '" role="button" tabindex="0">' + (rep ? '↗ 分享這個寵物' : '↗ 分享這株') + '</span>' +
         ((cur.timeline || []).filter(function (x) { return x.photo && !x.video; }).length > 1 ? '<span class="pill-btn share-btn" data-act="slides" role="button" tabindex="0">▶ 幻燈片</span>' : '') + '</div>' : '') +
       (AUC && !diaryMode ? AUC.blockHTML(cur.id) : '') +
       shopRow(sel, state.selected, true) +
@@ -1648,7 +1648,8 @@
       var sid = t.getAttribute('data-id') || '', sp = curPlant();
       var surl = location.origin + location.pathname.replace(/[^\/]*$/, '') + 'p/' + encodeURIComponent(sid) + '.html';
       var stitle = (sp ? dispName(sp) : '') + ' · StagwithyouFerns';
-      var copied = function () { t.textContent = '✓ 已複製連結'; setTimeout(function () { t.textContent = '↗ 分享這株'; }, 1600); };
+      var label0 = t.textContent;                          // 植物「↗ 分享這株」、爬蟲「↗ 分享這個寵物」
+      var copied = function () { t.textContent = '✓ 已複製連結'; setTimeout(function () { t.textContent = label0; }, 1600); };
       if (navigator.share) navigator.share({ title: stitle, url: surl }).catch(function () {});
       else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(surl).then(copied, function () { window.prompt('複製這個連結:', surl); });
       else window.prompt('複製這個連結:', surl);

@@ -39,7 +39,7 @@
     '選擇個體': 'Choose individual', '目前個體': 'Individual', '入手 / 種植': 'Acquired', '入手': 'Acquired', '累積照片': 'Photos', '日期': 'Date',
     '本篇照片': 'Photos', '狀態': 'Status', '目標 · 還沒擁有': 'Wishlist · not owned yet', '未編號': 'Unnumbered',
     '這個個體的照片還在準備中,之後會補上。': 'Photos of this individual are coming soon.', '尚未加入照片': 'No photo yet',
-    '↗ 分享這株': '↗ Share', '✓ 已複製連結': '✓ Link copied', '▶ 幻燈片': '▶ Slideshow', '⇅ 直式': '⇅ Vertical', '⇆ 橫式': '⇆ Horizontal',
+    '↗ 分享這株': '↗ Share', '↗ 分享這個寵物': '↗ Share', '✓ 已複製連結': '✓ Link copied', '▶ 幻燈片': '▶ Slideshow', '⇅ 直式': '⇅ Vertical', '⇆ 橫式': '⇆ Horizontal',
     '來源': 'Source', '來源 · 母株': 'Source · Mother plant', '母株': 'Mother plant',
     '我的爬蟲世界': 'My Reptile World', '我的爬蟲': 'My reptiles', '目標清單': 'Wishlist', '進入我的爬蟲世界': 'Enter my Reptile World', '進入 →': 'Enter →',
     '還沒擁有': 'Not owned yet', '目標': 'Goal',
