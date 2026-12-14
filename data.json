@@ -1902,8 +1902,7 @@
             }
           ],
           "id": "PL-025-002",
-          "folder": "1E1wczjDS65ZnFAEIXdqWF0lwg4dkCslL",
-          "acquired": "2025.12.07"
+          "folder": "1E1wczjDS65ZnFAEIXdqWF0lwg4dkCslL"
         }
       ],
       "pid": "PL-025",
@@ -10894,8 +10893,7 @@
             }
           ],
           "id": "SU-007-002",
-          "folder": "1klvG5BT5C9mD-gCySk2agK_u1e6sX7Df",
-          "acquired": "2026.06.14"
+          "folder": "1klvG5BT5C9mD-gCySk2agK_u1e6sX7Df"
         },
         {
           "label": "#02",
@@ -16244,10 +16242,25 @@
       "name": "蜥蜴皮",
       "latin": "Copiapoa hypogaea ‘Lizard Skin’",
       "category": "仙人掌",
-      "date": "2026.10.28",
+      "date": "2026.12.13",
       "note": "",
-      "cover": "",
-      "individuals": [],
+      "cover": "1kh8nWqsxi9GCuka5SqUNPsv8Wh0_hUJI",
+      "individuals": [
+        {
+          "label": "",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.13",
+              "tag": "",
+              "note": "",
+              "photo": "1kh8nWqsxi9GCuka5SqUNPsv8Wh0_hUJI"
+            }
+          ],
+          "id": "CA-068-003"
+        }
+      ],
       "pid": "CA-068",
       "fid": "1koc9mNpXEf1lRj3yqCDAJdEjMxrLvbZb"
     },
@@ -18435,6 +18448,38 @@
       "individuals": [],
       "pid": "PL-081",
       "fid": "1Fc-hCa2d6-c9Q-5_ATCdxteZzVY9zC2h"
+    },
+    {
+      "name": "麝狼",
+      "latin": "麝香龜",
+      "category": "爬蟲",
+      "date": "2026.12.13",
+      "note": "",
+      "cover": "11Vk2dFAGL7SydaLA9p7MrMbhEdl4y0G_",
+      "individuals": [
+        {
+          "label": "",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.13",
+              "tag": "",
+              "note": "",
+              "photo": "11Vk2dFAGL7SydaLA9p7MrMbhEdl4y0G_"
+            },
+            {
+              "date": "2026.12.13",
+              "tag": "",
+              "note": "",
+              "photo": "1emR5dnQ1q4xOjBkgLPeao8P2oGru9K4O"
+            }
+          ],
+          "id": "RP-007-001"
+        }
+      ],
+      "pid": "RP-007",
+      "fid": "1gONHfyFMQxUpFcXR2GpiQzwdHHqvmK1P"
     }
   ],
   "_ids": {
@@ -18460,7 +18505,7 @@
       "FO": 17,
       "PA": 30,
       "AG": 33,
-      "RP": 6,
+      "RP": 7,
       "CR": 2
     },
     "speciesSlots": {
