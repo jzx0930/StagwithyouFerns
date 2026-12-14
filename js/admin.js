@@ -189,7 +189,7 @@
     E.setMotherPublic(ivs, on).then(function () { st.busy = false; view(); }, function (er) { st.busy = false; st.err = '沒有更新:' + er.message; view(); });
   }
 
-  // 溫室:Drive「溫室」資料夾(私人)的電路圖、架構圖…;只有管理者讀得到 swf.greenhouse_files
+  // 設計圖:Drive「設計圖」資料夾(私人,原名「溫室」)的溫室電路圖、架構圖、網站架構…;只有管理者讀得到 swf.greenhouse_files
   var GH_FOLDER = 'https://drive.google.com/drive/folders/1UniZjr_rvex6pg1sfqpjwR2TdAo41JTf';
   function ghIcon(m, n) {
     m = m || ''; n = (n || '').toLowerCase();
@@ -197,12 +197,11 @@
       : /spreadsheet|excel|\.xlsx?$|\.csv$/.test(m + n) ? '📊' : /document|word|\.docx?$/.test(m + n) ? '📃' : /drawing|presentation/.test(m) ? '📐' : '📦';
   }
   function ghTab() {
-    var head = '<div class="card"><h2>溫室資料</h2><p class="mute">電路圖、溫室架構圖等檔案放在雲端硬碟「我的雲端硬碟 / 溫室」(私人資料夾,只有你和同步機器人看得到),' +
-      '可以照用途開子資料夾(例:電路圖、溫室架構圖),子資料夾名稱就是這裡的分類。每天同步後出現在這裡;點檔案會在 Google 雲端硬碟開啟(可放大看細節)。' +
-      '縮圖要這個瀏覽器有登入擁有這些檔案的 Google 帳號才看得到。.txt 的內容會直接顯示。</p>' +
-      '<a class="btn sm pri" target="_blank" rel="noopener" href="' + GH_FOLDER + '">開啟雲端硬碟「溫室」資料夾</a></div>';
+    var head = '<div class="card"><h2>設計圖</h2><p class="mute">溫室電路圖、溫室架構圖、網站架構圖等檔案放在雲端硬碟「我的雲端硬碟 / 設計圖」(私人資料夾,只有你和同步機器人看得到),' +
+      '照用途開子資料夾,子資料夾名稱就是這裡的分類。每天同步後出現在這裡;點檔案會在 Google 雲端硬碟開啟(可放大看細節)。.txt 的內容會直接顯示。</p>' +
+      '<a class="btn sm pri" target="_blank" rel="noopener" href="' + GH_FOLDER + '">開啟雲端硬碟「設計圖」資料夾</a></div>';
     if (!st.ghOk) return head + '<div class="card"><p class="bad">資料庫還沒升級。請到 Supabase → SQL Editor 執行 <b>Docs/migrations/swf_014_greenhouse.sql</b>,再回來按「重新整理」。</p></div>';
-    if (!st.gh.length) return head + '<div class="card"><p class="mute">還沒有檔案。把檔案放進雲端硬碟的「溫室」資料夾,等下次同步(或到「同步」分頁手動執行)就會出現。</p></div>';
+    if (!st.gh.length) return head + '<div class="card"><p class="mute">還沒有檔案。把檔案放進雲端硬碟的「設計圖」資料夾,等下次同步(或到「同步」分頁手動執行)就會出現。</p></div>';
     var secs = []; st.gh.forEach(function (f) { if (secs.indexOf(f.section) < 0) secs.push(f.section); });
     secs.sort(function (a, b) { return !a ? -1 : !b ? 1 : a.localeCompare(b, 'zh-Hant'); });
     var cur = st.ghSec !== null && secs.indexOf(st.ghSec) >= 0 ? st.ghSec : null;
@@ -221,7 +220,8 @@
         return '<div class="gh-item' + (isTxt ? ' txt' : '') + '">' +
           (isTxt ? '<pre class="gh-body">' + esc(f.body) + '</pre>'
             : '<a class="gh-thumb" target="_blank" rel="noopener" href="' + url + '"><span class="gh-ic">' + ghIcon(f.mime, f.name) + '</span>' +
-              (pic ? '<img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(f.drive_id) + '&sz=w480" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</a>') +
+              (f.thumb && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(f.thumb) ? '<img src="' + f.thumb + '" alt="" loading="lazy">'      // 同步時做好的縮圖(swf_015)
+              : pic ? '<img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(f.drive_id) + '&sz=w480" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</a>') +
           '<a class="gh-name" target="_blank" rel="noopener" href="' + url + '">' + esc(f.name) + '</a>' +
           '<small class="mute">' + (f.modified ? when(f.modified) : '') + (f.size ? ' · ' + (f.size > 1048576 ? (f.size / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(f.size / 1024)) + ' KB') : '') + '</small></div>';
       }).join('') + '</div></div>';
@@ -510,7 +510,7 @@
     var newInq = st.inq.filter(function (x) { return x.status === 'new'; }).length;
     var nCm = st.tab === 'cm' ? 0 : cmNew();
     var nAuc = aucTodo();
-    var tabs = [['plants', '植物'], ['stats', '統計'], ['mother', '母株照片'], ['kb', '知識庫'], ['about', '關於頁'], ['auc', '競標' + (nAuc ? '<span class="badge">' + nAuc + '</span>' : '')], ['cm', '留言' + (nCm ? '<span class="badge">' + nCm + '</span>' : '')], ['inq', '詢問單' + (newInq ? '<span class="badge">' + newInq + '</span>' : '')], ['gh', '溫室'], ['sync', '同步' + (st.inbox.length ? '<span class="badge">' + st.inbox.length + '</span>' : '')]];
+    var tabs = [['plants', '植物'], ['stats', '統計'], ['mother', '母株照片'], ['kb', '知識庫'], ['about', '關於頁'], ['auc', '競標' + (nAuc ? '<span class="badge">' + nAuc + '</span>' : '')], ['cm', '留言' + (nCm ? '<span class="badge">' + nCm + '</span>' : '')], ['inq', '詢問單' + (newInq ? '<span class="badge">' + newInq + '</span>' : '')], ['gh', '設計圖'], ['sync', '同步' + (st.inbox.length ? '<span class="badge">' + st.inbox.length + '</span>' : '')]];
     root.innerHTML = '<header><h1>StagwithyouFerns 後台</h1><span class="sp"></span><span class="mute">' + esc(s.user.email || '') + '</span>' +
       '<a class="btn sm" href="index.html">回網站</a><button class="btn sm" data-a="reload">重新整理</button><button class="btn sm" data-a="out">登出</button></header>' +
       (st.err ? '<p class="err">' + esc(st.err) + '</p>' : '') +

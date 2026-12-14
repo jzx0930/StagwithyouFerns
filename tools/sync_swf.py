@@ -35,7 +35,7 @@ PUBLISH_ALL = '--publish-all' in sys.argv
 
 DRIVE_ROOT = '1B_lSq655LqMXjyR0iCDWXkZPw15udEqH'       # 植物照片
 REPTILE_ROOT = '1b5-8vOAUIFtk-169z_6Kbh1TGAU-a5g9'     # 爬蟲(我的雲端硬碟/爬蟲):「名字-品種」= 已擁有;只有品種 = 目標
-GREENHOUSE_ROOT = '1UniZjr_rvex6pg1sfqpjwR2TdAo41JTf'  # 溫室(我的雲端硬碟/溫室):電路圖、架構圖…只進後台,照片絕不公開
+GREENHOUSE_ROOT = '1UniZjr_rvex6pg1sfqpjwR2TdAo41JTf'  # 設計圖(我的雲端硬碟/設計圖,原名「溫室」):溫室電路圖、架構圖、網站架構…只進後台,照片絕不公開
 REPTILE = '爬蟲'                                         # data.json 的 category;ID 前綴 RP
 CAT_GENUS = {'鹿角蕨': 'Platycerium', '棒槌': 'Pachypodium', '龍舌蘭': 'Agave'}   # 單屬分類(無屬名夾)
 MIXED = {'仙人掌', '大戟', '塊根', '多肉', '觀葉', '食蟲植物'}                                  # 有屬名夾的分類
@@ -88,7 +88,7 @@ class Drive:
 
     def publish_media(self, force=False, only=None):
         """服務帳號模式:每張照片 / 影片都要「知道連結的人可檢視」(網站用圖片連結顯示);資料夾與文字檔不動(保持私人)。
-        only = 允許公開的檔案 ID(「植物照片」「爬蟲」底下的照片 / 影片);其他分享給服務帳號的資料夾(例如「溫室」)的照片絕不公開。
+        only = 允許公開的檔案 ID(「植物照片」「爬蟲」底下的照片 / 影片);其他分享給服務帳號的資料夾(例如「設計圖」)的照片絕不公開。
         force=False:只補還沒有的;force=True:每張都設一次(第一次改成私人資料夾前用)。回傳 (檢查張數, 新設張數)"""
         if not self.creds: return 0, 0
         from concurrent.futures import ThreadPoolExecutor
@@ -153,13 +153,13 @@ class Drive:
                   raw=(text.rstrip('\n') + '\n').replace('\n', '\r\n').encode('utf-8'), ctype='text/plain; charset=utf-8')
 
     def unpublish(self, ids):
-        """拿掉這些檔案的「知道連結的任何人」(溫室的照片 / PDF 用);本來就沒有的不算。回傳拿掉的數量"""
+        """拿掉這些檔案的「知道連結的任何人」(設計圖資料夾的照片 / PDF 用);本來就沒有的不算。回傳拿掉的數量"""
         n = 0
         for fid in ids:
             try:
                 self._req('DELETE', 'https://www.googleapis.com/drive/v3/files/%s/permissions/anyoneWithLink' % fid); n += 1
             except RuntimeError as e:
-                if ' 404' not in str(e)[:16]: print('  (溫室檔案 %s 拿掉公開連結失敗:%s)' % (fid, str(e)[:160]))
+                if ' 404' not in str(e)[:16]: print('  (設計圖檔案 %s 拿掉公開連結失敗:%s)' % (fid, str(e)[:160]))
         return n
 
     def list_tree(self, root):
@@ -171,7 +171,7 @@ class Drive:
                 tok = None
                 while True:
                     p = {'q': "'%s' in parents and trashed = false" % fid, 'pageSize': 1000,
-                         'fields': 'nextPageToken,files(id,name,mimeType,size,modifiedTime,permissionIds)'}
+                         'fields': 'nextPageToken,files(id,name,mimeType,size,modifiedTime,permissionIds,thumbnailLink)'}
                     if tok: p['pageToken'] = tok
                     j = self._req('GET', 'https://www.googleapis.com/drive/v3/files', p).json()
                     for f in j.get('files', []):
@@ -1486,7 +1486,7 @@ def writeback_diary(sync, drive):
 
 
 def greenhouse_rows(items, read_text=None):
-    """溫室資料夾的檔案 -> swf.greenhouse_files 的列(資料夾本身不列;.txt 連內容,最多 20000 字)"""
+    """設計圖資料夾的檔案 -> swf.greenhouse_files 的列(資料夾本身不列;.txt 連內容,最多 20000 字)"""
     rows = []
     for path, f in items:
         if f['mimeType'] == FOLDER: continue
@@ -1499,19 +1499,49 @@ def greenhouse_rows(items, read_text=None):
     return rows
 
 
+def make_thumb(drive, f, size=480):
+    """設計圖檔案的小縮圖(data:image/jpeg;base64,…,存進資料庫;檔案本身保持私人,後台不用登入 Google 也看得到)。
+    先用 Drive 的縮圖連結(PDF、HEIC 也有),不行再下載圖片自己縮。做不出來回 None"""
+    import io, base64
+    try:
+        from PIL import Image
+    except ImportError:
+        return None
+    raw = None
+    link = f.get('thumbnailLink')
+    if link:
+        try:
+            r = drive._req('GET', re.sub(r'=s\d+$', '=s%d' % size, link))
+            if (r.headers.get('Content-Type') or '').startswith('image/'): raw = r.content
+        except Exception:
+            raw = None
+    if raw is None and (f.get('mimeType') or '').split('/')[-1] in ('jpeg', 'png', 'webp', 'gif', 'bmp') and int(f.get('size') or 0) < 40e6:
+        try: raw = drive._req('GET', 'https://www.googleapis.com/drive/v3/files/' + f['id'], {'alt': 'media'}).content
+        except Exception: raw = None
+    if not raw: return None
+    try:
+        im = Image.open(io.BytesIO(raw)); im.thumbnail((size, size))
+        if im.mode not in ('RGB', 'L'):
+            bg = Image.new('RGB', im.size, 'white'); bg.paste(im.convert('RGBA'), mask=im.convert('RGBA').split()[-1]); im = bg
+        out = io.BytesIO(); im.convert('RGB').save(out, 'JPEG', quality=78, optimize=True)
+        return 'data:image/jpeg;base64,' + base64.b64encode(out.getvalue()).decode()
+    except Exception:
+        return None
+
+
 def sync_greenhouse(drive):
-    """溫室:讀 Drive「溫室」整個資料夾 → 確保全部私人(連照片也不公開)→ 清單寫進 swf.greenhouse_files(只有管理者讀得到)"""
+    """設計圖:讀 Drive「設計圖」(原名「溫室」)整個資料夾 → 確保全部私人(連照片也不公開)→ 清單寫進 swf.greenhouse_files(只有管理者讀得到)"""
     if not drive.creds: return
     try:
         items = drive.list_tree(GREENHOUSE_ROOT)
     except RuntimeError as e:
-        print('(讀不到「溫室」資料夾,略過:請確認已分享給服務帳號 %s)' % drive.email); return
+        print('(讀不到「設計圖」資料夾,略過:請確認已分享給服務帳號 %s)' % drive.email); return
     pub = [f['id'] for _, f in items if 'anyoneWithLink' in (f.get('permissionIds') or [])]
     if not DRY:
         k = drive.unpublish(pub + [GREENHOUSE_ROOT])
-        if k: print('溫室:收回 %d 個公開連結' % k)
+        if k: print('設計圖:收回 %d 個公開連結' % k)
     rows = greenhouse_rows(items, drive.read_text)
-    print('溫室:%d 個檔案' % len(rows))
+    print('設計圖:%d 個檔案' % len(rows))
     url, key = os.environ.get('SUPABASE_URL'), os.environ.get('SUPABASE_SERVICE_KEY')
     if not url or not key or DRY: return
     try:
@@ -1521,17 +1551,29 @@ def sync_greenhouse(drive):
         b = url.rstrip('/') + '/rest/v1/greenhouse_files'
         now = datetime.now(timezone.utc).isoformat()
         for r in rows: r['synced_at'] = now
+        old = requests.get(b + '?select=drive_id,modified,thumb&limit=10000', headers=H, timeout=60)   # 縮圖:檔案沒改過就沿用(thumb 欄位是 swf_015 加的)
+        has_thumb = old.status_code == 200
+        if has_thumb:
+            prev = {x['drive_id']: x for x in old.json()}
+            meta = {f['id']: f for _, f in items}; made = 0
+            for r in rows:
+                o = prev.get(r['drive_id'])
+                if o and o.get('thumb') and (o.get('modified') or '')[:19] == (r.get('modified') or '')[:19]: r['thumb'] = o['thumb']
+                else:
+                    r['thumb'] = make_thumb(drive, meta[r['drive_id']]) if r.get('body') is None else None
+                    made += bool(r['thumb'])
+            if made: print('設計圖:新做 %d 張縮圖' % made)
         if rows:
             r = requests.post(b, headers=H, timeout=60, data=json.dumps(rows, ensure_ascii=False).encode('utf-8'))
             if r.status_code >= 300:
-                print('(溫室寫入資料庫失敗:%s %s;還沒執行 swf_014_greenhouse.sql?)' % (r.status_code, r.text[:200])); return
+                print('(設計圖寫入資料庫失敗:%s %s;還沒執行 swf_014_greenhouse.sql?)' % (r.status_code, r.text[:200])); return
         have = requests.get(b + '?select=drive_id&limit=10000', headers=H, timeout=60)
         keep = {x['drive_id'] for x in rows}
         for x in (have.json() if have.status_code == 200 else []):
             if x['drive_id'] not in keep:
                 requests.delete(b + '?drive_id=eq.' + requests.utils.quote(x['drive_id'], safe=''), headers=H, timeout=60)
     except Exception as e:
-        print('(溫室寫入資料庫失敗,不影響同步:%s)' % e)
+        print('(設計圖寫入資料庫失敗,不影響同步:%s)' % e)
 
 
 def push_label_moves(sync):
@@ -1650,7 +1692,7 @@ def main():
             print('照片公開連結:檢查 %d 張,新設 %d 張%s' % (seen, done, '(全部重設)' if PUBLISH_ALL else ''))
         except Exception as e:
             print('(設定照片公開連結失敗,下次同步再補:%s)' % e)
-        sync_greenhouse(drive)                  # 溫室資料(只進後台)
+        sync_greenhouse(drive)                  # 設計圖資料夾(只進後台)
         for fn, args in ((writeback_notes, (s, drive, tree)), (writeback_diary, (s, drive)), (writeback_sources, (s, drive, tree))):
             try: fn(*args)                      # 網站上改的照片說明 / 日記文字 / 來源 · 母株 → 寫回 Drive
             except Exception as e: print('(%s 失敗,下次同步再試:%s)' % (fn.__name__, e))
