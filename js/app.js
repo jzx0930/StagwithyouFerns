@@ -278,32 +278,110 @@
     var n = noteOf(p);
     return /春秋型/.test(n) ? 'spring' : /冬型/.test(n) ? 'winter' : 'summer';
   }
+  // ---- 依實際氣溫的養護判斷(2026-12-14:月份不夠準,像暖冬時 12 月還很熱)----
+  // 地點:使用者的植物放在桃園與苗栗;氣溫來自 Open-Meteo(免金鑰),取「未來 3 天」白天最高溫 / 晚上最低溫的平均來判斷
+  var CARE_LOC = { taoyuan: { zh: '桃園', lat: 24.99, lon: 121.30 }, miaoli: { zh: '苗栗', lat: 24.56, lon: 120.82 } };
+  var wx = {};
+  function careLoc() {
+    if (!state.careLoc) { try { state.careLoc = localStorage.getItem('swf_care_loc') || ''; } catch (e) {} }
+    if (!CARE_LOC[state.careLoc]) state.careLoc = 'taoyuan';
+    return state.careLoc;
+  }
+  function loadWx(k) {
+    if (wx[k]) return;
+    var L = CARE_LOC[k]; wx[k] = { status: 'loading' };
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=' + L.lat + '&longitude=' + L.lon +
+          '&daily=temperature_2m_max,temperature_2m_min&current=temperature_2m&timezone=Asia%2FTaipei&forecast_days=7')
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) {
+        var dd = j.daily || {};
+        var days = (dd.time || []).map(function (t, i) { return { d: t, max: dd.temperature_2m_max[i], min: dd.temperature_2m_min[i] }; })
+          .filter(function (x) { return x.max != null && x.min != null; });
+        if (!days.length) throw new Error('no data');
+        var n3 = days.slice(0, 3);
+        wx[k] = { status: 'ok', days: days, now: j.current ? j.current.temperature_2m : null,
+                  day: Math.round(n3.reduce(function (a, x) { return a + x.max; }, 0) / n3.length),
+                  night: Math.round(n3.reduce(function (a, x) { return a + x.min; }, 0) / n3.length) };
+      })
+      .catch(function () { wx[k] = { status: 'err' }; })
+      .then(function () { if (state.view === 'care') render(); });
+  }
+  // 每組的適合溫度與判斷(一般參考值;d = 白天最高溫,n = 晚上最低溫)
+  var CARE_T = {
+    summer: { ideal: '白天 25–35°C / 晚上 15°C 以上', judge: function (d, n) {
+      if (n < 5) return ['保暖', '晚上低於 5°C:斷水、移到避風處防寒'];
+      if (n < 10) return ['休眠', '晚上低於 10°C:大致斷水或極少量給水,棒槌落葉是正常的'];
+      if (n < 15) return ['轉換', '晚上 10–15°C:拉長澆水間隔、停肥;剛甦醒的少量給水'];
+      if (d > 35) return ['遮陰', '白天超過 35°C:正午遮光、加強通風,清晨或傍晚澆水'];
+      return ['生長', '溫度剛好:澆透乾透、每 2–4 週薄肥,給足日照']; } },
+    tropic: { ideal: '白天 22–32°C / 晚上 18°C 以上', judge: function (d, n) {
+      if (n < 10) return ['保暖', '晚上低於 10°C:移到室內或避風處,減水、停肥'];
+      if (n < 15) return ['轉換', '晚上 10–15°C:生長變慢,拉長澆水間隔、停肥'];
+      if (d > 35) return ['遮陰', '白天超過 35°C:午後遮陰、增加噴霧與通風'];
+      if (n < 18) return ['生長', '偏涼:生長稍慢,水苔快乾再澆透,可施薄肥'];
+      return ['生長', '溫度剛好:旺盛生長,水苔快乾再澆透、施薄肥,注意通風']; } },
+    carniv: { ideal: '生長:白天 22–35°C / 晚上 15°C 以上;捕蠅草冬眠:白天 20°C 以下、晚上 2–10°C', judge: function (d, n) {
+      if (n < 2) return ['保暖', '晚上低於 2°C:防凍;捕蠅草短暫 0°C 可以,毛氈苔要移到避寒處'];
+      if (d < 20 && n < 12) return ['休眠', '冷涼:捕蠅草進入冬眠——介質保持微濕、放在戶外冷涼明亮處,不要搬進溫暖室內'];
+      if (n < 15) return ['轉換', '轉涼:生長變慢,腰水調低'];
+      if (d > 35) return ['遮陰', '白天超過 35°C:腰水勤換、別讓水溫過熱,午後稍微遮陰'];
+      return ['生長', '溫度剛好:全日照、盆底腰水,只用純水 / 雨水 / RO 水']; } },
+    winter: { ideal: '白天 15–25°C / 晚上 5–15°C', judge: function (d, n) {
+      if (n < 3) return ['保暖', '晚上低於 3°C:防凍'];
+      if (d > 30 || n > 22) return ['休眠', '太熱:夏眠——斷水,移到陰涼通風、避雨的地方'];
+      if (d > 27 || n > 18) return ['轉換', '偏熱:逐步減水,葉子變黃是在準備休眠'];
+      return ['生長', '溫度剛好:生長期,澆透乾透、施薄肥,全日照']; } },
+    spring: { ideal: '白天 18–28°C / 晚上 10–20°C', judge: function (d, n) {
+      if (n < 5) return ['休眠', '太冷:減水防寒'];
+      if (d > 32 || n > 24) return ['休眠', '太熱:夏季半休眠,減水、遮陰通風'];
+      if (d > 29 || n < 10) return ['轉換', '轉換期:控制水量、停肥'];
+      return ['生長', '溫度剛好:澆透乾透、施薄肥']; } }
+  };
+  var WEEK = ['日', '一', '二', '三', '四', '五', '六'];
   function renderCare() {
     var now = new Date().getMonth() + 1, m = state.careMonth || now;
+    var loc = careLoc(); loadWx(loc);
+    var w = wx[loc] || { status: 'loading' }, ok = w.status === 'ok';
     var groups = {};
     (state.data || []).forEach(function (p, i) {
       if (p.category === '日記' || p.category === REP || p.wish) return;
       (groups[careType(p)] = groups[careType(p)] || []).push({ p: p, i: i });
     });
-    var ST = { '生長': 'grow', '休眠': 'rest', '轉換': 'shift', '甦醒': 'wake', '保暖': 'rest' };
+    var ST = { '生長': 'grow', '休眠': 'rest', '轉換': 'shift', '甦醒': 'wake', '保暖': 'rest', '遮陰': 'shift' };
+    var stOf = function (k) { return ok ? CARE_T[k].judge(w.day, w.night) : CARE[k].m[m]; };
     var order = ['summer', 'tropic', 'carniv', 'winter', 'spring'].filter(function (k) { return groups[k]; });
-    order.sort(function (a, b) { var sa = /轉換|甦醒/.test(CARE[a].m[m][0]) ? 0 : 1, sb = /轉換|甦醒/.test(CARE[b].m[m][0]) ? 0 : 1; return sa - sb; });   // 這個月要換節奏的排前面
+    order.sort(function (a, b) { var sa = stOf(a)[0] === '生長' ? 1 : 0, sb = stOf(b)[0] === '生長' ? 1 : 0; return sa - sb; });   // 要改變照顧方式的排前面
     var cards = order.map(function (k) {
-      var c = CARE[k], mm = c.m[m], list = groups[k], nx = c.m[m % 12 + 1];
+      var c = CARE[k], mm = c.m[m], list = groups[k], st = stOf(k);
       return '<div class="care-card"><div class="care-top"><span class="care-ic">' + c.icon + '</span><div><div class="care-h">' + esc(c.zh) + '</div><div class="care-sub">' + esc(c.sub) + '</div></div>' +
-          '<span class="care-st st-' + ST[mm[0]] + '">' + esc(mm[0]) + '</span></div>' +
-        '<p class="care-tip">' + esc(mm[1]) + '</p>' +
-        (nx[0] !== mm[0] ? '<p class="care-next">下個月:' + esc(nx[0]) + ' — ' + esc(nx[1]) + '</p>' : '') +
+          '<span class="care-st st-' + ST[st[0]] + '">' + esc(st[0]) + '</span></div>' +
+        '<div class="care-range">🌡 適合:' + esc(CARE_T[k].ideal) + '</div>' +
+        '<p class="care-tip">' + esc(st[1]) + '</p>' +
+        (ok ? '<p class="care-next">' + m + ' 月參考:' + esc(mm[0]) + ' — ' + esc(mm[1]) + '</p>' : '') +
         '<details class="care-list"><summary>我的植物 · ' + list.length + ' 種</summary><div class="care-chips">' +
           list.map(function (x) { return '<span class="care-chip" data-act="open" data-i="' + x.i + '">' + esc(dispName(x.p)) + '</span>'; }).join('') + '</div></details></div>';
     }).join('');
-    var months = '<div class="care-months">' + [1,2,3,4,5,6,7,8,9,10,11,12].map(function (k) {
+    var locs = '<div class="care-locs">' + Object.keys(CARE_LOC).map(function (k) {
+      return '<span class="chip-s' + (k === loc ? ' on' : '') + '" data-act="care-loc" data-k="' + k + '" role="button" tabindex="0">📍 ' + CARE_LOC[k].zh + '</span>';
+    }).join('') + '</div>';
+    var wxBox = ok ?
+      '<div class="care-wx"><div class="cw-main"><div class="cw-col"><div class="cw-k">白天(最高溫)</div><div class="cw-v">' + w.day + '°C</div></div>' +
+        '<div class="cw-col"><div class="cw-k">晚上(最低溫)</div><div class="cw-v night">' + w.night + '°C</div></div>' +
+        (w.now != null ? '<div class="cw-col"><div class="cw-k">現在</div><div class="cw-v now">' + Math.round(w.now) + '°C</div></div>' : '') +
+        '<div class="cw-note">' + CARE_LOC[loc].zh + '未來 3 天平均,下面每一組依這個溫度判斷</div></div>' +
+        '<div class="cw-days">' + w.days.map(function (x) {
+          var dt = new Date(x.d + 'T00:00:00');
+          return '<div class="cw-day"><div class="cw-dd">' + (dt.getMonth() + 1) + '/' + dt.getDate() + ' 週' + WEEK[dt.getDay()] + '</div>' +
+            '<div class="cw-hi">' + Math.round(x.max) + '°</div><div class="cw-lo">' + Math.round(x.min) + '°</div></div>';
+        }).join('') + '</div></div>'
+      : '<div class="care-wx muted">' + (w.status === 'err' ? '暫時抓不到氣溫,先用 ' + m + ' 月的一般建議。' : '讀取' + CARE_LOC[loc].zh + '的氣溫中…') + '</div>';
+    var months = '<div class="care-months"><span class="sort-k">月份參考</span>' + [1,2,3,4,5,6,7,8,9,10,11,12].map(function (k) {
       return '<span class="chip-s' + (k === m ? ' on' : '') + (k === now ? ' now' : '') + '" data-act="care-m" data-m="' + k + '" role="button" tabindex="0">' + k + ' 月</span>';
     }).join('') + '</div>';
     app.innerHTML = '<div class="wrap narrow care-wrap">' +
       '<div class="back-row"><span class="pill-btn" data-act="lobby">← 回到分類大廳</span></div>' +
-      headerHTML('Care Calendar · 養護提醒', m + ' 月養護提醒', '依生長型分組(依台灣氣候),點「我的植物」看是哪幾株;生長型取自植物介紹,沒寫的當夏型。', false) +
-      months + '<div class="care-grid">' + cards + '</div></div>';
+      headerHTML('Care Calendar · 養護提醒', '依氣溫的養護提醒', '用白天最高溫 / 晚上最低溫判斷每一組現在該生長、減水還是休眠;月份建議留在每張卡片下方當參考。溫度範圍是一般參考值,實際以植株狀況為準。', false) +
+      locs + wxBox + '<div class="care-grid">' + cards + '</div>' + months + '</div>';
     animCards('#app .care-card', 18);
   }
 
@@ -1475,6 +1553,7 @@
     if (act === 'grid-sort') { state.gridSort = t.getAttribute('data-k'); render(); return; }
     if (act === 'care') { go('care'); return; }
     if (act === 'care-m') { state.careMonth = +t.getAttribute('data-m'); render(); return; }
+    if (act === 'care-loc') { state.careLoc = t.getAttribute('data-k'); try { localStorage.setItem('swf_care_loc', state.careLoc); } catch (e) {} render(); return; }
     if (act === 'about') { go('about'); }
     else if (act === 'knowledge') { go('knowledge'); }
     else if (act === 'favs') { go('favs'); }

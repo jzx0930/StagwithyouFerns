@@ -821,3 +821,23 @@ body:has(#sf-adminbar) .prefs { bottom: 56px; }
   .fern-tags::-webkit-scrollbar { display: none; }
   .fern-tags .chip-s, .fern-tags .sort-k { flex: 0 0 auto; }
 }
+
+/* ── 養護頁:依氣溫判斷(地點、白天 / 晚上溫度、7 天預報)── */
+.care-locs { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 12px; }
+.care-wx { border-radius: 20px; padding: 16px 20px; margin-bottom: 18px; background: var(--glass); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); border: 1px solid rgba(154,216,171,.22); box-shadow: 0 14px 40px rgba(0,0,0,.38); }
+.care-wx.muted { color: var(--muted2); font-size: 14px; }
+.cw-main { display: flex; align-items: flex-end; gap: 26px; flex-wrap: wrap; }
+.cw-k { font-size: 12px; color: var(--muted2); letter-spacing: .04em; }
+.cw-v { font-family: var(--serif); font-size: calc(34px * var(--fs-scale)); color: #ffd9a0; line-height: 1.1; }
+.cw-v.night { color: #b9cffb; }
+.cw-v.now { color: #eafff0; font-size: calc(24px * var(--fs-scale)); }
+.cw-note { flex-basis: 100%; font-size: 12.5px; color: var(--muted2); }
+.cw-days { display: flex; gap: 8px; margin-top: 14px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.cw-days::-webkit-scrollbar { display: none; }
+.cw-day { flex: 0 0 auto; min-width: 72px; text-align: center; padding: 8px 6px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); }
+.cw-dd { font-size: 11.5px; color: var(--muted2); }
+.cw-hi { font-family: var(--mono); font-size: 15px; color: #ffd9a0; margin-top: 3px; }
+.cw-lo { font-family: var(--mono); font-size: 13px; color: #b9cffb; }
+.care-range { margin-top: 12px; font-size: 13px; color: #cfe3d5; }
+.care-months { align-items: center; }
+.care-months .sort-k { margin-right: 4px; }

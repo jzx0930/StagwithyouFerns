@@ -21,6 +21,7 @@
   var CAT = { '鹿角蕨': 'Staghorn Ferns', '棒槌': 'Pachypodium', '仙人掌': 'Cacti', '龍舌蘭': 'Agaves', '塊根': 'Caudex', '多肉': 'Succulents',
     '大戟': 'Euphorbias', '觀葉': 'Foliage', '食蟲植物': 'Carnivorous Plants', '日記': 'Diary', '爬蟲': 'Reptiles' };
   var EN = {
+    '依氣溫的養護提醒': 'Care by temperature', '白天(最高溫)': 'Day (high)', '晚上(最低溫)': 'Night (low)', '現在': 'Now', '月份參考': 'By month', '📍 桃園': '📍 Taoyuan', '📍 苗栗': '📍 Miaoli', '遮陰': 'Shade', '保暖': 'Keep warm',
     '我的植物日記': 'My plant diary', '🌐 公開': '🌐 Public', '🔒 私人': '🔒 Private', '食蟲植物': 'Carnivorous plants', '捕蠅草、毛氈苔、豬籠草等': 'Venus flytraps, sundews, pitcher plants…',
     '影片': 'Video', '在 Google Drive 開啟 ↗': 'Open in Google Drive ↗',
     '關於': 'About', '知識庫': 'Knowledge', '登入': 'Sign in', '帳號': 'Account', '收藏': 'Favorites', '競標': 'Auctions', '養護': 'Care',
