@@ -47,7 +47,13 @@
     '.sfe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:8px 0 14px}' +
     '.sfe-ph{border:1px solid rgba(255,255,255,.12);border-radius:10px;overflow:hidden;font-size:12px}.sfe-ph img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#0c1011}' +
     '.sfe-ph div{padding:6px;display:flex;flex-direction:column;gap:4px}.sfe-ph .cur{color:#7fd4a2}.sfe-ph button{font-size:12px;padding:3px 8px}' +
-    '.sfe-sub{font-size:13px;opacity:.75;margin:10px 0 0}';
+    '.sfe-sub{font-size:13px;opacity:.75;margin:10px 0 0}' +
+    '.sfe-box.sfe-has-side{width:min(1080px,100%)}.sfe-cols{display:flex;gap:20px;align-items:flex-start}.sfe-main{flex:1;min-width:0}' +
+    '.sfe-side{flex:0 0 300px;position:sticky;top:0;background:#0c1011;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px}' +
+    '.sfe-side h4{margin:0 0 8px;font-size:14px;font-weight:600}.sfe-side .big{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block;background:#141a1b;cursor:zoom-in}' +
+    '.sfe-side .th{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.sfe-side .th img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:6px;cursor:pointer;border:2px solid transparent;display:block}' +
+    '.sfe-side .th img.on{border-color:#7fd4a2}.sfe-side .lab{font-size:12px;opacity:.7;margin:10px 0 2px}.sfe-side .none{font-size:13px;opacity:.6;padding:30px 0;text-align:center}' +
+    '@media(max-width:760px){.sfe-cols{flex-direction:column-reverse}.sfe-side{position:static;flex:none;width:100%;box-sizing:border-box}.sfe-side .big{aspect-ratio:4/3}}';
   function ensureCss() {
     if (document.getElementById('sfe-css')) return;
     var st = document.createElement('style'); st.id = 'sfe-css'; st.textContent = CSS; document.head.appendChild(st);
@@ -66,12 +72,12 @@
       else ctl = '<input id="' + id + '" type="' + (['password', 'email', 'number', 'datetime-local'].indexOf(f.type) >= 0 ? f.type : 'text') + '"' + (f.type === 'number' ? ' min="0" step="1" inputmode="numeric"' : '') + ' value="' + esc(f.value || '') + '" placeholder="' + esc(f.placeholder || '') + '">';
       return '<div class="sfe-f"><label for="' + id + '">' + esc(f.label) + '</label>' + ctl + '</div>';
     }).join('');
-    back.innerHTML = '<div class="sfe-box" role="dialog" aria-modal="true"><h3>' + esc(opts.title) + '</h3>' +
+    back.innerHTML = '<div class="sfe-box' + (opts.side != null ? ' sfe-has-side' : '') + '" role="dialog" aria-modal="true">' + (opts.side != null ? '<div class="sfe-cols"><div class="sfe-main">' : '') + '<h3>' + esc(opts.title) + '</h3>' +
       (opts.hint ? '<p class="sfe-hint">' + esc(opts.hint) + '</p>' : '') + fields + (opts.html || '') +
       '<div class="sfe-row">' + (opts.onSave ? '<button class="sfe-btn pri" data-k="save">' + esc(opts.saveLabel || '儲存') + '</button>' : '') +
       '<button class="sfe-btn" data-k="cancel">' + (opts.onSave && !opts.keepOpen ? '取消' : '關閉') + '</button>' +
       (opts.extra || []).map(function (x, i) { return '<button class="sfe-btn ' + (x.cls || '') + '" data-x="' + i + '">' + esc(x.label) + '</button>'; }).join('') +
-      '</div><div class="sfe-err" role="alert"></div></div>';
+      '</div><div class="sfe-err" role="alert"></div>' + (opts.side != null ? '</div><aside class="sfe-side">' + opts.side + '</aside></div>' : '') + '</div>';   // side:右邊的窗格(例:來源 · 母株的照片預覽)
     document.body.appendChild(back);
     var err = back.querySelector('.sfe-err');
     function close() { document.removeEventListener('keydown', onKey); if (back.parentNode) back.parentNode.removeChild(back); }
@@ -162,6 +168,21 @@
       var btn = b.querySelector('[data-k="save"]'), n = nDirty();
       if (btn) btn.textContent = n > 1 ? '儲存(' + n + ' 個個體)' : '儲存';
     }
+    // 右邊窗格:目前這個個體的照片(大圖 + 最近的時間軸照片 + 母株照),點小圖換大圖、點大圖開原圖
+    function sideHtml(iv) {
+      var tl = (iv.timeline || []).filter(function (t) { return t.photo; }).slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
+      var main = iv.cover || (tl[0] && tl[0].photo) || (plant.cover && !(plant.individuals || []).length ? plant.cover : '');
+      var mom = (iv.mother || []).slice(0, 4);
+      var h = '<h4>' + esc(labelOf(iv)) + '</h4>';
+      if (!main && !mom.length) return h + '<div class="none">這個個體還沒有照片</div>';
+      if (main) h += '<img class="big" data-full="' + esc(main) + '" src="' + thumb(main, 600) + '" alt="" loading="lazy">';
+      if (tl.length > 1) h += '<div class="lab">時間軸(最新在前,共 ' + tl.length + ' 張)</div><div class="th">' + tl.slice(0, 8).map(function (t) {
+        return '<img src="' + thumb(t.photo, 200) + '" data-big="' + esc(t.photo) + '" title="' + esc(t.date || '') + '" alt="" loading="lazy"' + (t.photo === main ? ' class="on"' : '') + '>'; }).join('') + '</div>';
+      if (mom.length) h += '<div class="lab">母株照(只有你看得到,除非設成公開)</div><div class="th">' + mom.map(function (m) {
+        return '<img src="' + thumb(m, 200) + '" data-big="' + esc(m) + '" alt="" loading="lazy">'; }).join('') + '</div>';
+      return h;
+    }
+    function renderSide() { var b = box(), sd = b && b.querySelector('.sfe-side'); if (sd) sd.innerHTML = sideHtml(cur); }
     var v0 = shown(ivs.indexOf(cur)), fields = [];
     if (!indiv && ivs.length > 1) fields.push({ key: 'iv', label: '個體(可以一個一個切換填寫,最後按一次「儲存」全部一起存)', type: 'select', value: String(ivs.indexOf(cur)),
       options: ivs.map(function (iv, i) { return { value: String(i), text: labelOf(iv) }; }),
@@ -169,12 +190,14 @@
         stash();                                                  // 先記住剛剛那格(還沒存)
         cur = ivs[+i]; var x = shown(+i), m = b.querySelector('.sfe-err'); if (m) m.textContent = '';
         b.querySelector('#sfe-source').value = x.source; b.querySelector('#sfe-mother').value = x.mother;
+        renderSide();                                             // 右邊換成這個個體的照片
         focusSource();                                            // 選好個體 → 游標直接在「來源」欄,不用再點
       } });
     fields.push({ key: 'source', label: '來源 / 購買資訊(跟誰買、在哪買、價格、日期…)', type: 'area', rows: 4, value: v0.source });
     fields.push({ key: 'mother', label: '母株(母本資訊)', type: 'area', rows: 4, value: v0.mother });
     M = modal({
       keepOpen: true,   // 儲存後不關視窗,方便接著改
+      side: sideHtml(cur),
       title: '來源 · 母株:' + plant.name + (indiv ? ' ' + (indiv.label || '') : ''),
       hint: '🔒 這些文字只有你登入後看得到,訪客看不到。\n存檔後,下次同步會一起寫回雲端硬碟:有「母株」資料夾的 .txt 就改寫那份 .txt,沒有就寫進資料夾的「說明」(爬蟲寫進資料夾裡的 .txt「來源:」那行)。',
       fields: fields,
@@ -200,6 +223,15 @@
     });
     if (M && M.el) ['#sfe-source', '#sfe-mother'].forEach(function (q) {
       var t = M.el.querySelector(q); if (t && t.addEventListener) t.addEventListener('input', function () { stash(); });
+    });
+    var sideEl = M && M.el && M.el.querySelector('.sfe-side');
+    if (sideEl && sideEl.addEventListener) sideEl.addEventListener('click', function (e) {   // 右邊照片:點小圖換大圖,點大圖開原圖
+      var t = e.target; if (!t || !t.getAttribute) return;
+      var big = t.getAttribute('data-big'), full = t.getAttribute('data-full');
+      if (big) { var sd = sideEl, im = sd.querySelector('.big');
+        if (im) { im.src = thumb(big, 600); im.setAttribute('data-full', big); }
+        [].forEach.call(sd.querySelectorAll('.th img'), function (x) { x.className = x === t ? 'on' : ''; }); }
+      else if (full) window.open(thumb(full, 2000), '_blank', 'noopener');
     });
     focusSource();                                                // 一打開就可以直接打字
   }
