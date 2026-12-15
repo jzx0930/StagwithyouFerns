@@ -158,13 +158,13 @@ class Drive:
         self._req('PATCH', 'https://www.googleapis.com/upload/drive/v3/files/' + fid, {'uploadType': 'media', 'fields': 'id'}, raw=data, ctype=ctype)
 
     def unpublish(self, ids):
-        """拿掉這些檔案的「知道連結的任何人」(設計圖資料夾的照片 / PDF 用);本來就沒有的不算。回傳拿掉的數量"""
+        """拿掉這些檔案的「知道連結的任何人」(設計圖資料夾的檔案、不公開的母株照片);本來就沒有的不算。回傳拿掉的數量"""
         n = 0
         for fid in ids:
             try:
                 self._req('DELETE', 'https://www.googleapis.com/drive/v3/files/%s/permissions/anyoneWithLink' % fid); n += 1
             except RuntimeError as e:
-                if ' 404' not in str(e)[:16]: print('  (設計圖檔案 %s 拿掉公開連結失敗:%s)' % (fid, str(e)[:160]))
+                if ' 404' not in str(e)[:16]: print('  (檔案 %s 拿掉公開連結失敗:%s)' % (fid, str(e)[:160]))
         return n
 
     def list_tree(self, root):
@@ -1370,6 +1370,22 @@ def split_diary(data):
     return ds[0] if ds else None
 
 
+def private_mothers(d):
+    """沒打開「母株照片公開」(motherPublic)的母株照片 ID:個體自己的 mother 看個體的開關,植物層共用母株看植物的開關"""
+    out = set()
+    for p in d.get('plants', []):
+        if not p.get('motherPublic'): out.update(p.get('mother') or [])
+        for iv in p.get('individuals') or []:
+            if not iv.get('motherPublic'): out.update(iv.get('mother') or [])
+    pub = set()
+    for p in d.get('plants', []):                     # 同一張照片若也被某個公開的個體 / 時間軸用到,就保留公開
+        if p.get('motherPublic'): pub.update(p.get('mother') or [])
+        for iv in p.get('individuals') or []:
+            if iv.get('motherPublic'): pub.update(iv.get('mother') or [])
+            pub.update(t.get('photo') for t in iv.get('timeline') or [])
+    return out - pub
+
+
 def fetch_diary():
     """從資料庫讀日記(服務金鑰,私人也讀得到)。讀不到回 None(這次就不處理日記,不會遺失)"""
     url, key = os.environ.get('SUPABASE_URL'), os.environ.get('SUPABASE_SERVICE_KEY')
@@ -1908,8 +1924,12 @@ def main():
             print('(收回資料夾公開連結失敗,下次同步再試:%s)' % e)
         try:
             site_media = {f['id'] for v in tree.values() for f in v if is_media(f)}
-            seen, done = drive.publish_media(force=PUBLISH_ALL, only=site_media)
+            hidden = private_mothers(s.d)        # 母株照片預設不公開:沒打開 motherPublic 的不給公開連結(已經有的收回)
+            seen, done = drive.publish_media(force=PUBLISH_ALL, only=site_media - hidden)
             print('照片公開連結:檢查 %d 張,新設 %d 張%s' % (seen, done, '(全部重設)' if PUBLISH_ALL else ''))
+            shared = {f['id'] for v in tree.values() for f in v if f['id'] in hidden and 'anyoneWithLink' in (f.get('permissionIds') or [])}
+            k = drive.unpublish(sorted(shared))
+            if k: print('不公開的母株照片收回公開連結:%d 張' % k)
         except Exception as e:
             print('(設定照片公開連結失敗,下次同步再補:%s)' % e)
         sync_greenhouse(drive)                  # 設計圖資料夾(只進後台)
