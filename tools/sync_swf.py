@@ -306,15 +306,44 @@ def exif_date(f):
 MEASURE_TOKEN = re.compile(r'\d+(?:\.\d+)?\s*(?:kg|公斤|g|公克|克|cm|mm|公分|釐米)(?![a-z])', re.I)
 
 
-def exif_name(f):
-    """用拍攝時間當檔名:2026年11月2日 20 34 11.jpeg(和 iPhone 匯出的一樣);檔名裡的體重 / 背甲長(120g 8.5cm)保留"""
+NAME_DATE_PATS = (r'(20\d\d)年(\d{1,2})月(\d{1,2})日', r'(20\d\d)[:\-._ ](\d{1,2})[:\-._ ](\d{1,2})(?!\d)', r'(?<!\d)(20\d\d)(\d\d)(\d\d)(?!\d)')
+EXT_NORM = {'jpeg': 'jpg', 'jpe': 'jpg', 'heif': 'heic', 'tif': 'tiff', 'mpeg': 'mpg'}
+
+
+def unified_name(f):
+    """統一檔名(2026-12-15 起所有照片 / 影片):「2026年11月2日 20 34 11.jpg」+ 體重 / 背甲長(爬蟲)。
+    日期時間:拍攝時間(EXIF)→ 檔名裡的日期(後面有時間就一起用;沒有時間時,同一天上傳的用上傳時間,否則 00 00 00);
+    副檔名一律小寫(jpeg → jpg)。沒拍攝時間、檔名也沒日期 → 回 ''(不改名)"""
+    name = f.get('name') or ''
+    base, dot, ext = name.rpartition('.')
+    if not dot: base, ext = name, ''
+    ext = EXT_NORM.get(ext.lower(), ext.lower())
+    up = None
+    try: up = datetime.fromisoformat((f.get('createdTime') or '').replace('Z', '+00:00')).astimezone(TPE)
+    except Exception: pass
     t = exif_time(f)
-    if not t: return ''
-    stem = '%d年%d月%d日 %s %s %s' % (int(t[0]), int(t[1]), int(t[2]), t[3], t[4], t[5])
-    base, dot, ext = (f.get('name') or '').rpartition('.')
-    if not dot: base, ext = f.get('name') or '', ''
+    if t:
+        y, mo, d, hh, mm, ss = (int(x) for x in t)
+    else:
+        m = None
+        for pat in NAME_DATE_PATS:
+            m = re.search(pat, base)
+            if m and 1 <= int(m.group(2)) <= 12 and 1 <= int(m.group(3)) <= 31: break
+            m = None
+        if m:
+            y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+            tm = re.match(r'^[ _\-T]*(\d{1,2})[ :.\-_]?(\d{2})[ :.\-_]?(\d{2})(?!\d)', base[m.end():])
+            if tm and int(tm.group(1)) < 24 and int(tm.group(2)) < 60 and int(tm.group(3)) < 60:
+                hh, mm, ss = int(tm.group(1)), int(tm.group(2)), int(tm.group(3))
+            elif up and (up.year, up.month, up.day) == (y, mo, d):
+                hh, mm, ss = up.hour, up.minute, up.second
+            else:
+                hh = mm = ss = 0
+        else:
+            return ''      # 沒拍攝時間、檔名也沒日期 → 不改名(留給收件匣「沒有拍攝時間」提醒你補日期;補了下次同步就統一)
+    stem = '%d年%d月%d日 %02d %02d %02d' % (y, mo, d, hh, mm, ss)
     meas = MEASURE_TOKEN.findall(re.sub(DATE_ANY, ' ', base))
-    return stem + ''.join(' ' + m.replace(' ', '') for m in meas) + ('.' + ext if ext else '')
+    return stem + ''.join(' ' + x.replace(' ', '') for x in meas) + ('.' + ext if ext else '')
 
 
 def photo_date(f):
@@ -1508,29 +1537,31 @@ def writeback_notes(sync, drive, tree, limit=800):
     sync.n['notes'] += took
 
 
-def rename_by_exif(sync, drive, tree, limit=1500):
-    """有拍攝時間的照片 → 雲端硬碟裡的檔名改成拍攝時間(2026年11月2日 20 34 11.jpeg);同資料夾撞名加 (2)。
-    已經是這個名字(或後面多了 (1) 之類)的不動;影片沒有拍攝時間,不改"""
+def rename_media(sync, drive, tree, limit=3000):
+    """「植物照片」「爬蟲」底下所有照片 / 影片的檔名統一成 unified_name(2026年11月2日 20 34 11.jpg);同資料夾撞名加 (2)。
+    已經是這個格式(或後面多了 (2) 之類)的不動。略過的資料夾(素材、網站圖片…)不會被讀到,所以不會改"""
     if DRY or not drive.creds: return
     names = {pid: {x['name'] for x in items} for pid, items in tree.items()}
     done = fail = 0
-    for ph, (p, iv, kind, f) in list(sync.seen.items()):
-        if p is None or kind not in ('timeline', 'mother') or not is_img(f): continue
-        new = exif_name(f)
-        if not new: continue
-        stem = new.rpartition('.')[0] or new
-        if (f.get('name') or '').startswith(stem): continue
-        sib = names.setdefault((f.get('parents') or [''])[0], set())
-        cand, k = new, 2
-        while cand in sib:
-            cand = '%s (%d)%s' % (stem, k, new[len(stem):]); k += 1
-        if done >= limit: break
-        try:
-            drive.set_meta(ph, name=cand); sib.add(cand); done += 1
-            sync.log.append('✎ Drive 改檔名 %s → %s' % (f.get('name'), cand))
-        except Exception as e:
-            fail += 1; print('(照片 %s 改檔名失敗:%s)' % (f.get('name'), str(e)[:160]))
-    if done or fail: print('照片改成拍攝時間檔名:%d 張%s' % (done, ',失敗 %d 張' % fail if fail else ''))
+    for items in list(tree.values()):
+        for f in items:
+            if not is_media(f): continue
+            new = unified_name(f)
+            if not new: continue
+            stem, dot, ext = new.rpartition('.')
+            if not dot: stem, ext = new, ''
+            if re.fullmatch(re.escape(stem) + r'( \(\d+\))?' + (re.escape('.' + ext) if ext else ''), f.get('name') or ''): continue
+            sib = names.setdefault((f.get('parents') or [''])[0], set())
+            cand, k = new, 2
+            while cand in sib:
+                cand = '%s (%d)%s' % (stem, k, '.' + ext if ext else ''); k += 1
+            if done >= limit: break
+            try:
+                drive.set_meta(f['id'], name=cand); sib.discard(f.get('name')); sib.add(cand); done += 1
+                sync.log.append('✎ Drive 改檔名 %s → %s' % (f.get('name'), cand)); f['name'] = cand
+            except Exception as e:
+                fail += 1; print('(檔案 %s 改檔名失敗:%s)' % (f.get('name'), str(e)[:160]))
+    if done or fail: print('照片 / 影片檔名統一:%d 個%s' % (done, ',失敗 %d 個' % fail if fail else ''))
 
 
 def writeback_diary(sync, drive):
@@ -1827,7 +1858,7 @@ def main():
             print('(設定照片公開連結失敗,下次同步再補:%s)' % e)
         sync_greenhouse(drive)                  # 設計圖資料夾(只進後台)
         for fn, args in ((writeback_notes, (s, drive, tree)), (writeback_diary, (s, drive)), (writeback_sources, (s, drive, tree)),
-                         (rename_by_exif, (s, drive, tree))):
+                         (rename_media, (s, drive, tree))):
             try: fn(*args)                      # 網站上改的照片說明 / 日記文字 / 來源 · 母株 → 寫回 Drive
             except Exception as e: print('(%s 失敗,下次同步再試:%s)' % (fn.__name__, e))
     dp = split_diary(s.d)                       # 日記不寫進公開的 data.json,改寫進資料庫
