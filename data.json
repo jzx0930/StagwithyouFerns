@@ -1299,7 +1299,7 @@
           "cover": "",
           "timeline": [
             {
-              "date": "2026.12.13",
+              "date": "2026.12.12",
               "tag": "#04",
               "note": "",
               "photo": "1NZSSVONATfJtOKC8ErGuxYl7ZU0SrrQl",
@@ -5967,7 +5967,7 @@
       "name": "何其美",
       "latin": "Platycerium holttumii",
       "category": "鹿角蕨",
-      "date": "2024.09.23",
+      "date": "2024.09.20",
       "note": "",
       "cover": "1cgOZsE8RLnqKmvAPiGIujB3n45cy9PgP",
       "individuals": [
@@ -6060,7 +6060,8 @@
               "photo": "1cgOZsE8RLnqKmvAPiGIujB3n45cy9PgP"
             }
           ],
-          "id": "PL-009-001"
+          "id": "PL-009-001",
+          "acquired": "2024.09.20"
         }
       ],
       "pid": "PL-009",
@@ -16313,7 +16314,7 @@
           "cover": "1CuNv2Bkdra6OExYsLHuza-bZ1U9CTw39",
           "timeline": [
             {
-              "date": "2026.12.07",
+              "date": "2026.10.26",
               "tag": "#02",
               "note": "",
               "photo": "1CuNv2Bkdra6OExYsLHuza-bZ1U9CTw39"
@@ -16368,7 +16369,7 @@
           "cover": "1zCpGV-wGYa81z5vGxCwhUpMz2y5Yx5ZJ",
           "timeline": [
             {
-              "date": "2026.12.07",
+              "date": "2026.10.26",
               "tag": "",
               "note": "",
               "photo": "1zCpGV-wGYa81z5vGxCwhUpMz2y5Yx5ZJ"
@@ -16920,7 +16921,7 @@
           "cover": "1tRJzO-y745xdq4GiYBj2Xc0oo6s3xeRY",
           "timeline": [
             {
-              "date": "2026.12.07",
+              "date": "2026.05.30",
               "tag": "#01",
               "note": "",
               "photo": "1tRJzO-y745xdq4GiYBj2Xc0oo6s3xeRY"
