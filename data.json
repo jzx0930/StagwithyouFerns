@@ -12469,7 +12469,8 @@
             }
           ],
           "id": "FO-014-002",
-          "folder": "1rChU6lJ11D2hyOK56lZNKKMTvcxEQ6Kv"
+          "folder": "1rChU6lJ11D2hyOK56lZNKKMTvcxEQ6Kv",
+          "acquired": "2026.11.01"
         },
         {
           "label": "#03",
@@ -12484,7 +12485,8 @@
             }
           ],
           "id": "FO-014-003",
-          "folder": "1Q2CObvCaOCmLydZRipjGk8nTizQoBn3q"
+          "folder": "1Q2CObvCaOCmLydZRipjGk8nTizQoBn3q",
+          "acquired": "2026.11.01"
         }
       ],
       "pid": "FO-014",
@@ -18531,10 +18533,26 @@
       "name": "侏儒銀葉亞猴",
       "latin": "Platycerium ridleyi (Silvery Dwarf)",
       "category": "鹿角蕨",
-      "date": "",
+      "date": "2026.12.13",
       "note": "",
-      "cover": "",
-      "individuals": [],
+      "cover": "1zolES7tJ3udriAytObrep5NsCqqTIf9z",
+      "individuals": [
+        {
+          "label": "",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.15",
+              "tag": "",
+              "note": "",
+              "photo": "1zolES7tJ3udriAytObrep5NsCqqTIf9z"
+            }
+          ],
+          "id": "PL-012-006",
+          "acquired": "2026.12.13"
+        }
+      ],
       "pid": "PL-012",
       "fid": "1RXsOGeGGVQwXODDHgMZS0NLgterj3dR-"
     },
@@ -18542,10 +18560,26 @@
       "name": "圓圓",
       "latin": "Platycerium alcicorne (Africa) x P. alcicorne (Madagascar)",
       "category": "鹿角蕨",
-      "date": "",
+      "date": "2026.12.13",
       "note": "",
-      "cover": "",
-      "individuals": [],
+      "cover": "1gAZ6FsNwPDzxR1GLODtdMI-B391IRmTI",
+      "individuals": [
+        {
+          "label": "",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.15",
+              "tag": "",
+              "note": "",
+              "photo": "1gAZ6FsNwPDzxR1GLODtdMI-B391IRmTI"
+            }
+          ],
+          "id": "PL-082-001",
+          "acquired": "2026.12.13"
+        }
+      ],
       "pid": "PL-082",
       "fid": "1ldhaU2_Biu9HY56814OXN4eYyK-r7rUl"
     }
@@ -18608,7 +18642,7 @@
       "PL-009": 1,
       "PL-010": 3,
       "PL-011": 1,
-      "PL-012": 5,
+      "PL-012": 6,
       "PL-013": 1,
       "PL-014": 2,
       "PL-015": 38,
