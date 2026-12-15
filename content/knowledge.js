@@ -2113,7 +2113,7 @@ window.SF_KNOWLEDGE = [
   '• 喜鹼的仙人掌(岩牡丹、烏羽玉、帝冠)比例不要太高,要搭配石灰石。'
 ]},
 
-{ id:'media-kanuma', cat:'介質介紹', group:'介質', short:'鹿沼土', title:'鹿沼土', lead:'黃色、輕而多孔的火山浮石土,保水透氣、偏酸性,適合喜酸植物。', img:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/%E9%B9%BF%E6%B2%BC%E5%9C%9F.jpg/480px-%E9%B9%BF%E6%B2%BC%E5%9C%9F.jpg', imgCredit:'圖:KENPEI / Wikimedia Commons(CC BY-SA 3.0)', body:[
+{ id:'media-kanuma', cat:'介質介紹', group:'介質', short:'鹿沼土', title:'鹿沼土', lead:'黃色、輕而多孔的火山浮石土,保水透氣、偏酸性,適合喜酸植物。', img:'1aZDghV_mi_IWXFyOD5U94eNMUUjQYB-z', body:[
   '# 是什麼',
   '日本栃木縣鹿沼一帶的火山浮石風化土,淡黃色、質地輕軟。',
   '# 特性',
