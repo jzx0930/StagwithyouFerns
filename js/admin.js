@@ -352,7 +352,7 @@
         kinds.map(function (k) { return '<span class="chip' + (st.inKind === k ? ' on' : '') + '" data-ik="' + esc(k) + '">' + esc(KIND[k] || k) + ' ' + cnt[k] + '</span>'; }).join('') + '</div>' : '') +
       (st.inKind !== 'all' && list.length ? '<div class="tools"><button class="btn sm" data-a="inbox-bulk" data-s="applied"' + dis + '>這 ' + list.length + ' 項全部標成已處理</button>' +
         '<button class="btn sm" data-a="inbox-bulk" data-s="ignored"' + dis + '>全部忽略</button>' +
-        (st.inKind === 'empty' ? '<span class="mute">(還沒補照片的,隔天同步還是會再提醒)</span>' : '') + '</div>' : '') +
+        '<span class="mute">(忽略 = 同一件事以後都不再提醒;已處理 = 你處理好了,問題還在的話隔天會再提醒)</span></div>' : '') +
       (list.length ? list.map(function (x) {
         return '<div class="row"><div class="nm"><span class="badge">' + esc(KIND[x.kind] || x.kind) + '</span> ' + esc(x.title) + '<small>' + when(x.created_at) + '</small></div>' +
           (x.kind === 'no_date' || x.kind === 'no_source' || x.kind === 'src_date' ? '<button class="btn sm pri" data-a="inbox-src" data-id="' + x.id + '">✎ 填來源 · 入手日</button>' : '') +
@@ -366,7 +366,7 @@
               '<a class="btn sm pri" target="_blank" rel="noopener" href="' + esc(g.href) + '">前往處理</a>';
           })() + '</div>';
       }).join('') : '<p class="mute">沒有待確認的事項。</p>') +
-      '<p class="mute" style="margin-top:10px">「還沒有照片」每天同步都會重新檢查:補上照片後自動消失;還沒補的話,就算按了已處理或忽略,隔天同步還是會再提醒。</p></div>';
+      '<p class="mute" style="margin-top:10px">每天同步都會重新檢查:問題解決了會自動消失。按「忽略」= 這件事以後都不再提醒(就算問題還在);按「已處理」但問題還在,隔天會再提醒</p></div>';
   }
 
   // ---------- 統計:分類、個體、照片、賣家的圓環百分比圖 ----------

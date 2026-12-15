@@ -1832,7 +1832,8 @@ def push_supabase(sync, status, err=''):
             'summary': dict(sync.n, inbox=len(sync.inbox)) if sync else None,
             'log': ('\n'.join(sync.log)[:20000] if sync else '') + err}, ensure_ascii=False).encode('utf-8'))
         if not sync: return
-        r = requests.get(base + 'sync_inbox?select=payload&status=eq.open&limit=1000', headers=H, timeout=30)
+        # 還開著的、以及你按過「忽略」的提醒都不再新增(2026-12-15:忽略 = 同一件事永遠不再提醒;按「已處理」但問題還在,才會再出現)
+        r = requests.get(base + 'sync_inbox?select=payload&status=in.(open,ignored)&limit=20000', headers=H, timeout=30)
         have = {(x.get('payload') or {}).get('key') for x in (r.json() if r.ok else [])}
         new = [i for i in sync.inbox if i['payload']['key'] not in have]
         if new:
