@@ -1290,7 +1290,8 @@
             }
           ],
           "id": "PL-005-003",
-          "folder": "1F6mMUFKLpfkky2SFlsAaRVN1eGZduDIE"
+          "folder": "1F6mMUFKLpfkky2SFlsAaRVN1eGZduDIE",
+          "acquired": "2026.12.12"
         },
         {
           "label": "#04",
@@ -1306,7 +1307,8 @@
             }
           ],
           "id": "PL-005-004",
-          "folder": "1Hbyj01rSz0FrHeIRU1fDvHmCVXP8pr3A"
+          "folder": "1Hbyj01rSz0FrHeIRU1fDvHmCVXP8pr3A",
+          "acquired": "2026.12.12"
         }
       ],
       "pid": "PL-005",
@@ -1597,7 +1599,8 @@
             }
           ],
           "id": "PL-041-003",
-          "folder": "1S09IAoq0CzlNn2qpNuefJg-M2dZPRZyc"
+          "folder": "1S09IAoq0CzlNn2qpNuefJg-M2dZPRZyc",
+          "acquired": "2026.10.24"
         }
       ],
       "pid": "PL-041",
@@ -3494,7 +3497,7 @@
             {
               "date": "2026.08.22",
               "tag": "",
-              "note": "",
+              "note": "死亡",
               "photo": "17H5_pybToLW_yRnkxapkTmqIeQ7Db9U5"
             }
           ],
