@@ -303,7 +303,6 @@ def exif_date(f):
     return '%s.%s.%s' % t[:3] if t else ''
 
 
-MEASURE_TOKEN = re.compile(r'\d+(?:\.\d+)?\s*(?:kg|公斤|g|公克|克|cm|mm|公分|釐米)(?![a-z])', re.I)
 
 
 NAME_DATE_PATS = (r'(20\d\d)年(\d{1,2})月(\d{1,2})日', r'(20\d\d)[:\-._ ](\d{1,2})[:\-._ ](\d{1,2})(?!\d)', r'(?<!\d)(20\d\d)(\d\d)(\d\d)(?!\d)')
@@ -311,7 +310,7 @@ EXT_NORM = {'jpeg': 'jpg', 'jpe': 'jpg', 'heif': 'heic', 'tif': 'tiff', 'mpeg': 
 
 
 def unified_name(f):
-    """統一檔名(2026-12-15 起所有照片 / 影片):「2026.11.02_20.34.11.jpg」+ 體重 / 背甲長(爬蟲)。
+    """統一檔名(2026-12-15 起所有照片 / 影片):「2026.11.02_20.34.11.jpg」(只有日期時間)。
     日期時間:拍攝時間(EXIF)→ 檔名裡的日期(後面有時間就一起用;沒有時間時,同一天上傳的用上傳時間,否則 00 00 00);
     副檔名一律小寫(jpeg → jpg)。沒拍攝時間、檔名也沒日期 → 回 ''(不改名)"""
     name = f.get('name') or ''
@@ -342,8 +341,7 @@ def unified_name(f):
         else:
             return ''      # 沒拍攝時間、檔名也沒日期 → 不改名(留給收件匣「沒有拍攝時間」提醒你補日期;補了下次同步就統一)
     stem = '%04d.%02d.%02d_%02d.%02d.%02d' % (y, mo, d, hh, mm, ss)   # 2026-12-15 使用者選:純數字 + 符號
-    meas = MEASURE_TOKEN.findall(re.sub(DATE_ANY, ' ', base))
-    return stem + ''.join(' ' + x.replace(' ', '') for x in meas) + ('.' + ext if ext else '')
+    return stem + ('.' + ext if ext else '')      # 體重 / 背甲長改寫在照片說明(2026-12-15),檔名只留日期時間
 
 
 def photo_date(f):
@@ -380,6 +378,44 @@ def parse_measure(text):
     m = re.search(r'(\d+(?:\.\d+)?)\s*(cm|mm|公分|釐米)(?![a-z])', t, re.I) or re.search(r'(?:背甲|甲長|體長|全長)\s*[:：]?\s*(\d+(?:\.\d+)?)()', t)
     if m: out['l'] = round(float(m.group(1)) / (10 if m.group(2).lower() == 'mm' else 1), 2)
     return out
+
+def caption_measures(iv):
+    """爬蟲:照片說明裡寫的體重 / 背甲長(例「120g 8.5cm」「體重 120 背甲 8.5」)→ [{'w','l','d'}],日期 = 那張照片的日期"""
+    out = []
+    for t in iv.get('timeline') or []:
+        ms = parse_measure(t.get('note') or '')
+        if ms and t.get('date'): out.append(dict(ms, d=t['date']))
+    return out
+
+
+def measure_line(m):
+    """一筆成長紀錄 → .txt 的一行:2026.12.15 120g 8.5cm"""
+    fmt = lambda v: ('%g' % v)
+    return ' '.join([m['d']] + (['%sg' % fmt(m['w'])] if m.get('w') is not None else []) + (['%scm' % fmt(m['l'])] if m.get('l') is not None else []))
+
+
+def merge_measure_lines(txt, caps):
+    """把照片說明裡的紀錄寫進爬蟲 .txt:同一天已經有一樣的就不動、數字不同就換掉那一行、沒有就加在最後。回傳新內容(沒變回 None)"""
+    lines = (txt or '').replace('\r\n', '\n').split('\n')
+    by_day = {}
+    for i, ln in enumerate(lines):
+        m = re.match(r'^\s*' + DATE_ANY + r'(.*)$', ln)
+        if m:
+            d = norm_date(*m.groups()[:3])
+            if d and parse_measure(m.group(4)): by_day[d] = i
+    changed = False
+    for c in sorted(caps, key=lambda x: x['d']):
+        new = measure_line(c)
+        if c['d'] in by_day:
+            i = by_day[c['d']]
+            old = parse_measure(re.match(r'^\s*' + DATE_ANY + r'(.*)$', lines[i]).group(4))
+            if old.get('w') == c.get('w') and old.get('l') == c.get('l'): continue
+            lines[i] = new; changed = True
+        else:
+            while lines and not lines[-1].strip(): lines.pop()
+            lines.append(new); by_day[c['d']] = len(lines) - 1; changed = True
+    return '\n'.join(lines) if changed else None
+
 
 DATE_IN_TEXT = re.compile(r'(20\d\d)\s*[./\-年]\s*(\d{1,2})\s*[./\-月]\s*(\d{1,2})')
 def text_date(t):
@@ -474,6 +510,7 @@ class Sync:
         self.meta = False       # 只有資料夾 ID 之類的資訊變了,也要寫檔
         self.renames = []       # [(舊名, 新名)]:Drive 植物資料夾改名 → 網站跟著改(main 會一起改 plant-notes.js 的 key)
         self.ivfolder = {}      # (plant fid, 個體編號) -> Drive 上 #NN 資料夾的 ID(收件匣「前往處理」用)
+        self.reptile_caps = {}                                  # 爬蟲 fid -> 照片說明裡的體重 / 背甲長(要寫進 .txt)
         self.diary_writes, self.diary_ok = [], set()   # 日記文字要寫回 Drive 的 [((txt|desc, id), 文字, 日期)];不用寫的網站修改日期
         self.mother_texts = {}  # (plant key, 個體 label) -> {'source','mother'}:Drive 母株夾 .txt 的文字(只寫進資料庫,不進公開的 data.json)
 
@@ -1086,16 +1123,16 @@ class Sync:
                 iv = {'label': '', 'name': '', 'cover': '', 'timeline': [], 'id': self.new_individual_id(p['pid'])}
                 p['individuals'].append(iv); self.n['individuals'] += 1
             self.add_timeline(p, iv, imgs)
-            # .txt:入手日期、來源(私人)、體重 / 背甲長;照片檔名裡的「120g」「8.5cm」也算一筆
+            # .txt:入手日期、來源(私人)、體重 / 背甲長;照片說明裡寫的「120g 8.5cm」也算一筆(2026-12-15 起,取代檔名)
             info = {'acquired': '', 'source': '', 'measures': []}
             for t in [x for x in items if is_txt(x)]:
                 one = parse_reptile_txt(self.read_text(t['id']))
                 info['acquired'] = one['acquired'] or info['acquired']
                 info['source'] = '\n'.join(x for x in (info['source'], one['source']) if x)
                 info['measures'] += one['measures']
-            for x in imgs:
-                ms = parse_measure(re.sub(r'\.[A-Za-z0-9]+$', '', re.sub(DATE_ANY, ' ', x['name'])))
-                if ms: info['measures'].append(dict(ms, d=photo_date(x)))
+            cap = caption_measures(iv)
+            info['measures'] += cap
+            self.reptile_caps[p['fid']] = cap                   # 同步最後寫進這隻的 .txt(write_reptile_measures)
             if info['source']: self.mother_texts[(plant_key(p), '')] = {'source': info['source'], 'mother': ''}
             by = {}
             for m in info['measures']:
@@ -1564,6 +1601,24 @@ def rename_media(sync, drive, tree, limit=3000):
     if done or fail: print('照片 / 影片檔名統一:%d 個%s' % (done, ',失敗 %d 個' % fail if fail else ''))
 
 
+def write_reptile_measures(sync, drive, tree):
+    """爬蟲:照片說明裡的體重 / 背甲長 → 寫進那隻資料夾裡的 .txt(優先改有成長紀錄或「入手:」的那份)"""
+    if DRY or not drive.creds: return
+    n = 0
+    for fid, caps in sync.reptile_caps.items():
+        if not caps: continue
+        txts = [x['id'] for x in tree.get(fid, []) if is_txt(x)]
+        if not txts: continue
+        try:
+            texts = [(i, drive.read_text(i)) for i in txts]
+            i, old = next((x for x in texts if re.search(r'^\s*(?:入手|' + DATE_ANY + ')', x[1], re.M)), texts[0])
+            new = merge_measure_lines(old, caps)
+            if new is not None: drive.write_text(i, new); n += 1
+        except Exception as e:
+            print('(爬蟲成長紀錄寫回 .txt 失敗:%s)' % str(e)[:160])
+    if n: print('爬蟲成長紀錄(照片說明)寫進 .txt:%d 隻' % n)
+
+
 def writeback_diary(sync, drive):
     """日記文字寫回 Drive(.txt 或日期資料夾的說明);成功的日期清掉「網站改過」的標記"""
     if DRY or not drive.creds: return
@@ -1858,7 +1913,7 @@ def main():
             print('(設定照片公開連結失敗,下次同步再補:%s)' % e)
         sync_greenhouse(drive)                  # 設計圖資料夾(只進後台)
         for fn, args in ((writeback_notes, (s, drive, tree)), (writeback_diary, (s, drive)), (writeback_sources, (s, drive, tree)),
-                         (rename_media, (s, drive, tree))):
+                         (rename_media, (s, drive, tree)), (write_reptile_measures, (s, drive, tree))):
             try: fn(*args)                      # 網站上改的照片說明 / 日記文字 / 來源 · 母株 → 寫回 Drive
             except Exception as e: print('(%s 失敗,下次同步再試:%s)' % (fn.__name__, e))
     dp = split_diary(s.d)                       # 日記不寫進公開的 data.json,改寫進資料庫
