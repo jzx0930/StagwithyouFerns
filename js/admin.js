@@ -11,14 +11,15 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
   function when(iso) { if (!iso) return ''; var d = new Date(iso); return d.getFullYear() + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + ('0' + d.getDate()).slice(-2) + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   function hasNote(p) { return !!(window.PLANT_NOTES && window.PLANT_NOTES[p.name]); }
-  // 收件匣「缺介紹」(new_plant):那株已經有介紹了 → 自動標成已處理(不用一筆一筆按)
+  // 收件匣「缺介紹」(new_plant):那株已經有介紹了,或那株已經不存在(Drive 刪掉 / 併株)→ 自動標成已處理(不用一筆一筆按)
   function closeWrittenIntros() {
+    if (!st.plants || !st.plants.length) return;          // 植物還沒載入 → 先不判斷,免得全部被當成「不存在」
     var byPid = {}, byName = {};
     st.plants.forEach(function (p) { if (p.pid) (byPid[p.pid] = byPid[p.pid] || []).push(p); byName[p.name] = p; });
     var done = st.inbox.filter(function (x) {
       if (x.kind !== 'new_plant') return false;
       var pl = x.payload || {}, cand = byName[pl.plant] ? [byName[pl.plant]] : (byPid[pl.pid] || []);
-      return cand.length === 1 && hasNote(cand[0]);
+      return cand.length === 0 || (cand.length === 1 && hasNote(cand[0]));
     }).map(function (x) { return x.id; });
     if (!done.length) return;
     st.inbox = st.inbox.filter(function (x) { return done.indexOf(x.id) < 0; });
