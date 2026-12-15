@@ -18523,6 +18523,28 @@
       "pid": "RP-007",
       "fid": "1gONHfyFMQxUpFcXR2GpiQzwdHHqvmK1P",
       "acquired": "2026.12.11"
+    },
+    {
+      "name": "侏儒銀葉亞猴",
+      "latin": "Platycerium ridleyi (Silvery Dwarf)",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PL-012",
+      "fid": "1RXsOGeGGVQwXODDHgMZS0NLgterj3dR-"
+    },
+    {
+      "name": "圓圓",
+      "latin": "Platycerium alcicorne (Africa) x P. alcicorne (Madagascar)",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PL-082",
+      "fid": "1ldhaU2_Biu9HY56814OXN4eYyK-r7rUl"
     }
   ],
   "_ids": {
@@ -18540,7 +18562,7 @@
       "食蟲植物": "CR"
     },
     "counters": {
-      "PL": 81,
+      "PL": 82,
       "CA": 79,
       "EU": 35,
       "CX": 29,
