@@ -311,7 +311,7 @@ EXT_NORM = {'jpeg': 'jpg', 'jpe': 'jpg', 'heif': 'heic', 'tif': 'tiff', 'mpeg': 
 
 
 def unified_name(f):
-    """統一檔名(2026-12-15 起所有照片 / 影片):「2026年11月2日 20 34 11.jpg」+ 體重 / 背甲長(爬蟲)。
+    """統一檔名(2026-12-15 起所有照片 / 影片):「2026.11.02_20.34.11.jpg」+ 體重 / 背甲長(爬蟲)。
     日期時間:拍攝時間(EXIF)→ 檔名裡的日期(後面有時間就一起用;沒有時間時,同一天上傳的用上傳時間,否則 00 00 00);
     副檔名一律小寫(jpeg → jpg)。沒拍攝時間、檔名也沒日期 → 回 ''(不改名)"""
     name = f.get('name') or ''
@@ -341,7 +341,7 @@ def unified_name(f):
                 hh = mm = ss = 0
         else:
             return ''      # 沒拍攝時間、檔名也沒日期 → 不改名(留給收件匣「沒有拍攝時間」提醒你補日期;補了下次同步就統一)
-    stem = '%d年%d月%d日 %02d %02d %02d' % (y, mo, d, hh, mm, ss)
+    stem = '%04d.%02d.%02d_%02d.%02d.%02d' % (y, mo, d, hh, mm, ss)   # 2026-12-15 使用者選:純數字 + 符號
     meas = MEASURE_TOKEN.findall(re.sub(DATE_ANY, ' ', base))
     return stem + ''.join(' ' + x.replace(' ', '') for x in meas) + ('.' + ext if ext else '')
 
@@ -1538,7 +1538,7 @@ def writeback_notes(sync, drive, tree, limit=800):
 
 
 def rename_media(sync, drive, tree, limit=3000):
-    """「植物照片」「爬蟲」底下所有照片 / 影片的檔名統一成 unified_name(2026年11月2日 20 34 11.jpg);同資料夾撞名加 (2)。
+    """「植物照片」「爬蟲」底下所有照片 / 影片的檔名統一成 unified_name(2026.11.02_20.34.11.jpg);同資料夾撞名加 (2)。
     已經是這個格式(或後面多了 (2) 之類)的不動。略過的資料夾(素材、網站圖片…)不會被讀到,所以不會改"""
     if DRY or not drive.creds: return
     names = {pid: {x['name'] for x in items} for pid, items in tree.items()}
