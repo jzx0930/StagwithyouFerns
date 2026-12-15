@@ -18172,7 +18172,13 @@
         }
       ],
       "pid": "RP-004",
-      "fid": "1LXlkPh0UqH7rT9DQb2onV1BjsxVzngLl"
+      "fid": "1LXlkPh0UqH7rT9DQb2onV1BjsxVzngLl",
+      "measures": [
+        {
+          "l": 8.0,
+          "d": "2026.12.07"
+        }
+      ]
     },
     {
       "name": "皮皮",
@@ -18236,7 +18242,13 @@
         }
       ],
       "pid": "RP-005",
-      "fid": "1zue8vbcfpmosfATKwbMWhwiEcIJnYMu-"
+      "fid": "1zue8vbcfpmosfATKwbMWhwiEcIJnYMu-",
+      "measures": [
+        {
+          "l": 5.5,
+          "d": "2026.12.08"
+        }
+      ]
     },
     {
       "name": "貝果",
@@ -18306,7 +18318,13 @@
       "pid": "RP-006",
       "fid": "1Ff49jc7I177MkNO9LD-GEhc9YXiAb_ME",
       "coverLocked": true,
-      "acquired": "2026.12.07"
+      "acquired": "2026.12.07",
+      "measures": [
+        {
+          "l": 3.5,
+          "d": "2026.12.07"
+        }
+      ]
     },
     {
       "name": "魔雲",
