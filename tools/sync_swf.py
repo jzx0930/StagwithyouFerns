@@ -1840,7 +1840,7 @@ def push_supabase(sync, status, err=''):
             requests.post(base + 'sync_inbox', headers=H, timeout=30, data=json.dumps(new, ensure_ascii=False).encode('utf-8'))
         if status == 'ok':                     # 每次同步都會重新檢查的提醒(還沒有照片、命名不合規、不認得的資料夾、改名衝突…):這次沒再出現 = 已經解決 → 自動標成已處理
             now_keys = {i['payload']['key'] for i in sync.inbox}
-            r = requests.get(base + 'sync_inbox?select=id,payload&status=eq.open&kind=in.(empty,mother_place,naming,folder,rename,missing,denied,loose,no_date,no_source,src_date,redate,no_time)&limit=1000', headers=H, timeout=30)
+            r = requests.get(base + 'sync_inbox?select=id,payload&status=eq.open&kind=in.(empty,mother_place,naming,folder,rename,missing,denied,loose,no_date,no_source,src_date,redate,no_time,media)&limit=1000', headers=H, timeout=30)
             done = [x['id'] for x in (r.json() if r.ok else []) if (x.get('payload') or {}).get('key') not in now_keys]
             for i in range(0, len(done), 100):
                 requests.patch(base + 'sync_inbox?id=in.(%s)' % ','.join(str(x) for x in done[i:i + 100]), headers=H, timeout=30,
