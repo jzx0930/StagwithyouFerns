@@ -1155,18 +1155,7 @@
     var indexed = data.map(function (p, i) { return { p: p, i: i }; })
       .filter(function (x) { return catOf(x.p, cats) === activeCat; });
 
-    // 鹿角蕨:原生種(二名法、無品種/雜交)排最前,奧銀第一,其餘維持原順序
-    if (activeCat === '鹿角蕨') {
-      // 原生種 = 學名能解析出單一原生種小名(含該種的選拔/品種,例 ‘Auburn River’;交種 × 排除)
-      var isNative = function (p) { return !!fernSpeciesOf(p.latin); };
-      var rank = function (x) {
-        if (x.p.name === '奧銀') return 0;
-        return isNative(x.p) ? 1 : 2;
-      };
-      indexed = indexed.map(function (x, k) { return { x: x, k: k, r: rank(x) }; })
-        .sort(function (a, b) { return a.r - b.r || a.k - b.k; })
-        .map(function (o) { return o.x; });
-    }
+    // 「預設」排序 = 資料的順序(後台「植物」分頁拖動卡片調整;2026-12-16 起取代原本「奧銀第一、原生種在前」的固定排法)
 
     // 18 原種收藏圖鑑(僅鹿角蕨);點某種 → 篩選下方植物牆
     var pokedex = '', fernTags = '';

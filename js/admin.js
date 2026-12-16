@@ -108,6 +108,10 @@
     (p.individuals || []).forEach(function (x) { (x.timeline || []).forEach(function (t) { if (t.photo && !t.video && (!best || String(t.date) >= String(best.date))) best = t; }); });
     return best ? best.photo : '';
   }
+  function excerpt(p) {                       // 介紹的開頭(和網站卡片一樣),去掉 *** 等標記
+    var n = (window.PLANT_NOTES || {})[p.name]; if (!n) return '';
+    return String(n).replace(/[*#]/g, '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean).slice(0, 2).join(' — ').slice(0, 90);
+  }
   function plantCover(p) { return (p.coverLocked && p.cover) || newest(p) || p.cover || ''; }
   function plantCard(p, hits, canDrag) {
     var i = st.plants.indexOf(p), c = plantCover(p), h = hits[p.key || p.name];
@@ -117,7 +121,8 @@
         (canDrag ? '<span class="pc-grip" title="拖動調整順序">⠿</span>' : '') + '</div>' +
       '<div class="pc-b"><div class="pc-nm">' + esc(p.name) + (hasNote(p) ? '' : ' <span class="badge">缺介紹</span>') + (p.coverLocked ? ' <span class="badge g">封面已鎖定</span>' : '') + '</div>' +
         (p.latin ? '<div class="pc-lat">' + esc(p.latin) + '</div>' : '') +
-        '<small class="mute">' + (p.individuals || []).length + ' 個體' + (st.views[p.key] ? ' · 👁 ' + st.views[p.key] : '') + '</small>' +
+        '<div class="pc-meta"><span>' + (p.date ? '入手 ' + esc(p.date) : '') + '</span><span>' + (p.individuals || []).length + ' 個體' + (st.views[p.key] ? ' · 👁 ' + st.views[p.key] : '') + '</span></div>' +
+        (excerpt(p) ? '<div class="pc-ex">' + esc(excerpt(p)) + '</div>' : '') +
         (h ? '<div class="src-hits">' + h.map(function (x) {
           var nm = x.lab ? x.lab + (x.iv && x.iv.name ? ' ' + x.iv.name : '') : ((p.individuals || []).length ? '共用' : '');
           return '<div>' + (x.iv && x.iv.id ? '<a target="_blank" href="index.html?id=' + encodeURIComponent(x.iv.id) + '">' + esc(nm) + '</a>' : esc(nm)) +
