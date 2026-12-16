@@ -70,2043 +70,6 @@
   },
   "plants": [
     {
-      "name": "千手觀音",
-      "latin": "Platycerium ‘SSFoong’",
-      "category": "鹿角蕨",
-      "date": "2024.10.26",
-      "note": "",
-      "cover": "1wb2OMkDRNZWg43Cc7ZYQzOcyGwq7B7C9",
-      "individuals": [
-        {
-          "label": "",
-          "cover": "1lKQYbH6quSg2YeE2FQamkBXxwBWnckvj",
-          "timeline": [
-            {
-              "date": "2026.08.29",
-              "tag": "",
-              "note": "",
-              "photo": "1lKQYbH6quSg2YeE2FQamkBXxwBWnckvj"
-            },
-            {
-              "date": "2026.10.31",
-              "tag": "",
-              "note": "",
-              "photo": "1PVl_a-DZxb0t78-ogUCnYnVLBqHbCckk"
-            },
-            {
-              "date": "2026.11.29",
-              "tag": "",
-              "note": "",
-              "photo": "1NxKmVwANHhTYRhk8-GSCBihfjJ4RfEBU"
-            },
-            {
-              "date": "2026.12.12",
-              "tag": "",
-              "note": "",
-              "photo": "1wb2OMkDRNZWg43Cc7ZYQzOcyGwq7B7C9"
-            }
-          ],
-          "id": "PL-035-001",
-          "acquired": "2024.10.26"
-        }
-      ],
-      "pid": "PL-035",
-      "fid": "15j65QApSAhVLXpLITY8Fkj8kyC__QnGF"
-    },
-    {
-      "name": "賽爾索",
-      "latin": "Platycerium willinckii ‘Celso’",
-      "category": "鹿角蕨",
-      "date": "2024.10.26",
-      "note": "",
-      "cover": "1mzX1FzD9oSLocwZVZtnI7CI39oXXoRoX",
-      "individuals": [
-        {
-          "label": "#01",
-          "cover": "1mzX1FzD9oSLocwZVZtnI7CI39oXXoRoX",
-          "timeline": [
-            {
-              "date": "2026.08.29",
-              "tag": "",
-              "note": "",
-              "photo": "1_Vc2dCatFh_0pfinr1SRzeavdHLYNxoQ"
-            },
-            {
-              "date": "2026.10.24",
-              "tag": "#01",
-              "note": "",
-              "photo": "1GOqEqcvpd8q3SMO1nW9VqsF_nisy6WqZ"
-            },
-            {
-              "date": "2026.10.31",
-              "tag": "#01",
-              "note": "",
-              "photo": "1mzX1FzD9oSLocwZVZtnI7CI39oXXoRoX"
-            },
-            {
-              "date": "2026.11.29",
-              "tag": "#01",
-              "note": "",
-              "photo": "1pflrJ4REyDSDmM7ShPZZ1KtCgBaf4gsZ"
-            },
-            {
-              "date": "2026.12.12",
-              "tag": "#01",
-              "note": "",
-              "photo": "1fFTGfnsF_YJIp8iIqBlRcMDzye5-L1Ft"
-            },
-            {
-              "date": "2026.12.12",
-              "tag": "#01",
-              "note": "",
-              "photo": "1g_rMCdh7pfi49DokM-zNFzcCWhTHGaAQ"
-            }
-          ],
-          "id": "PL-018-021",
-          "folder": "1NUjZe7hpcSUr2HHvETGl3k99EG_PHA2Z",
-          "acquired": "2024.10.26"
-        },
-        {
-          "label": "#02",
-          "name": "",
-          "cover": "1ABVhXwiLzJg8uO1zht2kRT0g8ILcO8x6",
-          "timeline": [
-            {
-              "date": "2026.10.14",
-              "tag": "#02",
-              "note": "",
-              "photo": "1ABVhXwiLzJg8uO1zht2kRT0g8ILcO8x6"
-            }
-          ],
-          "id": "PL-018-022",
-          "folder": "1-sNkva5a51U52N-ANFrD-wskEzOrQ89i",
-          "acquired": "2025.06.25"
-        }
-      ],
-      "pid": "PL-018",
-      "fid": "1tJNK7ASwkaaaudgCub8zebkIwL3XcURd",
-      "coverLocked": true
-    },
-    {
-      "name": "立葉銀鹿",
-      "latin": "Platycerium veitchii",
-      "category": "鹿角蕨",
-      "date": "2024.09.30",
-      "note": "",
-      "cover": "1yQ8wr5ocuKIzrP2wzbYAuvmW6Ps2Hzg6",
-      "individuals": [
-        {
-          "label": "",
-          "cover": "1kysz3lkUl9e5tlR8ArD7YTSg0BS3DpUl",
-          "timeline": [
-            {
-              "date": "2024.10.08",
-              "tag": "",
-              "note": "",
-              "photo": "1tJeK5zJzuZbLT_LCHZsTQun9-xQe3jqz"
-            },
-            {
-              "date": "2025.01.17",
-              "tag": "",
-              "note": "",
-              "photo": "1O5xVy0KvCqJeoeZuioF-A_JXbLBFWy8M"
-            },
-            {
-              "date": "2025.10.19",
-              "tag": "",
-              "note": "",
-              "photo": "122EQn9hPCjG0yhzZ6ZHvcSGVtnkp-Dq1"
-            },
-            {
-              "date": "2026.02.26",
-              "tag": "",
-              "note": "",
-              "photo": "1VFmIibCwlva8C9fRTQtyRiyaIFV34Cte"
-            },
-            {
-              "date": "2026.03.06",
-              "tag": "",
-              "note": "",
-              "photo": "1e22jN5RY8cMYL2uFVjvKvVW11UPbdR6U"
-            },
-            {
-              "date": "2026.04.18",
-              "tag": "",
-              "note": "",
-              "photo": "1pQjomc5wPXyA0PFaQhjUh1idxG2CF0Bd"
-            },
-            {
-              "date": "2026.04.18",
-              "tag": "",
-              "note": "",
-              "photo": "1P_QJVAHB9__3SBrlCe6a38HNm1l8YgNl"
-            },
-            {
-              "date": "2026.04.18",
-              "tag": "",
-              "note": "",
-              "photo": "1CF9EfRO2vLkRzukoBj3bW848UqNIZhf9"
-            },
-            {
-              "date": "2026.04.29",
-              "tag": "",
-              "note": "",
-              "photo": "1FTQWL0pHQtRfX2OJp1PZZz12LwSoDVfI"
-            },
-            {
-              "date": "2026.07.17",
-              "tag": "",
-              "note": "",
-              "photo": "11cvWZ4kUIQxPYT99gvtpPDQ-bcdxm3ji"
-            },
-            {
-              "date": "2026.08.02",
-              "tag": "",
-              "note": "",
-              "photo": "1rlE9sjIaAt0rUuGpnNAJBluME4cQZ6S3"
-            },
-            {
-              "date": "2026.08.29",
-              "tag": "",
-              "note": "",
-              "photo": "1kysz3lkUl9e5tlR8ArD7YTSg0BS3DpUl"
-            },
-            {
-              "date": "2026.09.27",
-              "tag": "",
-              "note": "",
-              "photo": "1LKs9cMcp-acwx3SW8P4f4y-gTOjqV2Zg"
-            },
-            {
-              "date": "2026.10.31",
-              "tag": "",
-              "note": "",
-              "photo": "1ojlB5Y9aMjyeD1fI0JwZXb1KujZ2QHkA"
-            },
-            {
-              "date": "2026.11.29",
-              "tag": "",
-              "note": "",
-              "photo": "1NczpfYPxS1As0kia9KWUgieaN_KuIS_b"
-            },
-            {
-              "date": "2026.12.12",
-              "tag": "",
-              "note": "",
-              "photo": "1yQ8wr5ocuKIzrP2wzbYAuvmW6Ps2Hzg6"
-            }
-          ],
-          "id": "PL-015-035",
-          "acquired": "2024.09.30"
-        }
-      ],
-      "pid": "PL-015",
-      "fid": "1Gcp3diy2fv95admYrXpDPUZFTJvs6eOR"
-    },
-    {
-      "name": "愛麗絲",
-      "latin": "Platycerium ellisii",
-      "category": "鹿角蕨",
-      "date": "2025.10.05",
-      "note": "",
-      "cover": "1-aVgOStmxa_x4lNlFHtnfbsPBdDomF86",
-      "individuals": [
-        {
-          "label": "",
-          "cover": "1-aVgOStmxa_x4lNlFHtnfbsPBdDomF86",
-          "timeline": [
-            {
-              "date": "2026.01.21",
-              "tag": "",
-              "note": "",
-              "photo": "1EGhU70Kot-c7dOxL9b1fAL9uI2Cuiyok"
-            },
-            {
-              "date": "2026.08.02",
-              "tag": "",
-              "note": "",
-              "photo": "1S6n1Dk2a-DRISVxmPRvDTpL2IG9cd0fZ"
-            },
-            {
-              "date": "2026.08.29",
-              "tag": "",
-              "note": "",
-              "photo": "1ydm9slzSk4qg-Q_9r2W_k6E-k31Gbm7-"
-            },
-            {
-              "date": "2026.09.27",
-              "tag": "",
-              "note": "",
-              "photo": "1bAqBJ7u7jX_G8-vlix8q0rJnQmeH8M4q"
-            },
-            {
-              "date": "2026.10.31",
-              "tag": "",
-              "note": "",
-              "photo": "1-aVgOStmxa_x4lNlFHtnfbsPBdDomF86"
-            },
-            {
-              "date": "2026.11.29",
-              "tag": "",
-              "note": "",
-              "photo": "1JeFhSBVL8RLKEZZcV3LsWpiBEY5q4SYz"
-            },
-            {
-              "date": "2026.12.12",
-              "tag": "",
-              "note": "",
-              "photo": "1h5eMrDWnIX6dPcNfOtieMMlKxdbnuBx1"
-            }
-          ],
-          "id": "PL-006-001",
-          "acquired": "2025.10.05"
-        }
-      ],
-      "pid": "PL-006",
-      "fid": "1FOuelO2b4rCoP4KlOVArOaw8nzfhWG8F",
-      "coverLocked": true
-    },
-    {
-      "name": "藍景",
-      "latin": "Platycerium ‘Blue vista’ [( (P. willinckii × P. willinckii ‘Paul Webber’) × P.willinckii)]",
-      "category": "鹿角蕨",
-      "date": "2025.09.10",
-      "note": "",
-      "cover": "1draKhL_PCzoY6DYCu7KXyW-h9I133Ljw",
-      "individuals": [
-        {
-          "label": "",
-          "cover": "1WbOpaOZkc6RQyhY4UfvQ8RpHmNMoBx3b",
-          "timeline": [
-            {
-              "date": "2025.10.19",
-              "tag": "",
-              "note": "",
-              "photo": "1BDvb3jSJ-OhOBoH5VfynYTe3RddYYd36"
-            },
-            {
-              "date": "2026.08.29",
-              "tag": "",
-              "note": "",
-              "photo": "1WbOpaOZkc6RQyhY4UfvQ8RpHmNMoBx3b"
-            },
-            {
-              "date": "2026.10.31",
-              "tag": "",
-              "note": "",
-              "photo": "1oOnLHmYDoioX4dKWVhSxhSpC6om_JrmY"
-            },
-            {
-              "date": "2026.11.29",
-              "tag": "",
-              "note": "",
-              "photo": "1scBet0yhFchGYifIUNqr4K4mp8uR36jE"
-            },
-            {
-              "date": "2026.12.12",
-              "tag": "",
-              "note": "",
-              "photo": "1draKhL_PCzoY6DYCu7KXyW-h9I133Ljw"
-            }
-          ],
-          "id": "PL-036-001",
-          "acquired": "2025.09.10"
-        }
-      ],
-      "pid": "PL-036",
-      "fid": "1sTC_nO51kFDV0DKNVQ4bV2DDHVRMXfa8"
-    },
-    {
-      "name": "Namo",
-      "latin": "Platycerium ‘Namo’",
-      "category": "鹿角蕨",
-      "date": "2025.07.30",
-      "note": "",
-      "cover": "1fJnr1h9jdQBW1dlJrq9R2V6TJG6JzgNf",
-      "individuals": [
-        {
-          "label": "",
-          "cover": "1ORZQfwMd9VKVqUvLUZjzZikNQWz0VQ70",
-          "timeline": [
-            {
-              "date": "2025.10.19",
-              "tag": "",
-              "note": "",
-              "photo": "1_KEDqva2gi5qmU5DDwxa8mhO9Xsk7XQK"
-            },
-            {
-              "date": "2026.08.29",
-              "tag": "",
-              "note": "",
-              "photo": "1ORZQfwMd9VKVqUvLUZjzZikNQWz0VQ70"
-            },
-            {
-              "date": "2026.10.31",
-              "tag": "",
-              "note": "",
-              "photo": "1WH-cyqZBB0ddJd_BofEHqGf65vtXHbRc"
-            },
-            {
-              "date": "2026.12.12",
-              "tag": "",
-              "note": "",
-              "photo": "1fJnr1h9jdQBW1dlJrq9R2V6TJG6JzgNf"
-            }
-          ],
-          "id": "PL-037-001",
-          "acquired": "2025.07.30"
-        }
-      ],
-      "pid": "PL-037",
-      "fid": "1T-7bUXc56TtxXoZoZpkAqrCRXTP6Hrv-"
-    },
-    {
-      "name": "Blue Ribbon #1",
-      "latin": "P.bifurcatum ‘Blue Ribbon#1’ x (P. veitchii x P. willinckii) ‘Mt. Sugim’ (Sporeling)",
-      "category": "鹿角蕨",
-      "date": "2025.09.10",
-      "note": "",
-      "cover": "1LybBJAoiYJsIoQUX1N9i_kQj1wLFXlSH",
-      "individuals": [
-        {
-          "label": "",
-          "cover": "1LybBJAoiYJsIoQUX1N9i_kQj1wLFXlSH",
-          "timeline": [
-            {
-              "date": "2025.10.19",
-              "tag": "",
-              "note": "",
-              "photo": "1eU49kPmoLMNaX_OE8H6PPhqS2Z0Ph2qf"
-            },
-            {
-              "date": "2026.08.02",
-              "tag": "",
-              "note": "",
-              "photo": "13V8NInPsO0GaN8L-uMY0NUl5n43-Qbbe"
-            },
-            {
-              "date": "2026.08.29",
-              "tag": "",
-              "note": "",
-              "photo": "17Tlb6IBOxEkrbMqdqrlkbPjpASNdIXrm"
-            },
-            {
-              "date": "2026.10.24",
-              "tag": "",
-              "note": "",
-              "photo": "1YIBeyhXLO8gQa8OcO5lsjvy0BD8O8S0p"
-            },
-            {
-              "date": "2026.10.31",
-              "tag": "",
-              "note": "",
-              "photo": "1LybBJAoiYJsIoQUX1N9i_kQj1wLFXlSH"
-            },
-            {
-              "date": "2026.11.29",
-              "tag": "",
-              "note": "",
-              "photo": "1JxLRTdndVvD5dy_NVjRfYXvho9GfibJR"
-            }
-          ],
-          "id": "PL-038-001",
-          "acquired": "2025.09.10"
-        }
-      ],
-      "pid": "PL-038",
-      "fid": "1959GOvx1pcwvYhfQAIGOy1Z8YWtKJYMZ",
-      "coverLocked": true
-    },
-    {
-      "name": "雷電 x K銀 x 小手指 x 白爪哇",
-      "latin": "[(P. bifurcatum ‘Mt.Lewis’ x P. veitchii ‘Wild’) ‘Rydeen’ x P. veitchii ‘Katsu’ x (P. willinckii × P. bifurcatum) ‘Japanese hybrid’ x P. willinckii  ‘White’]",
-      "category": "鹿角蕨",
-      "date": "2025.08.15",
-      "note": "",
-      "cover": "1xBmkL-w-JUcXadODZxwUkjrMndvFe8AG",
-      "individuals": [
-        {
-          "label": "#01",
-          "cover": "1lOvF-enPvO1Zz7bh7I0Ds1yXMDhITK9z",
-          "timeline": [
-            {
-              "date": "2025.10.19",
-              "tag": "#01",
-              "note": "",
-              "photo": "1xepw-yXvRyDG1LK5Kk88OM04WpPKI4b8"
-            },
-            {
-              "date": "2026.01.17",
-              "tag": "#01",
-              "note": "",
-              "photo": "1aNwS3YayzVrfvcQyuOzp6sHgs6_NYzth"
-            },
-            {
-              "date": "2026.05.23",
-              "tag": "#01",
-              "note": "",
-              "photo": "1qnySmX9XKPXE-JqlKwyLfmUtrnrsaABt"
-            },
-            {
-              "date": "2026.07.05",
-              "tag": "#01",
-              "note": "",
-              "photo": "12XruA7ahV2V4kED37xIhaRDI1AnzxYeF"
-            },
-            {
-              "date": "2026.07.26",
-              "tag": "#01",
-              "note": "",
-              "photo": "1FpWjscBl_bvnuwHm-aYL8ZaI4SFoQPR7"
-            },
-            {
-              "date": "2026.08.29",
-              "tag": "#01",
-              "note": "",
-              "photo": "1lOvF-enPvO1Zz7bh7I0Ds1yXMDhITK9z"
-            },
-            {
-              "date": "2026.09.12",
-              "tag": "#01",
-              "note": "",
-              "photo": "1AR_DL3Up5kBnfxuF-IyDWZ-m7y6BgkmF"
-            },
-            {
-              "date": "2026.09.27",
-              "tag": "#01",
-              "note": "",
-              "photo": "1mljNAh7c9QcW6Jeip-nwTE7BSjzeCuZc"
-            },
-            {
-              "date": "2026.10.24",
-              "tag": "#01",
-              "note": "",
-              "photo": "1bRM4bgqNraDYDLW_o_cmruKt2bFsErI_"
-            },
-            {
-              "date": "2026.10.24",
-              "tag": "#01",
-              "note": "",
-              "photo": "1hcjK-Ie266ZdzXP9OJQ_qOfmZr93Ar4j"
-            },
-            {
-              "date": "2026.10.24",
-              "tag": "#01",
-              "note": "",
-              "photo": "1GLSCRZsVprejiUC1r7-KLY1WCd6vvNnH"
-            },
-            {
-              "date": "2026.10.31",
-              "tag": "#01",
-              "note": "",
-              "photo": "10IYUo-LwQtq7i1NtMMVLmcznzITtsyZC"
-            },
-            {
-              "date": "2026.11.29",
-              "tag": "#01",
-              "note": "",
-              "photo": "1xBmkL-w-JUcXadODZxwUkjrMndvFe8AG"
-            }
-          ],
-          "id": "PL-039-001",
-          "folder": "1EKFgdiNPPoO0s29fnYwgCNTUG-LsF9z8",
-          "acquired": "2025.08.15"
-        },
-        {
-          "label": "#02",
-          "cover": "1OgIqKoREf8k5neE2xgGtFRPuHkFombzz",
-          "timeline": [
-            {
-              "date": "2026.01.17",
-              "tag": "#02",
-              "note": "",
-              "photo": "1yxd_KNW407e6Z014zoFnO8ydPgMNXQSL"
-            },
-            {
-              "date": "2026.05.23",
-              "tag": "#02",
-              "note": "",
-              "photo": "1Aqzr6V7b-XDlva7Es5PG-yjBsCFxQ41f"
-            },
-            {
-              "date": "2026.07.05",
-              "tag": "#02",
-              "note": "",
-              "photo": "1NiNk5AVin_jLAJlV6ymVLtj0ZXQh5zuF"
-            },
-            {
-              "date": "2026.07.26",
-              "tag": "#02",
-              "note": "",
-              "photo": "1XobXEsxwcV45Eq2ou_lYEKEaibXCfLg6"
-            },
-            {
-              "date": "2026.08.29",
-              "tag": "#02",
-              "note": "",
-              "photo": "1OgIqKoREf8k5neE2xgGtFRPuHkFombzz"
-            },
-            {
-              "date": "2026.08.29",
-              "tag": "#02",
-              "note": "",
-              "photo": "1F5_7Drtmfkzlrt2NHi1s_7RVJig2-kG2"
-            },
-            {
-              "date": "2026.09.27",
-              "tag": "#02",
-              "note": "",
-              "photo": "1INoIyt8FteFk6qXXay5mnTrdqMQLDDbU"
-            },
-            {
-              "date": "2026.09.27",
-              "tag": "#02",
-              "note": "",
-              "photo": "10_RRAwhzFkNmvGSNTra_HqE7Box6pmuC"
-            },
-            {
-              "date": "2026.10.24",
-              "tag": "#02",
-              "note": "",
-              "photo": "1wJB3Dl6hPBxMGRtZABONuCI5dEIDHPb1"
-            },
-            {
-              "date": "2026.10.24",
-              "tag": "#02",
-              "note": "",
-              "photo": "1mpkU8lk69LADGQyMQ0fkucz4Iy-Jv9Bo"
-            },
-            {
-              "date": "2026.10.24",
-              "tag": "#02",
-              "note": "",
-              "photo": "14Vo9QKeizo4qRuPzaa1O-A7P3gaPVDU2"
-            },
-            {
-              "date": "2026.10.31",
-              "tag": "#02",
-              "note": "",
-              "photo": "1HHSX4AVmKT1VP1sEzycy5c3kRjhtxbht"
-            },
-            {
-              "date": "2026.11.29",
-              "tag": "#02",
-              "note": "",
-              "photo": "1Ydx5cryRZqwbaQKo2Oomr4asLte2RsMm"
-            }
-          ],
-          "id": "PL-039-002",
-          "folder": "1-M4S1GM8qHUF7OHvkaCm1JFG5MJohDhJ",
-          "acquired": "2025.08.15"
-        },
-        {
-          "label": "#03",
-          "cover": "1lvm_6lA-05ltZVMejQ_uTNrrYd4hMnwk",
-          "timeline": [
-            {
-              "date": "2025.10.19",
-              "tag": "#03",
-              "note": "",
-              "photo": "1k69bi9j74RYA1GDY690ez8zKhppfw5ge"
-            },
-            {
-              "date": "2026.01.17",
-              "tag": "#03",
-              "note": "",
-              "photo": "15aSj4gQ-u1gXRDJxnLvm7OwbdpMyxdW_"
-            },
-            {
-              "date": "2026.08.02",
-              "tag": "#03",
-              "note": "",
-              "photo": "1lvm_6lA-05ltZVMejQ_uTNrrYd4hMnwk"
-            }
-          ],
-          "id": "PL-039-003",
-          "folder": "1nUae8SY9VxgeQAUI6_WJNoVohJdv_sXq",
-          "acquired": "2025.08.15"
-        },
-        {
-          "label": "#04",
-          "name": "愛玉",
-          "cover": "1afQuwHvJ5RAemmVXNuKTMpUp2J1RYV1q",
-          "timeline": [
-            {
-              "date": "2026.10.14",
-              "tag": "#04",
-              "note": "",
-              "photo": "1afQuwHvJ5RAemmVXNuKTMpUp2J1RYV1q"
-            },
-            {
-              "date": "2026.10.14",
-              "tag": "#04",
-              "note": "",
-              "photo": "1y1t_gKDbOJGK1H02GTHLOEG0mD-MRBp9"
-            },
-            {
-              "date": "2026.10.16",
-              "tag": "#04",
-              "note": "",
-              "photo": "1b1qXc_SdJz6iS7rPmluJjvq8ruRqT_UJ"
-            },
-            {
-              "date": "2026.11.08",
-              "tag": "#04",
-              "note": "",
-              "photo": "1K7XaKLLBuFiy04yi12mkpjjck4YYvt15"
-            }
-          ],
-          "id": "PL-039-004",
-          "folder": "1Wo96SXPpVykTgS0YQOvJJVkJoftzJ57u",
-          "acquired": "2025.08.15"
-        }
-      ],
-      "pid": "PL-039",
-      "fid": "1pOLfSc7SBv5Vtc9hc-hTFxU1fmmjOKZs"
-    },
-    {
-      "name": "雷達",
-      "latin": "Platycerium ‘Raider’  (P. veitchii ‘Wild’ × P. willinckii)",
-      "category": "鹿角蕨",
-      "date": "2025.06.25",
-      "note": "",
-      "cover": "1rypnafv1eyg4s-AkQa2BIw7Ih0Gw4VwW",
-      "individuals": [
-        {
-          "label": "",
-          "cover": "14enUuRb63q4Nyl8JrGzjLEU0CnNu0C2Z",
-          "timeline": [
-            {
-              "date": "2025.10.19",
-              "tag": "",
-              "note": "",
-              "photo": "1Iw4hx61LblTDagsOKLSNIqG3_JpSBP-4"
-            },
-            {
-              "date": "2025.10.19",
-              "tag": "",
-              "note": "",
-              "photo": "1ySqjCZPdju58G4EuEyzClHsIn4BQg5Ih"
-            },
-            {
-              "date": "2026.01.10",
-              "tag": "",
-              "note": "",
-              "photo": "1N2Yjn4SwqotnSCCaoF13hj_t9t5MP9FR"
-            },
-            {
-              "date": "2026.01.20",
-              "tag": "",
-              "note": "",
-              "photo": "1p-Gliss7UGYp8zM1IMRDAm8sbvAernqo"
-            },
-            {
-              "date": "2026.03.06",
-              "tag": "",
-              "note": "",
-              "photo": "1iUW6_6VIfpjJYlBIdsi-GSmZ97zyf9IM"
-            },
-            {
-              "date": "2026.04.13",
-              "tag": "",
-              "note": "",
-              "photo": "1h2rsyHjwimkUShxw3vYvVD2a6Qjn4ICN"
-            },
-            {
-              "date": "2026.04.17",
-              "tag": "",
-              "note": "",
-              "photo": "1O45serCrKIHoh_XgfblrI8bIzjq9aSwA"
-            },
-            {
-              "date": "2026.05.04",
-              "tag": "",
-              "note": "",
-              "photo": "1FiylDyXDaeAW1IrXbR9k0nDA-Kdnxiet"
-            },
-            {
-              "date": "2026.05.04",
-              "tag": "",
-              "note": "",
-              "photo": "1hvne3lkxJFJgTCxYkFFMduiemRGNuiq1"
-            },
-            {
-              "date": "2026.06.03",
-              "tag": "",
-              "note": "",
-              "photo": "1t9lJIslgjUZ1h22GrDaNf2xonf9twOoV"
-            },
-            {
-              "date": "2026.06.11",
-              "tag": "",
-              "note": "",
-              "photo": "1CYlIisTjkDKkM2uc6X9d16kPOsd0m7PR"
-            },
-            {
-              "date": "2026.06.27",
-              "tag": "",
-              "note": "",
-              "photo": "1HBxoV4tua9ooph0mO2BXipYOMucZwYru"
-            },
-            {
-              "date": "2026.07.17",
-              "tag": "",
-              "note": "",
-              "photo": "1RHsQPNy3Qjn0sLcp-fVOCFUQDyIjMANS"
-            },
-            {
-              "date": "2026.08.02",
-              "tag": "",
-              "note": "",
-              "photo": "1ZR2MKL-R1OHMtuMv2eIfd_nAM_rkSsa3"
-            },
-            {
-              "date": "2026.08.29",
-              "tag": "",
-              "note": "",
-              "photo": "14enUuRb63q4Nyl8JrGzjLEU0CnNu0C2Z"
-            },
-            {
-              "date": "2026.09.12",
-              "tag": "",
-              "note": "",
-              "photo": "1PqikSU0wH1K5gXqDNu_3k87aYBNUbZlm"
-            },
-            {
-              "date": "2026.09.27",
-              "tag": "",
-              "note": "",
-              "photo": "12pZIAa-TBy6MiAT3Z9MJJNDhoIPQJonC"
-            },
-            {
-              "date": "2026.10.24",
-              "tag": "",
-              "note": "",
-              "photo": "1812uC7G8wxoRT7JPj5MIm6SYXKDy45ao"
-            },
-            {
-              "date": "2026.10.24",
-              "tag": "",
-              "note": "",
-              "photo": "1zX1xJjP7Wl-od0rjsjAiXpJ_rMZZ29KH"
-            },
-            {
-              "date": "2026.10.31",
-              "tag": "",
-              "note": "",
-              "photo": "1IyK1LtCXfymy6Ix25pvPbHUfEM8czGj5"
-            },
-            {
-              "date": "2026.11.29",
-              "tag": "",
-              "note": "",
-              "photo": "1MQZRqzBkDOyboUfd4EevD0pcKEZN5ORg"
-            },
-            {
-              "date": "2026.12.12",
-              "tag": "",
-              "note": "",
-              "photo": "1rypnafv1eyg4s-AkQa2BIw7Ih0Gw4VwW"
-            }
-          ],
-          "id": "PL-040-001",
-          "acquired": "2025.06.25"
-        }
-      ],
-      "pid": "PL-040",
-      "fid": "1V3eDaDCWFaSHwGbUlLcw1XqVAx4tbm-0"
-    },
-    {
-      "name": "巨獸",
-      "latin": "Platycerium grande",
-      "category": "鹿角蕨",
-      "date": "2025.11.01",
-      "note": "",
-      "cover": "1822GEmxjEyDx_hIu1mc9pV-QUkM3DzMe",
-      "individuals": [
-        {
-          "label": "",
-          "cover": "10dEBVChjeGJJUxx3_OpAcv_00_QBDZcY",
-          "timeline": [
-            {
-              "date": "2025.11.01",
-              "tag": "",
-              "note": "",
-              "photo": "1qQHAYDwsvW1G7nhq7wiOrZp9o83VvNLc"
-            },
-            {
-              "date": "2026.01.17",
-              "tag": "",
-              "note": "",
-              "photo": "16vt8XmX9jFYq8LUpeWah7nkXEsBnvKoG"
-            },
-            {
-              "date": "2026.01.20",
-              "tag": "",
-              "note": "",
-              "photo": "1xYpFaxz3u9L97Qo4yBTHrtbharj8BEhr"
-            },
-            {
-              "date": "2026.02.26",
-              "tag": "",
-              "note": "",
-              "photo": "1YsDRVcW-EyMPMaLMc6rrMlseb9Wo03lh"
-            },
-            {
-              "date": "2026.04.13",
-              "tag": "",
-              "note": "",
-              "photo": "1B-jG4GiJNpPAZXQZ2kiiSolPgMaoehlj"
-            },
-            {
-              "date": "2026.06.03",
-              "tag": "",
-              "note": "",
-              "photo": "12lVEQ4gQFNgBHyYQBow6SzE6_Z5Erba2"
-            },
-            {
-              "date": "2026.06.11",
-              "tag": "",
-              "note": "",
-              "photo": "14CTbIUkxOTDAkooOpEeRgIDwmNhcTs19"
-            },
-            {
-              "date": "2026.06.27",
-              "tag": "",
-              "note": "",
-              "photo": "1nXeWNsbzkyOEIzGCVn8kZDRjIbl4D9n3"
-            },
-            {
-              "date": "2026.08.22",
-              "tag": "",
-              "note": "",
-              "photo": "10dEBVChjeGJJUxx3_OpAcv_00_QBDZcY"
-            },
-            {
-              "date": "2026.09.15",
-              "tag": "",
-              "note": "",
-              "photo": "1FCeq2vnmu_EZLV_PRg003ryXSrZcpyvo"
-            },
-            {
-              "date": "2026.09.27",
-              "tag": "",
-              "note": "",
-              "photo": "1a-kNArwDlbN3AAGpQR_G9ByVCR-j3OES"
-            },
-            {
-              "date": "2026.10.24",
-              "tag": "",
-              "note": "",
-              "photo": "18Davg_QBX1kN0mqXhOjLhHGDE5kKVaDy"
-            },
-            {
-              "date": "2026.10.31",
-              "tag": "",
-              "note": "",
-              "photo": "1xWU8APKmQXtr7ZUUPTyHG4apRR2tZBZ0"
-            },
-            {
-              "date": "2026.11.29",
-              "tag": "",
-              "note": "",
-              "photo": "1LF8cBiPtISjlXCAOwIE4P5vIKzjG-iEK"
-            },
-            {
-              "date": "2026.12.12",
-              "tag": "",
-              "note": "",
-              "photo": "1822GEmxjEyDx_hIu1mc9pV-QUkM3DzMe"
-            }
-          ],
-          "id": "PL-007-001",
-          "acquired": "2025.11.01"
-        }
-      ],
-      "pid": "PL-007",
-      "fid": "1qZpgLWZAQ66Zkv1s825j6pfgVCsNTv_9"
-    },
-    {
-      "name": "巨大",
-      "latin": "Platycerium superbum",
-      "category": "鹿角蕨",
-      "date": "2025.12.19",
-      "note": "",
-      "cover": "1I_eK0lO8783yg960pFZRzuAD0B5fSavn",
-      "individuals": [
-        {
-          "label": "#01",
-          "cover": "1WI9N8hfenyDIvUnHFdK7Lbr56zbWwkVl",
-          "timeline": [
-            {
-              "date": "2026.02.26",
-              "tag": "#01",
-              "note": "",
-              "photo": "1Tad9IXlq7KkWOLbIq_AWw-FSBsKhZRVK"
-            },
-            {
-              "date": "2026.06.03",
-              "tag": "#01",
-              "note": "",
-              "photo": "1-4Uksh7vvtV2JUiHhjY4eGUV4WynZ4pD"
-            },
-            {
-              "date": "2026.08.02",
-              "tag": "#01",
-              "note": "",
-              "photo": "1arqXNup0CK35T1QlVRyTTZ5u6Zrjy9Bj"
-            },
-            {
-              "date": "2026.08.29",
-              "tag": "#01",
-              "note": "",
-              "photo": "1WI9N8hfenyDIvUnHFdK7Lbr56zbWwkVl"
-            },
-            {
-              "date": "2026.10.31",
-              "tag": "#01",
-              "note": "",
-              "photo": "1gDaTNvZTEQQnK-xD2u3BExvRAG_LeOPn"
-            },
-            {
-              "date": "2026.11.29",
-              "tag": "#01",
-              "note": "",
-              "photo": "1yezTNxOEmOYzR2d37hYmTPwPVZAR7kqC"
-            },
-            {
-              "date": "2026.12.12",
-              "tag": "#01",
-              "note": "",
-              "photo": "1I_eK0lO8783yg960pFZRzuAD0B5fSavn"
-            }
-          ],
-          "id": "PL-014-001",
-          "folder": "1OGWeTDRmKqv9JkJOf6K6eKCcYrkBgS3U",
-          "acquired": "2025.12.19"
-        },
-        {
-          "label": "#02",
-          "cover": "1WrnJDhXvDSNDo3Si47zdNzwyUTjhEDjT",
-          "timeline": [
-            {
-              "date": "2026.07.17",
-              "tag": "#02",
-              "note": "",
-              "photo": "1TdpubOlkuFAB7RT40zVNeGOsrmb-Xb0o"
-            },
-            {
-              "date": "2026.08.02",
-              "tag": "#02",
-              "note": "",
-              "photo": "1WrnJDhXvDSNDo3Si47zdNzwyUTjhEDjT"
-            }
-          ],
-          "id": "PL-014-002",
-          "folder": "17asbDL2Bfb6OiWitx6ynzAlPhgQJOtX9",
-          "acquired": "2025.12.19"
-        }
-      ],
-      "pid": "PL-014",
-      "fid": "1xaQF0KSFpjlXHTLsFSGwfoUwtjDFegXx"
-    },
-    {
-      "name": "象耳",
-      "latin": "Platycerium elephantotis",
-      "category": "鹿角蕨",
-      "date": "2025.02.13",
-      "note": "",
-      "cover": "1-hqsHN9iquXajnMZjvuTBQJlcgFc3b2z",
-      "individuals": [
-        {
-          "label": "#01",
-          "cover": "1Z_wKONOmlF7YlJRJn-fN3ui6SZJrPnE1",
-          "timeline": [
-            {
-              "date": "2025.02.13",
-              "tag": "#01",
-              "note": "",
-              "photo": "1MaVd3PBETWREd1pXgp1tlD6nAPClQIrJ"
-            },
-            {
-              "date": "2025.02.14",
-              "tag": "#01",
-              "note": "",
-              "photo": "1bdSMtLX7PclqzJp8AmPT1LNSDTcOKHWI"
-            },
-            {
-              "date": "2025.10.19",
-              "tag": "#01",
-              "note": "",
-              "photo": "1j6PK-_GhkwtYO9wneaNPipN1wqorYxun"
-            },
-            {
-              "date": "2026.01.21",
-              "tag": "#01",
-              "note": "",
-              "photo": "1kOipIz-pNGw6CZdXnPc8Mv8dtciX8u90"
-            },
-            {
-              "date": "2026.02.23",
-              "tag": "#01",
-              "note": "",
-              "photo": "12OoWK3uoyfoq2GsEIHJfvhWBIeVeekCK"
-            },
-            {
-              "date": "2026.03.26",
-              "tag": "#01",
-              "note": "",
-              "photo": "1XF_bDCESophE5SGBumpLtUqXfGplLQIQ"
-            },
-            {
-              "date": "2026.04.13",
-              "tag": "#01",
-              "note": "",
-              "photo": "16QyQJJnGgayY3vqkiqihW1WQghysyUlU"
-            },
-            {
-              "date": "2026.04.29",
-              "tag": "#01",
-              "note": "",
-              "photo": "1c5naZBEZTCeVo8tDZYljrDzZJvdKRKGk"
-            },
-            {
-              "date": "2026.04.29",
-              "tag": "#01",
-              "note": "",
-              "photo": "1Ue8P7c0qhmx6tL-qKp_PMuS3WqAKW5nN"
-            },
-            {
-              "date": "2026.06.03",
-              "tag": "#01",
-              "note": "",
-              "photo": "1lNGlbfoPfyEN_9sXT9Y84fVHulagkOSC"
-            },
-            {
-              "date": "2026.08.02",
-              "tag": "#01",
-              "note": "",
-              "photo": "1n60R6y9iNv_Pojxdo5Cr5_MjQMZaQ2xP"
-            },
-            {
-              "date": "2026.08.29",
-              "tag": "#01",
-              "note": "",
-              "photo": "1Z_wKONOmlF7YlJRJn-fN3ui6SZJrPnE1"
-            },
-            {
-              "date": "2026.08.29",
-              "tag": "#01",
-              "note": "",
-              "photo": "1sSv-PtW67coKwNNn_D4TKVKlzV0GzmmQ"
-            },
-            {
-              "date": "2026.09.27",
-              "tag": "#01",
-              "note": "",
-              "photo": "1Zsg81PE0L-5Dd4CbFrSPNZbi2P6-9SiJ"
-            },
-            {
-              "date": "2026.10.31",
-              "tag": "#01",
-              "note": "",
-              "photo": "19WMHNfo2CBQOHs633FWJlJTGE1-KnZkR"
-            },
-            {
-              "date": "2026.11.29",
-              "tag": "#01",
-              "note": "",
-              "photo": "1mZncJjqCdS26Qa9NlVcdkwaduHeSxJsZ"
-            },
-            {
-              "date": "2026.12.12",
-              "tag": "#01",
-              "note": "",
-              "photo": "1YLqufcQ7FzLNn-6EMV9s14biHdJx0b0n"
-            },
-            {
-              "date": "2026.12.13",
-              "tag": "#01",
-              "note": "",
-              "photo": "1-hqsHN9iquXajnMZjvuTBQJlcgFc3b2z"
-            }
-          ],
-          "id": "PL-005-001",
-          "folder": "1OKfC_6WGiIBDbdbw8-FODC2zT-PTqwIT",
-          "acquired": "2025.02.13"
-        },
-        {
-          "label": "#02",
-          "cover": "10KchJeed3wTuJGGqmeKdARTh1x6ePDSG",
-          "timeline": [
-            {
-              "date": "2026.05.23",
-              "tag": "#02",
-              "note": "",
-              "photo": "1Cd03WtPAx9PA5DoBdDADL0YpDIlSCV3_"
-            },
-            {
-              "date": "2026.07.05",
-              "tag": "#02",
-              "note": "",
-              "photo": "1kV93QH7ywF1Sh97HP_vubkM3zeQzwbl1"
-            },
-            {
-              "date": "2026.07.26",
-              "tag": "#02",
-              "note": "",
-              "photo": "1vIGD2uP01joJcXe_ZdlLMUnhtnD44ml6"
-            },
-            {
-              "date": "2026.08.29",
-              "tag": "#02",
-              "note": "",
-              "photo": "10KchJeed3wTuJGGqmeKdARTh1x6ePDSG"
-            },
-            {
-              "date": "2026.10.31",
-              "tag": "#02",
-              "note": "",
-              "photo": "1GCQJB68XXgLlGEDoLR0JERnvuDuD5WG2"
-            },
-            {
-              "date": "2026.12.12",
-              "tag": "#02",
-              "note": "",
-              "photo": "1fcabG4wOj9NtrAdt979YEKNc9fSKouwx"
-            }
-          ],
-          "id": "PL-005-002",
-          "folder": "1M7zfBC8QV3xxvFrZZN7U6YmUD_Yw-diy",
-          "acquired": "2025.10.21"
-        },
-        {
-          "label": "#03",
-          "name": "",
-          "cover": "",
-          "timeline": [
-            {
-              "date": "2026.12.13",
-              "tag": "#03",
-              "note": "",
-              "photo": "1F3wSWoBc4M3kZSOLtb0o74e18Ar2C0QM"
-            }
-          ],
-          "id": "PL-005-003",
-          "folder": "1F6mMUFKLpfkky2SFlsAaRVN1eGZduDIE",
-          "acquired": "2026.12.12"
-        },
-        {
-          "label": "#04",
-          "name": "",
-          "cover": "",
-          "timeline": [
-            {
-              "date": "2026.12.12",
-              "tag": "#04",
-              "note": "",
-              "photo": "1NZSSVONATfJtOKC8ErGuxYl7ZU0SrrQl",
-              "video": true
-            }
-          ],
-          "id": "PL-005-004",
-          "folder": "1Hbyj01rSz0FrHeIRU1fDvHmCVXP8pr3A",
-          "acquired": "2026.12.12"
-        }
-      ],
-      "pid": "PL-005",
-      "fid": "1PLnY3HGxbVMOzcRvPBmJ68kzW1baD_Wn"
-    },
-    {
-      "name": "Akki",
-      "latin": "Platycerium ‘Akki’ (P. veitchii ‘Silver’ x P. veitchii ‘Wild’）",
-      "category": "鹿角蕨",
-      "date": "2024.09.27",
-      "note": "",
-      "cover": "1HR5TyqJG3wswWJZ6fzjmOLMFMzf7ijJn",
-      "individuals": [
-        {
-          "label": "#01",
-          "cover": "1CO1rzxaNrpRQAJU-wUKIRwHQbfJOIwA8",
-          "timeline": [
-            {
-              "date": "2025.02.14",
-              "tag": "#01",
-              "note": "",
-              "photo": "1ZmMbnhpNwvWMes92XihDCNgNWXBODSbZ"
-            },
-            {
-              "date": "2025.02.20",
-              "tag": "#01",
-              "note": "",
-              "photo": "1Z_o_uzpt4ep_BJ7AD_xN5Wr7trOa1dN1"
-            },
-            {
-              "date": "2025.10.19",
-              "tag": "#01",
-              "note": "",
-              "photo": "1JmBhH4MzuRMjkAMxA1xRQLlR36FzS0hv"
-            },
-            {
-              "date": "2025.10.19",
-              "tag": "#01",
-              "note": "",
-              "photo": "1nGEV8oB-ZOQcqCGVmWXFnh1f03WvUAHG"
-            },
-            {
-              "date": "2026.03.06",
-              "tag": "#01",
-              "note": "",
-              "photo": "14U2s2m_500fWyBjysP2LzO0r0upIJAeE"
-            },
-            {
-              "date": "2026.03.26",
-              "tag": "#01",
-              "note": "",
-              "photo": "17MCPSoU_fe9ENY2BXNcw3EsoMGd1PwpE"
-            },
-            {
-              "date": "2026.04.13",
-              "tag": "#01",
-              "note": "",
-              "photo": "1bPhyJ5GYeRaTOcRQYMgQzvtdpkJGoIaa"
-            },
-            {
-              "date": "2026.04.29",
-              "tag": "#01",
-              "note": "",
-              "photo": "1ak4Tst3ifqLlK__VTGCbeocc7nK8CC7J"
-            },
-            {
-              "date": "2026.05.21",
-              "tag": "#01",
-              "note": "",
-              "photo": "1Mvq0E_AJa9UrOIJFJ0hvtPevPnzP_c7E"
-            },
-            {
-              "date": "2026.07.17",
-              "tag": "#01",
-              "note": "",
-              "photo": "1DxiG82nzbIr9fxxsJc8FXihNPUWoXq-r"
-            },
-            {
-              "date": "2026.08.02",
-              "tag": "#01",
-              "note": "",
-              "photo": "15q8o-5GWW5Ze31kwT1mT_rHrjD5LQ6DZ"
-            },
-            {
-              "date": "2026.08.29",
-              "tag": "#01",
-              "note": "",
-              "photo": "1CO1rzxaNrpRQAJU-wUKIRwHQbfJOIwA8"
-            },
-            {
-              "date": "2026.09.12",
-              "tag": "#01",
-              "note": "",
-              "photo": "1Lgc8I1OCvIs-FlsEq3tQr_1fqmKxZscc"
-            },
-            {
-              "date": "2026.10.11",
-              "tag": "#01",
-              "note": "",
-              "photo": "1K-ldTDEGaXPJ5nfCH8Cq4jz-kgHfeolG"
-            },
-            {
-              "date": "2026.10.11",
-              "tag": "#01",
-              "note": "",
-              "photo": "16c0oBaQxEN1ROpkCi7flUP6DCA9STkgO"
-            },
-            {
-              "date": "2026.10.24",
-              "tag": "#01",
-              "note": "",
-              "photo": "1diFjxa1sw-7wxETleFrSJscDngyBjZvy"
-            },
-            {
-              "date": "2026.10.24",
-              "tag": "#01",
-              "note": "",
-              "photo": "1pYbtIIgyVEiUcTItq5l5vZ_gt8FeLCDC"
-            },
-            {
-              "date": "2026.10.24",
-              "tag": "#01",
-              "note": "",
-              "photo": "136Y6to7wvNysg7ap_F9hTeIpiEFiNpQ8"
-            },
-            {
-              "date": "2026.10.24",
-              "tag": "#01",
-              "note": "",
-              "photo": "1OwjrGxxgL9NGWkAwg_1DqXrfjOH-RNaM"
-            },
-            {
-              "date": "2026.10.24",
-              "tag": "#01",
-              "note": "",
-              "photo": "1Y3_BzjsXN045SYqVaglMg5CvPEEltuk0"
-            },
-            {
-              "date": "2026.10.24",
-              "tag": "#01",
-              "note": "",
-              "photo": "18k2ea1w9IHaP9zZjyRlCctsEAFicxcp4"
-            },
-            {
-              "date": "2026.10.24",
-              "tag": "#01",
-              "note": "",
-              "photo": "1AZKT1fislCT9-6QleBVKIApKQjZkN-sN"
-            },
-            {
-              "date": "2026.10.24",
-              "tag": "#01",
-              "note": "",
-              "photo": "1sPnXDACPMZJrRZ5mgc8td4lHLd1gdXAu"
-            },
-            {
-              "date": "2026.10.31",
-              "tag": "#01",
-              "note": "",
-              "photo": "1MrriFiiHZJrkSEnGQtZT43QoJlpMiboe"
-            },
-            {
-              "date": "2026.11.29",
-              "tag": "#01",
-              "note": "",
-              "photo": "1sI9lTmBydRxsj5I3em9TBlWvfKzTSeqO"
-            },
-            {
-              "date": "2026.12.12",
-              "tag": "#01",
-              "note": "",
-              "photo": "1HR5TyqJG3wswWJZ6fzjmOLMFMzf7ijJn"
-            }
-          ],
-          "id": "PL-041-001",
-          "folder": "1kQn3nw5SSU1rwl_k3bzfvO0mQZx9HvrK",
-          "acquired": "2024.09.27"
-        },
-        {
-          "label": "#02",
-          "cover": "1N8DgYb42wonXNn_lW74sNAZuhUlZ1Qfy",
-          "timeline": [
-            {
-              "date": "2025.10.19",
-              "tag": "#02",
-              "note": "",
-              "photo": "1fi06ohVrqqW5Q76Ah48p1usKgma_ET8q"
-            },
-            {
-              "date": "2026.04.13",
-              "tag": "#02",
-              "note": "",
-              "photo": "1xhftZ4X8n_Vuq7LU41GQl-uZZcN_Fi0X"
-            },
-            {
-              "date": "2026.04.17",
-              "tag": "#02",
-              "note": "",
-              "photo": "13IxdefTt-pSixPdng7wDmfDZiry9PAbu"
-            },
-            {
-              "date": "2026.04.17",
-              "tag": "#02",
-              "note": "",
-              "photo": "1Gb_VaJMHVsSG6CY-tHAvVqJpxewbjhg1"
-            },
-            {
-              "date": "2026.04.29",
-              "tag": "#02",
-              "note": "",
-              "photo": "1dwDNhne1H4MuX7HE6ev0mlwd8WM9VL3X"
-            },
-            {
-              "date": "2026.08.02",
-              "tag": "#02",
-              "note": "",
-              "photo": "1pxH8emHVxweUe8Tgm0ylGpWRiWv3BJn8"
-            },
-            {
-              "date": "2026.08.22",
-              "tag": "#02",
-              "note": "",
-              "photo": "1N8DgYb42wonXNn_lW74sNAZuhUlZ1Qfy"
-            },
-            {
-              "date": "2026.10.07",
-              "tag": "#02",
-              "note": "",
-              "photo": "1nV5aqudCyOUcZzkdIpK9kf0pQo7An-lp"
-            },
-            {
-              "date": "2026.10.07",
-              "tag": "#02",
-              "note": "",
-              "photo": "1Qln3vkiAu3iovTLdVkz7lBcKLTqKfp7j"
-            },
-            {
-              "date": "2026.10.07",
-              "tag": "#02",
-              "note": "",
-              "photo": "1LpHN3AcqYLDUmXJkEFJ0RTxrA_rHSOQ-"
-            },
-            {
-              "date": "2026.10.09",
-              "tag": "#02",
-              "note": "",
-              "photo": "1M35cL8cg2wx7EEcXKetErHlwtP0bpDtY"
-            },
-            {
-              "date": "2026.10.09",
-              "tag": "#02",
-              "note": "",
-              "photo": "1Byxk4jTIkVSyeBwPsA-Qyr99maeu0VkZ"
-            }
-          ],
-          "id": "PL-041-002",
-          "folder": "1K5qZvXViOrHxqyvLwhUexnSQmGbfY6GX",
-          "acquired": "2025.07.30"
-        },
-        {
-          "label": "#03",
-          "name": "",
-          "cover": "17MKG57o2ZvwCb3x3OaqvNY-gKxVvU0IF",
-          "timeline": [
-            {
-              "date": "2026.10.24",
-              "tag": "#03",
-              "note": "",
-              "photo": "17MKG57o2ZvwCb3x3OaqvNY-gKxVvU0IF"
-            },
-            {
-              "date": "2026.10.24",
-              "tag": "#03",
-              "note": "",
-              "photo": "1RmCaaFS78RP-88XHPHGsePVESZgyJjaW"
-            },
-            {
-              "date": "2026.10.24",
-              "tag": "#03",
-              "note": "",
-              "photo": "1mFn3beWH51--wsg1m1IahdfwOLJmR54l"
-            },
-            {
-              "date": "2026.10.31",
-              "tag": "#03",
-              "note": "",
-              "photo": "10TFGe-Np1El9l4IPKAX27HRzIppDR8gL"
-            }
-          ],
-          "id": "PL-041-003",
-          "folder": "1S09IAoq0CzlNn2qpNuefJg-M2dZPRZyc",
-          "acquired": "2026.10.24"
-        }
-      ],
-      "pid": "PL-041",
-      "fid": "15wLiAkNttzxV-aga-p1Al2dlMIIBZMYd"
-    },
-    {
-      "name": "三角",
-      "latin": "Platycerium stemaria",
-      "category": "鹿角蕨",
-      "date": "2025.12.07",
-      "note": "",
-      "cover": "16bJntqDVhEEkJCD38x-qSa6Z5M1b4SgS",
-      "individuals": [
-        {
-          "label": "",
-          "cover": "1z5KhDJ3pRJByTaQSaaLH7qwKPS-w4JQt",
-          "timeline": [
-            {
-              "date": "2026.02.23",
-              "tag": "",
-              "note": "",
-              "photo": "1JHbqktUw9hCLAVKXLz1j6UeUDepiBusE"
-            },
-            {
-              "date": "2026.06.03",
-              "tag": "",
-              "note": "",
-              "photo": "1JBUo6YoZ8qEb8TV3Ls-APlKtm2L8CLP8"
-            },
-            {
-              "date": "2026.06.27",
-              "tag": "",
-              "note": "",
-              "photo": "1u62L5icdvNFUQRm10vDSbalGP2T7zvqf"
-            },
-            {
-              "date": "2026.07.17",
-              "tag": "",
-              "note": "",
-              "photo": "1JKuF5rmP3iRlNSdiCg8VAj6-CId1o3zg"
-            },
-            {
-              "date": "2026.08.02",
-              "tag": "",
-              "note": "",
-              "photo": "1Q0xvXS9EPOw9yVIoDn655iqxBzKD_xRE"
-            },
-            {
-              "date": "2026.08.29",
-              "tag": "",
-              "note": "",
-              "photo": "1z5KhDJ3pRJByTaQSaaLH7qwKPS-w4JQt"
-            },
-            {
-              "date": "2026.09.27",
-              "tag": "",
-              "note": "",
-              "photo": "18cmBMjmT9IBMsM5R_FhytNA4rtOtrF4W"
-            },
-            {
-              "date": "2026.10.24",
-              "tag": "",
-              "note": "",
-              "photo": "1_WbzOyLxPE2jc7hCCRM05L2ka45JEhWs"
-            },
-            {
-              "date": "2026.10.31",
-              "tag": "",
-              "note": "",
-              "photo": "16bJntqDVhEEkJCD38x-qSa6Z5M1b4SgS"
-            },
-            {
-              "date": "2026.11.29",
-              "tag": "",
-              "note": "",
-              "photo": "190FeWEmiNXB5mUW8f3loEin30WLYRDtn"
-            },
-            {
-              "date": "2026.12.12",
-              "tag": "",
-              "note": "",
-              "photo": "1tBJt7EzE5dKgzGp36nXBOPUJNWsecPGi"
-            }
-          ],
-          "id": "PL-013-001",
-          "acquired": "2025.12.07"
-        }
-      ],
-      "pid": "PL-013",
-      "fid": "1XzRdOXoeVPSBGRP-nbkeW538yIsc8IUp",
-      "coverLocked": true
-    },
-    {
-      "name": "深綠龍",
-      "latin": "Platycerium hillii ‘Dragon’",
-      "category": "鹿角蕨",
-      "date": "2026.02.18",
-      "note": "",
-      "cover": "1xxzc8oIrnrsRjgSaJHEmVXLlG4eYvBoo",
-      "individuals": [
-        {
-          "label": "#01",
-          "name": "",
-          "cover": "1eQ6gNr3GXMx3EpONT4wMxezeq6subj4C",
-          "timeline": [
-            {
-              "date": "2026.02.18",
-              "tag": "#01",
-              "note": "",
-              "photo": "1iQG_SoEqdL1LHGCNe8F9oqEKw6letnX_"
-            },
-            {
-              "date": "2026.08.02",
-              "tag": "#01",
-              "note": "",
-              "photo": "1wPpGwea1-6-9OXOuLv2C59sDQaQBrA5-"
-            },
-            {
-              "date": "2026.08.22",
-              "tag": "#01",
-              "note": "",
-              "photo": "1dkTKZPSOfZukewoFLyQwrrJ0LiTrTWYo"
-            },
-            {
-              "date": "2026.08.27",
-              "tag": "#01",
-              "note": "",
-              "photo": "1vOhqG_yylfF0yU0DwXmH_UhySrejGo7D"
-            },
-            {
-              "date": "2026.10.14",
-              "tag": "#01",
-              "note": "",
-              "photo": "1eQ6gNr3GXMx3EpONT4wMxezeq6subj4C"
-            }
-          ],
-          "id": "PL-008-003",
-          "folder": "1tjk5cdpbfDbbXVKa9LK0OfZBSdnxueul",
-          "acquired": "2026.02.18"
-        },
-        {
-          "label": "#02",
-          "cover": "1bk2c3NLfHTSQGSw8cRsXo8agomEvBN56",
-          "timeline": [
-            {
-              "date": "2026.10.14",
-              "tag": "#02",
-              "note": "",
-              "photo": "1bk2c3NLfHTSQGSw8cRsXo8agomEvBN56"
-            },
-            {
-              "date": "2026.10.31",
-              "tag": "#02",
-              "note": "",
-              "photo": "1LPv_KEfLLF34ZLuF9InQWhlLSAFIDxNF"
-            },
-            {
-              "date": "2026.12.12",
-              "tag": "#02",
-              "note": "",
-              "photo": "1xxzc8oIrnrsRjgSaJHEmVXLlG4eYvBoo"
-            }
-          ],
-          "id": "PL-008-002",
-          "folder": "1wEa2FAbtSklnlzGeB5AWHB7AOTlWa0Sz",
-          "acquired": "2026.10.02"
-        }
-      ],
-      "pid": "PL-008",
-      "fid": "1B5SuVtBvAXvm7dihQ_akCSxpOAPC_VDX"
-    },
-    {
-      "name": "雷電 x 野銀",
-      "latin": "(P. bifurcatum ‘Mt.Lewis’ x P. veitchii ‘Wild’) ‘Rydeen’ x P. veitchii ‘Wild’",
-      "category": "鹿角蕨",
-      "date": "2026.08.22",
-      "note": "",
-      "cover": "17--flPseOZv4V5RhwNW_8McFY9SZIkdC",
-      "individuals": [
-        {
-          "label": "",
-          "cover": "1QYiH0HCwAEQg1z1mDAb6UgclnbR8CZyH",
-          "timeline": [
-            {
-              "date": "2026.08.22",
-              "tag": "",
-              "note": "",
-              "photo": "1QYiH0HCwAEQg1z1mDAb6UgclnbR8CZyH"
-            },
-            {
-              "date": "2026.10.07",
-              "tag": "",
-              "note": "",
-              "photo": "1TmjbqXnugK18iBoWYtBzyWevAen51nYY"
-            },
-            {
-              "date": "2026.10.07",
-              "tag": "",
-              "note": "",
-              "photo": "1ma4bB2RYU_FTPO5iZ0KBzVaFXEhqooWa"
-            },
-            {
-              "date": "2026.10.07",
-              "tag": "",
-              "note": "",
-              "photo": "11Ih5AeoUmgX2bDQtU0wgmieFkkWPKZNL"
-            },
-            {
-              "date": "2026.10.24",
-              "tag": "",
-              "note": "",
-              "photo": "1ypxv5onrHknf1t8d_DMxXLpU1qDG0WAS"
-            },
-            {
-              "date": "2026.10.31",
-              "tag": "",
-              "note": "",
-              "photo": "1EKoarzBvUTMRr_vuvr1VudJWXTjL-JEU"
-            },
-            {
-              "date": "2026.12.12",
-              "tag": "",
-              "note": "",
-              "photo": "17--flPseOZv4V5RhwNW_8McFY9SZIkdC"
-            },
-            {
-              "date": "2026.12.12",
-              "tag": "",
-              "note": "",
-              "photo": "1wCJaRd-P71Y7pOp2kk0dH6ISPvTiBPXC"
-            }
-          ],
-          "id": "PL-024-001"
-        }
-      ],
-      "pid": "PL-024",
-      "fid": "173PH35_VGKcDy5L7a0FrGWmx0WNT_9bw"
-    },
-    {
-      "name": "非非達爾文",
-      "latin": "Platycerium ‘Darwin’ (P. madagascariense x P. alcicorne(Africa))",
-      "category": "鹿角蕨",
-      "date": "2025.12.07",
-      "note": "",
-      "cover": "1MaH2mn0A81SvzGq2sLaNu9kUCA4bSDcq",
-      "individuals": [
-        {
-          "label": "#01",
-          "cover": "16nNeT6iH6DoO2D-rE9y5K4me9jLRtAP9",
-          "timeline": [
-            {
-              "date": "2026.06.03",
-              "tag": "#01",
-              "note": "",
-              "photo": "1unxJLO1XjV-AA8VOwkH-jZZ-lNxzX1cI"
-            },
-            {
-              "date": "2026.08.02",
-              "tag": "#01",
-              "note": "",
-              "photo": "1-CrkqNNEnA31XOtD05x2G7Ks8yqwCRFd"
-            },
-            {
-              "date": "2026.08.22",
-              "tag": "#01",
-              "note": "",
-              "photo": "16nNeT6iH6DoO2D-rE9y5K4me9jLRtAP9"
-            },
-            {
-              "date": "2026.10.31",
-              "tag": "#01",
-              "note": "",
-              "photo": "1-78U5lds9L-8S6fEK6BnPECuLJnta8Yo"
-            },
-            {
-              "date": "2026.12.12",
-              "tag": "#01",
-              "note": "",
-              "photo": "1rvnijUyXcrY2Il5YyGJV9QVFfQitwxsZ"
-            },
-            {
-              "date": "2026.12.13",
-              "tag": "#01",
-              "note": "",
-              "photo": "1MaH2mn0A81SvzGq2sLaNu9kUCA4bSDcq"
-            }
-          ],
-          "id": "PL-025-001",
-          "acquired": "2025.12.07",
-          "folder": "1U8JOSOJV0uYvJFf4166Ns342T6lxibgP"
-        },
-        {
-          "label": "#02",
-          "name": "",
-          "cover": "",
-          "timeline": [
-            {
-              "date": "2026.12.13",
-              "tag": "#02",
-              "note": "",
-              "photo": "1Qd7ktS1I8Bc7L2d2u1kdv2-5NSOTj4qH"
-            }
-          ],
-          "id": "PL-025-002",
-          "folder": "1E1wczjDS65ZnFAEIXdqWF0lwg4dkCslL",
-          "acquired": "2026.12.13"
-        }
-      ],
-      "pid": "PL-025",
-      "fid": "1YpG9AA1p1EBaHbMjw95wRdofVm7ZoA-V"
-    },
-    {
-      "name": "象爪",
-      "latin": "Platycerium elephantotis x P. willinckii",
-      "category": "鹿角蕨",
-      "date": "2026.02.16",
-      "note": "",
-      "cover": "1Y4sIgYA8JerkZyl3a3gLVid1X7qIvD0K",
-      "individuals": [
-        {
-          "label": "",
-          "cover": "19j4vz5C7dwKEKn_y1P7wfZQXIVzzJUJp",
-          "timeline": [
-            {
-              "date": "2026.08.22",
-              "tag": "",
-              "note": "",
-              "photo": "19j4vz5C7dwKEKn_y1P7wfZQXIVzzJUJp"
-            },
-            {
-              "date": "2026.10.14",
-              "tag": "",
-              "note": "",
-              "photo": "1Y4sIgYA8JerkZyl3a3gLVid1X7qIvD0K"
-            }
-          ],
-          "mother": [
-            "1gOwbHwCOfExORuYtfnCKCBFalGMJAhed"
-          ],
-          "id": "PL-026-001",
-          "acquired": "2026.02.16"
-        }
-      ],
-      "pid": "PL-026",
-      "fid": "1BdMy4jBrsgnynn3Uqce_hCpu8sLCK839"
-    },
-    {
-      "name": "千手皇冠",
-      "latin": "Platycerium coronarium ‘Thousand Hands’",
-      "category": "鹿角蕨",
-      "date": "2026.07.03",
-      "note": "",
-      "cover": "1PUpFhYFQJvcv4_U_U0y1WuXgjml17KOg",
-      "individuals": [
-        {
-          "label": "",
-          "cover": "1J0YLw9PgggrbSZBHymDLy4LQViCT04k1",
-          "timeline": [
-            {
-              "date": "2026.08.22",
-              "tag": "",
-              "note": "",
-              "photo": "1J0YLw9PgggrbSZBHymDLy4LQViCT04k1"
-            },
-            {
-              "date": "2026.10.14",
-              "tag": "",
-              "note": "",
-              "photo": "1cemqf0Z-Dfd0BsNGocG6f5s3fm3ciEEJ"
-            },
-            {
-              "date": "2026.12.12",
-              "tag": "",
-              "note": "",
-              "photo": "1PUpFhYFQJvcv4_U_U0y1WuXgjml17KOg"
-            }
-          ],
-          "id": "PL-004-002",
-          "acquired": "2026.07.03"
-        }
-      ],
-      "pid": "PL-004",
-      "fid": "1E3-N5NAiaIFK2nCc5nc9PB7PasD7WvTR"
-    },
-    {
-      "name": "深綠龍 x 野銀",
-      "latin": "Platycerium hillii ‘Dragon’ x P. veitchii ‘Wild’",
-      "category": "鹿角蕨",
-      "date": "2025.11.02",
-      "note": "",
-      "cover": "12d67iuZWlX1sE0Q8Axrv4FDdcmNZ47VP",
-      "individuals": [
-        {
-          "label": "",
-          "cover": "1iFOF5UYi2MO8-JWjzhhEA_Mh4Qw2cZfD",
-          "timeline": [
-            {
-              "date": "2026.08.02",
-              "tag": "",
-              "note": "",
-              "photo": "128loV2CvPxNTWB4fae5GYhUO-gDp5B_i"
-            },
-            {
-              "date": "2026.08.18",
-              "tag": "",
-              "note": "",
-              "photo": "1Px1oNf3rnYTtbqxcq5YvsluZyr9klkAB"
-            },
-            {
-              "date": "2026.08.22",
-              "tag": "",
-              "note": "",
-              "photo": "1iFOF5UYi2MO8-JWjzhhEA_Mh4Qw2cZfD"
-            },
-            {
-              "date": "2026.09.04",
-              "tag": "",
-              "note": "",
-              "photo": "180OyIGTKM6zqI7ukw1Mo63FDMvNTgCnl"
-            },
-            {
-              "date": "2026.09.06",
-              "tag": "",
-              "note": "",
-              "photo": "1E6K2t-Em6MD52dhuVlwtvraleGddnLH9"
-            },
-            {
-              "date": "2026.09.06",
-              "tag": "",
-              "note": "",
-              "photo": "15FyFxNsNVpRMkPxsZciCO4MA0CeTqbZr"
-            },
-            {
-              "date": "2026.10.09",
-              "tag": "",
-              "note": "",
-              "photo": "1y2fA3_V4CoZsQ4tsW9f_5NvzvWH7aZUy"
-            },
-            {
-              "date": "2026.10.31",
-              "tag": "",
-              "note": "",
-              "photo": "1Roy-Ru0QcePov2om_Yn0sigGs34M8ys8"
-            },
-            {
-              "date": "2026.12.12",
-              "tag": "",
-              "note": "",
-              "photo": "12d67iuZWlX1sE0Q8Axrv4FDdcmNZ47VP"
-            }
-          ],
-          "id": "PL-027-001",
-          "acquired": "2025.11.02"
-        }
-      ],
-      "pid": "PL-027",
-      "fid": "1veF_y2yRto3MBPzNE4dYSdtqEzdBwn4n"
-    },
-    {
-      "name": "白妖爪",
-      "latin": "Platycerium willinckii ‘Unguis Albi’",
-      "category": "鹿角蕨",
-      "date": "2025.08.15",
-      "note": "",
-      "cover": "10C47wRbttwinSbKVroQAeAM5Qz-ESmRt",
-      "individuals": [
-        {
-          "label": "",
-          "cover": "1ubDWMY-VZlPx5-dnByQweL7merD9ik1m",
-          "timeline": [
-            {
-              "date": "2026.03.02",
-              "tag": "",
-              "note": "",
-              "photo": "1WkwzlyjQMFTQUlu9QscF9luzYkXJen84"
-            },
-            {
-              "date": "2026.08.02",
-              "tag": "",
-              "note": "",
-              "photo": "1DDkNY19BUxC50JEUt9PMLyxtpE64rlR9"
-            },
-            {
-              "date": "2026.08.22",
-              "tag": "",
-              "note": "",
-              "photo": "1ubDWMY-VZlPx5-dnByQweL7merD9ik1m"
-            },
-            {
-              "date": "2026.10.14",
-              "tag": "",
-              "note": "",
-              "photo": "10C47wRbttwinSbKVroQAeAM5Qz-ESmRt"
-            }
-          ],
-          "id": "PL-018-024",
-          "acquired": "2025.08.15"
-        }
-      ],
-      "pid": "PL-018",
-      "fid": "11csjw6LHzshLCpeWxVlvgqz1QDnJJpiO"
-    },
-    {
       "name": "奧銀",
       "latin": "Platycerium veitchii ‘Auburn River’",
       "category": "鹿角蕨",
@@ -3375,6 +1338,2045 @@
       "pid": "PL-015",
       "coverLocked": true,
       "fid": "1dW3-8iCx2An9hb9hjUOwIO5dgJh_7Wyo"
+    },
+    {
+      "name": "立葉銀鹿",
+      "latin": "Platycerium veitchii",
+      "category": "鹿角蕨",
+      "date": "2024.09.30",
+      "note": "",
+      "cover": "1e22jN5RY8cMYL2uFVjvKvVW11UPbdR6U",
+      "individuals": [
+        {
+          "label": "",
+          "cover": "1kysz3lkUl9e5tlR8ArD7YTSg0BS3DpUl",
+          "timeline": [
+            {
+              "date": "2024.10.08",
+              "tag": "",
+              "note": "",
+              "photo": "1tJeK5zJzuZbLT_LCHZsTQun9-xQe3jqz"
+            },
+            {
+              "date": "2025.01.17",
+              "tag": "",
+              "note": "",
+              "photo": "1O5xVy0KvCqJeoeZuioF-A_JXbLBFWy8M"
+            },
+            {
+              "date": "2025.10.19",
+              "tag": "",
+              "note": "",
+              "photo": "122EQn9hPCjG0yhzZ6ZHvcSGVtnkp-Dq1"
+            },
+            {
+              "date": "2026.02.26",
+              "tag": "",
+              "note": "",
+              "photo": "1VFmIibCwlva8C9fRTQtyRiyaIFV34Cte"
+            },
+            {
+              "date": "2026.03.06",
+              "tag": "",
+              "note": "",
+              "photo": "1e22jN5RY8cMYL2uFVjvKvVW11UPbdR6U"
+            },
+            {
+              "date": "2026.04.18",
+              "tag": "",
+              "note": "",
+              "photo": "1pQjomc5wPXyA0PFaQhjUh1idxG2CF0Bd"
+            },
+            {
+              "date": "2026.04.18",
+              "tag": "",
+              "note": "",
+              "photo": "1P_QJVAHB9__3SBrlCe6a38HNm1l8YgNl"
+            },
+            {
+              "date": "2026.04.18",
+              "tag": "",
+              "note": "",
+              "photo": "1CF9EfRO2vLkRzukoBj3bW848UqNIZhf9"
+            },
+            {
+              "date": "2026.04.29",
+              "tag": "",
+              "note": "",
+              "photo": "1FTQWL0pHQtRfX2OJp1PZZz12LwSoDVfI"
+            },
+            {
+              "date": "2026.07.17",
+              "tag": "",
+              "note": "",
+              "photo": "11cvWZ4kUIQxPYT99gvtpPDQ-bcdxm3ji"
+            },
+            {
+              "date": "2026.08.02",
+              "tag": "",
+              "note": "",
+              "photo": "1rlE9sjIaAt0rUuGpnNAJBluME4cQZ6S3"
+            },
+            {
+              "date": "2026.08.29",
+              "tag": "",
+              "note": "",
+              "photo": "1kysz3lkUl9e5tlR8ArD7YTSg0BS3DpUl"
+            },
+            {
+              "date": "2026.09.27",
+              "tag": "",
+              "note": "",
+              "photo": "1LKs9cMcp-acwx3SW8P4f4y-gTOjqV2Zg"
+            },
+            {
+              "date": "2026.10.31",
+              "tag": "",
+              "note": "",
+              "photo": "1ojlB5Y9aMjyeD1fI0JwZXb1KujZ2QHkA"
+            },
+            {
+              "date": "2026.11.29",
+              "tag": "",
+              "note": "",
+              "photo": "1NczpfYPxS1As0kia9KWUgieaN_KuIS_b"
+            },
+            {
+              "date": "2026.12.12",
+              "tag": "",
+              "note": "",
+              "photo": "1yQ8wr5ocuKIzrP2wzbYAuvmW6Ps2Hzg6"
+            }
+          ],
+          "id": "PL-015-035",
+          "acquired": "2024.09.30"
+        }
+      ],
+      "pid": "PL-015",
+      "fid": "1Gcp3diy2fv95admYrXpDPUZFTJvs6eOR",
+      "coverLocked": true
+    },
+    {
+      "name": "雷達",
+      "latin": "Platycerium ‘Raider’  (P. veitchii ‘Wild’ × P. willinckii)",
+      "category": "鹿角蕨",
+      "date": "2025.06.25",
+      "note": "",
+      "cover": "1p-Gliss7UGYp8zM1IMRDAm8sbvAernqo",
+      "individuals": [
+        {
+          "label": "",
+          "cover": "1812uC7G8wxoRT7JPj5MIm6SYXKDy45ao",
+          "timeline": [
+            {
+              "date": "2025.10.19",
+              "tag": "",
+              "note": "",
+              "photo": "1Iw4hx61LblTDagsOKLSNIqG3_JpSBP-4"
+            },
+            {
+              "date": "2025.10.19",
+              "tag": "",
+              "note": "",
+              "photo": "1ySqjCZPdju58G4EuEyzClHsIn4BQg5Ih"
+            },
+            {
+              "date": "2026.01.10",
+              "tag": "",
+              "note": "",
+              "photo": "1N2Yjn4SwqotnSCCaoF13hj_t9t5MP9FR"
+            },
+            {
+              "date": "2026.01.20",
+              "tag": "",
+              "note": "",
+              "photo": "1p-Gliss7UGYp8zM1IMRDAm8sbvAernqo"
+            },
+            {
+              "date": "2026.03.06",
+              "tag": "",
+              "note": "",
+              "photo": "1iUW6_6VIfpjJYlBIdsi-GSmZ97zyf9IM"
+            },
+            {
+              "date": "2026.04.13",
+              "tag": "",
+              "note": "",
+              "photo": "1h2rsyHjwimkUShxw3vYvVD2a6Qjn4ICN"
+            },
+            {
+              "date": "2026.04.17",
+              "tag": "",
+              "note": "",
+              "photo": "1O45serCrKIHoh_XgfblrI8bIzjq9aSwA"
+            },
+            {
+              "date": "2026.05.04",
+              "tag": "",
+              "note": "",
+              "photo": "1FiylDyXDaeAW1IrXbR9k0nDA-Kdnxiet"
+            },
+            {
+              "date": "2026.05.04",
+              "tag": "",
+              "note": "",
+              "photo": "1hvne3lkxJFJgTCxYkFFMduiemRGNuiq1"
+            },
+            {
+              "date": "2026.06.03",
+              "tag": "",
+              "note": "",
+              "photo": "1t9lJIslgjUZ1h22GrDaNf2xonf9twOoV"
+            },
+            {
+              "date": "2026.06.11",
+              "tag": "",
+              "note": "",
+              "photo": "1CYlIisTjkDKkM2uc6X9d16kPOsd0m7PR"
+            },
+            {
+              "date": "2026.06.27",
+              "tag": "",
+              "note": "",
+              "photo": "1HBxoV4tua9ooph0mO2BXipYOMucZwYru"
+            },
+            {
+              "date": "2026.07.17",
+              "tag": "",
+              "note": "",
+              "photo": "1RHsQPNy3Qjn0sLcp-fVOCFUQDyIjMANS"
+            },
+            {
+              "date": "2026.08.02",
+              "tag": "",
+              "note": "",
+              "photo": "1ZR2MKL-R1OHMtuMv2eIfd_nAM_rkSsa3"
+            },
+            {
+              "date": "2026.08.29",
+              "tag": "",
+              "note": "",
+              "photo": "14enUuRb63q4Nyl8JrGzjLEU0CnNu0C2Z"
+            },
+            {
+              "date": "2026.09.12",
+              "tag": "",
+              "note": "",
+              "photo": "1PqikSU0wH1K5gXqDNu_3k87aYBNUbZlm"
+            },
+            {
+              "date": "2026.09.27",
+              "tag": "",
+              "note": "",
+              "photo": "12pZIAa-TBy6MiAT3Z9MJJNDhoIPQJonC"
+            },
+            {
+              "date": "2026.10.24",
+              "tag": "",
+              "note": "",
+              "photo": "1812uC7G8wxoRT7JPj5MIm6SYXKDy45ao"
+            },
+            {
+              "date": "2026.10.24",
+              "tag": "",
+              "note": "",
+              "photo": "1zX1xJjP7Wl-od0rjsjAiXpJ_rMZZ29KH"
+            },
+            {
+              "date": "2026.10.31",
+              "tag": "",
+              "note": "",
+              "photo": "1IyK1LtCXfymy6Ix25pvPbHUfEM8czGj5"
+            },
+            {
+              "date": "2026.11.29",
+              "tag": "",
+              "note": "",
+              "photo": "1MQZRqzBkDOyboUfd4EevD0pcKEZN5ORg"
+            },
+            {
+              "date": "2026.12.12",
+              "tag": "",
+              "note": "",
+              "photo": "1rypnafv1eyg4s-AkQa2BIw7Ih0Gw4VwW"
+            }
+          ],
+          "id": "PL-040-001",
+          "acquired": "2025.06.25"
+        }
+      ],
+      "pid": "PL-040",
+      "fid": "1V3eDaDCWFaSHwGbUlLcw1XqVAx4tbm-0",
+      "coverLocked": true
+    },
+    {
+      "name": "千手觀音",
+      "latin": "Platycerium ‘SSFoong’",
+      "category": "鹿角蕨",
+      "date": "2024.10.26",
+      "note": "",
+      "cover": "1wb2OMkDRNZWg43Cc7ZYQzOcyGwq7B7C9",
+      "individuals": [
+        {
+          "label": "",
+          "cover": "1lKQYbH6quSg2YeE2FQamkBXxwBWnckvj",
+          "timeline": [
+            {
+              "date": "2026.08.29",
+              "tag": "",
+              "note": "",
+              "photo": "1lKQYbH6quSg2YeE2FQamkBXxwBWnckvj"
+            },
+            {
+              "date": "2026.10.31",
+              "tag": "",
+              "note": "",
+              "photo": "1PVl_a-DZxb0t78-ogUCnYnVLBqHbCckk"
+            },
+            {
+              "date": "2026.11.29",
+              "tag": "",
+              "note": "",
+              "photo": "1NxKmVwANHhTYRhk8-GSCBihfjJ4RfEBU"
+            },
+            {
+              "date": "2026.12.12",
+              "tag": "",
+              "note": "",
+              "photo": "1wb2OMkDRNZWg43Cc7ZYQzOcyGwq7B7C9"
+            }
+          ],
+          "id": "PL-035-001",
+          "acquired": "2024.10.26"
+        }
+      ],
+      "pid": "PL-035",
+      "fid": "15j65QApSAhVLXpLITY8Fkj8kyC__QnGF"
+    },
+    {
+      "name": "賽爾索",
+      "latin": "Platycerium willinckii ‘Celso’",
+      "category": "鹿角蕨",
+      "date": "2024.10.26",
+      "note": "",
+      "cover": "1mzX1FzD9oSLocwZVZtnI7CI39oXXoRoX",
+      "individuals": [
+        {
+          "label": "#01",
+          "cover": "1mzX1FzD9oSLocwZVZtnI7CI39oXXoRoX",
+          "timeline": [
+            {
+              "date": "2026.08.29",
+              "tag": "",
+              "note": "",
+              "photo": "1_Vc2dCatFh_0pfinr1SRzeavdHLYNxoQ"
+            },
+            {
+              "date": "2026.10.24",
+              "tag": "#01",
+              "note": "",
+              "photo": "1GOqEqcvpd8q3SMO1nW9VqsF_nisy6WqZ"
+            },
+            {
+              "date": "2026.10.31",
+              "tag": "#01",
+              "note": "",
+              "photo": "1mzX1FzD9oSLocwZVZtnI7CI39oXXoRoX"
+            },
+            {
+              "date": "2026.11.29",
+              "tag": "#01",
+              "note": "",
+              "photo": "1pflrJ4REyDSDmM7ShPZZ1KtCgBaf4gsZ"
+            },
+            {
+              "date": "2026.12.12",
+              "tag": "#01",
+              "note": "",
+              "photo": "1fFTGfnsF_YJIp8iIqBlRcMDzye5-L1Ft"
+            },
+            {
+              "date": "2026.12.12",
+              "tag": "#01",
+              "note": "",
+              "photo": "1g_rMCdh7pfi49DokM-zNFzcCWhTHGaAQ"
+            }
+          ],
+          "id": "PL-018-021",
+          "folder": "1NUjZe7hpcSUr2HHvETGl3k99EG_PHA2Z",
+          "acquired": "2024.10.26"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "1ABVhXwiLzJg8uO1zht2kRT0g8ILcO8x6",
+          "timeline": [
+            {
+              "date": "2026.10.14",
+              "tag": "#02",
+              "note": "",
+              "photo": "1ABVhXwiLzJg8uO1zht2kRT0g8ILcO8x6"
+            }
+          ],
+          "id": "PL-018-022",
+          "folder": "1-sNkva5a51U52N-ANFrD-wskEzOrQ89i",
+          "acquired": "2025.06.25"
+        }
+      ],
+      "pid": "PL-018",
+      "fid": "1tJNK7ASwkaaaudgCub8zebkIwL3XcURd",
+      "coverLocked": true
+    },
+    {
+      "name": "愛麗絲",
+      "latin": "Platycerium ellisii",
+      "category": "鹿角蕨",
+      "date": "2025.10.05",
+      "note": "",
+      "cover": "1-aVgOStmxa_x4lNlFHtnfbsPBdDomF86",
+      "individuals": [
+        {
+          "label": "",
+          "cover": "1-aVgOStmxa_x4lNlFHtnfbsPBdDomF86",
+          "timeline": [
+            {
+              "date": "2026.01.21",
+              "tag": "",
+              "note": "",
+              "photo": "1EGhU70Kot-c7dOxL9b1fAL9uI2Cuiyok"
+            },
+            {
+              "date": "2026.08.02",
+              "tag": "",
+              "note": "",
+              "photo": "1S6n1Dk2a-DRISVxmPRvDTpL2IG9cd0fZ"
+            },
+            {
+              "date": "2026.08.29",
+              "tag": "",
+              "note": "",
+              "photo": "1ydm9slzSk4qg-Q_9r2W_k6E-k31Gbm7-"
+            },
+            {
+              "date": "2026.09.27",
+              "tag": "",
+              "note": "",
+              "photo": "1bAqBJ7u7jX_G8-vlix8q0rJnQmeH8M4q"
+            },
+            {
+              "date": "2026.10.31",
+              "tag": "",
+              "note": "",
+              "photo": "1-aVgOStmxa_x4lNlFHtnfbsPBdDomF86"
+            },
+            {
+              "date": "2026.11.29",
+              "tag": "",
+              "note": "",
+              "photo": "1JeFhSBVL8RLKEZZcV3LsWpiBEY5q4SYz"
+            },
+            {
+              "date": "2026.12.12",
+              "tag": "",
+              "note": "",
+              "photo": "1h5eMrDWnIX6dPcNfOtieMMlKxdbnuBx1"
+            }
+          ],
+          "id": "PL-006-001",
+          "acquired": "2025.10.05"
+        }
+      ],
+      "pid": "PL-006",
+      "fid": "1FOuelO2b4rCoP4KlOVArOaw8nzfhWG8F",
+      "coverLocked": true
+    },
+    {
+      "name": "藍景",
+      "latin": "Platycerium ‘Blue vista’ [( (P. willinckii × P. willinckii ‘Paul Webber’) × P.willinckii)]",
+      "category": "鹿角蕨",
+      "date": "2025.09.10",
+      "note": "",
+      "cover": "1draKhL_PCzoY6DYCu7KXyW-h9I133Ljw",
+      "individuals": [
+        {
+          "label": "",
+          "cover": "1WbOpaOZkc6RQyhY4UfvQ8RpHmNMoBx3b",
+          "timeline": [
+            {
+              "date": "2025.10.19",
+              "tag": "",
+              "note": "",
+              "photo": "1BDvb3jSJ-OhOBoH5VfynYTe3RddYYd36"
+            },
+            {
+              "date": "2026.08.29",
+              "tag": "",
+              "note": "",
+              "photo": "1WbOpaOZkc6RQyhY4UfvQ8RpHmNMoBx3b"
+            },
+            {
+              "date": "2026.10.31",
+              "tag": "",
+              "note": "",
+              "photo": "1oOnLHmYDoioX4dKWVhSxhSpC6om_JrmY"
+            },
+            {
+              "date": "2026.11.29",
+              "tag": "",
+              "note": "",
+              "photo": "1scBet0yhFchGYifIUNqr4K4mp8uR36jE"
+            },
+            {
+              "date": "2026.12.12",
+              "tag": "",
+              "note": "",
+              "photo": "1draKhL_PCzoY6DYCu7KXyW-h9I133Ljw"
+            }
+          ],
+          "id": "PL-036-001",
+          "acquired": "2025.09.10"
+        }
+      ],
+      "pid": "PL-036",
+      "fid": "1sTC_nO51kFDV0DKNVQ4bV2DDHVRMXfa8"
+    },
+    {
+      "name": "Namo",
+      "latin": "Platycerium ‘Namo’",
+      "category": "鹿角蕨",
+      "date": "2025.07.30",
+      "note": "",
+      "cover": "1fJnr1h9jdQBW1dlJrq9R2V6TJG6JzgNf",
+      "individuals": [
+        {
+          "label": "",
+          "cover": "1ORZQfwMd9VKVqUvLUZjzZikNQWz0VQ70",
+          "timeline": [
+            {
+              "date": "2025.10.19",
+              "tag": "",
+              "note": "",
+              "photo": "1_KEDqva2gi5qmU5DDwxa8mhO9Xsk7XQK"
+            },
+            {
+              "date": "2026.08.29",
+              "tag": "",
+              "note": "",
+              "photo": "1ORZQfwMd9VKVqUvLUZjzZikNQWz0VQ70"
+            },
+            {
+              "date": "2026.10.31",
+              "tag": "",
+              "note": "",
+              "photo": "1WH-cyqZBB0ddJd_BofEHqGf65vtXHbRc"
+            },
+            {
+              "date": "2026.12.12",
+              "tag": "",
+              "note": "",
+              "photo": "1fJnr1h9jdQBW1dlJrq9R2V6TJG6JzgNf"
+            }
+          ],
+          "id": "PL-037-001",
+          "acquired": "2025.07.30"
+        }
+      ],
+      "pid": "PL-037",
+      "fid": "1T-7bUXc56TtxXoZoZpkAqrCRXTP6Hrv-"
+    },
+    {
+      "name": "Blue Ribbon #1",
+      "latin": "P.bifurcatum ‘Blue Ribbon#1’ x (P. veitchii x P. willinckii) ‘Mt. Sugim’ (Sporeling)",
+      "category": "鹿角蕨",
+      "date": "2025.09.10",
+      "note": "",
+      "cover": "1LybBJAoiYJsIoQUX1N9i_kQj1wLFXlSH",
+      "individuals": [
+        {
+          "label": "",
+          "cover": "1LybBJAoiYJsIoQUX1N9i_kQj1wLFXlSH",
+          "timeline": [
+            {
+              "date": "2025.10.19",
+              "tag": "",
+              "note": "",
+              "photo": "1eU49kPmoLMNaX_OE8H6PPhqS2Z0Ph2qf"
+            },
+            {
+              "date": "2026.08.02",
+              "tag": "",
+              "note": "",
+              "photo": "13V8NInPsO0GaN8L-uMY0NUl5n43-Qbbe"
+            },
+            {
+              "date": "2026.08.29",
+              "tag": "",
+              "note": "",
+              "photo": "17Tlb6IBOxEkrbMqdqrlkbPjpASNdIXrm"
+            },
+            {
+              "date": "2026.10.24",
+              "tag": "",
+              "note": "",
+              "photo": "1YIBeyhXLO8gQa8OcO5lsjvy0BD8O8S0p"
+            },
+            {
+              "date": "2026.10.31",
+              "tag": "",
+              "note": "",
+              "photo": "1LybBJAoiYJsIoQUX1N9i_kQj1wLFXlSH"
+            },
+            {
+              "date": "2026.11.29",
+              "tag": "",
+              "note": "",
+              "photo": "1JxLRTdndVvD5dy_NVjRfYXvho9GfibJR"
+            }
+          ],
+          "id": "PL-038-001",
+          "acquired": "2025.09.10"
+        }
+      ],
+      "pid": "PL-038",
+      "fid": "1959GOvx1pcwvYhfQAIGOy1Z8YWtKJYMZ",
+      "coverLocked": true
+    },
+    {
+      "name": "雷電 x K銀 x 小手指 x 白爪哇",
+      "latin": "[(P. bifurcatum ‘Mt.Lewis’ x P. veitchii ‘Wild’) ‘Rydeen’ x P. veitchii ‘Katsu’ x (P. willinckii × P. bifurcatum) ‘Japanese hybrid’ x P. willinckii  ‘White’]",
+      "category": "鹿角蕨",
+      "date": "2025.08.15",
+      "note": "",
+      "cover": "1xBmkL-w-JUcXadODZxwUkjrMndvFe8AG",
+      "individuals": [
+        {
+          "label": "#01",
+          "cover": "1lOvF-enPvO1Zz7bh7I0Ds1yXMDhITK9z",
+          "timeline": [
+            {
+              "date": "2025.10.19",
+              "tag": "#01",
+              "note": "",
+              "photo": "1xepw-yXvRyDG1LK5Kk88OM04WpPKI4b8"
+            },
+            {
+              "date": "2026.01.17",
+              "tag": "#01",
+              "note": "",
+              "photo": "1aNwS3YayzVrfvcQyuOzp6sHgs6_NYzth"
+            },
+            {
+              "date": "2026.05.23",
+              "tag": "#01",
+              "note": "",
+              "photo": "1qnySmX9XKPXE-JqlKwyLfmUtrnrsaABt"
+            },
+            {
+              "date": "2026.07.05",
+              "tag": "#01",
+              "note": "",
+              "photo": "12XruA7ahV2V4kED37xIhaRDI1AnzxYeF"
+            },
+            {
+              "date": "2026.07.26",
+              "tag": "#01",
+              "note": "",
+              "photo": "1FpWjscBl_bvnuwHm-aYL8ZaI4SFoQPR7"
+            },
+            {
+              "date": "2026.08.29",
+              "tag": "#01",
+              "note": "",
+              "photo": "1lOvF-enPvO1Zz7bh7I0Ds1yXMDhITK9z"
+            },
+            {
+              "date": "2026.09.12",
+              "tag": "#01",
+              "note": "",
+              "photo": "1AR_DL3Up5kBnfxuF-IyDWZ-m7y6BgkmF"
+            },
+            {
+              "date": "2026.09.27",
+              "tag": "#01",
+              "note": "",
+              "photo": "1mljNAh7c9QcW6Jeip-nwTE7BSjzeCuZc"
+            },
+            {
+              "date": "2026.10.24",
+              "tag": "#01",
+              "note": "",
+              "photo": "1bRM4bgqNraDYDLW_o_cmruKt2bFsErI_"
+            },
+            {
+              "date": "2026.10.24",
+              "tag": "#01",
+              "note": "",
+              "photo": "1hcjK-Ie266ZdzXP9OJQ_qOfmZr93Ar4j"
+            },
+            {
+              "date": "2026.10.24",
+              "tag": "#01",
+              "note": "",
+              "photo": "1GLSCRZsVprejiUC1r7-KLY1WCd6vvNnH"
+            },
+            {
+              "date": "2026.10.31",
+              "tag": "#01",
+              "note": "",
+              "photo": "10IYUo-LwQtq7i1NtMMVLmcznzITtsyZC"
+            },
+            {
+              "date": "2026.11.29",
+              "tag": "#01",
+              "note": "",
+              "photo": "1xBmkL-w-JUcXadODZxwUkjrMndvFe8AG"
+            }
+          ],
+          "id": "PL-039-001",
+          "folder": "1EKFgdiNPPoO0s29fnYwgCNTUG-LsF9z8",
+          "acquired": "2025.08.15"
+        },
+        {
+          "label": "#02",
+          "cover": "1OgIqKoREf8k5neE2xgGtFRPuHkFombzz",
+          "timeline": [
+            {
+              "date": "2026.01.17",
+              "tag": "#02",
+              "note": "",
+              "photo": "1yxd_KNW407e6Z014zoFnO8ydPgMNXQSL"
+            },
+            {
+              "date": "2026.05.23",
+              "tag": "#02",
+              "note": "",
+              "photo": "1Aqzr6V7b-XDlva7Es5PG-yjBsCFxQ41f"
+            },
+            {
+              "date": "2026.07.05",
+              "tag": "#02",
+              "note": "",
+              "photo": "1NiNk5AVin_jLAJlV6ymVLtj0ZXQh5zuF"
+            },
+            {
+              "date": "2026.07.26",
+              "tag": "#02",
+              "note": "",
+              "photo": "1XobXEsxwcV45Eq2ou_lYEKEaibXCfLg6"
+            },
+            {
+              "date": "2026.08.29",
+              "tag": "#02",
+              "note": "",
+              "photo": "1OgIqKoREf8k5neE2xgGtFRPuHkFombzz"
+            },
+            {
+              "date": "2026.08.29",
+              "tag": "#02",
+              "note": "",
+              "photo": "1F5_7Drtmfkzlrt2NHi1s_7RVJig2-kG2"
+            },
+            {
+              "date": "2026.09.27",
+              "tag": "#02",
+              "note": "",
+              "photo": "1INoIyt8FteFk6qXXay5mnTrdqMQLDDbU"
+            },
+            {
+              "date": "2026.09.27",
+              "tag": "#02",
+              "note": "",
+              "photo": "10_RRAwhzFkNmvGSNTra_HqE7Box6pmuC"
+            },
+            {
+              "date": "2026.10.24",
+              "tag": "#02",
+              "note": "",
+              "photo": "1wJB3Dl6hPBxMGRtZABONuCI5dEIDHPb1"
+            },
+            {
+              "date": "2026.10.24",
+              "tag": "#02",
+              "note": "",
+              "photo": "1mpkU8lk69LADGQyMQ0fkucz4Iy-Jv9Bo"
+            },
+            {
+              "date": "2026.10.24",
+              "tag": "#02",
+              "note": "",
+              "photo": "14Vo9QKeizo4qRuPzaa1O-A7P3gaPVDU2"
+            },
+            {
+              "date": "2026.10.31",
+              "tag": "#02",
+              "note": "",
+              "photo": "1HHSX4AVmKT1VP1sEzycy5c3kRjhtxbht"
+            },
+            {
+              "date": "2026.11.29",
+              "tag": "#02",
+              "note": "",
+              "photo": "1Ydx5cryRZqwbaQKo2Oomr4asLte2RsMm"
+            }
+          ],
+          "id": "PL-039-002",
+          "folder": "1-M4S1GM8qHUF7OHvkaCm1JFG5MJohDhJ",
+          "acquired": "2025.08.15"
+        },
+        {
+          "label": "#03",
+          "cover": "1lvm_6lA-05ltZVMejQ_uTNrrYd4hMnwk",
+          "timeline": [
+            {
+              "date": "2025.10.19",
+              "tag": "#03",
+              "note": "",
+              "photo": "1k69bi9j74RYA1GDY690ez8zKhppfw5ge"
+            },
+            {
+              "date": "2026.01.17",
+              "tag": "#03",
+              "note": "",
+              "photo": "15aSj4gQ-u1gXRDJxnLvm7OwbdpMyxdW_"
+            },
+            {
+              "date": "2026.08.02",
+              "tag": "#03",
+              "note": "",
+              "photo": "1lvm_6lA-05ltZVMejQ_uTNrrYd4hMnwk"
+            }
+          ],
+          "id": "PL-039-003",
+          "folder": "1nUae8SY9VxgeQAUI6_WJNoVohJdv_sXq",
+          "acquired": "2025.08.15"
+        },
+        {
+          "label": "#04",
+          "name": "愛玉",
+          "cover": "1afQuwHvJ5RAemmVXNuKTMpUp2J1RYV1q",
+          "timeline": [
+            {
+              "date": "2026.10.14",
+              "tag": "#04",
+              "note": "",
+              "photo": "1afQuwHvJ5RAemmVXNuKTMpUp2J1RYV1q"
+            },
+            {
+              "date": "2026.10.14",
+              "tag": "#04",
+              "note": "",
+              "photo": "1y1t_gKDbOJGK1H02GTHLOEG0mD-MRBp9"
+            },
+            {
+              "date": "2026.10.16",
+              "tag": "#04",
+              "note": "",
+              "photo": "1b1qXc_SdJz6iS7rPmluJjvq8ruRqT_UJ"
+            },
+            {
+              "date": "2026.11.08",
+              "tag": "#04",
+              "note": "",
+              "photo": "1K7XaKLLBuFiy04yi12mkpjjck4YYvt15"
+            }
+          ],
+          "id": "PL-039-004",
+          "folder": "1Wo96SXPpVykTgS0YQOvJJVkJoftzJ57u",
+          "acquired": "2025.08.15"
+        }
+      ],
+      "pid": "PL-039",
+      "fid": "1pOLfSc7SBv5Vtc9hc-hTFxU1fmmjOKZs"
+    },
+    {
+      "name": "巨獸",
+      "latin": "Platycerium grande",
+      "category": "鹿角蕨",
+      "date": "2025.11.01",
+      "note": "",
+      "cover": "1822GEmxjEyDx_hIu1mc9pV-QUkM3DzMe",
+      "individuals": [
+        {
+          "label": "",
+          "cover": "10dEBVChjeGJJUxx3_OpAcv_00_QBDZcY",
+          "timeline": [
+            {
+              "date": "2025.11.01",
+              "tag": "",
+              "note": "",
+              "photo": "1qQHAYDwsvW1G7nhq7wiOrZp9o83VvNLc"
+            },
+            {
+              "date": "2026.01.17",
+              "tag": "",
+              "note": "",
+              "photo": "16vt8XmX9jFYq8LUpeWah7nkXEsBnvKoG"
+            },
+            {
+              "date": "2026.01.20",
+              "tag": "",
+              "note": "",
+              "photo": "1xYpFaxz3u9L97Qo4yBTHrtbharj8BEhr"
+            },
+            {
+              "date": "2026.02.26",
+              "tag": "",
+              "note": "",
+              "photo": "1YsDRVcW-EyMPMaLMc6rrMlseb9Wo03lh"
+            },
+            {
+              "date": "2026.04.13",
+              "tag": "",
+              "note": "",
+              "photo": "1B-jG4GiJNpPAZXQZ2kiiSolPgMaoehlj"
+            },
+            {
+              "date": "2026.06.03",
+              "tag": "",
+              "note": "",
+              "photo": "12lVEQ4gQFNgBHyYQBow6SzE6_Z5Erba2"
+            },
+            {
+              "date": "2026.06.11",
+              "tag": "",
+              "note": "",
+              "photo": "14CTbIUkxOTDAkooOpEeRgIDwmNhcTs19"
+            },
+            {
+              "date": "2026.06.27",
+              "tag": "",
+              "note": "",
+              "photo": "1nXeWNsbzkyOEIzGCVn8kZDRjIbl4D9n3"
+            },
+            {
+              "date": "2026.08.22",
+              "tag": "",
+              "note": "",
+              "photo": "10dEBVChjeGJJUxx3_OpAcv_00_QBDZcY"
+            },
+            {
+              "date": "2026.09.15",
+              "tag": "",
+              "note": "",
+              "photo": "1FCeq2vnmu_EZLV_PRg003ryXSrZcpyvo"
+            },
+            {
+              "date": "2026.09.27",
+              "tag": "",
+              "note": "",
+              "photo": "1a-kNArwDlbN3AAGpQR_G9ByVCR-j3OES"
+            },
+            {
+              "date": "2026.10.24",
+              "tag": "",
+              "note": "",
+              "photo": "18Davg_QBX1kN0mqXhOjLhHGDE5kKVaDy"
+            },
+            {
+              "date": "2026.10.31",
+              "tag": "",
+              "note": "",
+              "photo": "1xWU8APKmQXtr7ZUUPTyHG4apRR2tZBZ0"
+            },
+            {
+              "date": "2026.11.29",
+              "tag": "",
+              "note": "",
+              "photo": "1LF8cBiPtISjlXCAOwIE4P5vIKzjG-iEK"
+            },
+            {
+              "date": "2026.12.12",
+              "tag": "",
+              "note": "",
+              "photo": "1822GEmxjEyDx_hIu1mc9pV-QUkM3DzMe"
+            }
+          ],
+          "id": "PL-007-001",
+          "acquired": "2025.11.01"
+        }
+      ],
+      "pid": "PL-007",
+      "fid": "1qZpgLWZAQ66Zkv1s825j6pfgVCsNTv_9"
+    },
+    {
+      "name": "巨大",
+      "latin": "Platycerium superbum",
+      "category": "鹿角蕨",
+      "date": "2025.12.19",
+      "note": "",
+      "cover": "1I_eK0lO8783yg960pFZRzuAD0B5fSavn",
+      "individuals": [
+        {
+          "label": "#01",
+          "cover": "1WI9N8hfenyDIvUnHFdK7Lbr56zbWwkVl",
+          "timeline": [
+            {
+              "date": "2026.02.26",
+              "tag": "#01",
+              "note": "",
+              "photo": "1Tad9IXlq7KkWOLbIq_AWw-FSBsKhZRVK"
+            },
+            {
+              "date": "2026.06.03",
+              "tag": "#01",
+              "note": "",
+              "photo": "1-4Uksh7vvtV2JUiHhjY4eGUV4WynZ4pD"
+            },
+            {
+              "date": "2026.08.02",
+              "tag": "#01",
+              "note": "",
+              "photo": "1arqXNup0CK35T1QlVRyTTZ5u6Zrjy9Bj"
+            },
+            {
+              "date": "2026.08.29",
+              "tag": "#01",
+              "note": "",
+              "photo": "1WI9N8hfenyDIvUnHFdK7Lbr56zbWwkVl"
+            },
+            {
+              "date": "2026.10.31",
+              "tag": "#01",
+              "note": "",
+              "photo": "1gDaTNvZTEQQnK-xD2u3BExvRAG_LeOPn"
+            },
+            {
+              "date": "2026.11.29",
+              "tag": "#01",
+              "note": "",
+              "photo": "1yezTNxOEmOYzR2d37hYmTPwPVZAR7kqC"
+            },
+            {
+              "date": "2026.12.12",
+              "tag": "#01",
+              "note": "",
+              "photo": "1I_eK0lO8783yg960pFZRzuAD0B5fSavn"
+            }
+          ],
+          "id": "PL-014-001",
+          "folder": "1OGWeTDRmKqv9JkJOf6K6eKCcYrkBgS3U",
+          "acquired": "2025.12.19"
+        },
+        {
+          "label": "#02",
+          "cover": "1WrnJDhXvDSNDo3Si47zdNzwyUTjhEDjT",
+          "timeline": [
+            {
+              "date": "2026.07.17",
+              "tag": "#02",
+              "note": "",
+              "photo": "1TdpubOlkuFAB7RT40zVNeGOsrmb-Xb0o"
+            },
+            {
+              "date": "2026.08.02",
+              "tag": "#02",
+              "note": "",
+              "photo": "1WrnJDhXvDSNDo3Si47zdNzwyUTjhEDjT"
+            }
+          ],
+          "id": "PL-014-002",
+          "folder": "17asbDL2Bfb6OiWitx6ynzAlPhgQJOtX9",
+          "acquired": "2025.12.19"
+        }
+      ],
+      "pid": "PL-014",
+      "fid": "1xaQF0KSFpjlXHTLsFSGwfoUwtjDFegXx"
+    },
+    {
+      "name": "象耳",
+      "latin": "Platycerium elephantotis",
+      "category": "鹿角蕨",
+      "date": "2025.02.13",
+      "note": "",
+      "cover": "1-hqsHN9iquXajnMZjvuTBQJlcgFc3b2z",
+      "individuals": [
+        {
+          "label": "#01",
+          "cover": "1Z_wKONOmlF7YlJRJn-fN3ui6SZJrPnE1",
+          "timeline": [
+            {
+              "date": "2025.02.13",
+              "tag": "#01",
+              "note": "",
+              "photo": "1MaVd3PBETWREd1pXgp1tlD6nAPClQIrJ"
+            },
+            {
+              "date": "2025.02.14",
+              "tag": "#01",
+              "note": "",
+              "photo": "1bdSMtLX7PclqzJp8AmPT1LNSDTcOKHWI"
+            },
+            {
+              "date": "2025.10.19",
+              "tag": "#01",
+              "note": "",
+              "photo": "1j6PK-_GhkwtYO9wneaNPipN1wqorYxun"
+            },
+            {
+              "date": "2026.01.21",
+              "tag": "#01",
+              "note": "",
+              "photo": "1kOipIz-pNGw6CZdXnPc8Mv8dtciX8u90"
+            },
+            {
+              "date": "2026.02.23",
+              "tag": "#01",
+              "note": "",
+              "photo": "12OoWK3uoyfoq2GsEIHJfvhWBIeVeekCK"
+            },
+            {
+              "date": "2026.03.26",
+              "tag": "#01",
+              "note": "",
+              "photo": "1XF_bDCESophE5SGBumpLtUqXfGplLQIQ"
+            },
+            {
+              "date": "2026.04.13",
+              "tag": "#01",
+              "note": "",
+              "photo": "16QyQJJnGgayY3vqkiqihW1WQghysyUlU"
+            },
+            {
+              "date": "2026.04.29",
+              "tag": "#01",
+              "note": "",
+              "photo": "1c5naZBEZTCeVo8tDZYljrDzZJvdKRKGk"
+            },
+            {
+              "date": "2026.04.29",
+              "tag": "#01",
+              "note": "",
+              "photo": "1Ue8P7c0qhmx6tL-qKp_PMuS3WqAKW5nN"
+            },
+            {
+              "date": "2026.06.03",
+              "tag": "#01",
+              "note": "",
+              "photo": "1lNGlbfoPfyEN_9sXT9Y84fVHulagkOSC"
+            },
+            {
+              "date": "2026.08.02",
+              "tag": "#01",
+              "note": "",
+              "photo": "1n60R6y9iNv_Pojxdo5Cr5_MjQMZaQ2xP"
+            },
+            {
+              "date": "2026.08.29",
+              "tag": "#01",
+              "note": "",
+              "photo": "1Z_wKONOmlF7YlJRJn-fN3ui6SZJrPnE1"
+            },
+            {
+              "date": "2026.08.29",
+              "tag": "#01",
+              "note": "",
+              "photo": "1sSv-PtW67coKwNNn_D4TKVKlzV0GzmmQ"
+            },
+            {
+              "date": "2026.09.27",
+              "tag": "#01",
+              "note": "",
+              "photo": "1Zsg81PE0L-5Dd4CbFrSPNZbi2P6-9SiJ"
+            },
+            {
+              "date": "2026.10.31",
+              "tag": "#01",
+              "note": "",
+              "photo": "19WMHNfo2CBQOHs633FWJlJTGE1-KnZkR"
+            },
+            {
+              "date": "2026.11.29",
+              "tag": "#01",
+              "note": "",
+              "photo": "1mZncJjqCdS26Qa9NlVcdkwaduHeSxJsZ"
+            },
+            {
+              "date": "2026.12.12",
+              "tag": "#01",
+              "note": "",
+              "photo": "1YLqufcQ7FzLNn-6EMV9s14biHdJx0b0n"
+            },
+            {
+              "date": "2026.12.13",
+              "tag": "#01",
+              "note": "",
+              "photo": "1-hqsHN9iquXajnMZjvuTBQJlcgFc3b2z"
+            }
+          ],
+          "id": "PL-005-001",
+          "folder": "1OKfC_6WGiIBDbdbw8-FODC2zT-PTqwIT",
+          "acquired": "2025.02.13"
+        },
+        {
+          "label": "#02",
+          "cover": "10KchJeed3wTuJGGqmeKdARTh1x6ePDSG",
+          "timeline": [
+            {
+              "date": "2026.05.23",
+              "tag": "#02",
+              "note": "",
+              "photo": "1Cd03WtPAx9PA5DoBdDADL0YpDIlSCV3_"
+            },
+            {
+              "date": "2026.07.05",
+              "tag": "#02",
+              "note": "",
+              "photo": "1kV93QH7ywF1Sh97HP_vubkM3zeQzwbl1"
+            },
+            {
+              "date": "2026.07.26",
+              "tag": "#02",
+              "note": "",
+              "photo": "1vIGD2uP01joJcXe_ZdlLMUnhtnD44ml6"
+            },
+            {
+              "date": "2026.08.29",
+              "tag": "#02",
+              "note": "",
+              "photo": "10KchJeed3wTuJGGqmeKdARTh1x6ePDSG"
+            },
+            {
+              "date": "2026.10.31",
+              "tag": "#02",
+              "note": "",
+              "photo": "1GCQJB68XXgLlGEDoLR0JERnvuDuD5WG2"
+            },
+            {
+              "date": "2026.12.12",
+              "tag": "#02",
+              "note": "",
+              "photo": "1fcabG4wOj9NtrAdt979YEKNc9fSKouwx"
+            }
+          ],
+          "id": "PL-005-002",
+          "folder": "1M7zfBC8QV3xxvFrZZN7U6YmUD_Yw-diy",
+          "acquired": "2025.10.21"
+        },
+        {
+          "label": "#03",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.13",
+              "tag": "#03",
+              "note": "",
+              "photo": "1F3wSWoBc4M3kZSOLtb0o74e18Ar2C0QM"
+            }
+          ],
+          "id": "PL-005-003",
+          "folder": "1F6mMUFKLpfkky2SFlsAaRVN1eGZduDIE",
+          "acquired": "2026.12.12"
+        },
+        {
+          "label": "#04",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.12",
+              "tag": "#04",
+              "note": "",
+              "photo": "1NZSSVONATfJtOKC8ErGuxYl7ZU0SrrQl",
+              "video": true
+            }
+          ],
+          "id": "PL-005-004",
+          "folder": "1Hbyj01rSz0FrHeIRU1fDvHmCVXP8pr3A",
+          "acquired": "2026.12.12"
+        }
+      ],
+      "pid": "PL-005",
+      "fid": "1PLnY3HGxbVMOzcRvPBmJ68kzW1baD_Wn"
+    },
+    {
+      "name": "Akki",
+      "latin": "Platycerium ‘Akki’ (P. veitchii ‘Silver’ x P. veitchii ‘Wild’）",
+      "category": "鹿角蕨",
+      "date": "2024.09.27",
+      "note": "",
+      "cover": "1HR5TyqJG3wswWJZ6fzjmOLMFMzf7ijJn",
+      "individuals": [
+        {
+          "label": "#01",
+          "cover": "1CO1rzxaNrpRQAJU-wUKIRwHQbfJOIwA8",
+          "timeline": [
+            {
+              "date": "2025.02.14",
+              "tag": "#01",
+              "note": "",
+              "photo": "1ZmMbnhpNwvWMes92XihDCNgNWXBODSbZ"
+            },
+            {
+              "date": "2025.02.20",
+              "tag": "#01",
+              "note": "",
+              "photo": "1Z_o_uzpt4ep_BJ7AD_xN5Wr7trOa1dN1"
+            },
+            {
+              "date": "2025.10.19",
+              "tag": "#01",
+              "note": "",
+              "photo": "1JmBhH4MzuRMjkAMxA1xRQLlR36FzS0hv"
+            },
+            {
+              "date": "2025.10.19",
+              "tag": "#01",
+              "note": "",
+              "photo": "1nGEV8oB-ZOQcqCGVmWXFnh1f03WvUAHG"
+            },
+            {
+              "date": "2026.03.06",
+              "tag": "#01",
+              "note": "",
+              "photo": "14U2s2m_500fWyBjysP2LzO0r0upIJAeE"
+            },
+            {
+              "date": "2026.03.26",
+              "tag": "#01",
+              "note": "",
+              "photo": "17MCPSoU_fe9ENY2BXNcw3EsoMGd1PwpE"
+            },
+            {
+              "date": "2026.04.13",
+              "tag": "#01",
+              "note": "",
+              "photo": "1bPhyJ5GYeRaTOcRQYMgQzvtdpkJGoIaa"
+            },
+            {
+              "date": "2026.04.29",
+              "tag": "#01",
+              "note": "",
+              "photo": "1ak4Tst3ifqLlK__VTGCbeocc7nK8CC7J"
+            },
+            {
+              "date": "2026.05.21",
+              "tag": "#01",
+              "note": "",
+              "photo": "1Mvq0E_AJa9UrOIJFJ0hvtPevPnzP_c7E"
+            },
+            {
+              "date": "2026.07.17",
+              "tag": "#01",
+              "note": "",
+              "photo": "1DxiG82nzbIr9fxxsJc8FXihNPUWoXq-r"
+            },
+            {
+              "date": "2026.08.02",
+              "tag": "#01",
+              "note": "",
+              "photo": "15q8o-5GWW5Ze31kwT1mT_rHrjD5LQ6DZ"
+            },
+            {
+              "date": "2026.08.29",
+              "tag": "#01",
+              "note": "",
+              "photo": "1CO1rzxaNrpRQAJU-wUKIRwHQbfJOIwA8"
+            },
+            {
+              "date": "2026.09.12",
+              "tag": "#01",
+              "note": "",
+              "photo": "1Lgc8I1OCvIs-FlsEq3tQr_1fqmKxZscc"
+            },
+            {
+              "date": "2026.10.11",
+              "tag": "#01",
+              "note": "",
+              "photo": "1K-ldTDEGaXPJ5nfCH8Cq4jz-kgHfeolG"
+            },
+            {
+              "date": "2026.10.11",
+              "tag": "#01",
+              "note": "",
+              "photo": "16c0oBaQxEN1ROpkCi7flUP6DCA9STkgO"
+            },
+            {
+              "date": "2026.10.24",
+              "tag": "#01",
+              "note": "",
+              "photo": "1diFjxa1sw-7wxETleFrSJscDngyBjZvy"
+            },
+            {
+              "date": "2026.10.24",
+              "tag": "#01",
+              "note": "",
+              "photo": "1pYbtIIgyVEiUcTItq5l5vZ_gt8FeLCDC"
+            },
+            {
+              "date": "2026.10.24",
+              "tag": "#01",
+              "note": "",
+              "photo": "136Y6to7wvNysg7ap_F9hTeIpiEFiNpQ8"
+            },
+            {
+              "date": "2026.10.24",
+              "tag": "#01",
+              "note": "",
+              "photo": "1OwjrGxxgL9NGWkAwg_1DqXrfjOH-RNaM"
+            },
+            {
+              "date": "2026.10.24",
+              "tag": "#01",
+              "note": "",
+              "photo": "1Y3_BzjsXN045SYqVaglMg5CvPEEltuk0"
+            },
+            {
+              "date": "2026.10.24",
+              "tag": "#01",
+              "note": "",
+              "photo": "18k2ea1w9IHaP9zZjyRlCctsEAFicxcp4"
+            },
+            {
+              "date": "2026.10.24",
+              "tag": "#01",
+              "note": "",
+              "photo": "1AZKT1fislCT9-6QleBVKIApKQjZkN-sN"
+            },
+            {
+              "date": "2026.10.24",
+              "tag": "#01",
+              "note": "",
+              "photo": "1sPnXDACPMZJrRZ5mgc8td4lHLd1gdXAu"
+            },
+            {
+              "date": "2026.10.31",
+              "tag": "#01",
+              "note": "",
+              "photo": "1MrriFiiHZJrkSEnGQtZT43QoJlpMiboe"
+            },
+            {
+              "date": "2026.11.29",
+              "tag": "#01",
+              "note": "",
+              "photo": "1sI9lTmBydRxsj5I3em9TBlWvfKzTSeqO"
+            },
+            {
+              "date": "2026.12.12",
+              "tag": "#01",
+              "note": "",
+              "photo": "1HR5TyqJG3wswWJZ6fzjmOLMFMzf7ijJn"
+            }
+          ],
+          "id": "PL-041-001",
+          "folder": "1kQn3nw5SSU1rwl_k3bzfvO0mQZx9HvrK",
+          "acquired": "2024.09.27"
+        },
+        {
+          "label": "#02",
+          "cover": "1N8DgYb42wonXNn_lW74sNAZuhUlZ1Qfy",
+          "timeline": [
+            {
+              "date": "2025.10.19",
+              "tag": "#02",
+              "note": "",
+              "photo": "1fi06ohVrqqW5Q76Ah48p1usKgma_ET8q"
+            },
+            {
+              "date": "2026.04.13",
+              "tag": "#02",
+              "note": "",
+              "photo": "1xhftZ4X8n_Vuq7LU41GQl-uZZcN_Fi0X"
+            },
+            {
+              "date": "2026.04.17",
+              "tag": "#02",
+              "note": "",
+              "photo": "13IxdefTt-pSixPdng7wDmfDZiry9PAbu"
+            },
+            {
+              "date": "2026.04.17",
+              "tag": "#02",
+              "note": "",
+              "photo": "1Gb_VaJMHVsSG6CY-tHAvVqJpxewbjhg1"
+            },
+            {
+              "date": "2026.04.29",
+              "tag": "#02",
+              "note": "",
+              "photo": "1dwDNhne1H4MuX7HE6ev0mlwd8WM9VL3X"
+            },
+            {
+              "date": "2026.08.02",
+              "tag": "#02",
+              "note": "",
+              "photo": "1pxH8emHVxweUe8Tgm0ylGpWRiWv3BJn8"
+            },
+            {
+              "date": "2026.08.22",
+              "tag": "#02",
+              "note": "",
+              "photo": "1N8DgYb42wonXNn_lW74sNAZuhUlZ1Qfy"
+            },
+            {
+              "date": "2026.10.07",
+              "tag": "#02",
+              "note": "",
+              "photo": "1nV5aqudCyOUcZzkdIpK9kf0pQo7An-lp"
+            },
+            {
+              "date": "2026.10.07",
+              "tag": "#02",
+              "note": "",
+              "photo": "1Qln3vkiAu3iovTLdVkz7lBcKLTqKfp7j"
+            },
+            {
+              "date": "2026.10.07",
+              "tag": "#02",
+              "note": "",
+              "photo": "1LpHN3AcqYLDUmXJkEFJ0RTxrA_rHSOQ-"
+            },
+            {
+              "date": "2026.10.09",
+              "tag": "#02",
+              "note": "",
+              "photo": "1M35cL8cg2wx7EEcXKetErHlwtP0bpDtY"
+            },
+            {
+              "date": "2026.10.09",
+              "tag": "#02",
+              "note": "",
+              "photo": "1Byxk4jTIkVSyeBwPsA-Qyr99maeu0VkZ"
+            }
+          ],
+          "id": "PL-041-002",
+          "folder": "1K5qZvXViOrHxqyvLwhUexnSQmGbfY6GX",
+          "acquired": "2025.07.30"
+        },
+        {
+          "label": "#03",
+          "name": "",
+          "cover": "17MKG57o2ZvwCb3x3OaqvNY-gKxVvU0IF",
+          "timeline": [
+            {
+              "date": "2026.10.24",
+              "tag": "#03",
+              "note": "",
+              "photo": "17MKG57o2ZvwCb3x3OaqvNY-gKxVvU0IF"
+            },
+            {
+              "date": "2026.10.24",
+              "tag": "#03",
+              "note": "",
+              "photo": "1RmCaaFS78RP-88XHPHGsePVESZgyJjaW"
+            },
+            {
+              "date": "2026.10.24",
+              "tag": "#03",
+              "note": "",
+              "photo": "1mFn3beWH51--wsg1m1IahdfwOLJmR54l"
+            },
+            {
+              "date": "2026.10.31",
+              "tag": "#03",
+              "note": "",
+              "photo": "10TFGe-Np1El9l4IPKAX27HRzIppDR8gL"
+            }
+          ],
+          "id": "PL-041-003",
+          "folder": "1S09IAoq0CzlNn2qpNuefJg-M2dZPRZyc",
+          "acquired": "2026.10.24"
+        }
+      ],
+      "pid": "PL-041",
+      "fid": "15wLiAkNttzxV-aga-p1Al2dlMIIBZMYd"
+    },
+    {
+      "name": "三角",
+      "latin": "Platycerium stemaria",
+      "category": "鹿角蕨",
+      "date": "2025.12.07",
+      "note": "",
+      "cover": "16bJntqDVhEEkJCD38x-qSa6Z5M1b4SgS",
+      "individuals": [
+        {
+          "label": "",
+          "cover": "1z5KhDJ3pRJByTaQSaaLH7qwKPS-w4JQt",
+          "timeline": [
+            {
+              "date": "2026.02.23",
+              "tag": "",
+              "note": "",
+              "photo": "1JHbqktUw9hCLAVKXLz1j6UeUDepiBusE"
+            },
+            {
+              "date": "2026.06.03",
+              "tag": "",
+              "note": "",
+              "photo": "1JBUo6YoZ8qEb8TV3Ls-APlKtm2L8CLP8"
+            },
+            {
+              "date": "2026.06.27",
+              "tag": "",
+              "note": "",
+              "photo": "1u62L5icdvNFUQRm10vDSbalGP2T7zvqf"
+            },
+            {
+              "date": "2026.07.17",
+              "tag": "",
+              "note": "",
+              "photo": "1JKuF5rmP3iRlNSdiCg8VAj6-CId1o3zg"
+            },
+            {
+              "date": "2026.08.02",
+              "tag": "",
+              "note": "",
+              "photo": "1Q0xvXS9EPOw9yVIoDn655iqxBzKD_xRE"
+            },
+            {
+              "date": "2026.08.29",
+              "tag": "",
+              "note": "",
+              "photo": "1z5KhDJ3pRJByTaQSaaLH7qwKPS-w4JQt"
+            },
+            {
+              "date": "2026.09.27",
+              "tag": "",
+              "note": "",
+              "photo": "18cmBMjmT9IBMsM5R_FhytNA4rtOtrF4W"
+            },
+            {
+              "date": "2026.10.24",
+              "tag": "",
+              "note": "",
+              "photo": "1_WbzOyLxPE2jc7hCCRM05L2ka45JEhWs"
+            },
+            {
+              "date": "2026.10.31",
+              "tag": "",
+              "note": "",
+              "photo": "16bJntqDVhEEkJCD38x-qSa6Z5M1b4SgS"
+            },
+            {
+              "date": "2026.11.29",
+              "tag": "",
+              "note": "",
+              "photo": "190FeWEmiNXB5mUW8f3loEin30WLYRDtn"
+            },
+            {
+              "date": "2026.12.12",
+              "tag": "",
+              "note": "",
+              "photo": "1tBJt7EzE5dKgzGp36nXBOPUJNWsecPGi"
+            }
+          ],
+          "id": "PL-013-001",
+          "acquired": "2025.12.07"
+        }
+      ],
+      "pid": "PL-013",
+      "fid": "1XzRdOXoeVPSBGRP-nbkeW538yIsc8IUp",
+      "coverLocked": true
+    },
+    {
+      "name": "深綠龍",
+      "latin": "Platycerium hillii ‘Dragon’",
+      "category": "鹿角蕨",
+      "date": "2026.02.18",
+      "note": "",
+      "cover": "1xxzc8oIrnrsRjgSaJHEmVXLlG4eYvBoo",
+      "individuals": [
+        {
+          "label": "#01",
+          "name": "",
+          "cover": "1eQ6gNr3GXMx3EpONT4wMxezeq6subj4C",
+          "timeline": [
+            {
+              "date": "2026.02.18",
+              "tag": "#01",
+              "note": "",
+              "photo": "1iQG_SoEqdL1LHGCNe8F9oqEKw6letnX_"
+            },
+            {
+              "date": "2026.08.02",
+              "tag": "#01",
+              "note": "",
+              "photo": "1wPpGwea1-6-9OXOuLv2C59sDQaQBrA5-"
+            },
+            {
+              "date": "2026.08.22",
+              "tag": "#01",
+              "note": "",
+              "photo": "1dkTKZPSOfZukewoFLyQwrrJ0LiTrTWYo"
+            },
+            {
+              "date": "2026.08.27",
+              "tag": "#01",
+              "note": "",
+              "photo": "1vOhqG_yylfF0yU0DwXmH_UhySrejGo7D"
+            },
+            {
+              "date": "2026.10.14",
+              "tag": "#01",
+              "note": "",
+              "photo": "1eQ6gNr3GXMx3EpONT4wMxezeq6subj4C"
+            }
+          ],
+          "id": "PL-008-003",
+          "folder": "1tjk5cdpbfDbbXVKa9LK0OfZBSdnxueul",
+          "acquired": "2026.02.18"
+        },
+        {
+          "label": "#02",
+          "cover": "1bk2c3NLfHTSQGSw8cRsXo8agomEvBN56",
+          "timeline": [
+            {
+              "date": "2026.10.14",
+              "tag": "#02",
+              "note": "",
+              "photo": "1bk2c3NLfHTSQGSw8cRsXo8agomEvBN56"
+            },
+            {
+              "date": "2026.10.31",
+              "tag": "#02",
+              "note": "",
+              "photo": "1LPv_KEfLLF34ZLuF9InQWhlLSAFIDxNF"
+            },
+            {
+              "date": "2026.12.12",
+              "tag": "#02",
+              "note": "",
+              "photo": "1xxzc8oIrnrsRjgSaJHEmVXLlG4eYvBoo"
+            }
+          ],
+          "id": "PL-008-002",
+          "folder": "1wEa2FAbtSklnlzGeB5AWHB7AOTlWa0Sz",
+          "acquired": "2026.10.02"
+        }
+      ],
+      "pid": "PL-008",
+      "fid": "1B5SuVtBvAXvm7dihQ_akCSxpOAPC_VDX"
+    },
+    {
+      "name": "雷電 x 野銀",
+      "latin": "(P. bifurcatum ‘Mt.Lewis’ x P. veitchii ‘Wild’) ‘Rydeen’ x P. veitchii ‘Wild’",
+      "category": "鹿角蕨",
+      "date": "2026.08.22",
+      "note": "",
+      "cover": "17--flPseOZv4V5RhwNW_8McFY9SZIkdC",
+      "individuals": [
+        {
+          "label": "",
+          "cover": "1QYiH0HCwAEQg1z1mDAb6UgclnbR8CZyH",
+          "timeline": [
+            {
+              "date": "2026.08.22",
+              "tag": "",
+              "note": "",
+              "photo": "1QYiH0HCwAEQg1z1mDAb6UgclnbR8CZyH"
+            },
+            {
+              "date": "2026.10.07",
+              "tag": "",
+              "note": "",
+              "photo": "1TmjbqXnugK18iBoWYtBzyWevAen51nYY"
+            },
+            {
+              "date": "2026.10.07",
+              "tag": "",
+              "note": "",
+              "photo": "1ma4bB2RYU_FTPO5iZ0KBzVaFXEhqooWa"
+            },
+            {
+              "date": "2026.10.07",
+              "tag": "",
+              "note": "",
+              "photo": "11Ih5AeoUmgX2bDQtU0wgmieFkkWPKZNL"
+            },
+            {
+              "date": "2026.10.24",
+              "tag": "",
+              "note": "",
+              "photo": "1ypxv5onrHknf1t8d_DMxXLpU1qDG0WAS"
+            },
+            {
+              "date": "2026.10.31",
+              "tag": "",
+              "note": "",
+              "photo": "1EKoarzBvUTMRr_vuvr1VudJWXTjL-JEU"
+            },
+            {
+              "date": "2026.12.12",
+              "tag": "",
+              "note": "",
+              "photo": "17--flPseOZv4V5RhwNW_8McFY9SZIkdC"
+            },
+            {
+              "date": "2026.12.12",
+              "tag": "",
+              "note": "",
+              "photo": "1wCJaRd-P71Y7pOp2kk0dH6ISPvTiBPXC"
+            }
+          ],
+          "id": "PL-024-001"
+        }
+      ],
+      "pid": "PL-024",
+      "fid": "173PH35_VGKcDy5L7a0FrGWmx0WNT_9bw"
+    },
+    {
+      "name": "非非達爾文",
+      "latin": "Platycerium ‘Darwin’ (P. madagascariense x P. alcicorne(Africa))",
+      "category": "鹿角蕨",
+      "date": "2025.12.07",
+      "note": "",
+      "cover": "1MaH2mn0A81SvzGq2sLaNu9kUCA4bSDcq",
+      "individuals": [
+        {
+          "label": "#01",
+          "cover": "16nNeT6iH6DoO2D-rE9y5K4me9jLRtAP9",
+          "timeline": [
+            {
+              "date": "2026.06.03",
+              "tag": "#01",
+              "note": "",
+              "photo": "1unxJLO1XjV-AA8VOwkH-jZZ-lNxzX1cI"
+            },
+            {
+              "date": "2026.08.02",
+              "tag": "#01",
+              "note": "",
+              "photo": "1-CrkqNNEnA31XOtD05x2G7Ks8yqwCRFd"
+            },
+            {
+              "date": "2026.08.22",
+              "tag": "#01",
+              "note": "",
+              "photo": "16nNeT6iH6DoO2D-rE9y5K4me9jLRtAP9"
+            },
+            {
+              "date": "2026.10.31",
+              "tag": "#01",
+              "note": "",
+              "photo": "1-78U5lds9L-8S6fEK6BnPECuLJnta8Yo"
+            },
+            {
+              "date": "2026.12.12",
+              "tag": "#01",
+              "note": "",
+              "photo": "1rvnijUyXcrY2Il5YyGJV9QVFfQitwxsZ"
+            },
+            {
+              "date": "2026.12.13",
+              "tag": "#01",
+              "note": "",
+              "photo": "1MaH2mn0A81SvzGq2sLaNu9kUCA4bSDcq"
+            }
+          ],
+          "id": "PL-025-001",
+          "acquired": "2025.12.07",
+          "folder": "1U8JOSOJV0uYvJFf4166Ns342T6lxibgP"
+        },
+        {
+          "label": "#02",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.13",
+              "tag": "#02",
+              "note": "",
+              "photo": "1Qd7ktS1I8Bc7L2d2u1kdv2-5NSOTj4qH"
+            }
+          ],
+          "id": "PL-025-002",
+          "folder": "1E1wczjDS65ZnFAEIXdqWF0lwg4dkCslL",
+          "acquired": "2026.12.13"
+        }
+      ],
+      "pid": "PL-025",
+      "fid": "1YpG9AA1p1EBaHbMjw95wRdofVm7ZoA-V"
+    },
+    {
+      "name": "象爪",
+      "latin": "Platycerium elephantotis x P. willinckii",
+      "category": "鹿角蕨",
+      "date": "2026.02.16",
+      "note": "",
+      "cover": "1Y4sIgYA8JerkZyl3a3gLVid1X7qIvD0K",
+      "individuals": [
+        {
+          "label": "",
+          "cover": "19j4vz5C7dwKEKn_y1P7wfZQXIVzzJUJp",
+          "timeline": [
+            {
+              "date": "2026.08.22",
+              "tag": "",
+              "note": "",
+              "photo": "19j4vz5C7dwKEKn_y1P7wfZQXIVzzJUJp"
+            },
+            {
+              "date": "2026.10.14",
+              "tag": "",
+              "note": "",
+              "photo": "1Y4sIgYA8JerkZyl3a3gLVid1X7qIvD0K"
+            }
+          ],
+          "mother": [
+            "1gOwbHwCOfExORuYtfnCKCBFalGMJAhed"
+          ],
+          "id": "PL-026-001",
+          "acquired": "2026.02.16"
+        }
+      ],
+      "pid": "PL-026",
+      "fid": "1BdMy4jBrsgnynn3Uqce_hCpu8sLCK839"
+    },
+    {
+      "name": "千手皇冠",
+      "latin": "Platycerium coronarium ‘Thousand Hands’",
+      "category": "鹿角蕨",
+      "date": "2026.07.03",
+      "note": "",
+      "cover": "1PUpFhYFQJvcv4_U_U0y1WuXgjml17KOg",
+      "individuals": [
+        {
+          "label": "",
+          "cover": "1J0YLw9PgggrbSZBHymDLy4LQViCT04k1",
+          "timeline": [
+            {
+              "date": "2026.08.22",
+              "tag": "",
+              "note": "",
+              "photo": "1J0YLw9PgggrbSZBHymDLy4LQViCT04k1"
+            },
+            {
+              "date": "2026.10.14",
+              "tag": "",
+              "note": "",
+              "photo": "1cemqf0Z-Dfd0BsNGocG6f5s3fm3ciEEJ"
+            },
+            {
+              "date": "2026.12.12",
+              "tag": "",
+              "note": "",
+              "photo": "1PUpFhYFQJvcv4_U_U0y1WuXgjml17KOg"
+            }
+          ],
+          "id": "PL-004-002",
+          "acquired": "2026.07.03"
+        }
+      ],
+      "pid": "PL-004",
+      "fid": "1E3-N5NAiaIFK2nCc5nc9PB7PasD7WvTR"
+    },
+    {
+      "name": "深綠龍 x 野銀",
+      "latin": "Platycerium hillii ‘Dragon’ x P. veitchii ‘Wild’",
+      "category": "鹿角蕨",
+      "date": "2025.11.02",
+      "note": "",
+      "cover": "12d67iuZWlX1sE0Q8Axrv4FDdcmNZ47VP",
+      "individuals": [
+        {
+          "label": "",
+          "cover": "1iFOF5UYi2MO8-JWjzhhEA_Mh4Qw2cZfD",
+          "timeline": [
+            {
+              "date": "2026.08.02",
+              "tag": "",
+              "note": "",
+              "photo": "128loV2CvPxNTWB4fae5GYhUO-gDp5B_i"
+            },
+            {
+              "date": "2026.08.18",
+              "tag": "",
+              "note": "",
+              "photo": "1Px1oNf3rnYTtbqxcq5YvsluZyr9klkAB"
+            },
+            {
+              "date": "2026.08.22",
+              "tag": "",
+              "note": "",
+              "photo": "1iFOF5UYi2MO8-JWjzhhEA_Mh4Qw2cZfD"
+            },
+            {
+              "date": "2026.09.04",
+              "tag": "",
+              "note": "",
+              "photo": "180OyIGTKM6zqI7ukw1Mo63FDMvNTgCnl"
+            },
+            {
+              "date": "2026.09.06",
+              "tag": "",
+              "note": "",
+              "photo": "1E6K2t-Em6MD52dhuVlwtvraleGddnLH9"
+            },
+            {
+              "date": "2026.09.06",
+              "tag": "",
+              "note": "",
+              "photo": "15FyFxNsNVpRMkPxsZciCO4MA0CeTqbZr"
+            },
+            {
+              "date": "2026.10.09",
+              "tag": "",
+              "note": "",
+              "photo": "1y2fA3_V4CoZsQ4tsW9f_5NvzvWH7aZUy"
+            },
+            {
+              "date": "2026.10.31",
+              "tag": "",
+              "note": "",
+              "photo": "1Roy-Ru0QcePov2om_Yn0sigGs34M8ys8"
+            },
+            {
+              "date": "2026.12.12",
+              "tag": "",
+              "note": "",
+              "photo": "12d67iuZWlX1sE0Q8Axrv4FDdcmNZ47VP"
+            }
+          ],
+          "id": "PL-027-001",
+          "acquired": "2025.11.02"
+        }
+      ],
+      "pid": "PL-027",
+      "fid": "1veF_y2yRto3MBPzNE4dYSdtqEzdBwn4n"
+    },
+    {
+      "name": "白妖爪",
+      "latin": "Platycerium willinckii ‘Unguis Albi’",
+      "category": "鹿角蕨",
+      "date": "2025.08.15",
+      "note": "",
+      "cover": "10C47wRbttwinSbKVroQAeAM5Qz-ESmRt",
+      "individuals": [
+        {
+          "label": "",
+          "cover": "1ubDWMY-VZlPx5-dnByQweL7merD9ik1m",
+          "timeline": [
+            {
+              "date": "2026.03.02",
+              "tag": "",
+              "note": "",
+              "photo": "1WkwzlyjQMFTQUlu9QscF9luzYkXJen84"
+            },
+            {
+              "date": "2026.08.02",
+              "tag": "",
+              "note": "",
+              "photo": "1DDkNY19BUxC50JEUt9PMLyxtpE64rlR9"
+            },
+            {
+              "date": "2026.08.22",
+              "tag": "",
+              "note": "",
+              "photo": "1ubDWMY-VZlPx5-dnByQweL7merD9ik1m"
+            },
+            {
+              "date": "2026.10.14",
+              "tag": "",
+              "note": "",
+              "photo": "10C47wRbttwinSbKVroQAeAM5Qz-ESmRt"
+            }
+          ],
+          "id": "PL-018-024",
+          "acquired": "2025.08.15"
+        }
+      ],
+      "pid": "PL-018",
+      "fid": "11csjw6LHzshLCpeWxVlvgqz1QDnJJpiO"
     },
     {
       "name": "珊瑚亞猴",
