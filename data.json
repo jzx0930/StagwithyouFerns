@@ -119,11 +119,11 @@
       "category": "鹿角蕨",
       "date": "2024.10.26",
       "note": "",
-      "cover": "1fFTGfnsF_YJIp8iIqBlRcMDzye5-L1Ft",
+      "cover": "1mzX1FzD9oSLocwZVZtnI7CI39oXXoRoX",
       "individuals": [
         {
           "label": "#01",
-          "cover": "1_Vc2dCatFh_0pfinr1SRzeavdHLYNxoQ",
+          "cover": "1mzX1FzD9oSLocwZVZtnI7CI39oXXoRoX",
           "timeline": [
             {
               "date": "2026.08.29",
@@ -184,7 +184,8 @@
         }
       ],
       "pid": "PL-018",
-      "fid": "1tJNK7ASwkaaaudgCub8zebkIwL3XcURd"
+      "fid": "1tJNK7ASwkaaaudgCub8zebkIwL3XcURd",
+      "coverLocked": true
     },
     {
       "name": "立葉銀鹿",
@@ -308,11 +309,11 @@
       "category": "鹿角蕨",
       "date": "2025.10.05",
       "note": "",
-      "cover": "1h5eMrDWnIX6dPcNfOtieMMlKxdbnuBx1",
+      "cover": "1-aVgOStmxa_x4lNlFHtnfbsPBdDomF86",
       "individuals": [
         {
           "label": "",
-          "cover": "1ydm9slzSk4qg-Q_9r2W_k6E-k31Gbm7-",
+          "cover": "1-aVgOStmxa_x4lNlFHtnfbsPBdDomF86",
           "timeline": [
             {
               "date": "2026.01.21",
@@ -362,7 +363,8 @@
         }
       ],
       "pid": "PL-006",
-      "fid": "1FOuelO2b4rCoP4KlOVArOaw8nzfhWG8F"
+      "fid": "1FOuelO2b4rCoP4KlOVArOaw8nzfhWG8F",
+      "coverLocked": true
     },
     {
       "name": "藍景",
@@ -464,11 +466,11 @@
       "category": "鹿角蕨",
       "date": "2025.09.10",
       "note": "",
-      "cover": "1JxLRTdndVvD5dy_NVjRfYXvho9GfibJR",
+      "cover": "1LybBJAoiYJsIoQUX1N9i_kQj1wLFXlSH",
       "individuals": [
         {
           "label": "",
-          "cover": "17Tlb6IBOxEkrbMqdqrlkbPjpASNdIXrm",
+          "cover": "1LybBJAoiYJsIoQUX1N9i_kQj1wLFXlSH",
           "timeline": [
             {
               "date": "2025.10.19",
@@ -512,7 +514,8 @@
         }
       ],
       "pid": "PL-038",
-      "fid": "1959GOvx1pcwvYhfQAIGOy1Z8YWtKJYMZ"
+      "fid": "1959GOvx1pcwvYhfQAIGOy1Z8YWtKJYMZ",
+      "coverLocked": true
     },
     {
       "name": "雷電 x K銀 x 小手指 x 白爪哇",
