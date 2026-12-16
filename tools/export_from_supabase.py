@@ -166,6 +166,14 @@ def apply_covers(data, plant_rows, indiv_rows):
     return n
 
 
+def apply_plant_order(data, sort_of):
+    """data.json:植物的順序照資料庫 plants.sort(後台拖動排序)。資料庫沒有的植物(剛建、還沒匯入)用原本的位置。回傳有沒有變"""
+    before = [plant_key(p) for p in data['plants']]
+    pos = {k: (sort_of[k] if k in sort_of else i) for i, k in enumerate(before)}
+    data['plants'] = sorted(data['plants'], key=lambda p: pos[plant_key(p)])     # sorted 是穩定排序:同值維持原順序
+    return [plant_key(p) for p in data['plants']] != before
+
+
 # ---------------------------------------------------------------- 主流程
 def get_key():
     k, url = os.environ.get('SUPABASE_SERVICE_KEY'), os.environ.get('SUPABASE_URL')
@@ -232,7 +240,7 @@ def main():
         write('content/plant-notes.js', apply_notes(read('content/plant-notes.js'), m))
         clear('plant_notes', notes); done.append('植物介紹 %d 則' % len(m))
 
-    pl = get('plants?select=key,cover,cover_locked&web_edited=eq.true')
+    pl = get('plants?select=key,cover,cover_locked,sort&web_edited=eq.true')
     iv = get('individuals?select=*&web_edited=eq.true')      # * :含 mother_public(swf_007 之前沒有這個欄位也讀得到)
     # 照片說明:photos 的 web_edited 欄位是 swf_006 才加的,還沒執行時當作沒有
     r = requests.get(base + 'photos?select=drive_id,note&web_edited=eq.true&individual_id=neq.DIARY-000&limit=10000', headers=H, timeout=60)   # 日記的「網站改過」標記留給同步(寫回 Drive 後才清)
@@ -241,6 +249,8 @@ def main():
         raw = read('data.json'); data = json.loads(raw)
         if pl or iv:
             n = apply_covers(data, pl, iv); done.append('封面 / 母株公開設定 %d 筆' % n)
+        if pl and apply_plant_order(data, {r['key']: r['sort'] for r in get('plants?select=key,sort') if r.get('sort') is not None}):
+            done.append('植物順序(後台拖動排序)')
         if ph:
             n = apply_photo_notes(data, ph); done.append('照片說明 %d 筆' % n)
         nl = '\r\n' if '\r\n' in raw else '\n'

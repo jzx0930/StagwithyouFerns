@@ -42,6 +42,7 @@
   function loadAll() {
     return window.SWF.loadAll().then(function (d) {
       st.plants = d.plants.filter(function (p) { return p.category !== '日記'; });
+      st.cats = (d.categories || []).map(function (c) { return c.name; });
       return Promise.all([E.loadPrivate(), E.loadMothers(st.plants), E.loadSources(st.plants)]);      // 私人知識庫、不公開的母株照片(只有管理者讀得到)
     }).then(function () {
       return Promise.all([
@@ -56,7 +57,8 @@
         A.api('GET', 'views?select=plant_key,count&limit=5000').then(null, function () { return []; }),
         loadAuctions(),
         A.api('GET', 'individuals?select=mother_public&limit=1').then(function () { return true; }, function () { return false; }),
-        A.api('GET', 'greenhouse_files?select=*&order=path.asc,name.asc&limit=3000').then(null, function () { return null; })
+        A.api('GET', 'greenhouse_files?select=*&order=path.asc,name.asc&limit=3000').then(null, function () { return null; }),
+        A.api('GET', 'plants?select=key,sort&limit=3000').then(null, function () { return []; })
       ]);
     }).then(function (r) {
       st.inbox = r[0] || []; st.runs = r[1] || []; st.pending = r[2]; st.inq = r[3] || [];
@@ -66,6 +68,7 @@
       st.views = {}; (r[6] || []).forEach(function (v) { st.views[v.plant_key] = v.count; });
       st.mOk = r[8] !== false;
       st.ghOk = r[9] !== null; st.gh = r[9] || [];
+      st.sortOf = {}; (r[10] || []).forEach(function (x) { st.sortOf[x.key] = x.sort; });
     });
   }
 
@@ -90,6 +93,43 @@
     });
     return out.sort(function (a, b) { return (a.lab || '~').localeCompare(b.lab || '~', 'en', { numeric: true }); });
   }
+  // 植物分頁:依分類分組(可展開 / 收合),卡片和網站分類頁一樣有封面;拖動卡片 = 調整網站分類頁「預設」排序
+  var openCats = (function () { try { return JSON.parse(localStorage.getItem('swf_admin_open') || '{}') || {}; } catch (e) { return {}; } })();
+  function saveOpen() { try { localStorage.setItem('swf_admin_open', JSON.stringify(openCats)); } catch (e) {} }
+  function catLabel(c) { var full = (st.cats || []).filter(function (n) { return n.indexOf(c) === 0; })[0]; return full ? full.replace(/^([^A-Za-z]+)(.+)$/, '$1 · $2') : c; }
+  function catOrder() {
+    var seen = {}, out = [];
+    (st.cats || []).forEach(function (n) { st.plants.forEach(function (p) { if (!seen[p.category] && n.indexOf(p.category) === 0) { seen[p.category] = 1; out.push(p.category); } }); });
+    st.plants.forEach(function (p) { if (!seen[p.category]) { seen[p.category] = 1; out.push(p.category); } });
+    return out;
+  }
+  function newest(p) {
+    var best = null;
+    (p.individuals || []).forEach(function (x) { (x.timeline || []).forEach(function (t) { if (t.photo && !t.video && (!best || String(t.date) >= String(best.date))) best = t; }); });
+    return best ? best.photo : '';
+  }
+  function plantCover(p) { return (p.coverLocked && p.cover) || newest(p) || p.cover || ''; }
+  function plantCard(p, hits, canDrag) {
+    var i = st.plants.indexOf(p), c = plantCover(p), h = hits[p.key || p.name];
+    return '<div class="pcard"' + (canDrag ? ' draggable="true"' : '') + ' data-key="' + esc(p.key || '') + '" data-cat="' + esc(p.category) + '">' +
+      '<div class="pc-img">' + (c ? '<img loading="lazy" alt="" draggable="false" src="https://lh3.googleusercontent.com/d/' + encodeURIComponent(c) + '=w480">' : '<span class="mute">還沒有照片</span>') +
+        (p.pid ? '<span class="pc-tag l">' + esc(p.pid) + '</span>' : '') + '<span class="pc-tag r">' + photos(p) + ' 張</span>' +
+        (canDrag ? '<span class="pc-grip" title="拖動調整順序">⠿</span>' : '') + '</div>' +
+      '<div class="pc-b"><div class="pc-nm">' + esc(p.name) + (hasNote(p) ? '' : ' <span class="badge">缺介紹</span>') + (p.coverLocked ? ' <span class="badge g">封面已鎖定</span>' : '') + '</div>' +
+        (p.latin ? '<div class="pc-lat">' + esc(p.latin) + '</div>' : '') +
+        '<small class="mute">' + (p.individuals || []).length + ' 個體' + (st.views[p.key] ? ' · 👁 ' + st.views[p.key] : '') + '</small>' +
+        (h ? '<div class="src-hits">' + h.map(function (x) {
+          var nm = x.lab ? x.lab + (x.iv && x.iv.name ? ' ' + x.iv.name : '') : ((p.individuals || []).length ? '共用' : '');
+          return '<div>' + (x.iv && x.iv.id ? '<a target="_blank" href="index.html?id=' + encodeURIComponent(x.iv.id) + '">' + esc(nm) + '</a>' : esc(nm)) +
+            (nm ? ':' : '') + esc(x.line.length > 80 ? x.line.slice(0, 80) + '…' : x.line) + '</div>';
+        }).join('') + '</div>' : '') +
+        '<div class="pc-btns"><button class="btn sm" data-a="note" data-i="' + i + '">介紹</button>' +
+        '<button class="btn sm" data-a="src" data-i="' + i + '">來源·母株</button>' +
+        '<button class="btn sm" data-a="cover" data-i="' + i + '">封面</button>' +
+        (p.pid ? '<a class="btn sm" target="_blank" href="index.html?id=' + encodeURIComponent(p.pid) + '">開啟</a>' : '') +
+        (canDrag ? '<span class="sp"></span><button class="btn sm mv" title="往前移" data-a="pmv" data-d="-1" data-key="' + esc(p.key || '') + '">◀</button>' +
+                   '<button class="btn sm mv" title="往後移" data-a="pmv" data-d="1" data-key="' + esc(p.key || '') + '">▶</button>' : '') + '</div></div></div>';
+  }
   function plantsTab() {
     var q = st.q.toLowerCase(), qs = st.qs.trim().toLowerCase(), hits = {};
     var list = st.plants.filter(function (p) {
@@ -101,28 +141,82 @@
     var nHit = 0; Object.keys(hits).forEach(function (k) { nHit += hits[k].length; });
     if (st.only === 'hot') list = list.slice().sort(function (a, b) { return (st.views[b.key] || 0) - (st.views[a.key] || 0); });
     var missing = st.plants.filter(function (p) { return !hasNote(p); }).length;
+    var filtering = !!(q || qs || st.only !== 'all'), canDrag = !filtering && !st.busy && !!st.sortOf;
+    var groups = catOrder().map(function (c) { return { c: c, ps: list.filter(function (p) { return p.category === c; }) }; }).filter(function (g) { return g.ps.length; });
     return '<div class="tools"><input type="text" id="q" placeholder="搜尋名稱 / 學名 / ID" value="' + esc(st.q) + '">' +
       '<input type="text" id="qs" placeholder="🔒 搜尋賣家 / 來源 · 母株" value="' + esc(st.qs) + '">' +
       '<span class="chip' + (st.only === 'all' ? ' on' : '') + '" data-only="all">全部 ' + st.plants.length + '</span>' +
       '<span class="chip' + (st.only === 'nonote' ? ' on' : '') + '" data-only="nonote">缺介紹 ' + missing + '</span>' +
-      '<span class="chip' + (st.only === 'hot' ? ' on' : '') + '" data-only="hot">依瀏覽數排序</span></div>' +
+      '<span class="chip' + (st.only === 'hot' ? ' on' : '') + '" data-only="hot">依瀏覽數排序</span>' +
+      '<span class="sp"></span><button class="btn sm" data-a="pg-all" data-on="1">全部展開</button><button class="btn sm" data-a="pg-all" data-on="0">全部收合</button></div>' +
       (qs ? '<div class="tools"><span class="mute">「' + esc(st.qs.trim()) + '」:' + list.length + ' 株、' + nHit + ' 個個體符合(來源 · 母株文字只有你看得到)</span></div>' : '') +
-      '<div class="card cols2">' + (list.length ? list.slice(0, 300).map(function (p) {
-        var i = st.plants.indexOf(p);
-        return '<div class="row"><div class="nm">' + esc(p.name) +
-          (hasNote(p) ? '' : ' <span class="badge">缺介紹</span>') + (p.coverLocked ? ' <span class="badge g">封面已鎖定</span>' : '') +
-          '<small>' + esc(p.pid || '') + ' · ' + esc(p.category) + ' · ' + (p.individuals || []).length + ' 個體 · ' + photos(p) + ' 張' + (st.views[p.key] ? ' · 👁 ' + st.views[p.key] : '') + '</small>' +
-          (hits[p.key || p.name] ? '<div class="src-hits">' + hits[p.key || p.name].map(function (h) {
-            var nm = h.lab ? h.lab + (h.iv && h.iv.name ? ' ' + h.iv.name : '') : ((p.individuals || []).length ? '共用' : '');
-            return '<div>' + (h.iv && h.iv.id ? '<a target="_blank" href="index.html?id=' + encodeURIComponent(h.iv.id) + '">' + esc(nm) + '</a>' : esc(nm)) +
-              (nm ? ':' : '') + esc(h.line.length > 80 ? h.line.slice(0, 80) + '…' : h.line) + '</div>';
-          }).join('') + '</div>' : '') + '</div>' +
-          '<button class="btn sm" data-a="note" data-i="' + i + '">介紹</button>' +
-          '<button class="btn sm" data-a="src" data-i="' + i + '">來源·母株</button>' +
-          '<button class="btn sm" data-a="cover" data-i="' + i + '">封面</button>' +
-          (p.pid ? '<a class="btn sm" target="_blank" href="index.html?id=' + encodeURIComponent(p.pid) + '">開啟</a>' : '') + '</div>';
-      }).join('') : '<p class="mute">沒有符合的植物。</p>') + '</div>';
+      '<div class="tools"><span class="mute">' + (filtering ? '搜尋 / 篩選中,先不能調整順序;清掉搜尋、選「全部」就能拖動。'
+        : '拖動卡片(或按 ◀ ▶)調整順序 = 網站分類頁「預設」排序,存好馬上生效;只能在同一個分類裡移動。') + (st.busy ? ' 儲存中…' : '') + '</span></div>' +
+      (groups.length ? groups.map(function (g) {
+        var open = filtering || !!openCats[g.c];
+        return '<div class="card pgroup' + (open ? ' open' : '') + '"><div class="pg-h" data-a="pg-tog" data-c="' + esc(g.c) + '"><span class="pg-ar">' + (open ? '▾' : '▸') + '</span>' +
+          '<h2>' + esc(catLabel(g.c)) + '</h2><span class="mute">' + g.ps.length + ' 株' + (filtering ? '' : '') + '</span></div>' +
+          (open ? '<div class="pgrid" data-cat="' + esc(g.c) + '">' + g.ps.map(function (p) { return plantCard(p, hits, canDrag); }).join('') + '</div>' : '') + '</div>';
+      }).join('') : '<div class="card"><p class="mute">沒有符合的植物。</p></div>');
   }
+
+  // 拖動排序:把同分類的植物換成新順序。沿用它們原本的 sort 值(只在這一組之間重新分配),其他分類不受影響;
+  // 寫進資料庫 plants.sort(web_edited),網站馬上照新順序;每日同步再把順序寫回 data.json
+  function savePlantOrder(cat, keys) {
+    var cur = st.plants.filter(function (p) { return p.category === cat; });
+    var base = {}; st.plants.forEach(function (p, i) { base[p.key] = (st.sortOf && st.sortOf[p.key] != null) ? st.sortOf[p.key] : i; });
+    var slots = cur.map(function (p) { return base[p.key]; }).sort(function (a, b) { return a - b; });
+    var changed = [];
+    keys.forEach(function (k, i) { if (base[k] !== slots[i]) changed.push([k, slots[i]]); base[k] = slots[i]; });
+    if (!changed.length) return;
+    changed.forEach(function (c) { st.sortOf[c[0]] = c[1]; });
+    st.plants.sort(function (a, b) { return base[a.key] - base[b.key]; });
+    st.busy = true; st.err = ''; view();
+    var todo = changed.slice(), fails = 0;
+    function next() {
+      var batch = todo.splice(0, 6);
+      if (!batch.length) return Promise.resolve();
+      return Promise.all(batch.map(function (c) {
+        return A.api('PATCH', 'plants?key=eq.' + encodeURIComponent(c[0]), { sort: c[1], web_edited: true }).then(null, function () { fails++; });
+      })).then(next);
+    }
+    next().then(function () {
+      st.busy = false;
+      if (fails) st.err = '有 ' + fails + ' 株的順序沒存成功,請按「重新整理」再試一次。';
+      view();
+    });
+  }
+  function movePlant(key, d) {
+    var p = st.plants.filter(function (x) { return x.key === key; })[0]; if (!p) return;
+    var keys = st.plants.filter(function (x) { return x.category === p.category; }).map(function (x) { return x.key; });
+    var i = keys.indexOf(key), j = i + d; if (j < 0 || j >= keys.length) return;
+    keys.splice(i, 1); keys.splice(j, 0, key);
+    savePlantOrder(p.category, keys);
+  }
+  var drag = null;
+  root.addEventListener('dragstart', function (e) {
+    var c = e.target.closest && e.target.closest('.pcard[draggable]'); if (!c) return;
+    drag = { key: c.getAttribute('data-key'), cat: c.getAttribute('data-cat') };
+    c.classList.add('dragging'); try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', drag.key); } catch (x) {}
+  });
+  root.addEventListener('dragover', function (e) {
+    if (!drag) return;
+    var c = e.target.closest && e.target.closest('.pcard'); if (!c || c.getAttribute('data-cat') !== drag.cat) return;
+    e.preventDefault();
+    var src = root.querySelector('.pcard.dragging'); if (!src || src === c) return;
+    var after = !!(src.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING);   // 往後拖 → 放到它後面;往前拖 → 放到它前面
+    c.parentNode.insertBefore(src, after ? c.nextSibling : c);
+  });
+  root.addEventListener('drop', function (e) { if (drag) e.preventDefault(); });
+  root.addEventListener('dragend', function () {
+    if (!drag) return;
+    var d0 = drag; drag = null;
+    var grid = root.querySelector('.pgrid[data-cat="' + (window.CSS && CSS.escape ? CSS.escape(d0.cat) : d0.cat) + '"]');
+    var el = root.querySelector('.pcard.dragging'); if (el) el.classList.remove('dragging');
+    if (!grid) return;
+    var keys = [].map.call(grid.querySelectorAll('.pcard'), function (x) { return x.getAttribute('data-key'); });
+    savePlantOrder(d0.cat, keys);
+  });
 
   function kbTab() {
     var K = window.SF_KNOWLEDGE || [], cats = window.SF_KNOWLEDGE_CATS || [];
@@ -563,6 +657,9 @@
     if (t.getAttribute('data-tab')) { st.tab = t.getAttribute('data-tab'); return view(); }
     if (t.getAttribute('data-only')) { st.only = t.getAttribute('data-only'); return view(); }
     var a = t.getAttribute('data-a'), p = st.plants[+t.getAttribute('data-i')];
+    if (a === 'pg-tog') { var cc = t.getAttribute('data-c'); if (openCats[cc]) delete openCats[cc]; else openCats[cc] = 1; saveOpen(); return view(); }
+    if (a === 'pg-all') { var on = t.getAttribute('data-on') === '1'; openCats = {}; if (on) catOrder().forEach(function (c) { openCats[c] = 1; }); saveOpen(); return view(); }
+    if (a === 'pmv') { if (!st.busy) movePlant(t.getAttribute('data-key'), +t.getAttribute('data-d')); return; }
     if (a === 'note') E.note(p, view);
     else if (a === 'src') E.sources(p, null, view);
     else if (a === 'cover') E.coverPicker(p, view);

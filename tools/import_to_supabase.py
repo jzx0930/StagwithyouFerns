@@ -168,7 +168,7 @@ FLAGGED = {'plants': ('key',), 'individuals': ('id',), 'plant_notes': ('plant_ke
 # 私人內容(admin_only = true):只存在資料庫、不在公開檔案裡 → 匯入不覆蓋、對齊時不刪
 PRIVATE = {'articles': ('id',), 'article_cats': ('name',)}
 # 這幾張表只有部分欄位歸網頁管(封面、照片說明);其他欄位(名稱、學名、分類、日期…)仍然跟著檔案走
-WEB_FIELDS = {'plants': ('cover', 'cover_locked'), 'individuals': ('cover', 'mother_public'), 'photos': ('note',)}
+WEB_FIELDS = {'plants': ('cover', 'cover_locked', 'sort'), 'individuals': ('cover', 'mother_public'), 'photos': ('note',)}
 
 
 def split_web_edited(rows, pk, edited):
