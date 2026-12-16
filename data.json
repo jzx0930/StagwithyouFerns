@@ -5395,7 +5395,7 @@
       "individuals": [
         {
           "label": "#01",
-          "cover": "1NvrwY_qc8O4wJHRygcimLTdQQ-NTO8hw",
+          "cover": "1C7WpSCIHSVdWn2jtMCGreetIYDVgxJrX",
           "timeline": [
             {
               "date": "2025.10.19",
@@ -5503,7 +5503,8 @@
         }
       ],
       "pid": "PL-018",
-      "fid": "1Io4vGUrmV9_wcoRo-WrkE3w7c1NG1B-F"
+      "fid": "1Io4vGUrmV9_wcoRo-WrkE3w7c1NG1B-F",
+      "coverLocked": true
     },
     {
       "name": "非猴",
