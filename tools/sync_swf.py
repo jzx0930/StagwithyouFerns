@@ -36,6 +36,7 @@ PUBLISH_ALL = '--publish-all' in sys.argv
 DRIVE_ROOT = '1B_lSq655LqMXjyR0iCDWXkZPw15udEqH'       # 植物照片
 REPTILE_ROOT = '1b5-8vOAUIFtk-169z_6Kbh1TGAU-a5g9'     # 爬蟲(我的雲端硬碟/爬蟲):「名字-品種」= 已擁有;只有品種 = 目標
 GREENHOUSE_ROOT = '1UniZjr_rvex6pg1sfqpjwR2TdAo41JTf'  # 設計圖(我的雲端硬碟/設計圖,原名「溫室」):溫室電路圖、架構圖、網站架構…只進後台,照片絕不公開
+KB_BACKUP_ROOT = '1415TOvXz30dljh3t5z0gOl53pKYl0zNt'   # 私人資料/知識庫備份:知識庫文章.md(好讀)、知識庫文章.json(可還原);內容有變才覆寫
 BACKUP_ROOT = '11RuCyRWNzwJFv48fGF2nbKSTPKr1VD7y'      # SWF私人備份/同步備份:7 個檔案(同步備份-1-週一.json … -7-週日.json),每次同步覆寫當天那份
 REPTILE = '爬蟲'                                         # data.json 的 category;ID 前綴 RP
 CAT_GENUS = {'鹿角蕨': 'Platycerium', '棒槌': 'Pachypodium', '龍舌蘭': 'Agave'}   # 單屬分類(無屬名夾)
@@ -1709,6 +1710,69 @@ def backup_private(drive):
         print('(私人備份失敗,不影響同步:%s)' % str(e)[:200])
 
 
+def kb_markdown(cats, arts):
+    """知識庫全部文章 → 好讀的 Markdown(依分類;🔒 = 私人,(已刪除) = 網站上隱藏)。不含時間戳,內容沒變就一模一樣"""
+    order = [c['name'] for c in sorted(cats, key=lambda c: (c.get('sort') or 0, c['name']))]
+    for a in arts:
+        if a.get('cat') not in order: order.append(a.get('cat'))
+    lock = {c['name'] for c in cats if c.get('admin_only')}
+    out = ['# StagwithyouFerns 知識庫文章備份', '',
+           '每次同步時從網站的資料庫產生(含 🔒 私人文章);同一個檔案覆寫,舊版本在 Drive「檔案資訊 → 版本」。', '',
+           '共 %d 篇(私人 %d 篇)' % (len(arts), sum(1 for a in arts if a.get('admin_only'))), '']
+    for c in order:
+        xs = sorted([a for a in arts if a.get('cat') == c], key=lambda a: (a.get('sort') or 0, a['id']))
+        if not xs: continue
+        out += ['', '---', '', '## %s%s' % ('🔒 ' if c in lock else '', c), '']
+        for a in xs:
+            tag = ('🔒 ' if a.get('admin_only') else '') + ('(已刪除)' if a.get('is_public') is False and not a.get('admin_only') else '')
+            out += ['### %s%s' % (tag, a.get('title') or a['id']), '']
+            meta = '・'.join(x for x in ['id:' + a['id'], a.get('grp') and '類別:' + a['grp'], a.get('short') and '介質名稱:' + a['short']] if x)
+            out += ['_%s_' % meta, '']
+            if a.get('lead'): out += ['> ' + a['lead'], '']
+            for ln in a.get('body') or []:
+                ln = str(ln)
+                if ln.startswith('!img '):
+                    src, _, cap = ln[5:].partition('|')
+                    out.append('[圖:%s] %s' % (cap.strip() or '插圖', src.strip()))
+                elif ln.startswith('# '): out += ['', '#### ' + ln[2:]]
+                elif ln.startswith('• ') or ln.startswith('- '): out.append('- ' + ln[2:])
+                elif ln == '': out.append('')
+                else: out += [ln, '']
+            out.append('')
+    return '\n'.join(out).rstrip() + '\n'
+
+
+def backup_knowledge(drive):
+    """每次同步把網站知識庫的全部文章(公開 + 私人,從資料庫讀)備份到「私人資料/知識庫備份」。
+    服務帳號不能新建檔案 → 覆寫裡面已經有的 知識庫文章.md / 知識庫文章.json;內容沒變就不寫(不會多出一堆版本)。失敗不影響同步"""
+    url, key = os.environ.get('SUPABASE_URL'), os.environ.get('SUPABASE_SERVICE_KEY')
+    if not url or not key or DRY or not drive.creds: return
+    try:
+        import requests, hashlib
+        H = {'apikey': key, 'Authorization': 'Bearer ' + key, 'Accept-Profile': 'swf'}
+        b = url.rstrip('/') + '/rest/v1/'
+        arts = requests.get(b + 'articles?select=*&limit=5000', headers=H, timeout=60)
+        cats = requests.get(b + 'article_cats?select=*&limit=500', headers=H, timeout=60)
+        if arts.status_code != 200 or cats.status_code != 200: print('(知識庫備份:資料庫讀不到,這次沒有寫)'); return
+        arts, cats = arts.json(), cats.json()
+        if not arts: print('(知識庫備份:資料庫沒有文章,這次沒有寫)'); return
+        arts.sort(key=lambda a: (a.get('cat') or '', a.get('sort') or 0, a['id']))
+        data = {'md': kb_markdown(cats, arts).encode('utf-8'),
+                'json': json.dumps({'article_cats': cats, 'articles': arts}, ensure_ascii=False, indent=1, sort_keys=True).encode('utf-8')}
+        j = drive._req('GET', 'https://www.googleapis.com/drive/v3/files',
+                       {'q': "'%s' in parents and trashed = false" % KB_BACKUP_ROOT, 'fields': 'files(id,name,md5Checksum)', 'pageSize': 100}).json()
+        done = []
+        for ext, ctype in (('md', 'text/markdown; charset=utf-8'), ('json', 'application/json; charset=utf-8')):
+            f = next((x for x in j.get('files', []) if x['name'] == '知識庫文章.' + ext), None)
+            if not f: print('(知識庫備份:找不到 知識庫文章.%s,這個沒有寫)' % ext); continue
+            if f.get('md5Checksum') == hashlib.md5(data[ext]).hexdigest(): continue
+            drive.write_raw(f['id'], data[ext], ctype); done.append(f['name'])
+        print('知識庫備份:%d 篇(私人 %d)%s' % (len(arts), sum(1 for a in arts if a.get('admin_only')),
+              ',已更新 ' + '、'.join(done) if done else ',內容沒變'))
+    except Exception as e:
+        print('(知識庫備份失敗,不影響同步:%s)' % str(e)[:200])
+
+
 def make_thumb(drive, f, size=480):
     """設計圖檔案的小縮圖(data:image/jpeg;base64,…,存進資料庫;檔案本身保持私人,後台不用登入 Google 也看得到)。
     先用 Drive 的縮圖連結(PDF、HEIC 也有),不行再下載圖片自己縮。做不出來回 None"""
@@ -1879,6 +1943,7 @@ def main():
     drive = Drive(key, sa)
     print('Drive 讀取方式:' + ('服務帳號 ' + drive.email if drive.creds else 'API 金鑰(資料夾必須公開)'))
     backup_private(drive)                       # 每次同步前先把資料庫的私人資料備份到雲端硬碟(SWF私人備份/同步備份)
+    backup_knowledge(drive)                     # 知識庫全部文章(含私人)→ 私人資料/知識庫備份(內容有變才寫)
     tree = walk(drive, DRIVE_ROOT)
     try:
         rt = walk(drive, REPTILE_ROOT, '爬蟲')               # 爬蟲世界(讀不到就略過,不影響植物)
