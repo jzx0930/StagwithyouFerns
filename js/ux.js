@@ -47,6 +47,8 @@
     '還沒有收藏任何植物。': 'No favorites yet.', '登入後才能收藏植物。': 'Sign in to save favorites.',
     '用 Google 登入就能出價。結標後由站主聯絡得標者,網站不收款。': 'Sign in with Google to bid. The owner contacts the winner after closing; no payment on this site.',
     '照護、病蟲害、繁殖與科普——把經驗整理成一篇篇。': 'Care, pests, propagation and more (articles in Chinese).',
+    '搜尋文章:例 發黑、介質、冬天、澆水…': 'Search articles: e.g. blackening, media, winter, watering…', '清除': 'Clear', '私人:只有你看得到': 'Private: only you can see this',
+    '沒有找到相關文章,換個說法試試(例:發黑、介質、冬天、澆水)。': 'No matching articles. Try other words.',
     '閱讀 →': 'Read →', '回到最上方': 'Back to top', '價格洽詢': 'Price on request', '＋ 加入購物車': '＋ Add to cart', '競標中': 'On auction', '已收藏': 'Saved',
     '♡ 收藏': '♡ Favorite', '♥ 已收藏': '♥ Saved', '留言': 'Comments', '送出留言': 'Post', '以訪客身分送出': 'Post as guest', '或登入後留言': 'or sign in to comment',
     '還沒有留言,當第一個留言的人吧。': 'No comments yet — be the first.', '載入中…': 'Loading…', '送出中…': 'Sending…', '刪除': 'Delete', '隱藏': 'Hide', '植友': 'Friend', '你': 'You',

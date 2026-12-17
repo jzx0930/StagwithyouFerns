@@ -599,7 +599,7 @@
   function navSnap() {
     var p = (state.data || [])[state.selected];
     return { view: state.view, tab: state.tab, selected: state.selected, pid: (p && (p.pid || p.name)) || '', indiv: state.indiv,
-             diaryDate: state.diaryDate || null, species: state.species || null, fernTag: state.fernTag || null, article: state.article || null, kbGroup: state.kbGroup || null,
+             diaryDate: state.diaryDate || null, species: state.species || null, fernTag: state.fernTag || null, article: state.article || null, kbGroup: state.kbGroup || null, kbQ: state.kbQ || '',
              y: window.scrollY || 0 };
   }
   function navUrl() {
@@ -635,7 +635,7 @@
       if (i < 0) { i = 0; if (sn.view === 'detail') sn.view = 'lobby'; }
     }
     state.view = sn.view; state.tab = sn.tab || 0; state.selected = i || 0; state.indiv = sn.indiv || 0;
-    state.diaryDate = sn.diaryDate; state.species = sn.species; state.fernTag = sn.fernTag || null; state.article = sn.article; state.kbGroup = sn.kbGroup;
+    state.diaryDate = sn.diaryDate; state.species = sn.species; state.fernTag = sn.fernTag || null; state.article = sn.article; state.kbGroup = sn.kbGroup; state.kbQ = sn.kbQ || '';
     state.indivOpen = false;
     navRestoring = true; render(); navRestoring = false;
     var y = sn.y || 0; setTimeout(function () { window.scrollTo(0, y); }, 60);
@@ -801,18 +801,84 @@
     closeUl();
     return html;
   }
-  function renderKnowledge() {
+  // 知識庫搜尋:關鍵字(空白分開 = 都要有)+ 關聯字(同一組的詞互相帶出,例 發黑 ↔ 黑腐、介質 ↔ 水苔)
+  var KB_SYN = [
+    ['發黑', '黑化', '變黑', '黑斑', '黑腐', '黑腐病'], ['爛根', '根腐', '爛芽', '爛心', '黑腐'],
+    ['澆水', '給水', '水分', '缺水', '泡水', '腰水', '控水', '乾透'], ['濕度', '加濕', '噴霧', '保濕', '潮濕'],
+    ['光照', '日照', '光線', '遮光', '曬傷', '日灼', '強光', '弱光', '補光', '植物燈', 'led', 'lux'],
+    ['溫度', '低溫', '高溫', '寒流', '耐寒', '耐熱', '保暖'], ['冬天', '冬季', '入冬', '寒流', '休眠', '低溫', '冬眠'],
+    ['夏天', '夏季', '酷暑', '高溫', '秋老虎', '悶熱'], ['休眠', '冬眠', '停水', '減水'],
+    ['介質', '用土', '土壤', '水苔', '顆粒', '赤玉土', '鹿沼土', '泥炭', '椰塊', '椰纖', '輕石', '日向土', '石灰石', '樹皮', '碳化稻殼', '矽藻土', '硅藻土'],
+    ['肥料', '施肥', '追肥', '液肥', '緩效肥', '開花肥', '氮', '磷鉀'],
+    ['病蟲害', '蟲', '介殼蟲', '粉介殼蟲', '紅蜘蛛', '薊馬', '蚜蟲', '黴菌', '真菌', '細菌', '殺菌'],
+    ['通風', '悶', '風扇', '空氣', '抽風'], ['繁殖', '分株', '側芽', '孢子', '播種', '扦插', '嫁接', '小苗'],
+    ['上板', '板植', '換盆', '換板', '綁', '盆植'], ['冠', '冠羽', '鬍鬚冠', '細尖冠', '綿密冠'],
+    ['鹿角蕨', 'platycerium', '孢子葉', '營養葉'], ['仙人掌', 'cactus', 'cactaceae'], ['塊根', 'caudex'], ['龍舌蘭', 'agave'], ['大戟', 'euphorbia']
+  ];
+  function kbTerms(q) {
+    return String(q || '').toLowerCase().split(/[\s,，、]+/).filter(Boolean).map(function (w) {
+      var rel = [];
+      KB_SYN.forEach(function (g) { if (g.some(function (x) { return x === w || (w.length >= 2 && x.indexOf(w) >= 0); })) g.forEach(function (x) { if (x !== w && rel.indexOf(x) < 0) rel.push(x); }); });
+      return { w: w, rel: rel };
+    });
+  }
+  function kbPlain(ln) { return String(ln || '').replace(/^!img\s.*$/, '').replace(/^#\s|^[•\-]\s/, ''); }
+  function kbSearch(arts, q) {
+    var terms = kbTerms(q); if (!terms.length) return null;
+    var out = [];
+    arts.forEach(function (a) {
+      var head = [a.title, a.lead, a.short, a.group, a.cat].join(' ').toLowerCase();
+      var lines = (a.body || []).map(kbPlain).filter(Boolean), body = lines.join('\n').toLowerCase();
+      var score = 0, all = true, hitWords = [];
+      terms.forEach(function (t) {
+        var s1 = 0;
+        if (a.title && a.title.toLowerCase().indexOf(t.w) >= 0) s1 += 8;
+        if (head.indexOf(t.w) >= 0) s1 += 4;
+        if (body.indexOf(t.w) >= 0) s1 += 2 + Math.min(4, body.split(t.w).length - 2);
+        if (s1) hitWords.push(t.w);
+        else t.rel.forEach(function (r) { if (head.indexOf(r) >= 0 || body.indexOf(r) >= 0) { s1 = Math.max(s1, 1); if (hitWords.indexOf(r) < 0) hitWords.push(r); } });
+        if (!s1) all = false; score += s1;
+      });
+      if (!all) return;
+      var line = '';
+      for (var i = 0; i < lines.length && !line; i++) { var l = lines[i].toLowerCase(); if (hitWords.some(function (w) { return l.indexOf(w) >= 0; })) line = lines[i]; }
+      if (line.length > 90) {
+        var lw = line.toLowerCase(), k = Math.min.apply(null, hitWords.map(function (w) { var j = lw.indexOf(w); return j < 0 ? 1e9 : j; }));
+        var st0 = Math.max(0, Math.min(k - 25, line.length - 90));
+        line = (st0 ? '…' : '') + line.slice(st0, st0 + 90) + (st0 + 90 < line.length ? '…' : '');
+      }
+      out.push({ a: a, score: score, line: line, words: hitWords, related: terms.some(function (t) { return hitWords.indexOf(t.w) < 0; }) });
+    });
+    return out.sort(function (x, y) { return y.score - x.score; });
+  }
+  function kbMark(text, words) {
+    var h = esc(text);
+    words.slice().sort(function (a, b) { return b.length - a.length; }).forEach(function (w) {
+      var ew = esc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      h = h.replace(new RegExp('(' + ew + ')(?![^<]*>)', 'gi'), '<mark>$1</mark>');
+    });
+    return h;
+  }
+  function kbResultsHTML() {
     var cats = (window.SF_KNOWLEDGE_CATS || []), arts = (window.SF_KNOWLEDGE || []);
     var cur = state.kbGroup || '全部';
-    // 依文章出現順序收集不重複的「植物類別」
-    var groups = [];
-    arts.forEach(function (a) { var g = a.group || '其他'; if (groups.indexOf(g) < 0) groups.push(g); });
-    var chips = '<div class="kb-filter" data-lay="kb.filter">' +
-      ['全部'].concat(groups).map(function (g) {
-        return '<span class="kb-chip' + (g === cur ? ' on' : '') + '" data-act="kb-group" data-id="' + esc(g) + '">' + esc(g) + '</span>';
-      }).join('') + '</div>';
     var shown = arts.filter(function (a) { return cur === '全部' || (a.group || '其他') === cur; });
-    var secs = cats.map(function (c) {
+    var hits = kbSearch(shown, state.kbQ);
+    if (hits) {
+      var rel = kbTerms(state.kbQ).reduce(function (o, t) { return o.concat(t.rel.slice(0, 6)); }, []);
+      var direct = hits.filter(function (h) { return !h.related; }).length;
+      return '<div class="kb-sinfo">找到 ' + direct + ' 篇' + (hits.length > direct ? '<span class="mute2">,另有 ' + (hits.length - direct) + ' 篇用關聯字找到(排在後面)</span>' : '') + (cur !== '全部' ? '(' + esc(cur) + ')' : '') +
+        (rel.length ? '<span class="kb-rel">關聯字:' + rel.slice(0, 10).map(function (r) { return '<span class="kb-relw" data-act="kb-q" data-id="' + esc(r) + '">' + esc(r) + '</span>'; }).join('') + '</span>' : '') + '</div>' +
+        (hits.length ? '<div class="kb-grid">' + hits.map(function (h) {
+          var a = h.a;
+          return '<div class="kb-card" data-act="article" data-id="' + esc(a.id) + '">' +
+            '<div class="kb-ccat">' + esc(a.cat) + (a.group ? ' · ' + esc(a.group) : '') + '</div>' +
+            '<div class="kb-ctitle">' + (a.adminOnly ? '🔒 ' : '') + kbMark(a.title, h.words) + '</div>' +
+            (h.line ? '<div class="kb-clead">' + kbMark(h.line, h.words) + '</div>' : (a.lead ? '<div class="kb-clead">' + kbMark(a.lead, h.words) + '</div>' : '')) +
+            '<div class="kb-more">閱讀 →</div></div>';
+        }).join('') + '</div>' : '<p class="kb-none">沒有找到相關文章,換個說法試試(例:發黑、介質、冬天、澆水)。</p>');
+    }
+    return cats.map(function (c) {
       var items = shown.filter(function (a) { return a.cat === c; });
       if (!items.length) return '';
       var lockCat = (window.SF_KNOWLEDGE_PRIVATE_CATS || []).indexOf(c) >= 0;
@@ -826,13 +892,44 @@
             '<div class="kb-more">閱讀 →</div></div>';
         }).join('') + '</div></div>';
     }).join('');
+  }
+  function kbRefresh() { var r = document.getElementById('kb-results'); if (r) { r.innerHTML = kbResultsHTML(); animCards('#kb-results .kb-card', 12); } }
+  function renderKnowledge() {
+    var cats = (window.SF_KNOWLEDGE_CATS || []), arts = (window.SF_KNOWLEDGE || []);
+    var cur = state.kbGroup || '全部';
+    // 依文章出現順序收集不重複的「植物類別」
+    var groups = [];
+    arts.forEach(function (a) { var g = a.group || '其他'; if (groups.indexOf(g) < 0) groups.push(g); });
+    // 私人類別(裡面全是 🔒 私人文章,例「肥料」):標 🔒、排在最前面(緊接「全部」);只有管理者讀得到這些文章,所以訪客本來就看不到這顆
+    var priv = groups.filter(function (g) { var xs = arts.filter(function (a) { return (a.group || '其他') === g; }); return xs.length && xs.every(function (a) { return a.adminOnly; }); });
+    groups = priv.concat(groups.filter(function (g) { return priv.indexOf(g) < 0; }));
+    var chips = '<div class="kb-filter" data-lay="kb.filter">' +
+      ['全部'].concat(groups).map(function (g) {
+        var lock = priv.indexOf(g) >= 0;
+        return '<span class="kb-chip' + (g === cur ? ' on' : '') + (lock ? ' lock' : '') + '" data-act="kb-group" data-id="' + esc(g) + '"' + (lock ? ' title="私人:只有你看得到"' : '') + '>' + (lock ? '🔒 ' : '') + esc(g) + '</span>';
+      }).join('') + '</div>';
     app.innerHTML = '<div class="wrap kb-wrap">' +
       '<div class="back-row" data-lay="kb.back"><span class="pill-btn" data-act="lobby">← 回到分類大廳</span></div>' +
       '<div data-lay="kb.header">' + headerHTML('Knowledge · 植物知識庫', '知識庫', '照護、病蟲害、繁殖與科普——把經驗整理成一篇篇。', false) + '</div>' +
+      '<div class="kb-sbox" data-lay="kb.search"><input id="kbq" type="search" autocomplete="off" placeholder="搜尋文章:例 發黑、介質、冬天、澆水…" value="' + esc(state.kbQ || '') + '">' +
+        (state.kbQ ? '<span class="kb-sx" data-act="kb-q" data-id="" title="清除">✕</span>' : '') + '</div>' +
       chips +
       (state.admin ? '<div class="ed-bar">' + edBtn('ed-art-new', '+ 新增文章') + '</div>' : '') +
-      secs + '</div>';
+      '<div id="kb-results">' + kbResultsHTML() + '</div></div>';
     animCards('#app .kb-card', 18);
+    var qi = document.getElementById('kbq');
+    if (qi) {                                  // 打字時只更新結果(不重畫整頁,注音選字中先不動)
+      var composing = false;
+      var upd = function () {
+        state.kbQ = qi.value; kbRefresh();
+        var x = document.querySelector('.kb-sx');
+        if (state.kbQ && !x) qi.insertAdjacentHTML('afterend', '<span class="kb-sx" data-act="kb-q" data-id="" title="清除">✕</span>');
+        if (!state.kbQ && x) x.remove();
+      };
+      qi.addEventListener('compositionstart', function () { composing = true; });
+      qi.addEventListener('compositionend', function () { composing = false; upd(); });
+      qi.addEventListener('input', function (e) { if (composing || e.isComposing) return; upd(); });
+    }
   }
   // 介質介紹:固定正方形圖框(沒圖時顯示名稱佔位)
   function kbSquare(a, big) {
@@ -1560,6 +1657,7 @@
       else window.SWFEdit.login(refreshAuth);
     }
     else if (act === 'kb-group') { state.kbGroup = t.getAttribute('data-id'); render(); }
+    else if (act === 'kb-q') { state.kbQ = t.getAttribute('data-id') || ''; render(); var kq = document.getElementById('kbq'); if (kq && state.kbQ) { kq.focus(); kq.setSelectionRange(kq.value.length, kq.value.length); } }
     else if (act === 'ed-note') { window.SWFEdit.note(curPlant(), render); }
     else if (act === 'ed-about') { window.SWFEdit.about(render); }
     else if (act === 'ed-mpub') {
