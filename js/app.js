@@ -864,11 +864,11 @@
     var cats = (window.SF_KNOWLEDGE_CATS || []), arts = (window.SF_KNOWLEDGE || []);
     var cur = state.kbGroup || '全部';
     var shown = arts.filter(function (a) { return cur === '全部' || (cur === KB_PRIV ? !!a.adminOnly : (a.group || '其他') === cur); });
-    var hits = kbSearch(shown, state.kbQ);
+    var hits = kbSearch(arts, state.kbQ);          // 有輸入搜尋 → 一律搜全部文章,不看上面選了哪個標籤
     if (hits) {
       var rel = kbTerms(state.kbQ).reduce(function (o, t) { return o.concat(t.rel.slice(0, 6)); }, []);
       var direct = hits.filter(function (h) { return !h.related; }).length;
-      return '<div class="kb-sinfo">找到 ' + direct + ' 篇' + (hits.length > direct ? '<span class="mute2">,另有 ' + (hits.length - direct) + ' 篇用關聯字找到(排在後面)</span>' : '') + (cur !== '全部' ? '(' + (cur === KB_PRIV ? '私人' : esc(cur)) + ')' : '') +
+      return '<div class="kb-sinfo">找到 ' + direct + ' 篇' + (hits.length > direct ? '<span class="mute2">,另有 ' + (hits.length - direct) + ' 篇用關聯字找到(排在後面)</span>' : '') + 
         (rel.length ? '<span class="kb-rel">關聯字:' + rel.slice(0, 10).map(function (r) { return '<span class="kb-relw" data-act="kb-q" data-id="' + esc(r) + '">' + esc(r) + '</span>'; }).join('') + '</span>' : '') + '</div>' +
         (hits.length ? '<div class="kb-grid">' + hits.map(function (h) {
           var a = h.a;
@@ -923,7 +923,12 @@
     if (qi) {                                  // 打字時只更新結果(不重畫整頁,注音選字中先不動)
       var composing = false;
       var upd = function () {
-        state.kbQ = qi.value; kbRefresh();
+        state.kbQ = qi.value;
+        if (state.kbQ && state.kbGroup && state.kbGroup !== '全部') {        // 開始搜尋 → 標籤回到「全部」
+          state.kbGroup = null;
+          [].forEach.call(document.querySelectorAll('.kb-chip'), function (c) { c.classList.toggle('on', c.getAttribute('data-id') === '全部'); });
+        }
+        kbRefresh();
         var x = document.querySelector('.kb-sx');
         if (state.kbQ && !x) qi.insertAdjacentHTML('afterend', '<span class="kb-sx" data-act="kb-q" data-id="" title="清除">✕</span>');
         if (!state.kbQ && x) x.remove();
@@ -1658,7 +1663,7 @@
       if (window.SWFAuth.session()) window.SWFEdit.account(!!state.admin, refreshAuth);
       else window.SWFEdit.login(refreshAuth);
     }
-    else if (act === 'kb-group') { state.kbGroup = t.getAttribute('data-id'); render(); }
+    else if (act === 'kb-group') { state.kbGroup = t.getAttribute('data-id'); state.kbQ = ''; render(); }   // 點標籤 = 清掉搜尋、只看那一類
     else if (act === 'kb-q') { state.kbQ = t.getAttribute('data-id') || ''; render(); var kq = document.getElementById('kbq'); if (kq && state.kbQ) { kq.focus(); kq.setSelectionRange(kq.value.length, kq.value.length); } }
     else if (act === 'ed-note') { window.SWFEdit.note(curPlant(), render); }
     else if (act === 'ed-about') { window.SWFEdit.about(render); }
