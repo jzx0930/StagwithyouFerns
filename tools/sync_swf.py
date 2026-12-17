@@ -37,7 +37,7 @@ DRIVE_ROOT = '1B_lSq655LqMXjyR0iCDWXkZPw15udEqH'       # 植物照片
 REPTILE_ROOT = '1b5-8vOAUIFtk-169z_6Kbh1TGAU-a5g9'     # 爬蟲(我的雲端硬碟/爬蟲):「名字-品種」= 已擁有;只有品種 = 目標
 GREENHOUSE_ROOT = '1UniZjr_rvex6pg1sfqpjwR2TdAo41JTf'  # 設計圖(我的雲端硬碟/設計圖,原名「溫室」):溫室電路圖、架構圖、網站架構…只進後台,照片絕不公開
 KB_BACKUP_ROOT = '1415TOvXz30dljh3t5z0gOl53pKYl0zNt'   # 私人資料/知識庫備份:知識庫文章.md(好讀)、知識庫文章.json(可還原);內容有變才覆寫
-BACKUP_ROOT = '11RuCyRWNzwJFv48fGF2nbKSTPKr1VD7y'      # SWF私人備份/同步備份:7 個檔案(同步備份-1-週一.json … -7-週日.json),每次同步覆寫當天那份
+BACKUP_ROOT = '11RuCyRWNzwJFv48fGF2nbKSTPKr1VD7y'      # 私人資料/SWF私人備份/同步備份(用資料夾 ID 找,搬位置不影響):7 個檔案(同步備份-1-週一.json … -7-週日.json),每次同步覆寫當天那份
 REPTILE = '爬蟲'                                         # data.json 的 category;ID 前綴 RP
 CAT_GENUS = {'鹿角蕨': 'Platycerium', '棒槌': 'Pachypodium', '龍舌蘭': 'Agave'}   # 單屬分類(無屬名夾)
 MIXED = {'仙人掌', '大戟', '塊根', '多肉', '觀葉', '食蟲植物'}                                  # 有屬名夾的分類

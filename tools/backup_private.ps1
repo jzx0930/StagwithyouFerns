@@ -1,7 +1,7 @@
 ﻿# 私人資料備份:把只存在資料庫(Supabase)裡的資料下載一份到你自己的 Google 雲端硬碟私人資料夾
 #   * 來源 · 母株文字(賣家、價格、日期)、私人知識庫文章、日記、留言、詢問單、競標與出價、收藏、瀏覽數、網站設定
 #   * 這些資料不在 GitHub 上(來源文字也絕不放上去),資料庫出問題時就靠這份備份
-#   * 存到:我的雲端硬碟\SWF私人備份\swf_backup_年月日_時分.json(這個資料夾預設只有你看得到;不要放進「植物照片」,那個是公開的)
+#   * 存到:我的雲端硬碟\私人資料\SWF私人備份\swf_backup_年月日_時分.json(這個資料夾預設只有你看得到;不要放進「植物照片」,那個是公開的)
 #   * 只保留最近 20 份
 #   * 金鑰讀你電腦上的 Docs\private\sync_config.json(SERVICE_ROLE_KEY、SUPABASE_URL),不會印出來、不會上傳(舊位置 ..\plantdex\tools 也還認得)
 # 由 Claude 產生。加 -Quiet 參數時不等按 Enter(給每週自動排程用)。
@@ -18,7 +18,9 @@ if (-not $key -or -not $url) { Done '設定檔裡沒有 SERVICE_ROLE_KEY / SUPAB
 
 $drive = 'C:\Users\MyUser\Google 雲端硬碟檔案串流\我的雲端硬碟'
 if (-not (Test-Path -LiteralPath $drive)) { $drive = Join-Path $env:USERPROFILE 'Documents' }   # 沒有雲端硬碟就先放「文件」
-$dest = Join-Path $drive 'SWF私人備份'
+# 2026-12-17 起放在「私人資料」裡(我的雲端硬碟\私人資料\SWF私人備份);還沒搬的話沿用舊位置
+$dest = Join-Path $drive '私人資料\SWF私人備份'
+if (-not (Test-Path -LiteralPath $dest) -and (Test-Path -LiteralPath (Join-Path $drive 'SWF私人備份'))) { $dest = Join-Path $drive 'SWF私人備份' }
 New-Item -ItemType Directory -Path $dest -Force | Out-Null
 
 # 新版金鑰(sb_secret_…)放在 apikey 標頭即可;舊版 JWT 金鑰兩個都放。
