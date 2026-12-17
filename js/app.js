@@ -859,15 +859,16 @@
     });
     return h;
   }
+  var KB_PRIV = '__private';
   function kbResultsHTML() {
     var cats = (window.SF_KNOWLEDGE_CATS || []), arts = (window.SF_KNOWLEDGE || []);
     var cur = state.kbGroup || '全部';
-    var shown = arts.filter(function (a) { return cur === '全部' || (a.group || '其他') === cur; });
+    var shown = arts.filter(function (a) { return cur === '全部' || (cur === KB_PRIV ? !!a.adminOnly : (a.group || '其他') === cur); });
     var hits = kbSearch(shown, state.kbQ);
     if (hits) {
       var rel = kbTerms(state.kbQ).reduce(function (o, t) { return o.concat(t.rel.slice(0, 6)); }, []);
       var direct = hits.filter(function (h) { return !h.related; }).length;
-      return '<div class="kb-sinfo">找到 ' + direct + ' 篇' + (hits.length > direct ? '<span class="mute2">,另有 ' + (hits.length - direct) + ' 篇用關聯字找到(排在後面)</span>' : '') + (cur !== '全部' ? '(' + esc(cur) + ')' : '') +
+      return '<div class="kb-sinfo">找到 ' + direct + ' 篇' + (hits.length > direct ? '<span class="mute2">,另有 ' + (hits.length - direct) + ' 篇用關聯字找到(排在後面)</span>' : '') + (cur !== '全部' ? '(' + (cur === KB_PRIV ? '私人' : esc(cur)) + ')' : '') +
         (rel.length ? '<span class="kb-rel">關聯字:' + rel.slice(0, 10).map(function (r) { return '<span class="kb-relw" data-act="kb-q" data-id="' + esc(r) + '">' + esc(r) + '</span>'; }).join('') + '</span>' : '') + '</div>' +
         (hits.length ? '<div class="kb-grid">' + hits.map(function (h) {
           var a = h.a;
@@ -900,13 +901,14 @@
     // 依文章出現順序收集不重複的「植物類別」
     var groups = [];
     arts.forEach(function (a) { var g = a.group || '其他'; if (groups.indexOf(g) < 0) groups.push(g); });
-    // 私人類別(裡面全是 🔒 私人文章,例「肥料」):標 🔒、排在最前面(緊接「全部」);只有管理者讀得到這些文章,所以訪客本來就看不到這顆
-    var priv = groups.filter(function (g) { var xs = arts.filter(function (a) { return (a.group || '其他') === g; }); return xs.length && xs.every(function (a) { return a.adminOnly; }); });
-    groups = priv.concat(groups.filter(function (g) { return priv.indexOf(g) < 0; }));
+    // 私人文章(🔒,例「肥料」那幾篇)合成一顆「🔒 私人」標籤,排在「全部」後面第一個;全是私人文章的類別不另外列。
+    // 只有管理者讀得到私人文章,所以訪客本來就看不到這顆
+    var hasPriv = arts.some(function (a) { return a.adminOnly; });
+    groups = groups.filter(function (g) { var xs = arts.filter(function (a) { return (a.group || '其他') === g; }); return !(xs.length && xs.every(function (a) { return a.adminOnly; })); });
     var chips = '<div class="kb-filter" data-lay="kb.filter">' +
-      ['全部'].concat(groups).map(function (g) {
-        var lock = priv.indexOf(g) >= 0;
-        return '<span class="kb-chip' + (g === cur ? ' on' : '') + (lock ? ' lock' : '') + '" data-act="kb-group" data-id="' + esc(g) + '"' + (lock ? ' title="私人:只有你看得到"' : '') + '>' + (lock ? '🔒 ' : '') + esc(g) + '</span>';
+      ['全部'].concat(hasPriv ? [KB_PRIV] : [], groups).map(function (g) {
+        var lock = g === KB_PRIV;
+        return '<span class="kb-chip' + (g === cur ? ' on' : '') + (lock ? ' lock' : '') + '" data-act="kb-group" data-id="' + esc(g) + '"' + (lock ? ' title="私人:只有你看得到"' : '') + '>' + (lock ? '🔒 私人' : esc(g)) + '</span>';
       }).join('') + '</div>';
     app.innerHTML = '<div class="wrap kb-wrap">' +
       '<div class="back-row" data-lay="kb.back"><span class="pill-btn" data-act="lobby">← 回到分類大廳</span></div>' +
