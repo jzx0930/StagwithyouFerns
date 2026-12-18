@@ -1006,7 +1006,11 @@
             }
           ],
           "mother": [
-            "1Ls40d8xwtiBQ8qNmlx2QlzPCtVL8TJNN"
+            "1Ls40d8xwtiBQ8qNmlx2QlzPCtVL8TJNN",
+            "1AAnrXpuV9-WKPesgAuwASCPIO0r0VYzZ",
+            "1mhj3jzfqiREp-asTJWQXEBIZ8RCS7OeE",
+            "1vVJ_IpQhjVeEOUNtNtl8qioHNg0osQaC",
+            "1_ERl7B_YOvjN015Z0IUoOiff02zPul5j"
           ],
           "id": "PL-015-024",
           "folder": "1YChyAWXOtVhpZaCs2-nb7-w8rp_fNcJ-",
@@ -1031,7 +1035,11 @@
             }
           ],
           "mother": [
-            "1m281pPfdsF3M2GJnaB0tFlAjHWnYlGOi"
+            "1m281pPfdsF3M2GJnaB0tFlAjHWnYlGOi",
+            "1bPH_ntuvilKmDxwFIOPEXSB2OyG04MGX",
+            "14yhBPk5ZDK9ZHTIBvm9gz-aackSEziLa",
+            "1IeyNtmMTLWc9UPmIUP6rsuCihpAe-0Ui",
+            "1TShZAEUILv_QB16mmYeolLkBqS0Nh6xJ"
           ],
           "id": "PL-015-025",
           "folder": "1SaCL2sB-N1Bj-4_Wio_T46n4Kxz170Np",
@@ -18185,7 +18193,8 @@
           "l": 8.0,
           "d": "2026.12.07"
         }
-      ]
+      ],
+      "acquired": "2026.05.23"
     },
     {
       "name": "皮皮",
@@ -18255,7 +18264,8 @@
           "l": 5.5,
           "d": "2026.12.08"
         }
-      ]
+      ],
+      "acquired": "2026.05.23"
     },
     {
       "name": "貝果",
