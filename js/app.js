@@ -785,23 +785,60 @@
   }
 
   // ---- 知識庫(文章在 knowledge.js)----
-  function kbBodyHTML(body) {
-    var html = '', inUl = false;
-    function closeUl() { if (inUl) { html += '</ul>'; inUl = false; } }
-    (body || []).forEach(function (ln) {
-      if (ln == null || ln === '') { closeUl(); html += '<div class="kb-gap"></div>'; return; }
-      if (/^!img\s/.test(ln)) {   // '!img 路徑或DriveID|圖說'
-        closeUl();
-        var parts = ln.replace(/^!img\s+/, '').split('|'), src = driveImg(parts[0].trim(), 1200);
-        if (src) html += '<figure class="kb-fig"><img src="' + esc(src) + '" alt="' + esc(parts[1] || '') +
-          '" loading="lazy" decoding="async" data-act="zoom" data-url="' + esc(src) + '" onerror="this.parentNode.style.display=\'none\'">' +
-          (parts[1] ? '<figcaption>' + esc(parts[1].trim()) + '</figcaption>' : '') + '</figure>';
-        return;
-      }
-      if (/^#\s/.test(ln)) { closeUl(); html += '<h3 class="kb-h">' + esc(ln.replace(/^#\s/, '')) + '</h3>'; return; }
-      if (/^[•\-]\s/.test(ln)) { if (!inUl) { html += '<ul class="kb-ul">'; inUl = true; } html += '<li>' + esc(ln.replace(/^[•\-]\s/, '')) + '</li>'; return; }
-      closeUl(); html += '<p class="kb-p">' + esc(ln) + '</p>';
+  // 內文語法(一個字串 = 一行):'' 留白、'# 小標'、'• 條列'、'!img 圖|圖說'(連續兩張會並排)、
+  // '| 欄 | 欄 |' 表格(連續的 | 行是同一張表,第一行是表頭;'|---|' 分隔行可有可無)、
+  // '!note 文字' / '!good 文字' / '!bad 文字' 提示框;行內 **粗體**、[[標籤]](玩家 / 賣家 / 二手 會上色)
+  function kbInline(s) {
+    return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[\[(.+?)\]\]/g, function (m, t) {
+      var c = /賣家/.test(t) ? ' s' : /二手|未證實/.test(t) ? ' u' : /玩家|科普|已證實/.test(t) ? ' g' : '';
+      return '<span class="kb-tag' + c + '">' + t + '</span>';
     });
+  }
+  function kbFig(ln) {
+    var parts = ln.replace(/^!img\s+/, '').split('|'), src = driveImg(parts[0].trim(), 1200);
+    if (!src) return '';
+    return '<figure class="kb-fig"><img src="' + esc(src) + '" alt="' + esc(parts[1] || '') +
+      '" loading="lazy" decoding="async" data-act="zoom" data-url="' + esc(src) + '" onerror="this.parentNode.style.display=\'none\'">' +
+      (parts[1] ? '<figcaption>' + esc(parts.slice(1).join('|').trim()) + '</figcaption>' : '') + '</figure>';
+  }
+  function kbTable(rows) {
+    var cells = function (ln) { return ln.replace(/^\|/, '').replace(/\|\s*$/, '').split('|').map(function (c) { return c.trim(); }); };
+    rows = rows.filter(function (ln) { return !/^\|[\s:\-|]+$/.test(ln); });
+    if (!rows.length) return '';
+    var head = cells(rows[0]), n = head.length;
+    return '<div class="kb-tbl"><table class="kb-table"><thead><tr>' + head.map(function (c) { return '<th>' + kbInline(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      rows.slice(1).map(function (ln) {
+        var c = cells(ln); while (c.length < n) c.push('');
+        return '<tr>' + c.map(function (x) { return '<td>' + kbInline(x) + '</td>'; }).join('') + '</tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+  function kbBodyHTML(body) {
+    var html = '', inUl = false, L = body || [];
+    function closeUl() { if (inUl) { html += '</ul>'; inUl = false; } }
+    for (var i = 0; i < L.length; i++) {
+      var ln = L[i];
+      if (ln == null || ln === '') { closeUl(); html += '<div class="kb-gap"></div>'; continue; }
+      ln = String(ln);
+      if (/^!img\s/.test(ln)) {   // '!img 路徑或DriveID|圖說';連續的圖並排
+        closeUl();
+        var figs = [kbFig(ln)];
+        while (i + 1 < L.length && /^!img\s/.test(String(L[i + 1] || ''))) figs.push(kbFig(String(L[++i])));
+        figs = figs.filter(Boolean);
+        html += figs.length > 1 ? '<div class="kb-figs">' + figs.join('') + '</div>' : figs.join('');
+        continue;
+      }
+      if (/^\|/.test(ln)) {
+        closeUl();
+        var rows = [ln];
+        while (i + 1 < L.length && /^\|/.test(String(L[i + 1] || ''))) rows.push(String(L[++i]));
+        html += kbTable(rows); continue;
+      }
+      var box = ln.match(/^!(note|good|bad)\s+(.*)$/);
+      if (box) { closeUl(); html += '<div class="kb-box kb-' + box[1] + '">' + kbInline(box[2]) + '</div>'; continue; }
+      if (/^#\s/.test(ln)) { closeUl(); html += '<h3 class="kb-h">' + esc(ln.replace(/^#\s/, '')) + '</h3>'; continue; }
+      if (/^[•\-]\s/.test(ln)) { if (!inUl) { html += '<ul class="kb-ul">'; inUl = true; } html += '<li>' + kbInline(ln.replace(/^[•\-]\s/, '')) + '</li>'; continue; }
+      closeUl(); html += '<p class="kb-p">' + kbInline(ln) + '</p>';
+    }
     closeUl();
     return html;
   }
@@ -826,7 +863,7 @@
       return { w: w, rel: rel };
     });
   }
-  function kbPlain(ln) { return String(ln || '').replace(/^!img\s.*$/, '').replace(/^#\s|^[•\-]\s/, ''); }
+  function kbPlain(ln) { return String(ln || '').replace(/^!img\s.*$/, '').replace(/^\|[\s:\-|]+$/, '').replace(/^!(note|good|bad)\s+/, '').replace(/^#\s|^[•\-]\s/, '').replace(/^\||\|\s*$/g, '').replace(/\s*\|\s*/g, ' / ').replace(/\*\*|\[\[|\]\]/g, '').trim(); }
   function kbSearch(arts, q) {
     var terms = kbTerms(q); if (!terms.length) return null;
     var out = [];

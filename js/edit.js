@@ -424,7 +424,7 @@
     a = a || { id: '', cat: cats[0] || '', group: '鹿角蕨', title: '', lead: '', body: [], img: '', short: '' };
     modal({
       title: isNew ? '新增文章' : '編輯文章',
-      hint: '內文一行一段。「# 小標」是小標題,「• 文字」是條列,空一行是段落留白,\n「!img 圖片路徑或 Drive 檔案 ID|圖說」是插圖。',
+      hint: '內文一行一段。「# 小標」是小標題,「• 文字」是條列,空一行是段落留白,\n「!img 圖片路徑或 Drive 檔案 ID|圖說」是插圖(連續兩行會並排)。\n表格:每行寫「| 欄 | 欄 | 欄 |」,第一行是表頭。提示框:「!note 文字」「!good 文字」「!bad 文字」。\n**粗體**、[[標籤]]。',
       fields: [
         { key: 'title', label: '標題', value: a.title },
         { key: 'lead', label: '導言(列表上顯示的一兩句話)', type: 'area', rows: 2, value: a.lead },

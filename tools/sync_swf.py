@@ -1735,6 +1735,8 @@ def kb_markdown(cats, arts):
                     src, _, cap = ln[5:].partition('|')
                     out.append('[圖:%s] %s' % (cap.strip() or '插圖', src.strip()))
                 elif ln.startswith('# '): out += ['', '#### ' + ln[2:]]
+                elif ln.startswith('|'): out.append(ln)                        # 表格行照原樣(Markdown 表格)
+                elif re.match(r'!(note|good|bad)\s', ln): out += ['> ' + ln.split(None, 1)[1], '']
                 elif ln.startswith('• ') or ln.startswith('- '): out.append('- ' + ln[2:])
                 elif ln == '': out.append('')
                 else: out += [ln, '']
