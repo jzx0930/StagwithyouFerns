@@ -1006,7 +1006,11 @@
             }
           ],
           "mother": [
-            "1Ls40d8xwtiBQ8qNmlx2QlzPCtVL8TJNN"
+            "1Ls40d8xwtiBQ8qNmlx2QlzPCtVL8TJNN",
+            "1AAnrXpuV9-WKPesgAuwASCPIO0r0VYzZ",
+            "1mhj3jzfqiREp-asTJWQXEBIZ8RCS7OeE",
+            "1vVJ_IpQhjVeEOUNtNtl8qioHNg0osQaC",
+            "1_ERl7B_YOvjN015Z0IUoOiff02zPul5j"
           ],
           "id": "PL-015-024",
           "folder": "1YChyAWXOtVhpZaCs2-nb7-w8rp_fNcJ-",
@@ -1031,7 +1035,11 @@
             }
           ],
           "mother": [
-            "1m281pPfdsF3M2GJnaB0tFlAjHWnYlGOi"
+            "1m281pPfdsF3M2GJnaB0tFlAjHWnYlGOi",
+            "1bPH_ntuvilKmDxwFIOPEXSB2OyG04MGX",
+            "14yhBPk5ZDK9ZHTIBvm9gz-aackSEziLa",
+            "1IeyNtmMTLWc9UPmIUP6rsuCihpAe-0Ui",
+            "1TShZAEUILv_QB16mmYeolLkBqS0Nh6xJ"
           ],
           "id": "PL-015-025",
           "folder": "1SaCL2sB-N1Bj-4_Wio_T46n4Kxz170Np",
@@ -1333,6 +1341,23 @@
           "id": "PL-015-034",
           "folder": "1prFknNm0KN49UZyb7EBTLiSRmo_YE34c",
           "acquired": "2026.10.15"
+        },
+        {
+          "label": "#35",
+          "name": "High Finger",
+          "cover": "",
+          "timeline": [],
+          "id": "PL-015-039",
+          "folder": "16VLGAmMyuSKSpMf_mczEY_oHELGxcmSt",
+          "mother": [
+            "1AdptGuRIKufBKNQp_GxEzZ1yYyoPqDQo",
+            "1Bt-hj6Cen2MMzxL507p5rSOdEa6I03c7",
+            "1K5B3L47gnhojfTFNGQz4ip7T_ZBVLF8L",
+            "1jMSq2qfG5Bmp4ewoLBQgZMXJAz2_RY4E",
+            "1ap28cWfetHgu0evrJlYYzfqVLM0NCDv1",
+            "1fR9kJ5N4MGevjmyXsqDTPIvl2VG6k6lt",
+            "1STNegrIO4mE4ZN0M4ZffPOyJW99YX0aW"
+          ]
         }
       ],
       "pid": "PL-015",
@@ -18185,7 +18210,8 @@
           "l": 8.0,
           "d": "2026.12.07"
         }
-      ]
+      ],
+      "acquired": "2026.05.23"
     },
     {
       "name": "皮皮",
@@ -18255,7 +18281,8 @@
           "l": 5.5,
           "d": "2026.12.08"
         }
-      ]
+      ],
+      "acquired": "2026.05.23"
     },
     {
       "name": "貝果",
@@ -18670,7 +18697,7 @@
       "PL-012": 6,
       "PL-013": 1,
       "PL-014": 2,
-      "PL-015": 38,
+      "PL-015": 39,
       "PL-016": 1,
       "PL-017": 5,
       "PL-018": 43
