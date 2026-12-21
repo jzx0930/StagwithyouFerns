@@ -555,7 +555,11 @@
   function ensureStatic() {
     var L = window.SWF_LAZY || {}, jobs = [];
     if (!window.PLANT_NOTES && L.notes) jobs.push(loadScript(L.notes));
-    if ((!window.SF_KNOWLEDGE || !window.SF_KNOWLEDGE_CATS) && L.kb) jobs.push(loadScript(L.kb));
+    // 知識庫:看「有沒有公開文章」而不是「變數在不在」——登入狀態比資料先確認時,SWFEdit.clearPrivate() 會先放一個空陣列,
+    // 資料庫又剛好逾時的話,原本就不會載 knowledge.js,訪客看到的知識庫是空的(2026-12-21 修)
+    var K = window.SF_KNOWLEDGE || [], C = window.SF_KNOWLEDGE_CATS || [];
+    if ((!C.length || !K.some(function (x) { return !x.adminOnly; })) && L.kb)
+      jobs.push(loadScript(L.kb).then(function () { if (window.SWFEdit && window.SWFEdit.mergePrivate) window.SWFEdit.mergePrivate(); }));
     return Promise.all(jobs);
   }
   function fetchStatic() {

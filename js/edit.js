@@ -388,6 +388,7 @@
   var priv = { ok: false, cats: [], arts: [] };
   function privCats() { return priv.cats.slice(); }
   function mergePrivate() {
+    if (!window.SF_KNOWLEDGE && !window.SF_KNOWLEDGE_CATS && !priv.arts.length && !priv.cats.length) return;   // 知識庫還沒載入、也沒有私人內容 → 不要先放空陣列(會讓 app.js 以為已經載過)
     var K = (window.SF_KNOWLEDGE || []).filter(function (x) { return !x.adminOnly; });
     var ids = {}; priv.arts.forEach(function (a) { ids[a.id] = 1; });
     K = K.filter(function (x) { return !ids[x.id]; }).concat(priv.arts);
