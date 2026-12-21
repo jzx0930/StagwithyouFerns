@@ -1346,7 +1346,14 @@
           "label": "#35",
           "name": "High Finger丸山咖啡母本孢子苗",
           "cover": "",
-          "timeline": [],
+          "timeline": [
+            {
+              "date": "2026.12.19",
+              "tag": "#35",
+              "note": "",
+              "photo": "1u4-t3oBr_8wv-_5a6rozglI_5B48-P1D"
+            }
+          ],
           "id": "PL-015-039",
           "folder": "16VLGAmMyuSKSpMf_mczEY_oHELGxcmSt",
           "mother": [
