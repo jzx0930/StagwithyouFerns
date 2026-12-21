@@ -1344,7 +1344,7 @@
         },
         {
           "label": "#35",
-          "name": "High Finger",
+          "name": "High Finger丸山咖啡母本孢子苗",
           "cover": "",
           "timeline": [],
           "id": "PL-015-039",
@@ -1357,6 +1357,52 @@
             "1ap28cWfetHgu0evrJlYYzfqVLM0NCDv1",
             "1fR9kJ5N4MGevjmyXsqDTPIvl2VG6k6lt",
             "1STNegrIO4mE4ZN0M4ZffPOyJW99YX0aW"
+          ]
+        },
+        {
+          "label": "#36",
+          "name": "Auburn River神樂(Double AR Spore)",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.19",
+              "tag": "#36",
+              "note": "",
+              "photo": "1nuh9D9osN0oseadUufiaSoUlw5lBWcD1"
+            }
+          ],
+          "id": "PL-015-040",
+          "folder": "1FU-IqB0wIKR08EJhiwa9G3zC6R6L2YWG",
+          "mother": [
+            "19X6IwQn4eMi5z-7LsiMTgSL470JWxkxw",
+            "19RWdwxm2LWcG5rlR2T_zd-EL0ILoqKvg",
+            "1xyPkg8IelJfSJVDWicBck_L-SAn_hzAf",
+            "10iDGdETTGjhGOg5NpX4eLWmczP3OBwOp",
+            "1lgf9qYVV_UwlkTg360l_L_Zh-7uolSz3",
+            "1Q-fBx9qQnia5w0nRkN23nVBUvJ_3eTvM"
+          ]
+        },
+        {
+          "label": "#37",
+          "name": "Auburn River(Thor Spore)",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.19",
+              "tag": "#37",
+              "note": "",
+              "photo": "1p2z8spmtCJMh9vAQneHu2ssBjgniF1fD"
+            }
+          ],
+          "id": "PL-015-041",
+          "folder": "1M7z8M656Y-DaH_iUJpLyEdLZznHTfxhs",
+          "mother": [
+            "1HBaAU_exN-uPAtVioSrAcUYPjr0utziw",
+            "1DdMI7aDCgeg8IVvsa3JQjDsLwSy8qQy3",
+            "1yksN8IH4pztITnfnvqQXNIbzA0AUnwxg",
+            "1JVaZYDMxNt0XlBZIEnbvtyuH97epSRdt",
+            "1ck-AnB5oV45FUhy6tt0GRhm0ecG-cWBH",
+            "1rz2Jeio-pGHRGkaJnitxO2ypKkr1yuVR"
           ]
         }
       ],
@@ -18697,7 +18743,7 @@
       "PL-012": 6,
       "PL-013": 1,
       "PL-014": 2,
-      "PL-015": 39,
+      "PL-015": 41,
       "PL-016": 1,
       "PL-017": 5,
       "PL-018": 43
