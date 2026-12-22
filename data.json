@@ -161,9 +161,15 @@
         },
         {
           "label": "#02",
-          "name": "Wild 彩虹園子",
+          "name": "Wild彩虹園子(Spore)",
           "cover": "1b4dyKjUTbOv-o3SIP6bRs4ZMm24p6eg4",
           "timeline": [
+            {
+              "date": "2025.10.16",
+              "tag": "#02",
+              "note": "",
+              "photo": "11vlF5JVDJqEKRfycH1OUM6jYp1f8x1Zz"
+            },
             {
               "date": "2026.01.04",
               "tag": "#02",
@@ -235,10 +241,22 @@
               "tag": "#02",
               "note": "",
               "photo": "1KJvLUZwKb-CLFAYbla07MaCwAUw2PAn4"
+            },
+            {
+              "date": "2026.12.21",
+              "tag": "#02",
+              "note": "",
+              "photo": "1PZixKjDmkZ7mvW1QP7M4I7yqfhYCmFPA"
             }
           ],
           "mother": [
-            "1MrOjCgPpk_6SzuyoQahcV1VhMsLr1TZ8"
+            "1dZ4ulRa915y5kk7FELXO558MeVQmm3kQ",
+            "1FJ05bVT9GMyWxuocLJhMrpvWuvgzZPUk",
+            "1vs-fy2OKjTVUf3G28mosZ-G4cpAJFQ9l",
+            "1BLXjv0vJmQ0l_0YGzatyeZsob__cv5-i",
+            "1IbcUHKhRxjK8ItleO09IFYQtMJe50-kg",
+            "1OzkSYmMw80fi05aA-A0thEO-kXm-iqqP",
+            "1C4EapxdgbOdUiwH-VUbvWUOKQeXkwhyF"
           ],
           "id": "PL-015-002",
           "folder": "15-qgmD1QDgV5VH759KrLRWpn5zDfMSDV",
@@ -325,7 +343,7 @@
         },
         {
           "label": "#05",
-          "name": "Auburn River",
+          "name": "Auburn River (Pup)",
           "cover": "1RKqHOnlgfsYJdp9I4VQIg96KqavcK5H2",
           "timeline": [
             {
@@ -362,7 +380,7 @@
         },
         {
           "label": "#06",
-          "name": "Auburn River",
+          "name": "Auburn River (Pup)",
           "cover": "1NOHLU5rvd0Hi_JP_swOc4042tMYmcCgD",
           "timeline": [
             {
@@ -1282,7 +1300,7 @@
         },
         {
           "label": "#33",
-          "name": "High Finger AUS",
+          "name": "High Finger AUS (Pup)",
           "cover": "1mzYW-lG7pCkxuqU-6Cy1otWPSPQBE7Wv",
           "timeline": [
             {
@@ -1313,7 +1331,7 @@
         },
         {
           "label": "#34",
-          "name": "Wild彩虹園子",
+          "name": "Wild 彩虹園子(Pup)",
           "cover": "13e8SGEPs-gm4CejPcTGdP9wxw8oVZQPg",
           "timeline": [
             {
@@ -1344,7 +1362,7 @@
         },
         {
           "label": "#35",
-          "name": "High Finger丸山咖啡母本孢子苗",
+          "name": "High Finger 丸山咖啡母本(Spore)",
           "cover": "",
           "timeline": [
             {
@@ -1364,11 +1382,12 @@
             "1ap28cWfetHgu0evrJlYYzfqVLM0NCDv1",
             "1fR9kJ5N4MGevjmyXsqDTPIvl2VG6k6lt",
             "1STNegrIO4mE4ZN0M4ZffPOyJW99YX0aW"
-          ]
+          ],
+          "acquired": "2026.12.19"
         },
         {
           "label": "#36",
-          "name": "Auburn River神樂(Double AR Spore)",
+          "name": "Auburn River 神樂(Double AR Spore)",
           "cover": "",
           "timeline": [
             {
@@ -1387,11 +1406,12 @@
             "10iDGdETTGjhGOg5NpX4eLWmczP3OBwOp",
             "1lgf9qYVV_UwlkTg360l_L_Zh-7uolSz3",
             "1Q-fBx9qQnia5w0nRkN23nVBUvJ_3eTvM"
-          ]
+          ],
+          "acquired": "2026.12.19"
         },
         {
           "label": "#37",
-          "name": "Auburn River(Thor Spore)",
+          "name": "Auburn River (Thor Spore)",
           "cover": "",
           "timeline": [
             {
@@ -1410,7 +1430,8 @@
             "1JVaZYDMxNt0XlBZIEnbvtyuH97epSRdt",
             "1ck-AnB5oV45FUhy6tt0GRhm0ecG-cWBH",
             "1rz2Jeio-pGHRGkaJnitxO2ypKkr1yuVR"
-          ]
+          ],
+          "acquired": "2026.12.19"
         }
       ],
       "pid": "PL-015",
