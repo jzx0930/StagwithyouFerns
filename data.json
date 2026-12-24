@@ -18708,6 +18708,59 @@
       ],
       "pid": "PL-082",
       "fid": "1ldhaU2_Biu9HY56814OXN4eYyK-r7rUl"
+    },
+    {
+      "name": "四叉x非圓",
+      "latin": "Platycerium quadridichotomum × P. alcicorne (Africa)",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PL-083",
+      "fid": "1gkIt8kY5XBHYClKhHhylqx8pGqBVbKTm"
+    },
+    {
+      "name": "深綠象",
+      "latin": "Platycerium hillis x P.elephantot",
+      "category": "鹿角蕨",
+      "date": "2026.12.24",
+      "note": "",
+      "cover": "1vCRlcSsURTyAM6HNNaiH3AXN-olYP2DH",
+      "individuals": [
+        {
+          "label": "",
+          "name": "",
+          "cover": "",
+          "timeline": [
+            {
+              "date": "2026.12.24",
+              "tag": "",
+              "note": "",
+              "photo": "1vCRlcSsURTyAM6HNNaiH3AXN-olYP2DH"
+            }
+          ],
+          "id": "PL-084-001",
+          "mother": [
+            "1ORQFfTVZIPKVLOhtqsy6JDQt-dWu1cuf",
+            "1dVaqLF0c_hntsCi65UFn-eDNGaPrUJIx",
+            "1eLrwOzmRZtcoV2fmROuJ7Z87Q7zhqMS-"
+          ]
+        }
+      ],
+      "pid": "PL-084",
+      "fid": "1ES8Wa3Ab18Jw4QthuExl6eQ9LlQU_MBN"
+    },
+    {
+      "name": "駝鹿",
+      "latin": "Platycerium 'Moose' (P. hilli x P. alcicorne （Africa））",
+      "category": "鹿角蕨",
+      "date": "",
+      "note": "",
+      "cover": "",
+      "individuals": [],
+      "pid": "PL-085",
+      "fid": "1asWEsUGj8WJeHHa4x4TLib-2ughTOVE8"
     }
   ],
   "_ids": {
@@ -18725,7 +18778,7 @@
       "食蟲植物": "CR"
     },
     "counters": {
-      "PL": 82,
+      "PL": 85,
       "CA": 79,
       "EU": 35,
       "CX": 29,
